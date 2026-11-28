@@ -55,3 +55,5 @@ ESA・ESO図版のライセンス：[CC BY 4.0](https://creativecommons.org/lice
 NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASAのみ実画像JPEGをSVGに内包してHTML/PDF共通で利用し、取得できなければ取得不可と明記するSVGを出力。公式リンクは常に保持する。代替の絵を観測・計算画像として掲載しない。新CIで実画像取得の成否を確認する。
 
 第16章：LIGO公式波形とSXS合体静止画を無改変・クレジット付きで利用。LIGO Image Use Policyを確認し、第三者素材SXSは教育用途のみ。商用利用の許諾は別途必要。公式静止画が取得できなければ明示した取得不可表示と公式リンクを残す。波形JPEGはWeb表示確認済み、SXS JPEGは取得未確認。
+
+第16章CI run 46165846306：LIGO波形とSXS静止画はJPEG取得成功。NASA SVS 4点は403で取得不可表示。第17章は外部画像なし、独自SVG6点。
