@@ -30,3 +30,5 @@
 - [高校数学から学ぶ数理論理学と超準解析](logic_tower/06_logic_and_analysis/README.md)（全18章初稿）
 
 - [数式なしでわかる宇宙のロマン／高校数学から解き明かす宇宙物理学](physics_tower/astrophysics_and_cosmology/README.md)（二巻構成、156テーマ・全57章の設計、第1〜2章初稿）
+
+- [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、設計・第1章初稿）

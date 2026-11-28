@@ -169,3 +169,9 @@
 - PRの通常の本文変更は該当教科書だけを検証する。場の量子論は `.github/workflows/qft-book.yml`、論理学は `.github/workflows/build_logic_book.yml`、宇宙物理二巻は `.github/workflows/astrophysics-book.yml`。各workflowは対象パスと自身の変更をトリガーとし、共通公開処理からworkflow_callでも再利用する。
 - `.github/workflows/build_qft_book.yml` は共通Pages公開の正本。mainの対象変更・手動実行では全四冊を生成・組立・公開し、既存URL・版の検査・QFT/logicのReleaseを維持する。このファイル自体のPR変更では全冊の組立を検証するが公開しない。
 - 各PRの最新headに対応する必要な検証が成功してから統合する。PRで対象外の教科書のCI完了を待たない。ブランチ保護で固定required checkを使用する場合、パスフィルタによる未起動で待ち続けない設定か別途確認する。mainの全冊生成は公開の整合性確保のため残す。未検証のキャッシュや既存サイトのコピーで公開物を置き換えない。
+
+
+## ニュートリノと物質の起源（独立Quarto教材）
+- `physics_tower/neutrino_and_matter_origin/` に新設。高校数学から発見→標準模型→必要なQFT・基礎→再構築・数値検証をたどる。既存QFTを置換しない。
+- 設計と章順は DESIGN.md、進捗は PROGRESS.md、レビューは REVIEW.md。Quarto教材は章単位で本文化し、空の章は作らない。
+- 専用 neutrino-matter-book.yml で対象パスのPR/main push・手動ビルドを実行し、HTML/PDFを独立成果物として保存する。共通Pages組み込みは初回CI確認後の別工程。

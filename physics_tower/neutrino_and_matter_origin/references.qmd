@@ -1,0 +1,15 @@
+# 参考文献・根拠の範囲 {.unnumbered}
+
+確認日：2026-11-29。現段階では公開要旨・公式発表を参照した。全論文の手法・図・補助データの再解析は未実施。以下は出版状況を区別した根拠台帳である。
+
+- [Nobel Prize in Physics 2015](https://www.nobelprize.org/prizes/physics/2015/press-release/) — 振動発見の受賞理由、実験史。
+- [Nobel Prize in Physics 1901–2000](https://www.nobelprize.org/prizes/themes/the-nobel-prizes-in-physics-1901-2000/) — 反ニュートリノ検出と1995年賞。
+- [T2K and NOvA, Nature 646, 818–824 (2025)](https://www.nature.com/articles/s41586-025-09599-3) — 共同解析と質量二乗差・CP位相の制約。
+- [KATRIN, Science (2025), 公式発表](https://www.katrin.kit.edu/1271.php) — 0.45 eVの上限。
+- [KamLAND-Zen, PRL (2025)](https://journals.aps.org/prl/abstract/10.1103/jkf6-48j8) — 0νββ半減期下限。
+- [JUNO, Nature (2026)](https://www.nature.com/articles/s41586-026-10538-z) — 初期振動データ。
+- [JUNO arXiv:2609.37895](https://arxiv.org/abs/2609.37895)、[T2K arXiv:2611.32106](https://arxiv.org/abs/2611.32106) — 2026年の追加プレプリント。査読状況・更新は次章執筆時に再確認する。
+- [Planck 2018 VI](https://arxiv.org/abs/1807.06209) — 標準宇宙模型のバリオン密度（光子比はその換算の概数）。
+- [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 理論設計の参考。後半の式と数値計算は執筆時に原著の仮定・規約を確認する。
+
+外部図版の転載なし。
