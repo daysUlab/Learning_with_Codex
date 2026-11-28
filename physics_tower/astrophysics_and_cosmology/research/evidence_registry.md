@@ -170,3 +170,9 @@
 - GW250114：[LVK 2025](https://doi.org/10.1103/kw5g-d732)、[Nature 2026](https://doi.org/10.1038/s41586-026-10696-0)（A/B）。公開要旨参照、地平面内部を観測したわけではない。
 - PTA：[NANOGrav 2023](https://arxiv.org/abs/2306.16213)（A/B/C）。67パルサーの相関、起源未確定。
 - 原始重力波：[BICEP/Keck 2021](https://doi.org/10.1103/PhysRevLett.127.151301)（C/D）。インフレーション起源の確立検出なし。限界と検出を区別。
+
+## 第17章（2026-11-29確認）
+- ホーキング放射・温度・蒸発：[Hawking 1974](https://doi.org/10.1038/248030a0)、[1975](https://doi.org/10.1007/BF02345020)、[Wald 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC5253844/)（理論的予測、天体直接検出なし）。非回転・無電荷、孤立モデルの寿命は桁の概算。
+- 面積エントロピー：[Bekenstein 1973](https://doi.org/10.1103/PhysRevD.7.2333)、[Hawking 1976](https://doi.org/10.1103/PhysRevD.13.191)（理論）。古典面積則と量子効果を区別。
+- 情報問題とページ曲線：[Page 1993](https://doi.org/10.1103/PhysRevLett.71.3743)、[レビュー2021](https://doi.org/10.1103/RevModPhys.93.035002)（理論・未解決）。純粋状態・ユニタリ蒸発の仮定。
+- ホログラフィー・アイランド：[Maldacena 1997](https://arxiv.org/abs/hep-th/9711200)、[Almheiri et al. 2020](https://doi.org/10.1007/JHEP03%282020%29149)（理論・特定モデル）。現実の天体での検証とは別。

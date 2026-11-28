@@ -30,6 +30,7 @@ book:
     - chapters/14_special_relativity.qmd
     - chapters/15_general_relativity_observations.qmd
     - chapters/16_gravitational_waves.qmd
+    - chapters/17_hawking_information.qmd
 
 format:
   html:
