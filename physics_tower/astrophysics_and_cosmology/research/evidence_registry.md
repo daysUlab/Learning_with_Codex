@@ -196,3 +196,9 @@
 - 初期銀河：[ESA/Webb GS-z13-1 2025](https://esawebb.org/news/weic2505/)、[MoM-z14 2026](https://esawebb.org/news/weic2603/)（A/B）。赤方偏移13.05・14.44、推定宇宙年齢3.3億・2.8億年。輝線・再電離の解釈はモデル依存。
 - 21 cm：[HERA Phase II 2026](https://experts.azregents.edu/en/publications/first-results-from-hera-phase-ii/)（A/B/C）。検索結果の要旨、赤方偏移5.6〜24.4の8帯域の上限。検出ではない。
 - 構造形成：[NASA Cosmic Origins](https://science.nasa.gov/astrophysics/programs/cosmic-origins/about/)（B）。図は説明用の人工パターン、実測・数値計算ではない。
+
+## 第21章（2026-11-29確認）
+- 銀河回転曲線：[SPARC 2016](https://arxiv.org/abs/1606.09251)、[データベース](https://astroweb.cwru.edu/SPARC/)（A/B）。175銀河。自作グラフは概念曲線、内包質量表は球対称円軌道の計算、実測の再解析なし。
+- 弾丸銀河団：[Clowe et al. 2006](https://arxiv.org/abs/astro-ph/0608407)、[ESA/Hubble](https://esahubble.org/images/opo0639a/)、[Webb 2025](https://esawebb.org/images/bullet-cluster/)（A/B）。X線ガスとレンズ質量分離。青は代表色。粒子同定ではない。
+- 宇宙組成：[Planck VI](https://arxiv.org/abs/1807.06209)（A/B）。平坦ラムダCDMの丸め値。
+- 粒子候補・修正重力：[NASA](https://science.nasa.gov/dark-matter/)、[Carr et al. 2026](https://doi.org/10.1007/s40766-026-00080-z)（C/D）。[LZ 2026-09-01](https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/)は検索結果の公開発表で2.6シグマ、発見未確定。本文・追加解析未確認。
