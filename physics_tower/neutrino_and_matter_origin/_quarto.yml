@@ -11,6 +11,7 @@ book:
   chapters:
     - index.qmd
     - chapters/01_discoveries.qmd
+    - chapters/02_standard_model.qmd
     - references.qmd
 format:
   html:

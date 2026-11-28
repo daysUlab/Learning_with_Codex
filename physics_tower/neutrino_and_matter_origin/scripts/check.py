@@ -18,3 +18,24 @@ assert 991 < 2 * L < 993
 assert isclose(sin(1.267 * 0.0025 * L)**2, 1.0)
 assert isclose(sin(0)**2, 0.0)
 print("原稿登録・数式区切り・振動の代表検算: OK")
+
+from math import sqrt
+import xml.etree.ElementTree as ET
+from fractions import Fraction
+for path in chapters:
+    source = (root / path).read_text()
+    for link in re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", source):
+        target = (root / path).parent / link
+        assert target.is_file(), target
+        ET.parse(target)
+assert Fraction(2,3)*2-Fraction(1,3) == 1
+assert Fraction(2,3)-2*Fraction(1,3) == 0
+assert Fraction(-1,3) == Fraction(2,3)-1
+v = 246
+ye = sqrt(2)*0.000511/v
+ynu = sqrt(2)*5e-11/v
+assert isclose(ye, 2.94e-6, rel_tol=0.003)
+assert isclose(ynu, 2.87e-13, rel_tol=0.003)
+assert isclose(2*ynu, 5.75e-13, rel_tol=0.003)
+assert isclose(ye/ynu, 1.022e7)
+print("第2章：図参照・SVG構文・電荷・湯川結合の代表検算: OK")

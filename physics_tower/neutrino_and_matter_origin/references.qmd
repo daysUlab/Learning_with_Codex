@@ -13,3 +13,15 @@
 - [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 理論設計の参考。後半の式と数値計算は執筆時に原著の仮定・規約を確認する。
 
 外部図版の転載なし。
+
+## 第2章：標準模型
+
+- [CERN: The Standard Model](https://home.cern/science/physics/standard-model/) — 粒子分類、相互作用、標準模型の射程。
+- [CERN: 50 years of giant electroweak discoveries](https://home.cern/50-years-giant-electroweak-discoveries/) — 中性カレント、W・Z、ヒッグスの歴史。
+- [CERN: Origins of the Brout–Englert–Higgs mechanism](https://home.cern/science/physics/origins-brout-englert-higgs-mechanism/) — 電弱理論と質量生成の動機。
+- [Nobel Prize: All Nobel Prizes in Physics](https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/) — 1979、1984、1999、2013、2015年の受賞対象。
+- [PDG 2025 Summary Tables](https://pdg.lbl.gov/2025/tables/contents_tables.html) — 質量の参照先。本文は精密値でなく丸めた代表値を使用。
+- [CPT, Majorana Fermions, and Particle Physics Beyond the Standard Model (2024)](https://academic.oup.com/ptep/article/2024/8/08C101/7687822) — 右ニュートリノ不在と左Majorana質量のゲージ制約。
+- [Standard and Non-Standard Aspects of Neutrino Physics (2024)](https://www.mdpi.com/2218-1999/10/4/164) — Weinberg演算子と質量生成の概説。
+
+2026-11-29確認。公開解説・要旨を参照し、原著全体の再導出は未実施。3図は本文の内容から独自作成。
