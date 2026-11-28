@@ -184,3 +184,8 @@
 - 年齢・膨張率：[Planck 2018 VI, 2020](https://doi.org/10.1051/0004-6361/201833910)（A/B）。平坦ラムダCDMを仮定した推定。ハッブル時間との区別。
 - 物質反物質：[CERN](https://home.cern/science/physics/antimatter/)（A/C）。非対称性の原因は未解決、10億に1は模式的表現。
 - 背景放射：[COBE](https://science.nasa.gov/mission/cobe/science/)（A/B）。2.725 K、黒体スペクトル。
+
+## 第19章（2026-11-29確認）
+- インフレーション、地平線・平坦性問題：[NASA](https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/)、[Planck X 2020](https://doi.org/10.1051/0004-6361/201833887)（B/C）。60 e-foldは説明用仮定。場・初期条件・再加熱は未確定。
+- 再結合・CMB：[NASA](https://science.nasa.gov/universe/overview/)、[IPAC全天図](https://planck.ipac.caltech.edu/image/planck13-002a)、[IPACパワースペクトル](https://planck.ipac.caltech.edu/image/planck13-001f)（A/B）。代表色、前景分離、角度投影を区別。
+- 原始ゆらぎ：Planck X 2020（A/B）、スカラー指数約0.965。原始重力波：[BICEP/Keck 2021](https://doi.org/10.1103/PhysRevLett.127.151301)（A/B/C）。基準波数0.05 Mpc逆数で上限0.036、95%信頼水準。発見とは異なる。

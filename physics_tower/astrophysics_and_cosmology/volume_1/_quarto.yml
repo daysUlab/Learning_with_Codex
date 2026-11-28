@@ -32,6 +32,7 @@ book:
     - chapters/16_gravitational_waves.qmd
     - chapters/17_hawking_information.qmd
     - chapters/18_big_bang.qmd
+    - chapters/19_inflation_cmb.qmd
 
 format:
   html:
