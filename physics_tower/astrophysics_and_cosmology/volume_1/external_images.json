@@ -413,6 +413,44 @@
       "checked": "2026-11-29",
       "render_file": "planck_cmb_spectrum_2013.svg",
       "allow_unavailable_notice": true
+    },
+    {
+      "file": "gs_z13_1_field.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2505a.jpg",
+      "source": "https://esawebb.org/images/weic2505a/",
+      "credit": "ESA/Webb, NASA, STScI, CSA, JADES Collaboration, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA), J. Witstok, P. Jakobsen, A. Pagan (STScI), M. Zamani (ESA/Webb)",
+      "type": "NIRCam観測画像・拡大注釈合成",
+      "render_size": [
+        8300,
+        4200
+      ],
+      "date": "2025-03-26",
+      "chapter": 20,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "gs_z13_1_field.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "gs_z13_1_spectrum.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2505c.jpg",
+      "source": "https://esawebb.org/images/weic2505c/",
+      "credit": "ESA/Webb, NASA, CSA, STScI, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), P. Jakobsen",
+      "type": "NIRSpec観測スペクトルの公式グラフ",
+      "render_size": [
+        3840,
+        2160
+      ],
+      "date": "2025-03-26",
+      "chapter": 20,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "gs_z13_1_spectrum.svg",
+      "allow_unavailable_notice": true
     }
   ]
 }

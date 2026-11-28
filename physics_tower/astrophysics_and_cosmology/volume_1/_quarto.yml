@@ -33,6 +33,7 @@ book:
     - chapters/17_hawking_information.qmd
     - chapters/18_big_bang.qmd
     - chapters/19_inflation_cmb.qmd
+    - chapters/20_cosmic_dawn.qmd
 
 format:
   html:

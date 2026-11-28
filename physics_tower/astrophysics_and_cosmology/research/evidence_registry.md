@@ -189,3 +189,10 @@
 - インフレーション、地平線・平坦性問題：[NASA](https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/)、[Planck X 2020](https://doi.org/10.1051/0004-6361/201833887)（B/C）。60 e-foldは説明用仮定。場・初期条件・再加熱は未確定。
 - 再結合・CMB：[NASA](https://science.nasa.gov/universe/overview/)、[IPAC全天図](https://planck.ipac.caltech.edu/image/planck13-002a)、[IPACパワースペクトル](https://planck.ipac.caltech.edu/image/planck13-001f)（A/B）。代表色、前景分離、角度投影を区別。
 - 原始ゆらぎ：Planck X 2020（A/B）、スカラー指数約0.965。原始重力波：[BICEP/Keck 2021](https://doi.org/10.1103/PhysRevLett.127.151301)（A/B/C）。基準波数0.05 Mpc逆数で上限0.036、95%信頼水準。発見とは異なる。
+
+## 第20章（2026-11-29確認）
+- 暗黒時代・宇宙の夜明け：[NASA Early Universe](https://science.nasa.gov/mission/webb/early-universe/)（A/B）。初代星の時期はモデル依存。
+- 初代星・ハロー・水素分子冷却：[Klessen & Glover 2023](https://doi.org/10.1146/annurev-astro-071221-053453)、[MNRAS 2018](https://doi.org/10.1093/mnras/stx2749)（B/C）。質量分布やフィードバックは未解決。[2026-03候補プレプリント](https://arxiv.org/abs/2603.20362) はHeII輝線の確認であって初代星の確定ではない。
+- 初期銀河：[ESA/Webb GS-z13-1 2025](https://esawebb.org/news/weic2505/)、[MoM-z14 2026](https://esawebb.org/news/weic2603/)（A/B）。赤方偏移13.05・14.44、推定宇宙年齢3.3億・2.8億年。輝線・再電離の解釈はモデル依存。
+- 21 cm：[HERA Phase II 2026](https://experts.azregents.edu/en/publications/first-results-from-hera-phase-ii/)（A/B/C）。検索結果の要旨、赤方偏移5.6〜24.4の8帯域の上限。検出ではない。
+- 構造形成：[NASA Cosmic Origins](https://science.nasa.gov/astrophysics/programs/cosmic-origins/about/)（B）。図は説明用の人工パターン、実測・数値計算ではない。
