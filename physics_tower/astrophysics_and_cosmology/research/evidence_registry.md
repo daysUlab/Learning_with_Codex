@@ -176,3 +176,11 @@
 - 面積エントロピー：[Bekenstein 1973](https://doi.org/10.1103/PhysRevD.7.2333)、[Hawking 1976](https://doi.org/10.1103/PhysRevD.13.191)（理論）。古典面積則と量子効果を区別。
 - 情報問題とページ曲線：[Page 1993](https://doi.org/10.1103/PhysRevLett.71.3743)、[レビュー2021](https://doi.org/10.1103/RevModPhys.93.035002)（理論・未解決）。純粋状態・ユニタリ蒸発の仮定。
 - ホログラフィー・アイランド：[Maldacena 1997](https://arxiv.org/abs/hep-th/9711200)、[Almheiri et al. 2020](https://doi.org/10.1007/JHEP03%282020%29149)（理論・特定モデル）。現実の天体での検証とは別。
+
+## 第18章（2026-11-29確認）
+- 宇宙膨張と中心：[NASA Big Bang Q&A](https://science.nasa.gov/mission/webb/big-bang-q-and-a/)（B）。宇宙全体の有限性・外部は未確定。
+- 距離と後退：[IAU 2018](https://www.iau.org/IAU/News/PR2018/hubble-lemaitre-law-renamed.aspx)、[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/)、[JPL](https://www.jpl.nasa.gov/edu/resources/lesson-plan/math-of-the-expanding-universe/)（A/B）。70は説明用仮定、近距離近似。
+- 宇宙史・軽元素：[NASA](https://science.nasa.gov/universe/overview/)、[ESA](https://www.esa.int/media/the-history-of-the-universe)（A/B）。原子核形成と再結合を区別。
+- 年齢・膨張率：[Planck 2018 VI, 2020](https://doi.org/10.1051/0004-6361/201833910)（A/B）。平坦ラムダCDMを仮定した推定。ハッブル時間との区別。
+- 物質反物質：[CERN](https://home.cern/science/physics/antimatter/)（A/C）。非対称性の原因は未解決、10億に1は模式的表現。
+- 背景放射：[COBE](https://science.nasa.gov/mission/cobe/science/)（A/B）。2.725 K、黒体スペクトル。
