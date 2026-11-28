@@ -176,3 +176,23 @@
 - 面積エントロピー：[Bekenstein 1973](https://doi.org/10.1103/PhysRevD.7.2333)、[Hawking 1976](https://doi.org/10.1103/PhysRevD.13.191)（理論）。古典面積則と量子効果を区別。
 - 情報問題とページ曲線：[Page 1993](https://doi.org/10.1103/PhysRevLett.71.3743)、[レビュー2021](https://doi.org/10.1103/RevModPhys.93.035002)（理論・未解決）。純粋状態・ユニタリ蒸発の仮定。
 - ホログラフィー・アイランド：[Maldacena 1997](https://arxiv.org/abs/hep-th/9711200)、[Almheiri et al. 2020](https://doi.org/10.1007/JHEP03%282020%29149)（理論・特定モデル）。現実の天体での検証とは別。
+
+## 第18章（2026-11-29確認）
+- 宇宙膨張と中心：[NASA Big Bang Q&A](https://science.nasa.gov/mission/webb/big-bang-q-and-a/)（B）。宇宙全体の有限性・外部は未確定。
+- 距離と後退：[IAU 2018](https://www.iau.org/IAU/News/PR2018/hubble-lemaitre-law-renamed.aspx)、[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/)、[JPL](https://www.jpl.nasa.gov/edu/resources/lesson-plan/math-of-the-expanding-universe/)（A/B）。70は説明用仮定、近距離近似。
+- 宇宙史・軽元素：[NASA](https://science.nasa.gov/universe/overview/)、[ESA](https://www.esa.int/media/the-history-of-the-universe)（A/B）。原子核形成と再結合を区別。
+- 年齢・膨張率：[Planck 2018 VI, 2020](https://doi.org/10.1051/0004-6361/201833910)（A/B）。平坦ラムダCDMを仮定した推定。ハッブル時間との区別。
+- 物質反物質：[CERN](https://home.cern/science/physics/antimatter/)（A/C）。非対称性の原因は未解決、10億に1は模式的表現。
+- 背景放射：[COBE](https://science.nasa.gov/mission/cobe/science/)（A/B）。2.725 K、黒体スペクトル。
+
+## 第19章（2026-11-29確認）
+- インフレーション、地平線・平坦性問題：[NASA](https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/)、[Planck X 2020](https://doi.org/10.1051/0004-6361/201833887)（B/C）。60 e-foldは説明用仮定。場・初期条件・再加熱は未確定。
+- 再結合・CMB：[NASA](https://science.nasa.gov/universe/overview/)、[IPAC全天図](https://planck.ipac.caltech.edu/image/planck13-002a)、[IPACパワースペクトル](https://planck.ipac.caltech.edu/image/planck13-001f)（A/B）。代表色、前景分離、角度投影を区別。
+- 原始ゆらぎ：Planck X 2020（A/B）、スカラー指数約0.965。原始重力波：[BICEP/Keck 2021](https://doi.org/10.1103/PhysRevLett.127.151301)（A/B/C）。基準波数0.05 Mpc逆数で上限0.036、95%信頼水準。発見とは異なる。
+
+## 第20章（2026-11-29確認）
+- 暗黒時代・宇宙の夜明け：[NASA Early Universe](https://science.nasa.gov/mission/webb/early-universe/)（A/B）。初代星の時期はモデル依存。
+- 初代星・ハロー・水素分子冷却：[Klessen & Glover 2023](https://doi.org/10.1146/annurev-astro-071221-053453)、[MNRAS 2018](https://doi.org/10.1093/mnras/stx2749)（B/C）。質量分布やフィードバックは未解決。[2026-03候補プレプリント](https://arxiv.org/abs/2603.20362) はHeII輝線の確認であって初代星の確定ではない。
+- 初期銀河：[ESA/Webb GS-z13-1 2025](https://esawebb.org/news/weic2505/)、[MoM-z14 2026](https://esawebb.org/news/weic2603/)（A/B）。赤方偏移13.05・14.44、推定宇宙年齢3.3億・2.8億年。輝線・再電離の解釈はモデル依存。
+- 21 cm：[HERA Phase II 2026](https://experts.azregents.edu/en/publications/first-results-from-hera-phase-ii/)（A/B/C）。検索結果の要旨、赤方偏移5.6〜24.4の8帯域の上限。検出ではない。
+- 構造形成：[NASA Cosmic Origins](https://science.nasa.gov/astrophysics/programs/cosmic-origins/about/)（B）。図は説明用の人工パターン、実測・数値計算ではない。

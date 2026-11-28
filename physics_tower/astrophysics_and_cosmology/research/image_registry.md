@@ -57,3 +57,13 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 第16章：LIGO公式波形とSXS合体静止画を無改変・クレジット付きで利用。LIGO Image Use Policyを確認し、第三者素材SXSは教育用途のみ。商用利用の許諾は別途必要。公式静止画が取得できなければ明示した取得不可表示と公式リンクを残す。波形JPEGはWeb表示確認済み、SXS JPEGは取得未確認。
 
 第16章CI run 46165846306：LIGO波形とSXS静止画はJPEG取得成功。NASA SVS 4点は403で取得不可表示。第17章は外部画像なし、独自SVG6点。
+
+第18章：日本語自作SVG8点（模式図6点・計算グラフ2点）。ESA宇宙史の公式図はリンクのみ。実測点・数値相対論の可視化ではない。
+
+第19章：IPAC Planck公式図版2点、無改変・指定クレジット、教育用途。IPAC [利用条件](https://planck.ipac.caltech.edu/page/image_use_policy) および [ESA教育利用条件](https://www.esa.int/pl/terms-and-conditions/terms-and-conditions-for-images-and-videos)を参照。全天図はWeb表示確認、角度スペクトルは公式リンク確認のみ。取得できなければ明示的な取得不可表示・出典リンクを残す。
+- planck_cmb_2013.jpg：2013-04-16、Planck全天温度ゆらぎの観測データから再構成した正距円筒図、ESA and the Planck Collaboration、[公式出典](https://planck.ipac.caltech.edu/image/planck13-002a)
+- planck_cmb_spectrum_2013.jpg：2013-03-21、温度ゆらぎの角度パワースペクトル（観測点・誤差・標準宇宙論の適合曲線）、ESA and the Planck Collaboration、[公式出典](https://planck.ipac.caltech.edu/image/planck13-001f)
+
+第20章：ESA/Webb公式図版2点、無改変・指定クレジット、[CC BY 4.0利用規則](https://esawebb.org/copyright/)。公式配布リンクを確認したがJPEGはWeb取得失敗、CIで確認する。取得不可表示を許容。
+- gs_z13_1_field.jpg：2025-03-26、NIRCam観測画像・拡大注釈合成、ESA/Webb, NASA, STScI, CSA, JADES Collaboration, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA), J. Witstok, P. Jakobsen, A. Pagan (STScI), M. Zamani (ESA/Webb)、[公式出典](https://esawebb.org/images/weic2505a/)
+- gs_z13_1_spectrum.jpg：2025-03-26、NIRSpec観測スペクトルの公式グラフ、ESA/Webb, NASA, CSA, STScI, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), P. Jakobsen、[公式出典](https://esawebb.org/images/weic2505c/)
