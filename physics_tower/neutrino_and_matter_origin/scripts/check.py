@@ -290,3 +290,29 @@ from scipy.integrate import quad
 value=quad(lambda v:2*np.exp(-3*(1-v)),0,1)[0]
 assert isclose(value,2*(1-np.exp(-3))/3)
 print("第III部改稿：位相の複数解・CP符号・積分因子: OK")
+
+# 巻末資料と章横断参照。本文の式を変更せず索引へ再掲する。
+all_sources={p:(root/p).read_text() for p in chapters}
+labels={}
+for p,source in all_sources.items():
+    for ident in re.findall(r"\{#((?:sec|eq)-[a-z0-9-]+)\}",source):
+        assert ident not in labels, (ident, p, labels.get(ident))
+        labels[ident]=p
+for p,source in all_sources.items():
+    for ident in re.findall(r"@((?:sec|eq)-[a-z0-9-]+)\b",source):
+        assert ident in labels,(p,ident)
+assert "glossary.qmd" in chapters and "formula_index.qmd" in chapters
+index=all_sources["formula_index.qmd"]
+entries=re.findall(r"\*\*[^*\n]+\*\*（@eq-([a-z0-9-]+)）\n\n\$\$\n([\s\S]*?)\n\$\$",index)
+original={}
+for p in chapters:
+    if p.startswith("chapters/"):
+        for m in re.finditer(r"\$\$([\s\S]*?)\$\$(?: \{#eq-([a-z0-9-]+)\})?",all_sources[p]):
+            if m.group(2):
+                original[m.group(2)]=m.group(1).strip()
+assert len(entries)==33 and len(original)==33
+for key,math in entries:
+    assert key in original and original[key]==math.strip(), key
+assert {key for key,_ in entries}==set(original)
+assert sum(p.startswith("chapters/") and "**読み返す・先へ進む：**" in c for p,c in all_sources.items())==12
+print("巻末資料：章横断参照、数式索引と本文の一致、全章の関連節案内: OK")
