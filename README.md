@@ -39,3 +39,4 @@
 
 - [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、全12章初稿・用語集・数式索引）
 
+- [日常の意思決定と行動最適化](math_tower/everyday_decision_optimization/README.md)（全15章設計、第1章初稿・公開未登録）

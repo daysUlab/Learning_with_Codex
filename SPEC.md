@@ -196,3 +196,7 @@
 ## 教科書制作・公開の共通手順（2026-11-29更新）
 - 再利用する設計・執筆・レビュー・完了判定は [TEXTBOOK_WORKFLOW.md](TEXTBOOK_WORKFLOW.md)、個別CI・HTML/PDF生成・差分Pages公開・新教材登録・障害対応は [TEXTBOOK_PUBLICATION.md](TEXTBOOK_PUBLICATION.md) を手順の正本とする。個別教材の設計と進捗は各DESIGN/PROGRESS/REVIEWを維持する。古い全冊再ビルド・新規Release運用の記述は歴史的記録であり、現行手順に優先しない。
 - 本番run 46271029482で宇宙物理のみ再ビルド、他3系統再利用、HTML109ページの戻りリンク追加、Pages公開と版確認成功。自動検査・目視・実機・外部リンク検査を区別し、未確認の範囲を記録する。
+
+## 日常の意思決定と行動最適化（独立Quarto教材）
+- `math_tower/everyday_decision_optimization/` に全15章を設計。駐車戦略から確率・最適停止・確率過程・シミュレーション・災害時意思決定へ進む。DESIGN/PROGRESS/REVIEWを正本とし、1章執筆・3章レビューを適用する。未執筆章はQuartoに登録しない。
+- 第1章初稿、原稿・数値・図形式検査、独立HTML/PDF検査を追加。個別workflowは everyday-decision-book.yml。一次レビュー後に共通Pages登録を別工程として実施し、それまでは既存公開対象を変更しない。公開前に安全性・出典・表示・最新CIを確認する。

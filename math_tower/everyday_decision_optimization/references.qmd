@@ -1,0 +1,5 @@
+# 参考文献 {.unnumbered}
+
+- daysUlab/openclaw_plaza「駐車場最適戦略」および「Phase 2：動的空車モデル」（2026-11-28、2026-11-29確認）。[研究コミット](https://github.com/daysUlab/openclaw_plaza/commit/739540d8f1ff3fbffb1ba3afffab6ba3683bf11b)。READMEおよび01_モデルと結果.mdの設定・戦略・基本結果・感度分析を確認。原JS・JSONの再実行は未実施。仮想条件、実測未校正。
+- 第1章の簡易数値例・図・演習は本書独自のモデルによる。既存研究の全コードを転載しない。
+- 災害編の一次資料は執筆前に収集し、参照日・範囲・条件を記録する。
