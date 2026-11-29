@@ -39,6 +39,7 @@ book:
     - chapters/23_cosmic_fate.qmd
     - chapters/24_wormholes_quantum_gravity.qmd
     - chapters/25_extraterrestrial_intelligence.qmd
+    - chapters/26_observing_the_universe.qmd
 
 format:
   html:

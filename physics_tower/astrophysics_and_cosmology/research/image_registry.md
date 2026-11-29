@@ -80,3 +80,7 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 第24章：独自SVG9点。James et al. 2015のワームホール光線追跡の可視化はCaltech公式公開ページへのリンクのみ。自作外観図は光線追跡の結果ではなく、光の由来を区別する概念図。
 
 第25章：独自SVG10点。模式図・仮定に基づく時間・期待値・出力の計算図。観測された文明の画像や推定存在率ではない。新規外部画像なし。
+
+第26章：公式図版2点、無改変・指定クレジット・CC BY 4.0。ALMA JPEGはWeb表示確認、かに星雲JPEGは取得未成功。CI確認が必要。
+- crab_multiband_2017.jpg：2017-05-15、五波長の観測データ合成、NASA, ESA, G. Dubner (IAFE, CONICET-University of Buenos Aires) et al.; A. Loll et al.; T. Temim et al.; F. Seward et al.; VLA/NRAO/AUI/NSF; Chandra/CXC; Spitzer/JPL-Caltech; XMM-Newton/ESA; and Hubble/STScI、[公式出典](https://esahubble.org/images/potw1720a/)、[利用規則](https://esahubble.org/copyright/)
+- alma_array_aerial.jpg：2013-03-13、2012年12月撮影の観測施設写真、Clem & Adri Bacri-Normier (wingsforscience.com)/ESO、[公式出典](https://www.eso.org/public/images/eso1312a/)、[利用規則](https://www.eso.org/public/copyright/)
