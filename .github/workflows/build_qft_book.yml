@@ -1,4 +1,4 @@
-name: 教科書共通ビルド・Pages公開
+name: 教科書差分ビルド・Pages公開
 on:
   push:
     branches: [main]
@@ -6,6 +6,10 @@ on:
       - 'physics_tower/12_quantum_field_theory/**'
       - 'logic_tower/06_logic_and_analysis/**'
       - '.github/workflows/build_qft_book.yml'
+      - 'scripts/publish_textbooks.py'
+      - 'scripts/test_publish_textbooks.py'
+      - 'scripts/render_textbook_portal.py'
+      - 'textbook_portal/**'
       - '.github/workflows/build_logic_book.yml'
       - '.github/workflows/qft-book.yml'
       - 'physics_tower/astrophysics_and_cosmology/**'
@@ -15,72 +19,99 @@ on:
   pull_request:
     paths:
       - '.github/workflows/build_qft_book.yml'
+      - 'scripts/publish_textbooks.py'
+      - 'scripts/test_publish_textbooks.py'
+      - 'scripts/render_textbook_portal.py'
+      - 'textbook_portal/**'
   workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: 全教科書を再生成する
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: textbook-build-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  neutrino:
-    uses: ./.github/workflows/neutrino-matter-book.yml
-  cosmic:
-    uses: ./.github/workflows/astrophysics-book.yml
-  logic:
-    uses: ./.github/workflows/build_logic_book.yml
-  build:
-    uses: ./.github/workflows/qft-book.yml
-  assemble:
-    needs: [build, logic, cosmic, neutrino]
+  plan:
     runs-on: ubuntu-24.04
+    outputs:
+      qft: ${{ steps.plan.outputs.qft }}
+      logic: ${{ steps.plan.outputs.logic }}
+      cosmic: ${{ steps.plan.outputs.cosmic }}
+      neutrino: ${{ steps.plan.outputs.neutrino }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 公開ロジックの回帰試験
+        run: python3 scripts/test_publish_textbooks.py
+      - id: plan
+        name: 入力ハッシュと保存済み生成物を照合
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: python3 scripts/publish_textbooks.py plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication-plan
+          path: publication-plan.json
+  build:
+    needs: plan
+    if: needs.plan.outputs.qft == 'build'
+    uses: ./.github/workflows/qft-book.yml
+  logic:
+    needs: plan
+    if: needs.plan.outputs.logic == 'build'
+    uses: ./.github/workflows/build_logic_book.yml
+  cosmic:
+    needs: plan
+    if: needs.plan.outputs.cosmic == 'build'
+    uses: ./.github/workflows/astrophysics-book.yml
+  neutrino:
+    needs: plan
+    if: needs.plan.outputs.neutrino == 'build'
+    uses: ./.github/workflows/neutrino-matter-book.yml
+  assemble:
+    needs: [plan, build, logic, cosmic, neutrino]
+    if: always() && !cancelled() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      partial: ${{ steps.assemble.outputs.partial }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: qft-book
-          path: site
-      - name: 既存サイトとの衝突を検査
-        run: |
-          test -s site/index.html
-          test -s site/qft.pdf
-          test ! -e site/logic
-          test ! -e site/cosmic
-          test ! -e site/cosmic-physics
-          test ! -e site/neutrino
-      - uses: actions/download-artifact@v4
+          name: publication-plan
+      - id: assemble
+        name: 五冊の生成物を検証して統合（失敗した系統は旧版）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QFT_RESULT: ${{ needs.build.result }}
+          LOGIC_RESULT: ${{ needs.logic.result }}
+          COSMIC_RESULT: ${{ needs.cosmic.result }}
+          NEUTRINO_RESULT: ${{ needs.neutrino.result }}
+        run: python3 scripts/publish_textbooks.py assemble
+      - name: 教科書ポータルの生成とリンク検査
+        run: python3 scripts/render_textbook_portal.py site
+      - uses: actions/upload-artifact@v4
         with:
-          name: logic-book
-          path: site/logic
-      - uses: actions/download-artifact@v4
-        with:
-          name: cosmic-romance-book
-          path: site/cosmic
-      - uses: actions/download-artifact@v4
-        with:
-          name: cosmic-physics-book
-          path: site/cosmic-physics
-      - uses: actions/download-artifact@v4
-        with:
-          name: neutrino-matter-book
-          path: site/neutrino
-      - name: 五冊の生成物を確認
-        run: |
-          test -s site/index.html
-          test -s site/qft.pdf
-          test -s site/logic/index.html
-          test -s site/logic/logic.pdf
-          test -s site/cosmic/index.html
-          test -s site/cosmic/cosmic-romance.pdf
-          test -s site/cosmic-physics/index.html
-          test -s site/cosmic-physics/cosmic-physics.pdf
-          test -s site/neutrino/index.html
-          test -s site/neutrino/neutrino-matter.pdf
-          printf '%s\n' "$GITHUB_SHA" > site/textbook-version.txt
+          name: publication-versions
+          path: site/textbook-versions.json
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: always() && !cancelled() && needs.assemble.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: assemble
     runs-on: ubuntu-24.04
     permissions:
@@ -104,46 +135,21 @@ jobs:
             sleep 10
           done
           test "$version" = "$GITHUB_SHA"
-          for path in / /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
+          curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
+          grep -q "教科書ライブラリ" portal.html
+          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
-  release:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+  report:
     needs: [assemble, deploy]
+    if: always() && !cancelled() && needs.assemble.result == 'success' && needs.deploy.result == 'success'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: qft-book
-          path: qft
-      - uses: actions/download-artifact@v4
-        with:
-          name: logic-book
-          path: logic
-      - name: 二冊のPDFを版別Releaseに保存
+      - name: 一部旧版での公開を明示
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          PARTIAL: ${{ needs.assemble.outputs.partial }}
         run: |
-          set -euo pipefail
-          for book in qft logic; do
-            file="$book/$book.pdf"
-            test -s "$file"
-            tag="$book-${GITHUB_SHA:0:12}"
-            if [ "$book" = qft ]; then
-              title="場の量子論 $tag"
-              url="https://daysulab.github.io/Learning_with_Codex/"
-              status="全18章収録・目視と実読は継続検査。"
-            else
-              title="数理論理学と超準解析 執筆途中版 $tag"
-              url="https://daysulab.github.io/Learning_with_Codex/logic/"
-              status="執筆途中の版。未執筆章は収録しない。"
-            fi
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" "$file" --clobber
-            else
-              gh release create "$tag" "$file" --target "$GITHUB_SHA" --prerelease --latest=false --title "$title" --notes "原稿コミット: $GITHUB_SHA。$status 最新版: $url"
-            fi
-          done
+          if [ "$PARTIAL" = true ]; then
+            echo "::error::一部教科書はビルド失敗のため旧版を保持。textbook-versions.jsonを確認。"
+            exit 1
+          fi

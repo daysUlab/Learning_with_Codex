@@ -1,0 +1,344 @@
+# 数式索引・記号の使い分け {.unnumbered}
+
+本書の代表式を再掲する。式番号は本文の式への参照であり、この索引で式を新たに導出するわけではない。数式の下に適用条件を示す。導出を読み返すときは、参照先の前後の説明も確認する。
+
+## 先取りした式をどこで回収するか {.unnumbered}
+
+| 最初に使う場所 | 理由・導出を学ぶ場所 |
+|---|---|
+| 振動確率（@sec-wave） | @sec-oscillation、@sec-osc-rebuild |
+| 小さい質量（@sec-mass-limit） | @sec-seesaw、@sec-mass-matrix |
+| 崩壊幅（@sec-expansion） | @sec-width、@sec-phase-integral、@sec-spin-sum |
+| CP非対称性（@sec-epsilon） | @sec-interference、@sec-absorptive、@sec-cp-formula |
+| 内部線・頂点（@sec-diagram） | @sec-propagator、@sec-dyson、@sec-wick |
+| 場の運動方程式（@sec-free-field） | @sec-field-action |
+| 効率の仮定（@sec-estimate） | @sec-boltzmann、@sec-survival、@sec-comparison |
+| 質量からの逆問題（@sec-inverse-osc） | @sec-casas-ibarra、@sec-falsification |
+
+完全な一ループCP式、スピノル完全性、量子異常、有限温度反応率などは既知の結果を使うか、本書の範囲外とした。すべての式を本書だけで証明しているわけではない。
+
+## 振動・質量・シーソー {.unnumbered}
+
+**湯川結合と質量**（@eq-higgs-mass）
+
+$$
+m=\frac{yv}{\sqrt{2}}
+$$
+
+Dirac型質量、電弱対称性の破れ後。
+
+**二フレーバー真空振動**（@eq-oscillation）
+
+$$
+P_{e\to x}=
+\sin^2(2\theta)\sin^2\left(\frac{\Delta m^2L}{4E}\right)
+$$
+
+相対論的・コヒーレント伝播、自然単位。距離とエネルギーの単位換算は @sec-units。
+
+**二重ベータ崩壊の有効質量**（@eq-majorana-mass）
+
+$$
+m_{\beta\beta}=\left|\sum_{i=1}^3 U_{ei}^2m_i\right|
+$$
+
+軽いMajorana交換が支配的な場合。
+
+**一世代の固有値**（@eq-seesaw-eigen）
+
+$$
+\lambda_\pm=\frac{M\pm\sqrt{M^2+4m_D^2}}{2}
+$$
+
+実数の質量行列。物理質量は絶対値。
+
+**シーソー近似**（@eq-seesaw-limit）
+
+$$
+m_{\mathrm{light}}\simeq\frac{m_D^2}{M},
+\qquad
+m_{\mathrm{heavy}}\simeq M+\frac{m_D^2}{M}
+$$
+
+重い質量がDirac質量より十分大きい場合。
+
+**厳密な質量積**（@eq-mass-product）
+
+$$
+m_{\mathrm{light}}m_{\mathrm{heavy}}=m_D^2
+$$
+
+実数一世代、非対角成分固定。
+
+## 宇宙論・崩壊・CP非対称性 {.unnumbered}
+
+**バリオン対光子比**（@eq-baryon-ratio）
+
+$$
+\eta_B=\frac{n_B-n_{\bar B}}{n_\gamma}
+\simeq 6.1\times10^{-10}
+$$
+
+観測された非対称性の尺度。初期粒子数の比とは異なる。
+
+**崩壊CP非対称性**（@eq-epsilon-def）
+
+$$
+\epsilon=
+\frac{\Gamma_L-\Gamma_{\bar L}}
+{\Gamma_L+\Gamma_{\bar L}}
+$$
+
+本書の符号規約。負なら反レプトン側に偏る。
+
+**放射優勢宇宙の膨張率**（@eq-hubble）
+
+$$
+H_{\mathrm{exp}}=
+\sqrt{\frac{8\pi^3}{90}}\sqrt{g_*}
+\frac{T^2}{M_{\mathrm{Pl}}}
+\simeq1.66\sqrt{g_*}\frac{T^2}{M_{\mathrm{Pl}}}
+$$
+
+非換算Planck質量、放射優勢。
+
+**崩壊パラメータ**（@eq-decay-k）
+
+$$
+K=\frac{\Gamma_N}{H_{\mathrm{exp}}(T=M)}
+\simeq2.83
+$$
+
+幅と温度が重粒子質量に等しい時の膨張率の比。
+
+**B−LからBへ**（@eq-sphaleron）
+
+$$
+Y_{\Delta B}=\frac{28}{79}Y_{\Delta B-L}
+$$
+
+標準模型三世代・一ヒッグス二重項の化学平衡近似。
+
+**二体位相空間**（@eq-two-body-space）
+
+$$
+d\Phi_2=\frac{p}{16\pi^2 M}d\Omega
+$$
+
+静止系、区別可能な終状態。導出は @sec-phase-integral。
+
+**重いニュートリノの全幅**（@eq-total-width）
+
+$$
+\boxed{\Gamma_i=\frac{(Y^\dagger Y)_{ii}M_i}{8\pi}}
+$$
+
+電弱対称相・真空ツリー・娘の質量無視。スピン和は @sec-spin-sum。
+
+**二振幅のCP奇差**（@eq-cp-interference）
+
+$$
+\boxed{|\mathcal A|^2-|\overline{\mathcal A}|^2
+=-4\operatorname{Im}(a^*b)\operatorname{Im}(I)}
+$$
+
+結合を共役し、吸収位相は共役しない二振幅模型。
+
+**バブル積分の虚部**（@eq-bubble-im）
+
+$$
+\operatorname{Im}B(s)=
+\begin{cases}
+0 & s\le 4m^2,\\
+\pi\sqrt{1-4m^2/s} & s>4m^2.
+\end{cases}
+$$
+
+等質量のスカラー中間状態と本文の処方。
+
+**一ループCP非対称性**（@eq-loop-epsilon）
+
+$$
+\epsilon_i=
+\frac{1}{8\pi h_{ii}}
+\sum_{j\ne i}
+\operatorname{Im}(h_{ij}^2)
+f\left(\frac{M_j^2}{M_i^2}\right)
+$$
+
+非縮退・真空・フレーバー非分解。完全導出は本書外。
+
+## 場の量子論・理論の再構築 {.unnumbered}
+
+**相対論的分散関係**（@eq-dispersion）
+
+$$
+E^2=p^2+m^2
+$$
+
+自然単位。
+
+**梯子演算子とHamiltonian**（@eq-ladder）
+
+$$
+[a,a^\dagger]=1,\qquad
+H=\omega(a^\dagger a+1/2)
+$$
+
+質量1の調和振動子、自然単位。
+
+**Dirac行列の代数**（@eq-clifford）
+
+$$
+\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu
+=2g^{\mu\nu}\mathbf 1
+$$
+
+計量は時間正、空間負。
+
+**フェルミオンの反交換関係**（@eq-fermion）
+
+$$
+cc^\dagger+c^\dagger c=1,\qquad
+(c^\dagger)^2=0
+$$
+
+一モード、同じモードの占有は0または1。
+
+**Euler–Lagrange方程式**（@eq-euler-lagrange）
+
+$$
+\boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q}
+-\frac{\partial L}{\partial q}=0}
+$$
+
+端点固定の停留作用。
+
+**場のEuler–Lagrange方程式**（@eq-field-euler）
+
+$$
+\partial_\mu\frac{\partial\mathcal L}
+{\partial(\partial_\mu\phi)}
+-\frac{\partial\mathcal L}{\partial\phi}=0
+$$
+
+場とその一階微分に依存する密度。
+
+**複素場の保存電流**（@eq-noether-current）
+
+$$
+j^\mu=i(\Phi^*\partial^\mu\Phi-
+\Phi\partial^\mu\Phi^*)
+$$
+
+全体U(1)対称性、本文の電荷規約。
+
+**一般化したシーソー式**（@eq-matrix-seesaw）
+
+$$
+m_\nu\simeq-m_D M^{-1}m_D^T
+=-\frac{v^2}{2}Y M^{-1}Y^T
+$$
+
+重い場の積分消去、低エネルギー近似。転置と随伴に注意。
+
+**Dirac行列のトレース**（@eq-gamma-trace）
+
+$$
+\operatorname{Tr}(\gamma^\mu\gamma^\nu)=4g^{\mu\nu}
+$$
+
+4成分、本文の計量。
+
+## 数値研究・実験との比較 {.unnumbered}
+
+**規格化平衡存在量**（@eq-equilibrium）
+
+$$
+N_{\mathrm{eq}}(z)=\frac{z^2}{2}\mathcal K_2(z)
+$$
+
+Maxwell–Boltzmann近似。
+
+**熱平均崩壊係数**（@eq-decay-rate）
+
+$$
+D(z)=\frac{\Gamma_1}{Hz}
+\frac{\mathcal K_1(z)}{\mathcal K_2(z)}
+=Kz\frac{\mathcal K_1(z)}{\mathcal K_2(z)}
+$$
+
+運動学的平衡、放射優勢、一定自由度。
+
+**逆崩壊washout**（@eq-wash-rate）
+
+$$
+W_{\mathrm{ID}}(z)=\frac14 Kz^3\mathcal K_1(z)
+$$
+
+単一フレーバー・逆崩壊のみの近似。
+
+**非対称性の時間発展**（@eq-boltzmann-q）
+
+$$
+\boxed{\frac{dq}{dz}=D(N-N_{\mathrm{eq}})-W_{\mathrm{ID}}q}
+$$
+
+規格化変数q、N₁支配の簡略模型。
+
+**洗い流し込みの積分解**（@eq-survival）
+
+$$
+q(z_f)=\int_{z_0}^{z_f}
+S(v)\exp\left[-\int_v^{z_f} W(u)\,du\right]dv
+$$
+
+初期q=0、線形方程式の厳密解。
+
+**現在のバリオン対光子比**（@eq-eta-final）
+
+$$
+\eta_B=7.04\frac{28}{79}(-\epsilon_1)Y_{\mathrm{rel}}\kappa
+$$
+
+第11章のMB規格化とスファレロン換算。
+
+**ベータ崩壊有効質量**（@eq-beta-mass）
+
+$$
+m_\beta^2=\sum_i |U_{ei}|^2m_i^2
+$$
+
+質量固有状態を分離できない近似。
+
+**Casas–Ibarra表示**（@eq-casas-ibarra）
+
+$$
+m_D=iU^*\sqrt{d_m}R\sqrt M
+$$
+
+三対三のシーソー近似、複素直交R。
+
+## 同じ記号でも意味が違う {.unnumbered}
+
+| 記号 | 本書での使い分け |
+|---|---|
+| $L$ | 飛行距離、レプトン数、質点のラグランジアン、レプトン二重項 |
+| $H$ | ヒッグス場、Hamiltonian、宇宙膨張率（区別のため $H_{\mathrm{exp}}$ とも書く） |
+| $Y$ | 湯川結合行列、または数密度をエントロピー密度で割ったyield |
+| $N$ | 重いニュートリノの場、粒子数、11章の規格化存在量 |
+| $M$ | 重い粒子の質量（行列の場合もある） |
+| $m_D$ | Dirac質量。多フレーバーでは行列 |
+| $K$ と $\mathcal K_n$ | 崩壊パラメータと第2種変形Bessel関数 |
+| $q$ | 四元運動量、質点座標、11章の規格化非対称性 |
+| $\epsilon$ | 崩壊CP非対称性、または変分の微小量 |
+| $\phi$ | 位相、またはスカラー場 |
+| $S$ | 作用、S行列、11章の生成源 |
+| $\kappa$ | 生成・残存効率。統計・規格化の違いに注意 |
+
+## 単位と前提 {.unnumbered}
+
+- 場の量子論では原則として自然単位を用いる（$\hbar=c=1$）。時間や長さへの換算が必要な箇所では本文の換算式を使う。
+- 振動では eV²・km・GeV を使う場合の係数1.267と、自然単位の位相を混同しない（@sec-units）。
+- 第5章の効率の逆算はFermi–Dirac統計の相対論的規格化、第11章の数値実験はMaxwell–Boltzmann統計で統一している（@sec-temperature）。
+- 第10・11章の一フレーバー例は三フレーバー振動への適合ではない（@sec-benchmark、@sec-comparison）。

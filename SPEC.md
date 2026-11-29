@@ -114,7 +114,7 @@
 - `physics_tower/12_quantum_field_theory/` に5部18章の独立書籍を追加。既存Markdown教材は維持する。
 - 正本はqmd、章順は_quarto.yml、進捗は同ディレクトリのPROGRESS.md。生成物はコミットしない。
 - GitHub ActionsでHTML/PDFを生成・検査し、mainからPagesへ公開する（Pages初期設定は別途必要）。全18章初稿をmain統合済み。一次レビューは3章単位の6回とし、本文・数式・数値例・演習・図・出典と成立条件を確認する。数値検査は `scripts/check_review_01_03.py` 等を `scripts/check.py` から実行し、記録は `REVIEW.md` に残す。全18章の一次レビューCI成功（第1〜15章はmain統合、第16〜18章は横断修正と同じPRで統合待ち）。横断点検とロードマップ・用語記号索引を追加。check_rendered.pyで生成物を検査し、check_browser.pyで幅390/820/1280pxのChrome診断を行い、qft-qualityに結果を保存する。表示診断の結果確認・目視・Safari実機試験は別工程とする。高校数学（数学III・C）を前提とする論理接続を重点検査し（行列・偏微分・微分方程式・Fourier解析は未習を想定）、第1〜6章も3章単位で再補強する。第1〜6章は再補強済み・CI成功・main統合済み。全18章の冒頭に「この章で学ぶ理由」を置き、従来の方法の限界、導入する概念、到達点を一文で示す（構造はcheck.pyで検査）。初出数学用語、公式の根拠・中間計算、具体例、証明省略の範囲を明記する。レビュー用の `check_review_*.py` は `scripts/check.py` からファイル名順に実行する。日本語TeX環境はUbuntuパッケージを明示導入する。
-- Pagesを最新版の固定URLとし、mainの公開成功時にコミット別のqftプレリリースへPDFを保存する。ActionsのZIPは一時成果物として維持する。
+- Pagesを最新版の固定URLとし、Actionsの成果物を期限内再利用する。新規Releaseは作成しない。
 
 - 公開教材では独自の章名・説明・例題・図を用い、参考元を明記する。第三者の著作物の無断転載、個人情報・認証情報の収録を避ける。ライセンス付与は権利関係を確認して別途判断する。
 
@@ -133,7 +133,7 @@
 - ユーザー指定の新規書籍を `logic_tower/06_logic_and_analysis/` に設計。既存00〜05・90_essaysを維持。独立のPLAN.md/PROGRESS.md/REVIEW.mdを正本とし、1章ずつ執筆・3章単位レビューとする。
 - 18章計画のうち第1〜16章を登録し、他は未執筆スケルトン。第1〜6章一次レビューCI成功・main統合済み、第7章初稿CI成功・PR #122統合済み、第8〜9章初稿・第1〜6章の数列を使った補強を反映し、最新CI未確認。第7〜9章一次レビュー・第10章初稿追加、数式区切りを修復。初回共存公開は46108611606成功。章冒頭に学ぶ理由、直感・定義・証明・具体例、演習と解答を配置。既存MarkdownのMermaid規則は維持し、本Quarto書籍ではPDF共通のPython生成静的図を採用する。
 - 超実数は自由超フィルターによる超冪から構成し、移行の言語・内部外部を区別。ブール値解析は完全ブール代数・名・混合・下降を扱い、強制法では可算推移モデルの仮定と相対的無矛盾性を区別する。
-- CIでHTML/PDFを生成しlogic-book成果物を保存。QFTと論理学を同じコミットからビルドし、共通workflowのassembleで統合。Pagesはmainのみ単一deployで公開し、qft-/logic-の版別PDF Releaseを作成する。既存QFTルートを維持、論理学は /logic/。初回共存公開確認待ち。
+- CIでHTML/PDFを生成しlogic-book成果物を保存。入力ハッシュごとの成功済み生成物を共通workflowのassembleで統合（差分公開の節を正本とする）。Pagesはmainのみ単一deployで公開し、版別PDF Releaseの新規作成は停止する。既存QFTルートを維持、論理学は /logic/。初回共存公開確認待ち。
 
 - 数理論理学の第1〜3章一次レビューCI成功・main統合済み。第4章初稿CI待ち。Pages共存構成は `logic_tower/06_logic_and_analysis/PUBLICATION.md`。共通deployへの切替を実装し、初回CI・main公開の確認待ち。
 
@@ -165,16 +165,26 @@
 - `physics_tower/astrophysics_and_cosmology/` はQuarto二巻構成。前編は数式なし、後編は高校数学から数式を導出。詳細は同教材の DESIGN.md、PROGRESS.md を正本とする。
 - 未執筆の章は成果カタログで管理し、Quartoのビルド対象は原稿が存在する章のみとする。前後編の参照は通し章番号とし、後編のレンダリング時の番号整合は本文追加時に検証する。
 
-### 教科書別CIと共通Pages公開（2026-11-29）
-- PRの通常の本文変更は該当教科書だけを検証する。場の量子論は `.github/workflows/qft-book.yml`、論理学は `.github/workflows/build_logic_book.yml`、宇宙物理二巻は `.github/workflows/astrophysics-book.yml`。各workflowは対象パスと自身の変更をトリガーとし、共通公開処理からworkflow_callでも再利用する。
-- `.github/workflows/build_qft_book.yml` は共通Pages公開の正本。mainの対象変更・手動実行では全四冊を生成・組立・公開し、既存URL・版の検査・QFT/logicのReleaseを維持する。このファイル自体のPR変更では全冊の組立を検証するが公開しない。
-- 各PRの最新headに対応する必要な検証が成功してから統合する。PRで対象外の教科書のCI完了を待たない。ブランチ保護で固定required checkを使用する場合、パスフィルタによる未起動で待ち続けない設定か別途確認する。mainの全冊生成は公開の整合性確保のため残す。未検証のキャッシュや既存サイトのコピーで公開物を置き換えない。
+### 教科書別CIと差分Pages公開（2026-11-29）
+- 4系統5冊の個別PR検証は対象パスだけで起動。mainの公開は .github/workflows/build_qft_book.yml で管理し、Pagesの固定URLは維持する。GitHub Pagesへのdeploy自体はサイト全体で単一。
+- scripts/publish_textbooks.py が対象ディレクトリと個別workflowのGit tree/blobからSHA-256の入力ハッシュを計算する。mainの祖先コミット上で対象ビルドが成功し、期限内Actions artifactの入力が一致する場合に再利用する。該当版がなければその系統だけビルド。PR成果物は本番再利用しない。
+- 全体公開は直列化し、イベントの差分だけでなく全系統の入力ハッシュを毎回照合する。複数変更の一部ビルド失敗時は検証済み旧版が確保できる場合のみ旧版を維持して他の成功版を公開する。旧版がなければ公開中止。部分公開はCIを失敗扱いにし、textbook-versions.json に系統別source_sha・fingerprint・requested_fingerprint・statusを記録する。textbook-version.txt は組立要求コミットであり全冊の版一致を意味しない。
+- 生成物の出典・入力ハッシュ・必須HTML/PDF・ルート衝突を検査する。原稿ブランチに生成物をコミットしない。手動 force_rebuild は全系統を再生成する。新規Releaseの作成・取得・更新は行わない。既存Releaseは削除しない。
+- PRの最新headの必要検証が成功してから統合する。回帰試験は scripts/test_publish_textbooks.py。初回main公開と再利用・失敗時旧版保持の実CI検証は切替後に確認する。
 
 
 ## ニュートリノと物質の起源（独立Quarto教材）
 - `physics_tower/neutrino_and_matter_origin/` に新設。高校数学から発見→標準模型→必要なQFT・基礎→再構築・数値検証をたどる。既存QFTを置換しない。
 - 設計と章順は DESIGN.md、進捗は PROGRESS.md、レビューは REVIEW.md。Quarto教材は章単位で本文化し、空の章は作らない。
-- 専用 neutrino-matter-book.yml で対象パスのPR/main push・手動ビルドを実行し、HTML/PDFを独立成果物として保存する。共通Pages組み込みは初回CI確認後の別工程。
+- 専用 neutrino-matter-book.yml で対象パスのPR・手動ビルドと共通workflow_callを実行し、HTML/PDFを独立成果物として保存する。mainの重複pushビルドは廃止し、差分Pages公開に統合する。
+
+### 差分公開の障害修正（2026-11-29）
+- 初回main公開run 46254819143ではニュートリノビルド成功・3系統skipの後、Release新規作成がHTTP 403で失敗。個別成功artifactは有効。共通公開runのmain履歴から、同一リポジトリ・main・祖先コミット・個別job成功・期限内artifact・入力ハッシュ一致を確認して再利用する。全体runの成功は必須としないが個別jobの成功は必須。PRのartifactは採用しない。
+- ユーザー方針に従いRelease依存と長期保存ジョブ、QFT/logicの版別Release作成を廃止。Pagesを正本とし、期限内Actions artifactを再利用する。直近100件のmain共通CIと既知の復旧元を探索し、期限切れ・一致版なしは個別再ビルド。初回本番公開確認は別途行う。
+
+## 教科書ポータル
+- 公開サイトのルート / は教科書ライブラリとする。QFTの新しい正本入口は /qft/、旧ルートの章・PDF・関連資産は互換性のため維持する。既存他教材URLは変更しない。ポータル変更は教材の入力ハッシュに含めず、教材を再ビルドせずに公開できる。
+- `textbook_portal/catalog.json` に公開教材のタイトル、分野、読者層、概要、進捗、HTML/PDFリンクを集約し、`scripts/render_textbook_portal.py` で静的HTMLを生成する。組立時に公開対象との完全一致、リンク先、重複IDを検査し、版情報は公開manifestから取得する。カタログに新教材を登録する際は個別CI、公開BOOKS・JOB_NAMES、共通workflowも追加する。未執筆教材は完成と表示しない。検索・分野絞り込みはクライアント側、JS無効でも全冊を閲覧できる。初回本番公開・実機表示はCI後に確認する。
 
 ### 宇宙物理前編の図版品質検査
 - 公式図版は台帳の全件について取得・HTML出力実体・欠落案内の不在をCIで必須検査する。原稿の図版参照とHTMLのID・画像ファイル形式を `volume_1/scripts/check_figures.py` で検査し、PDF全ページ縮小一覧・キャプション索引・PDF画像一覧を `cosmic-romance-figure-review` artifactへ保存する。自動検査と目視・内容レビューを区別し、未確認の図版を完成と扱わない。

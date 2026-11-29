@@ -1,7 +1,13 @@
 project:
   type: book
   output-dir: _book
-  pre-render: python3 scripts/fetch_photo.py
+  pre-render:
+    - python3 scripts/fetch_photo.py
+    - python3 scripts/leptogenesis.py --output figures
+  resources:
+    - scripts/leptogenesis.py
+    - requirements.txt
+    - figures/chapter11_data/**
 lang: ja
 book:
   title: "なぜ宇宙には物質が存在するのか"
@@ -21,6 +27,16 @@ book:
     - part: "理論の根拠へさかのぼる"
       chapters:
         - chapters/06_decay_width.qmd
+        - chapters/07_cp_asymmetry.qmd
+        - chapters/08_quantum_fields.qmd
+        - chapters/09_principles.qmd
+    - part: "自分の手で研究する"
+      chapters:
+        - chapters/10_reconstruction.qmd
+        - chapters/11_boltzmann.qmd
+        - chapters/12_testability.qmd
+    - glossary.qmd
+    - formula_index.qmd
     - references.qmd
 format:
   html:
