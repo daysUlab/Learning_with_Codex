@@ -217,3 +217,25 @@ assert isclose(data["eta_B"]["zero"],8.73051987e-10,rel_tol=1e-5)
 for path in chapters:
     assert not re.search(r"\\slashed\b",(root/path).read_text()),path
 print("第11章：数値解、規格化、観測比較: OK")
+
+# 第12章：Casas-Ibarra の複素直交性、質量観測、数式外TeX命令。
+import numpy as np
+for b in [-.5,0,.5]:
+    w=pi/4+1j*b
+    R=np.array([[np.cos(w),np.sin(w)],[-np.sin(w),np.cos(w)]])
+    assert np.allclose(R@R.T,np.eye(2))
+    dm=np.diag([.01,.05])
+    h=R.conj().T@dm@R
+    assert isclose((h[0,1]**2).imag,(.01**2-.05**2)/2*np.sinh(2*b),abs_tol=1e-12)
+a=.3092*(1-.022)*sqrt(7.50e-5)*1000
+b=.022*.05*1000
+assert isclose(a+b,3.72,rel_tol=.005)
+assert isclose(abs(a-b),1.52,rel_tol=.005)
+for path in chapters:
+    source=(root/path).read_text()
+    prose=re.sub(r"\$\$[\s\S]*?\$\$","",source)
+    prose=re.sub(r"\$[^$\n]+\$","",prose)
+    prose=re.sub(r"~~~[\s\S]*?~~~","",prose)
+    assert not re.search(r"\\(?:not|slashed)\b",prose),path
+assert len([p for p in chapters if p.startswith("chapters/")])==12
+print("第12章：複素直交行列、質量観測、数式表記、全12章登録: OK")

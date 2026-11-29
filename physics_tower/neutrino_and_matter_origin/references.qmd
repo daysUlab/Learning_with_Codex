@@ -111,3 +111,18 @@
 - [SciPy solve_ivp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html) — 数値積分API。
 
 2026-11-29確認。公開レビューの要旨・関連抜粋を参照。N1支配、MB統計、一定自由度、崩壊逆崩壊のみの近似。数値とグラフは独自計算。観測尺度は第5章と同じ。
+
+## 第12章：実験と反証可能性
+
+- [T2K/NOvA joint analysis, Nature (2025)](https://www.nature.com/articles/s41586-025-09599-3) — 質量順序・条件付きCP制約。
+- [T2K, 2026-11-24 preprint](https://arxiv.org/abs/2611.32106) — 初のGd装荷データ。INSPIRE掲載要旨を参照、査読済みと区別。
+- [JUNO first result, Nature (2026)](https://www.nature.com/articles/s41586-026-10538-z) — 59.1日、二つの振動パラメータ。
+- [JUNO, 2026-09-29 preprint](https://arxiv.org/abs/2609.37895) — 更新結果と質量順序の示唆。公開要旨を参照。
+- [KATRIN, Science (2025)](https://doi.org/10.1126/science.adq9592) — 259日、質量上限。
+- [KamLAND-Zen full dataset](https://journals.aps.org/prl/abstract/10.1103/jkf6-48j8) — 半減期と核行列要素依存の上限。
+- [Hyper-Kamiokande Physics](https://www-sk.icrr.u-tokyo.ac.jp/en/hk/about/research/) / [Fermilab Neutrino Physics](https://neutrinophysics.fnal.gov/) — 実験の目的。
+- [Neutrinoless Double-Beta Decay: Status and Prospects](https://doi.org/10.1146/annurev-nucl-101918-023407) — black-boxと検証限界。
+- [Casas–Ibarra parametrization and leptogenesis](https://doi.org/10.1088/1674-1137/34/1/001) / [CP odd weak basis invariants (2020)](https://doi.org/10.1093/ptep/ptaa153) — 低・高エネルギーCPの非一意性。
+- [Baryogenesis from the weak scale to the grand unification scale (2021)](https://doi.org/10.1103/RevModPhys.93.035004) — 競合する生成機構。
+
+2026-11-29確認。公開論文要旨・実験機関資料・公開抜粋を参照し、全データの独立再解析は行っていない。図10点は独自の模式図・説明用計算。

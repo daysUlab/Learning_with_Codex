@@ -34,6 +34,7 @@ book:
       chapters:
         - chapters/10_reconstruction.qmd
         - chapters/11_boltzmann.qmd
+        - chapters/12_testability.qmd
     - references.qmd
 format:
   html:
