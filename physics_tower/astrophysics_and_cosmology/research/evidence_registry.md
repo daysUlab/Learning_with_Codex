@@ -202,3 +202,10 @@
 - 弾丸銀河団：[Clowe et al. 2006](https://arxiv.org/abs/astro-ph/0608407)、[ESA/Hubble](https://esahubble.org/images/opo0639a/)、[Webb 2025](https://esawebb.org/images/bullet-cluster/)（A/B）。X線ガスとレンズ質量分離。青は代表色。粒子同定ではない。
 - 宇宙組成：[Planck VI](https://arxiv.org/abs/1807.06209)（A/B）。平坦ラムダCDMの丸め値。
 - 粒子候補・修正重力：[NASA](https://science.nasa.gov/dark-matter/)、[Carr et al. 2026](https://doi.org/10.1007/s40766-026-00080-z)（C/D）。[LZ 2026-09-01](https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/)は検索結果の公開発表で2.6シグマ、発見未確定。本文・追加解析未確認。
+
+## 第22章（2026-11-29確認）
+- 加速膨張：[Nobel 2011](https://www.nobelprize.org/prizes/physics/2011/summary/)、[NASA](https://science.nasa.gov/missions/roman-space-telescope/the-universe-is-expanding-faster-these-days-and-dark-energy-is-responsible-so-what-is-dark-energy/)（A/B）。
+- BAO：[NASA](https://science.nasa.gov/mission/roman-space-telescope/baryon-acoustic-oscillations/)、[DESI DR2](https://arxiv.org/abs/2503.14738)、[2025年公式発表](https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/)（A/B/C）。BAO単独は標準モデルと整合。組み合わせで2.8〜4.2シグマ。
+- 2026年：[DES-Dovekie公開要旨](https://doi.org/10.1093/mnras/stag632)（3.2シグマ）、[DESI 7月公式本文](https://www.desi.lbl.gov/2026/07/30/new-desi-dr2-lyman-alpha-results-shed-light-on-dark-energy/)（標準モデル側に中心値移動）、[5年観測完了](https://www.desi.lbl.gov/2026/04/15/desi-reaches-mapping-milestone-surpassing-expectations/)（全5年解析2027年予定）。未確定。
+- ハッブルテンション：[Planck](https://arxiv.org/abs/1807.06209)、[SH0ES](https://doi.org/10.3847/2041-8213/ac5c5b)、[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/)（A/B/C）。
+- 宇宙定数問題：[Berkeley Lab](https://newscenter.lbl.gov/2008/03/06/dark-energys-10th-anniversary/)（C）。120桁は仮定依存。

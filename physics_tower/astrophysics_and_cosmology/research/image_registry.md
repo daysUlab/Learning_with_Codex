@@ -72,3 +72,5 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 第21章：ESA/Hubble・ESA/Webbの公式図版2点、無改変・指定クレジット・CC BY 4.0。JPEG直接取得失敗、CIで確認する。
 - bullet_cluster_2006.jpg：2012-11-01、可視光・X線・重力レンズ質量分布の合成（2006年研究）、X-ray: NASA/CXC/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.、[公式出典](https://esahubble.org/images/opo0639a/)、[利用規則](https://esahubble.org/copyright/)
 - bullet_cluster_webb_2025.jpg：2025-06-30、Webb NIRCam多波長観測画像、NASA, ESA, CSA, STScI, J. Jee (Yonsei University, UC Davis), S. Cha (Yonsei University), K. Finner (Caltech/IPAC)、[公式出典](https://esawebb.org/images/bullet-cluster/)、[利用規則](https://esawebb.org/copyright/)
+
+第22章：独自SVG10点。DESI公式図はリンクのみ。模式図、理論計算、公表値の再作図を区別。
