@@ -9,6 +9,10 @@
 解析力学・熱力学・統計力学も、Newton力学から巨視的状態量、微視的確率、量子統計へ進む一続きの本線として本文化済みです。
 量子力学章は、古典像が破綻する実験から状態・演算子・測定・時間発展を組み立て、解析力学・量子統計・半導体の伏線を回収し、原子・分子・固体・量子情報・場への境界まで本文化済みです。
 
+## 公開教科書ライブラリ
+
+[教科書一覧（HTML・PDF）](https://daysulab.github.io/Learning_with_Codex/)
+
 ## トップレベル目次
 - [logic_tower](logic_tower/README.md)
 - [math_tower](math_tower/README.md)
@@ -29,8 +33,8 @@
 
 - [高校数学から学ぶ数理論理学と超準解析](logic_tower/06_logic_and_analysis/README.md)（全18章初稿）
 
-- [数式なしでわかる宇宙のロマン／高校数学から解き明かす宇宙物理学](physics_tower/astrophysics_and_cosmology/README.md)（二巻構成、156テーマ・全57章の設計、第1〜2章初稿）
+- [数式なしでわかる宇宙のロマン／高校数学から解き明かす宇宙物理学](physics_tower/astrophysics_and_cosmology/README.md)（二巻構成、前編執筆中・後編設計段階）
 
-- [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、設計・第1章初稿）
+- [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、全12章初稿・用語集・数式索引）
 
 教科書の差分ビルドと公開運用: [TEXTBOOK_PUBLICATION.md](TEXTBOOK_PUBLICATION.md)

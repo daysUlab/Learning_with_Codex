@@ -25,7 +25,7 @@ BOOKS = {
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
 SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
-RESERVED = ("logic", "cosmic", "cosmic-physics", "neutrino",
+RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino",
             "textbook-version.txt", "textbook-versions.json")
 
 SCHEMA = 1
@@ -147,7 +147,7 @@ def assemble(plan, results, sha, run, publish, site):
     site = Path(site)
     site.mkdir(exist_ok=False)
     versions = {}
-    # QFTがルートなので先に組み立てる。
+    # QFTの旧章/PDFリンクを残し、専用入口用のコピーも配置する。
     for book,item in plan.items():
         with tempfile.TemporaryDirectory(prefix="textbook-") as tmp:
             temp=Path(tmp)
@@ -174,6 +174,8 @@ def assemble(plan, results, sha, run, publish, site):
             if status=="current" and manifest["fingerprint"]!=key:
                 raise ValueError(f"要求版不一致: {book}")
             shutil.copytree(directory,site,dirs_exist_ok=True)
+            if book=="qft":
+                shutil.copytree(directory,site/"qft")
             versions[book]=dict(manifest,requested_fingerprint=key,status=status,mode=mode)
     for _,_,parts in BOOKS.values():
         for _,sub,pdf in parts:
