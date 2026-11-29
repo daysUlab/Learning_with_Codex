@@ -168,3 +168,74 @@ assert isclose(.5*2**2,2) # t0=0,t=2の順序領域
 assert len(list(permutations(range(4))))==factorial(4)
 assert len({tuple(sorted((tuple(sorted(p[:2])),tuple(sorted(p[2:]))))) for p in permutations(range(4))})==3
 print("第9章：作用・Fourier直交・時間順序・収縮計数: OK")
+
+# 第10章：二体位相空間・4×4 Clifford代数・共通ベンチマーク。
+assert config.count("    - part:")==3
+p0=sqrt((100-25)*(100-1))/20
+assert isclose(p0,4.308421984904,rel_tol=1e-8)
+e1=hypot(p0,2); e2=hypot(p0,3)
+assert isclose(e1+e2,10)
+assert isclose(p0*p0/(e1*e2)/(p0/e1+p0/e2),p0/10)
+# 標準Dirac表示の4×4行列。追加ライブラリ不要。
+def mul4(a,b):
+    return [[sum(a[i][k]*b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+def add4(a,b):
+    return [[a[i][j]+b[i][j] for j in range(4)] for i in range(4)]
+def scale4(a,s):
+    return [[v*s for v in row] for row in a]
+def tr4(a):
+    return sum(a[i][i] for i in range(4))
+I4=[[int(i==j) for j in range(4)] for i in range(4)]
+g0=[[int(i==j)*(1 if i<2 else -1) for j in range(4)] for i in range(4)]
+pauli=[[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]
+gs=[g0]+[[[0 if (i<2)==(j<2) else s[i%2][j%2]*(1 if i<2 else -1) for j in range(4)] for i in range(4)] for s in pauli]
+for mu in range(4):
+    for nu in range(4):
+        expected=2*(1 if mu==0 else -1)*int(mu==nu)
+        assert add4(mul4(gs[mu],gs[nu]),mul4(gs[nu],gs[mu]))==scale4(I4,expected)
+g5=scale4(mul4(mul4(mul4(*gs[:2]),gs[2]),gs[3]),1j)
+PL=scale4(add4(I4,scale4(g5,-1)),.5)
+PR=scale4(add4(I4,g5),.5)
+for m in (2.,10.,100.):
+    slashP=scale4(g0,m)
+    slashk=scale4(add4(g0,scale4(gs[3],-1)),m/2)
+    spin_avg=tr4(mul4(mul4(mul4(slashk,PR),add4(slashP,scale4(I4,m))),PL))/2
+    assert abs(spin_avg-m*m/2)<1e-10
+assert isclose(abs(-246**2/2*(1e-6/1e10+1j*1e-4/1e11))*1e9,.03041,rel_tol=.001)
+assert isclose(1e-6*1e10/(8*pi),397.89,rel_tol=.0001)
+assert isclose(1e-4*1e11/(8*pi),397887.36,rel_tol=.0001)
+assert isclose(.75*sin(1.267*.0025*295/.6)**2,.750,rel_tol=.001)
+print("第10章：位相空間、Clifford代数、射影トレース、共通入力: OK")
+
+# 第11章：実際の数値計算の出力を確認。
+import json
+data=json.loads((root/"figures/chapter11_data/summary.json").read_text())
+assert isclose(data["efficiency"]["thermal"],.188505119,rel_tol=1e-5)
+assert isclose(data["efficiency"]["zero"],.134710804,rel_tol=1e-5)
+assert isclose(data["eta_B"]["thermal"],1.22168945e-9,rel_tol=1e-5)
+assert isclose(data["eta_B"]["zero"],8.73051987e-10,rel_tol=1e-5)
+for path in chapters:
+    assert not re.search(r"\\slashed\b",(root/path).read_text()),path
+print("第11章：数値解、規格化、観測比較: OK")
+
+# 第12章：Casas-Ibarra の複素直交性、質量観測、数式外TeX命令。
+import numpy as np
+for b in [-.5,0,.5]:
+    w=pi/4+1j*b
+    R=np.array([[np.cos(w),np.sin(w)],[-np.sin(w),np.cos(w)]])
+    assert np.allclose(R@R.T,np.eye(2))
+    dm=np.diag([.01,.05])
+    h=R.conj().T@dm@R
+    assert isclose((h[0,1]**2).imag,(.01**2-.05**2)/2*np.sinh(2*b),abs_tol=1e-12)
+a=.3092*(1-.022)*sqrt(7.50e-5)*1000
+b=.022*.05*1000
+assert isclose(a+b,3.72,rel_tol=.005)
+assert isclose(abs(a-b),1.52,rel_tol=.005)
+for path in chapters:
+    source=(root/path).read_text()
+    prose=re.sub(r"\$\$[\s\S]*?\$\$","",source)
+    prose=re.sub(r"\$[^$\n]+\$","",prose)
+    prose=re.sub(r"~~~[\s\S]*?~~~","",prose)
+    assert not re.search(r"\\(?:not|slashed)\b",prose),path
+assert len([p for p in chapters if p.startswith("chapters/")])==12
+print("第12章：複素直交行列、質量観測、数式表記、全12章登録: OK")

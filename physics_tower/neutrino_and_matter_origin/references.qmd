@@ -93,3 +93,36 @@
 - [同 §3 Interacting Fields](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html) — 相互作用表示、Dyson展開、Wickの定理、ファインマン規則。
 
 2026-11-29確認。講義ノートの関連項目を参照し、高校数学への橋渡し・自由粒子の作用例・図14点は独自作成。ゲージ理論の完全な量子化やWickの一般証明は対象外。
+
+## 第10章：理論の再構築
+
+- [David Tong, §3 Interacting Fields](https://davidtong.org/teaching/quantum-field-theory/qfthtml/S3) — S行列と崩壊率の規格化。
+- [David Tong, §5 Quantizing the Dirac Field](https://davidtong.org/teaching/quantum-field-theory/qfthtml/S5) — Dirac場とスピノルの規格化。
+- [Leptogenesis from Heavy-Neutrino Decay](https://qft.org/standard-model/leptogenesis/) — 重粒子全幅の電弱成分・共役方向の数え方。
+- 第4・7章のシーソー機構とCP非対称性の参考文献も参照。
+
+2026-11-29確認。公開解説の関連抜粋と既出の式を参照。本文の二体積分・トレース・ベンチマークは独自計算。完全な散乱理論・スピノル完全性・一ループCP式の一般証明は対象外。
+
+## 第11章：数値レプトジェネシス
+
+- [Buchmüller, Di Bari, Plümacher, Leptogenesis for pedestrians (2005)](https://doi.org/10.1016/j.aop.2004.02.003) — 崩壊・逆崩壊、効率とwashoutの標準的近似。
+- [Fong, Nardi, Riotto, Leptogenesis in the Universe (2012)](https://doi.org/10.1155/2012/158303) — §2.3、古典統計と初期存在量。
+- [Scholarpedia: Leptogenesis](https://var.scholarpedia.org/article/Leptogenesis) — B−Lの生成源の符号、Boltzmann方程式。
+- [SciPy solve_ivp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html) — 数値積分API。
+
+2026-11-29確認。公開レビューの要旨・関連抜粋を参照。N1支配、MB統計、一定自由度、崩壊逆崩壊のみの近似。数値とグラフは独自計算。観測尺度は第5章と同じ。
+
+## 第12章：実験と反証可能性
+
+- [T2K/NOvA joint analysis, Nature (2025)](https://www.nature.com/articles/s41586-025-09599-3) — 質量順序・条件付きCP制約。
+- [T2K, 2026-11-24 preprint](https://arxiv.org/abs/2611.32106) — 初のGd装荷データ。INSPIRE掲載要旨を参照、査読済みと区別。
+- [JUNO first result, Nature (2026)](https://www.nature.com/articles/s41586-026-10538-z) — 59.1日、二つの振動パラメータ。
+- [JUNO, 2026-09-29 preprint](https://arxiv.org/abs/2609.37895) — 更新結果と質量順序の示唆。公開要旨を参照。
+- [KATRIN, Science (2025)](https://doi.org/10.1126/science.adq9592) — 259日、質量上限。
+- [KamLAND-Zen full dataset](https://journals.aps.org/prl/abstract/10.1103/jkf6-48j8) — 半減期と核行列要素依存の上限。
+- [Hyper-Kamiokande Physics](https://www-sk.icrr.u-tokyo.ac.jp/en/hk/about/research/) / [Fermilab Neutrino Physics](https://neutrinophysics.fnal.gov/) — 実験の目的。
+- [Neutrinoless Double-Beta Decay: Status and Prospects](https://doi.org/10.1146/annurev-nucl-101918-023407) — black-boxと検証限界。
+- [Casas–Ibarra parametrization and leptogenesis](https://doi.org/10.1088/1674-1137/34/1/001) / [CP odd weak basis invariants (2020)](https://doi.org/10.1093/ptep/ptaa153) — 低・高エネルギーCPの非一意性。
+- [Baryogenesis from the weak scale to the grand unification scale (2021)](https://doi.org/10.1103/RevModPhys.93.035004) — 競合する生成機構。
+
+2026-11-29確認。公開論文要旨・実験機関資料・公開抜粋を参照し、全データの独立再解析は行っていない。図10点は独自の模式図・説明用計算。
