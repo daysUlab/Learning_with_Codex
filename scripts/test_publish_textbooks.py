@@ -19,7 +19,10 @@ class PublicationTests(unittest.TestCase):
         for _,sub,pdf in p.BOOKS[book][2]:
             folder=base/sub
             folder.mkdir(parents=True,exist_ok=True)
-            (folder/"index.html").write_text("<html>test</html>")
+            (folder/"index.html").write_text("<html><body><main>test</main></body></html>", encoding="utf-8")
+            (folder/"chapters").mkdir(exist_ok=True)
+            (folder/"chapters/01.html").write_text("<html><main>chapter</main></html>", encoding="utf-8")
+            (folder/"redirect.html").write_text("<html><head></head></html>", encoding="utf-8")
             (folder/pdf).write_bytes(b"%PDF-1.7\n")
         return base
 
@@ -94,7 +97,20 @@ class PublicationTests(unittest.TestCase):
             self.assertIn("教科書ライブラリ",page)
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
-            self.assertEqual((base/"site/qft/index.html").read_text(),"<html>test</html>")
+            site = base/"site"
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino"):
+                entry = (site/sub/"index.html").read_text(encoding="utf-8")
+                chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
+                self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
+                self.assertIn('data-textbook-portal="back" href="../../index.html"', chapter)
+                self.assertIn("教科書ライブラリへ戻る", entry)
+                self.assertIn("<main>", entry)
+                self.assertNotIn("data-textbook-portal", (site/sub/"redirect.html").read_text())
+            legacy = (site/"chapters/01.html").read_text(encoding="utf-8")
+            self.assertIn('data-textbook-portal="back" href="../index.html"', legacy)
+            self.assertNotIn('data-textbook-portal="back"', page)
+            portal.render(site)
+            self.assertEqual((site/"qft/index.html").read_text(encoding="utf-8").count('data-textbook-portal="back"'), 1)
             (base/"site/qft/qft.pdf").unlink()
             with self.assertRaises(ValueError):
                 portal.render(base/"site")

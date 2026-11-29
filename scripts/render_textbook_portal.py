@@ -1,6 +1,8 @@
 """公開カタログを静的HTMLへ変換し、配置済み全教科書のリンクを検査する。"""
 import argparse
 import html
+from html.parser import HTMLParser
+import posixpath
 import json
 from pathlib import Path
 import re
@@ -10,6 +12,54 @@ COLORS={"indigo","teal","navy","blue","violet"}
 
 def esc(value):
     return html.escape(str(value),quote=True)
+
+class MainLocator(HTMLParser):
+    """生成HTMLを再シリアライズせず、mainの開始位置だけを取得する。"""
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.position = None
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "main" and self.position is None:
+            line, col = self.getpos()
+            self.position = (line, col, len(self.get_starttag_text()))
+        if tag == "a" and attrs.get("data-textbook-portal") == "back":
+            self.links.append(attrs.get("href"))
+
+def add_portal_links(site, books):
+    """各冊の全main付きページとQFT旧URLへ、相対URLの戻りリンクを追加。"""
+    entries = {site / b["html"] / "index.html" for b in books}
+    count = 0
+    for page in sorted(site.rglob("*.html")):
+        if page == site / "index.html":
+            continue
+        source = page.read_text(encoding="utf-8")
+        parser = MainLocator()
+        parser.feed(source)
+        if parser.position is None:
+            if page in entries:
+                raise ValueError("教科書入口にmainがない: " + str(page))
+            continue  # リダイレクトや補助HTMLには追加しない
+        href = posixpath.relpath("index.html", page.relative_to(site).parent.as_posix())
+        if (page.parent / href).resolve() != (site / "index.html").resolve():
+            raise ValueError("教科書ライブラリへの相対リンク不正: " + str(page))
+        if parser.links:
+            if parser.links != [href]:
+                raise ValueError("教科書ライブラリへのリンク重複・不正: " + str(page))
+        else:
+            line, col, length = parser.position
+            offset = sum(len(x) for x in source.splitlines(keepends=True)[:line-1]) + col + length
+            nav = (
+                '\n<nav aria-label="教科書ライブラリ" style="margin:0 0 1rem;font-size:.9rem;">'
+                f'<a data-textbook-portal="back" href="{esc(href)}">← 教科書ライブラリへ戻る</a>'
+                '</nav>\n'
+            )
+            page.write_text(source[:offset] + nav + source[offset:], encoding="utf-8")
+        count += 1
+    if count < len(entries):
+        raise ValueError("教科書ライブラリへのリンク追加対象不足")
+    print(f"教科書ライブラリへの戻りリンク: {count}ページ")
 
 def render(site, catalog_path=ROOT/"textbook_portal/catalog.json"):
     site=Path(site)
@@ -60,6 +110,7 @@ def render(site, catalog_path=ROOT/"textbook_portal/catalog.json"):
     result=template.replace("{{COUNT}}",str(len(books))).replace("{{OPTIONS}}",options).replace("{{CARDS}}","\n".join(cards))
     # QFT旧indexだけは入口を置換する。旧章・PDFはassembleで保持する。
     (site/"index.html").write_text(result,encoding="utf-8")
+    add_portal_links(site, books)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

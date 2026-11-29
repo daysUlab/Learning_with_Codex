@@ -18,3 +18,5 @@ mainでは対象原稿・個別workflowの入力ハッシュを照合し、同�
 
 ## ポータルの追加・更新
 `textbook_portal/catalog.json` に教科書の表示情報を登録し、`index.template.html` でレイアウトを管理する。公開時に `scripts/render_textbook_portal.py site` が全教材のリンクを検査し、ルートindex.htmlを生成する。QFTは専用 /qft/ と旧深層リンクの互換コピーを維持する。新教材追加時は個別workflow、公開BOOKS・JOB_NAMESと共通workflowのjob/paths、カタログを合わせて更新する。カタログだけの変更は教科書の再ビルドを発生させない。
+
+各冊のHTML入口・章ページ（main要素のあるページ）とQFT旧深層URLには、ポータル生成時に「← 教科書ライブラリへ戻る」を挿入する。ページの階層に合わせた相対リンクで、JavaScript不要。再利用artifactにも適用し、教科書自体の再ビルド・PDF変更は不要。ポータル自身とmainのない補助HTMLは対象外。重複・リンクの相対パス・全冊入口を回帰試験で確認する。
