@@ -239,3 +239,10 @@ for path in chapters:
     assert not re.search(r"\\(?:not|slashed)\b",prose),path
 assert len([p for p in chapters if p.startswith("chapters/")])==12
 print("第12章：複素直交行列、質量観測、数式表記、全12章登録: OK")
+
+# 冒頭の改稿：図の充実・SNO中心値の比率。
+for p in ["chapters/01_discoveries.qmd","chapters/02_standard_model.qmd"]:
+    assert (root/p).read_text().count("![")>=6,p
+assert isclose(1.76/(1.76+3.41),.34,rel_tol=.002)
+assert isclose(3.41/(1.76+3.41),.66,rel_tol=.002)
+print("冒頭改稿：図の追加・SNO中心値の比率: OK")
