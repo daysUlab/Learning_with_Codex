@@ -18,7 +18,7 @@ jobs:
       - name: 日本語PDF環境
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin
+          sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin ffmpeg
           kpsewhich fontawesome5.sty
       - name: 公式画像の取得と前編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
@@ -27,6 +27,10 @@ jobs:
           quarto render
           test -s _book/index.html
           test -s _book/cosmic-romance.pdf
+          for name in bh_sim_angle1.jpg bh_sim_angle2.jpg; do
+            test -s "figures/external/$name"
+            test -n "$(find _book -type f -name "$name" -print -quit)"
+          done
       - name: 後編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_2
         run: |

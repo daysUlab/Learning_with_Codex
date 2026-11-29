@@ -2,6 +2,9 @@
 import base64
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError
@@ -11,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "external"
 OUT.mkdir(parents=True, exist_ok=True)
 MAX_BYTES = 20 * 1024 * 1024
+MAX_VIDEO_BYTES = 40 * 1024 * 1024
+VIDEO_CACHE = {}
+USER_AGENT = "Learning-with-Codex/1.0 (https://github.com/daysUlab/Learning_with_Codex)"
 
 def jpeg_ok(data):
     return 1000 < len(data) <= MAX_BYTES and data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9")
@@ -19,6 +25,35 @@ def atomic_write(dest, data):
     tmp = dest.with_suffix(dest.suffix + ".tmp")
     tmp.write_bytes(data)
     os.replace(tmp, dest)
+
+def video_frame(asset):
+    """Extract a frame only from the explicitly registered NASA video mirror."""
+    fallback = asset["video_fallback"]
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg is required for the NASA video fallback")
+    url = fallback["url"]
+    if url not in VIDEO_CACHE:
+        req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "video/webm"})
+        with urlopen(req, timeout=90) as response:
+            video = response.read(MAX_VIDEO_BYTES + 1)
+        if not (1000 < len(video) <= MAX_VIDEO_BYTES and video.startswith(bytes.fromhex("1a45dfa3"))):
+            raise ValueError("invalid or oversized WebM")
+        VIDEO_CACHE[url] = video
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = Path(d) / "source.webm", Path(d) / "frame.jpg"
+        src.write_bytes(VIDEO_CACHE[url])
+        subprocess.run(
+            ["ffmpeg", "-nostdin", "-loglevel", "error", "-y",
+             "-ss", str(fallback["seconds"]), "-i", str(src),
+             "-frames:v", "1", "-vf", "scale=1024:-2", "-q:v", "2", str(dst)],
+            check=True, timeout=90, capture_output=True,
+        )
+        data = dst.read_bytes()
+        if not jpeg_ok(data):
+            raise ValueError("invalid extracted JPEG")
+    print(f'NASA video frame: {asset["file"]} at {fallback["seconds"]} s from {url}')
+    return data
+
 
 def download(asset):
     dest = OUT / asset["file"]
@@ -30,7 +65,7 @@ def download(asset):
     errors = []
     for url in [asset["url"], *asset.get("alternate_urls", [])]:
         try:
-            req = Request(url, headers={"User-Agent": "Learning-with-Codex textbook image retrieval", "Accept": "image/jpeg,image/*"})
+            req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/jpeg,image/*"})
             with urlopen(req, timeout=60) as response:
                 data = response.read(MAX_BYTES + 1)
             if not jpeg_ok(data):
@@ -40,6 +75,13 @@ def download(asset):
             return data
         except (URLError, OSError, ValueError) as exc:
             errors.append(f"{url}: {exc}")
+    if "video_fallback" in asset:
+        try:
+            data = video_frame(asset)
+            atomic_write(dest, data)
+            return data
+        except (URLError, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            errors.append(f'video fallback: {exc}')
     if not asset.get("allow_unavailable_notice", False):
         raise RuntimeError("Official image retrieval failed: " + "; ".join(errors))
     print("::warning title=Official image unavailable::" + "; ".join(errors))

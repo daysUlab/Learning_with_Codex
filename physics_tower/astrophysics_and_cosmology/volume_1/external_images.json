@@ -286,12 +286,13 @@
       "license": "NASA Media Usage Guidelines",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "checked": "2026-11-29",
-      "render_file": "bh_sim_angle1.svg",
-      "allow_unavailable_notice": true,
-      "render_size": [
-        1024,
-        1024
-      ]
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 0,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
     },
     {
       "file": "bh_sim_angle2.jpg",
@@ -305,12 +306,13 @@
       "license": "NASA Media Usage Guidelines",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "checked": "2026-11-29",
-      "render_file": "bh_sim_angle2.svg",
-      "allow_unavailable_notice": true,
-      "render_size": [
-        1024,
-        1024
-      ]
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 6,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
     },
     {
       "file": "einstein_ring_smacs0028.jpg",
