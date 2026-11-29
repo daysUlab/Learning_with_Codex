@@ -14,6 +14,7 @@ book:
   chapters:
     - index.qmd
     - chapters/27_functions_scales.qmd
+    - chapters/28_vectors_calculus.qmd
 
 format:
   html:

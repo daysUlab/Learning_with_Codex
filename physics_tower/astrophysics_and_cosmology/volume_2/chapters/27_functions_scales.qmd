@@ -229,8 +229,8 @@ $$
 $$
 \begin{aligned}
 d&=\sqrt{\frac{10^{37}}{4\pi}}\ \mathrm{m}\\
-&\simeq2.821\times10^{18}\ \mathrm{m}\\
-&\simeq91.4\ \mathrm{pc}.
+&\simeq8.921\times10^{17}\ \mathrm{m}\\
+&\simeq28.9\ \mathrm{pc}.
 \end{aligned}
 $$
 

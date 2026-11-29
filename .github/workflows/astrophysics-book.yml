@@ -39,6 +39,7 @@ jobs:
           test -s _book/index.html
           test -s _book/cosmic-physics.pdf
           test -s _book/chapters/27_functions_scales.html
+          test -s _book/chapters/28_vectors_calculus.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:
