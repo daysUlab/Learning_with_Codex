@@ -84,7 +84,7 @@
 
 合体後のブラックホールは、打った鐘のように特徴的な周波数で振動し、その振動が減衰すると予測されます。一般相対論の回転するブラックホールのモデルでは、周波数や減衰時間は主に質量と自転によって定まります。複数の振動の成分を調べて、一つの質量・自転のブラックホールとして整合するかを検証できます。
 
-2025年1月14日に観測されたGW250114について、2025年のLVK（LIGO・Virgo・KAGRA）共同研究は、非常に強い信号から合体後の振動とカー解の整合性、および古典的なブラックホールの地平面面積が減少しないというホーキングの面積則を検証しました。[6] 2026年6月24日オンライン公開のNature論文は、同事象の合体付近の波形に、合体後の地平面の回転と表面重力に関連する特徴があるという解析を報告しています。[7] これは従来のリングダウンの検証に加え、時空の引きずりと重力赤方偏移に由来する信号成分をモデル化して調べたものです。地平面内部を直接撮像した結果ではなく、モデルと観測データの比較による証拠です。
+2025年1月14日に観測されたGW250114について、2025年のLVK（LIGO・Virgo・KAGRA）共同研究は、非常に強い信号から合体後の振動とカー解の整合性、および古典的なブラックホールの地平面面積が減少しないというホーキングの面積則を検証しました。[6] 2026年6月24日オンライン公開のLuらのNature論文は、同事象の合体付近の波形に、合体後の地平面の回転と表面重力に関連する特徴があるという解析を報告しています。[7] これは従来のリングダウンの検証に加え、時空の引きずりと重力赤方偏移に由来する信号成分をモデル化して調べたものです。地平面内部を直接撮像した結果ではなく、モデルと観測データの比較による証拠です。
 
 ## 宇宙全体に広がる低周波の重力波
 
@@ -143,7 +143,7 @@ LIGOのような地上干渉計が感度を持つ周波数と、第10章で学�
 4. [LIGO, Two Black Holes Merge into One](https://www.ligo.caltech.edu/image/ligo20160211d)、[Image Use Policy](https://www.ligo.caltech.edu/page/image-use-policy)
 5. [LIGO, GW170817 と GRB 170817A](https://ligo.org/science-summaries/GW170817GRB/)、[マルチメッセンジャー観測](https://ligo.org/science-summaries/gw170817mma/)
 6. [LVK, GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes (2025)](https://doi.org/10.1103/kw5g-d732)
-7. [LVK, GW250114 reveals signatures of post-merger black-hole horizon (2026)](https://doi.org/10.1038/s41586-026-10696-0)（公開要旨・プレプリント概要参照）
+7. [Lu et al., GW250114 reveals signatures of post-merger black-hole horizon (2026)](https://doi.org/10.1038/s41586-026-10696-0)（公開要旨・プレプリント概要参照）
 8. [NANOGrav, Evidence for a Gravitational-Wave Background (2023)](https://arxiv.org/abs/2306.16213)
 9. [BICEP/Keck, Improved Constraints on Primordial Gravitational Waves (2021)](https://doi.org/10.1103/PhysRevLett.127.151301)、[Planck and BICEP2/Keck combined analysis](https://www.ias.universite-paris-saclay.fr/en/collaboration-planck-et-bicep2-keck-limite-superieure-sur-lintensite-des-ondes-gravitationnelles-primordiales/)
 
