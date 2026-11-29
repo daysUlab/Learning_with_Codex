@@ -17,6 +17,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/build_qft_book.yml'
+      - 'scripts/publish_textbooks.py'
+      - 'scripts/test_publish_textbooks.py'
   workflow_dispatch:
     inputs:
       force_rebuild:
