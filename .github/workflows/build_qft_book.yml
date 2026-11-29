@@ -10,6 +10,8 @@ on:
       - '.github/workflows/qft-book.yml'
       - 'physics_tower/astrophysics_and_cosmology/**'
       - '.github/workflows/astrophysics-book.yml'
+      - 'physics_tower/neutrino_and_matter_origin/**'
+      - '.github/workflows/neutrino-matter-book.yml'
   pull_request:
     paths:
       - '.github/workflows/build_qft_book.yml'
@@ -20,6 +22,8 @@ concurrency:
   group: textbook-build-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  neutrino:
+    uses: ./.github/workflows/neutrino-matter-book.yml
   cosmic:
     uses: ./.github/workflows/astrophysics-book.yml
   logic:
@@ -27,7 +31,7 @@ jobs:
   build:
     uses: ./.github/workflows/qft-book.yml
   assemble:
-    needs: [build, logic, cosmic]
+    needs: [build, logic, cosmic, neutrino]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
@@ -41,6 +45,7 @@ jobs:
           test ! -e site/logic
           test ! -e site/cosmic
           test ! -e site/cosmic-physics
+          test ! -e site/neutrino
       - uses: actions/download-artifact@v4
         with:
           name: logic-book
@@ -53,7 +58,11 @@ jobs:
         with:
           name: cosmic-physics-book
           path: site/cosmic-physics
-      - name: 四冊の生成物を確認
+      - uses: actions/download-artifact@v4
+        with:
+          name: neutrino-matter-book
+          path: site/neutrino
+      - name: 五冊の生成物を確認
         run: |
           test -s site/index.html
           test -s site/qft.pdf
@@ -63,6 +72,8 @@ jobs:
           test -s site/cosmic/cosmic-romance.pdf
           test -s site/cosmic-physics/index.html
           test -s site/cosmic-physics/cosmic-physics.pdf
+          test -s site/neutrino/index.html
+          test -s site/neutrino/neutrino-matter.pdf
           printf '%s\n' "$GITHUB_SHA" > site/textbook-version.txt
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -81,7 +92,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: 四冊の公開と版を確認
+      - name: 五冊の公開と版を確認
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -93,7 +104,7 @@ jobs:
             sleep 10
           done
           test "$version" = "$GITHUB_SHA"
-          for path in / /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf; do
+          for path in / /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
   release:

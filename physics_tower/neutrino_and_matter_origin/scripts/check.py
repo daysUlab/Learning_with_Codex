@@ -1,0 +1,112 @@
+from pathlib import Path
+from math import pi, sin, isclose
+import re
+
+root = Path(__file__).resolve().parents[1]
+config = (root / "_quarto.yml").read_text()
+chapters = re.findall(r"^\s*- (\S+\.qmd)\s*$", config, re.M)
+assert chapters and chapters[0] == "index.qmd"
+assert len(chapters) == len(set(chapters))
+for path in chapters:
+    source = (root / path).read_text()
+    assert source.startswith("# "), path
+    assert source.count("$$") % 2 == 0, path
+assert set(root.glob("chapters/*.qmd")) == {root / p for p in chapters if p.startswith("chapters/")}
+L = pi / (2 * 1.267 * 0.0025)
+assert 495 < L < 497
+assert 991 < 2 * L < 993
+assert isclose(sin(1.267 * 0.0025 * L)**2, 1.0)
+assert isclose(sin(0)**2, 0.0)
+print("原稿登録・数式区切り・振動の代表検算: OK")
+
+from math import sqrt
+import xml.etree.ElementTree as ET
+from fractions import Fraction
+for path in chapters:
+    source = (root / path).read_text()
+    for link in re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", source):
+        target = (root / path).parent / link
+        assert target.is_file(), target
+        ET.parse(target)
+assert Fraction(2,3)*2-Fraction(1,3) == 1
+assert Fraction(2,3)-2*Fraction(1,3) == 0
+assert Fraction(-1,3) == Fraction(2,3)-1
+v = 246
+ye = sqrt(2)*0.000511/v
+ynu = sqrt(2)*5e-11/v
+assert isclose(ye, 2.94e-6, rel_tol=0.003)
+assert isclose(ynu, 2.87e-13, rel_tol=0.003)
+assert isclose(2*ynu, 5.75e-13, rel_tol=0.003)
+assert isclose(ye/ynu, 1.022e7)
+print("第2章：図参照・SVG構文・電荷・湯川結合の代表検算: OK")
+
+from math import cos
+from cmath import exp
+for theta in [0, pi/6, pi/4]:
+    for phase in [0, pi/2, pi, 2*pi, .37]:
+        c, s = cos(theta), sin(theta)
+        a = c*s*(exp(-1j*phase)-1)
+        survival = c*c+s*s*exp(-1j*phase)
+        assert isclose(abs(a)**2, sin(2*theta)**2*sin(phase/2)**2, abs_tol=1e-12)
+        assert isclose(abs(a)**2+abs(survival)**2, 1, abs_tol=1e-12)
+assert isclose(1000/(4*1e9*1.97327e-7), 1.267, rel_tol=.001)
+emax = 2*1.267*.0025*295/pi
+assert .594 < emax < .596
+assert isclose(1-sin(1.267*.0025*295/.6)**2, .00018, rel_tol=.1)
+assert isclose(.0059-.0034,.0025)
+print("第3章：複素振幅、確率保存、単位換算、T2K代表値: OK")
+
+# 旧式TeXフォント命令はKOMA-Scriptでエラーになるため禁止。
+for path in chapters:
+    source = (root / path).read_text()
+    assert not re.search(r"\\(?:rm|bf|it|sf|tt|sc|sl)\b", source), path
+from math import log, hypot
+n_atoms = 1e6/136*6.022e23
+assert isclose(n_atoms*log(2)/3.8e26, 8.08, rel_tol=.005)
+assert isclose(abs(10+10j), sqrt(200))
+assert isclose((3+hypot(3,4))/2,4)
+assert isclose((hypot(3,4)-3)/2,1)
+# 安定な小固有値の式で桁落ちを回避する。
+for md, heavy in [(100.,2e14),(1.,2e10),(10.,2e12)]:
+    light = 2*md*md/(hypot(heavy,2*md)+heavy)
+    assert isclose(light*1e9,.05,rel_tol=1e-12)
+    assert isclose(light*(hypot(heavy,2*md)+heavy)/2,md**2)
+assert isclose(100**2/(5e-11),2e14)
+print("第4章：旧式TeX検査・半減期・複素位相・質量固有値: OK")
+
+# 第5章：単位・符号・宇宙論の概算。
+from math import exp as real_exp
+gstar = 106.75
+Mpl = 1.22e19
+M = 1e10
+hubble = 1.66*sqrt(gstar)*M**2/Mpl
+width = 1e-6*M/(8*pi)
+assert isclose(hubble, 141, rel_tol=.01)
+assert isclose(width, 398, rel_tol=.01)
+assert isclose(width/hubble, 2.83, rel_tol=.01)
+assert isclose(real_exp(-10), 4.54e-5, rel_tol=.002)
+assert isclose(real_exp(-2), .1353, rel_tol=.002)
+assert (6-(-3)) == (0-(-9))
+assert (499998-500002)/1e6 == -4e-6
+eta = 6.1e-10
+yb = eta/7.04
+yn = 135*1.2020569/(4*pi**4*gstar)
+epsilon = -yb/((28/79)*.1*yn)
+assert isclose(yb, 8.66e-11, rel_tol=.002)
+assert isclose(yn, .00390, rel_tol=.002)
+assert isclose(epsilon, -6.3e-7, rel_tol=.02)
+assert isclose(7.04*(28/79)*(-epsilon)*.1*yn, eta)
+print("第5章：膨張率、崩壊幅、符号、洗い流し、観測量の逆算: OK")
+
+# 部構成と第6章の代表計算。
+assert config.count("    - part:") == 2 or config.count("    - part:") == 3
+assert chapters.index("chapters/05_leptogenesis.qmd") < chapters.index("chapters/06_decay_width.qmd")
+for m in (20.,1e10):
+    p = m/2
+    y2 = 1e-6
+    one = p/(8*pi*m*m) * y2*m*m/2
+    assert isclose(one, y2*m/(32*pi))
+    assert isclose(4*one, y2*m/(8*pi))
+assert isclose(6.582e-25/width, 1.65e-27, rel_tol=.01)
+assert isclose(4e-6*1e10/(8*pi),1592,rel_tol=.001)
+print("第6章：二体位相空間・成分計数・崩壊幅・寿命: OK")
