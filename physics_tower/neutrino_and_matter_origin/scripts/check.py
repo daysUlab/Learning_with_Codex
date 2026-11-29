@@ -275,3 +275,18 @@ v=np.array([1,0])
 assert np.array_equal(A@B@v,v)
 assert np.array_equal(B@A@v,np.zeros(2))
 print("第II部改稿：表示数式・位相空間・CP対照例・非可換操作: OK")
+
+# 第III部改稿：位相の縮退、washoutの積分因子による定数源の解。
+for name in ("thermal","zero"):
+    mx=data["eta_B"][name]
+    phi=np.deg2rad(data["phase_match_deg"][name])
+    assert isclose(mx*sin(2*phi),6.1e-10,rel_tol=1e-6)
+    assert isclose(mx*sin(2*(pi/2-phi)),6.1e-10,rel_tol=1e-6)
+    assert isclose(abs(.0030258+.030258*np.exp(2j*phi)),
+                   abs(.0030258+.030258*np.exp(-2j*phi)))
+assert isclose(abs((.01**2-.05**2)/2*np.sinh(1)),.00141024,rel_tol=.0001)
+# S=2, W=3, z0=0, zf=1: integrating factor solution.
+from scipy.integrate import quad
+value=quad(lambda v:2*np.exp(-3*(1-v)),0,1)[0]
+assert isclose(value,2*(1-np.exp(-3))/3)
+print("第III部改稿：位相の複数解・CP符号・積分因子: OK")
