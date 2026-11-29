@@ -46,3 +46,14 @@
 - [LEGEND公式検出器解説](https://legend-exp.org/science/neutrinoless-bb-decay/legend-detectors)、[KamLAND写真集](https://web.stanford.edu/group/grattalab/kamland/Pictures/Pictures.html) — 装置の概念、写真はリンクのみ。
 
 確認日2026-11-29。原著公開要旨・装置解説を参照し、全論文の再解析は未実施。図は独自模式図と計算曲線で実測図ではない。
+
+## 第5章：初期宇宙とレプトジェネシス
+
+- [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 重粒子崩壊型レプトジェネシスのレビュー、有限温度とフレーバーの重要性。
+- [Fong, Nardi, Riotto, Leptogenesis in the Universe (2012)](https://doi.org/10.1155/2012/158303) — サハロフ条件、崩壊幅と膨張率、Boltzmann方程式、スファレロン換算。
+- [Garbrecht, Why is there more matter than antimatter? (2020)](https://www.sciencedirect.com/science/article/pii/S0146641019300626) — CMBからバリオン対光子比への換算、計算手法。
+- [Introduction to Electroweak Baryogenesis (2022)](https://www.mdpi.com/2075-4434/10/6/116) — 観測されたバリオンyieldとサハロフ条件。
+- [Current bounds on baryogenesis from complex Yukawa couplings of light fermions (2022)](https://doi.org/10.1103/PhysRevD.105.095037) — 標準模型の電弱バリオジェネシスの限界。
+- [Nardi et al., On Higgs and sphaleron effects during the leptogenesis era (2006)](https://arxiv.org/abs/hep-ph/0512052) — スファレロン、温度依存の化学平衡、washout。
+
+2026-11-29確認。関連する公開要旨・本文の公開抜粋を参照。全論文の再解析は未実施。本文の数値例と10図は独自の簡略計算または模式図であり、実験データや論文の図を転載していない。

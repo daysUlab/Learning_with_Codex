@@ -73,3 +73,27 @@ for md, heavy in [(100.,2e14),(1.,2e10),(10.,2e12)]:
     assert isclose(light*(hypot(heavy,2*md)+heavy)/2,md**2)
 assert isclose(100**2/(5e-11),2e14)
 print("第4章：旧式TeX検査・半減期・複素位相・質量固有値: OK")
+
+# 第5章：単位・符号・宇宙論の概算。
+from math import exp as real_exp
+gstar = 106.75
+Mpl = 1.22e19
+M = 1e10
+hubble = 1.66*sqrt(gstar)*M**2/Mpl
+width = 1e-6*M/(8*pi)
+assert isclose(hubble, 141, rel_tol=.01)
+assert isclose(width, 398, rel_tol=.01)
+assert isclose(width/hubble, 2.83, rel_tol=.01)
+assert isclose(real_exp(-10), 4.54e-5, rel_tol=.002)
+assert isclose(real_exp(-2), .1353, rel_tol=.002)
+assert (6-(-3)) == (0-(-9))
+assert (499998-500002)/1e6 == -4e-6
+eta = 6.1e-10
+yb = eta/7.04
+yn = 135*1.2020569/(4*pi**4*gstar)
+epsilon = -yb/((28/79)*.1*yn)
+assert isclose(yb, 8.66e-11, rel_tol=.002)
+assert isclose(yn, .00390, rel_tol=.002)
+assert isclose(epsilon, -6.3e-7, rel_tol=.02)
+assert isclose(7.04*(28/79)*(-epsilon)*.1*yn, eta)
+print("第5章：膨張率、崩壊幅、符号、洗い流し、観測量の逆算: OK")

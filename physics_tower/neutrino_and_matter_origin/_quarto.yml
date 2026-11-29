@@ -15,6 +15,7 @@ book:
     - chapters/02_standard_model.qmd
     - chapters/03_oscillation.qmd
     - chapters/04_neutrino_mass.qmd
+    - chapters/05_leptogenesis.qmd
     - references.qmd
 format:
   html:
