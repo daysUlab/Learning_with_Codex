@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes
+from generate_figure import render, render_bayes, render_stopping
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -36,4 +36,43 @@ assert isclose(360-250*6/19,281.0526315789474)
 assert isclose(60+50*6/19+420*(1-6/19),363.1578947368421)
 render_bayes()
 ElementTree.parse(root/'figures/bayes_update.svg')
-print('第1〜2章の構造・代表例・図形式の検査成功')
+from itertools import product
+chap3=(root/'chapters/03_optimal_stopping.qmd').read_text()
+for item in ['この章で学ぶ理由','演習と解答','到達目標と次章','適用限界','fig-stopping-threshold']:
+    assert item in chap3,item
+assert chap3.count('::: {.callout-note}')==5
+# 各探索結果列を列挙し、成功時に停止する固定上限戦略の費用を別計算
+def enumerate_cost(n,p,c,a,F):
+    total=0
+    for seq in product((0,1),repeat=n):
+        prob=p**sum(seq)*(1-p)**(n-sum(seq))
+        cost=c*(seq.index(1)+1)+a if 1 in seq else c*n+F
+        total+=prob*cost
+    return total
+def values(n,p,c,a,F):
+    v=[F]
+    for _ in range(n):
+        v.append(min(F,c+p*min(a,v[-1])+(1-p)*v[-1]))
+    return v
+v=values(10,.2,40,50,300)
+for n in range(11):
+    assert isclose(v[n],250+50*.8**n)
+    assert isclose(v[n],min(enumerate_cost(j,.2,40,50,300) for j in range(n+1)))
+assert all(isclose(x,y) for x,y in zip(v[:4],[300,290,282,275.6]))
+assert values(10,.2,60,50,300)==[300]*11
+assert values(3,0,40,50,300)==[300]*4
+assert values(3,1,40,50,300)==[300,90,90,90]
+assert 280<=v[2] and 280>v[3]
+assert isclose(.1*(300-50),25)
+# 各本文節に節固有の橋渡しを要求。章末演習・到達目標は対象外。
+for path in sorted((root/'chapters').glob('*.qmd')):
+    sections=re.split(r'^## ',path.read_text(),flags=re.M)[1:]
+    for section in sections:
+        title,_,body=section.partition('\n')
+        if title in ('演習と解答','到達目標と次章'): continue
+        assert body.lstrip().startswith('::: {.callout-note}'),(path,title)
+        bridge=body.split(':::',2)[1]
+        assert all(x in bridge for x in ('既習との違い','具体','初読')),(path,title)
+render_stopping()
+ElementTree.parse(root/'figures/stopping_threshold.svg')
+print('第1〜3章の構造・代表例・全列挙・図形式の検査成功')

@@ -34,6 +34,30 @@ def render_bayes():
     p.parent.mkdir(exist_ok=True)
     p.write_text(svg,encoding='utf-8')
 
+def render_stopping():
+    x=lambda n: 65+40*n
+    y=lambda v: 280-(v-240)*4
+    ticks=''.join(f'<text x="{x(n)}" y="298" text-anchor="middle">{n}</text>' for n in range(11))
+    yt=''.join(f'<text x="55" y="{y(v)+4}" text-anchor="end">{v}</text>' for v in (240,250,260,270,280,290,300))
+    points=' '.join(f'{x(n):.2f},{y(250+50*.8**n):.2f}' for n in range(11))
+    dots=''.join(f'<circle cx="{x(n)}" cy="{y(250+50*.8**n)}" r="4" fill="#246b94"/>' for n in range(11))
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330">
+<rect width="520" height="330" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#263548">
+<path d="M65 20 V280 H470" fill="none" stroke="#334155"/>
+{ticks}{yt}
+<path d="M65 {y(250)} H465" stroke="#64748b" stroke-dasharray="5 4" fill="none"/>
+<polyline points="{points}" fill="none" stroke="#246b94" stroke-width="3"/>
+{dots}
+<text x="465" y="{y(250)+18}" text-anchor="end">Limit: 250 s</text>
+<text x="265" y="321" text-anchor="middle">Remaining search opportunities</text>
+<text x="15" y="150" transform="rotate(-90 15 150)" text-anchor="middle">Stop threshold (s)</text>
+</g></svg>'''
+    p=Path(__file__).resolve().parents[1]/'figures'/'stopping_threshold.svg'
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(svg,encoding='utf-8')
+
 if __name__=='__main__':
     render()
     render_bayes()
+    render_stopping()

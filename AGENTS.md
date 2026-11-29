@@ -32,7 +32,7 @@
 - After making changes:
   - run relevant tests/checks
   - commit on the selected theme branch
-  - push to `origin/work`
+  - push to the selected remote theme branch
   - create a Pull Request
   - provide the PR URL to the user
 - For every interaction in Act mode, always run `git push origin "$theme_branch"` and create/update a Pull Request.

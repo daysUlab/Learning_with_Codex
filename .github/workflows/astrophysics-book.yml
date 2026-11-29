@@ -43,6 +43,18 @@ jobs:
           test -s _book/chapters/29_differential_equations.html
           test -s _book/chapters/30_newton_gravity.html
           test -s _book/chapters/31_energy_angular_momentum.html
+          test -s _book/chapters/32_waves_optics_spectroscopy.html
+          test -s _book/chapters/33_thermodynamics_blackbody.html
+          test -s _book/chapters/34_fluid_hydrostatic_equilibrium.html
+          test -s _book/chapters/35_nuclear_fusion.html
+          test -s _book/chapters/36_quantum_statistics.html
+          test -s _book/chapters/37_planetary_energy_balance.html
+          test -s _book/chapters/38_special_relativity.html
+          test -s _book/chapters/39_minkowski_spacetime.html
+          test -s _book/chapters/40_multivariable_tensors.html
+          test -s _book/chapters/41_metric_geodesics.html
+          test -s _book/chapters/42_riemann_curvature.html
+          test -s _book/chapters/43_einstein_equations.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:
