@@ -21,11 +21,13 @@ BOOKS = {
                 ("cosmic-physics-book", "cosmic-physics", "cosmic-physics.pdf"))),
     "neutrino": ("physics_tower/neutrino_and_matter_origin", "neutrino-matter-book.yml",
                   (("neutrino-matter-book", "neutrino", "neutrino-matter.pdf"),)),
+    "database": ("db_tower/05_database_theory", "database-theory-book.yml",
+                 (("database-theory-book", "database", "database-theory.pdf"),)),
 }
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
 SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
-RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino",
+RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "database",
             "textbook-version.txt", "textbook-versions.json")
 
 SCHEMA = 1
@@ -61,7 +63,8 @@ def choose(key, candidate, force=False):
 # 全体CI失敗でも、main上の個別ビルド成功とartifactの存在を確認して再利用する。
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
-             "cosmic":"cosmic / render", "neutrino":"neutrino / build"}
+             "cosmic":"cosmic / render", "neutrino":"neutrino / build",
+             "database":"database / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")

@@ -209,3 +209,5 @@
 - db_tower/05_database_theory/ に全5部24章の独立教材を設計。既存00〜04を維持し、DESIGN/PROGRESS/REVIEWを正本とする。
 - 集合意味論とSQLのバッグ・NULLを区別し、製造業の架空データで正規化からDBMS、DWHへ接続する。原則1章ずつ執筆・3章単位レビュー。第1章初稿、最新CI・表示・公開未確認。
 - 専用ブランチ work-db-textbook で並行作業を分離する。個別CI database-theory-book.yml、予定公開 /database/。生成物のコミット・新規Releaseは行わない。
+
+- 共通公開のBOOKS/JOB_NAMES・workflow・ポータルにdatabaseを登録し、5系統6冊の公開構成へ拡張。初回公開・最新CIは未確認。以前の4系統5冊の記録は追加前の状態を示す。

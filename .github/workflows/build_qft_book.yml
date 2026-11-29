@@ -16,6 +16,8 @@ on:
       - '.github/workflows/astrophysics-book.yml'
       - 'physics_tower/neutrino_and_matter_origin/**'
       - '.github/workflows/neutrino-matter-book.yml'
+      - 'db_tower/05_database_theory/**'
+      - '.github/workflows/database-theory-book.yml'
   pull_request:
     paths:
       - '.github/workflows/build_qft_book.yml'
@@ -43,6 +45,7 @@ jobs:
       logic: ${{ steps.plan.outputs.logic }}
       cosmic: ${{ steps.plan.outputs.cosmic }}
       neutrino: ${{ steps.plan.outputs.neutrino }}
+      database: ${{ steps.plan.outputs.database }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,8 +78,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.neutrino == 'build'
     uses: ./.github/workflows/neutrino-matter-book.yml
+  database:
+    needs: plan
+    if: needs.plan.outputs.database == 'build'
+    uses: ./.github/workflows/database-theory-book.yml
   assemble:
-    needs: [plan, build, logic, cosmic, neutrino]
+    needs: [plan, build, logic, cosmic, neutrino, database]
     if: always() && !cancelled() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
@@ -92,13 +99,14 @@ jobs:
         with:
           name: publication-plan
       - id: assemble
-        name: 五冊の生成物を検証して統合（失敗した系統は旧版）
+        name: 六冊の生成物を検証して統合（失敗した系統は旧版）
         env:
           GH_TOKEN: ${{ github.token }}
           QFT_RESULT: ${{ needs.build.result }}
           LOGIC_RESULT: ${{ needs.logic.result }}
           COSMIC_RESULT: ${{ needs.cosmic.result }}
           NEUTRINO_RESULT: ${{ needs.neutrino.result }}
+          DATABASE_RESULT: ${{ needs.database.result }}
         run: python3 scripts/publish_textbooks.py assemble
       - name: 教科書ポータルの生成とリンク検査
         run: python3 scripts/render_textbook_portal.py site
@@ -123,7 +131,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: 五冊の公開と版を確認
+      - name: 六冊の公開と版を確認
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -137,7 +145,7 @@ jobs:
           test "$version" = "$GITHUB_SHA"
           curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
           grep -q "教科書ライブラリ" portal.html
-          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
+          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /database/ /database/database-theory.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
   report:

@@ -57,12 +57,14 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(plan["neutrino"]["mode"],"artifact")
         self.assertEqual(plan["neutrino"]["artifact"]["run"],"123")
         self.assertEqual(plan["logic"]["mode"],"build")
+        self.assertEqual(plan["database"]["mode"],"build")
 
     def test_missing_old_version(self):
         with tempfile.TemporaryDirectory() as tmp:
-            plan={"qft":dict(mode="build",key="a"*64,artifact=None,fallback_artifact=None)}
-            with self.assertRaises(RuntimeError):
-                p.assemble(plan,{"qft":"failure"},"a"*40,"run",True,Path(tmp)/"site")
+            for book in ("qft", "database"):
+                plan={book:dict(mode="build",key="a"*64,artifact=None,fallback_artifact=None)}
+                with self.assertRaises(RuntimeError):
+                    p.assemble(plan,{book:"failure"},"a"*40,"run",True,Path(tmp)/"site")
 
     def test_root_collision(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,15 +92,18 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(versions["logic"]["fingerprint"],old)
             self.assertEqual(versions["neutrino"]["status"],"current")
             self.assertEqual(versions["neutrino"]["fingerprint"],key)
+            self.assertEqual(versions["database"]["status"],"current")
+            self.assertEqual(versions["database"]["fingerprint"],key)
             self.assertTrue((base/"site/qft/index.html").is_file())
             self.assertTrue((base/"site/qft.pdf").is_file())
             portal.render(base/"site")
             page=(base/"site/index.html").read_text(encoding="utf-8")
             self.assertIn("教科書ライブラリ",page)
             self.assertIn('href="qft/"',page)
+            self.assertIn('href="database/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "database"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
