@@ -55,3 +55,21 @@ assert .594 < emax < .596
 assert isclose(1-sin(1.267*.0025*295/.6)**2, .00018, rel_tol=.1)
 assert isclose(.0059-.0034,.0025)
 print("第3章：複素振幅、確率保存、単位換算、T2K代表値: OK")
+
+# 旧式TeXフォント命令はKOMA-Scriptでエラーになるため禁止。
+for path in chapters:
+    source = (root / path).read_text()
+    assert not re.search(r"\\(?:rm|bf|it|sf|tt|sc|sl)\b", source), path
+from math import log, hypot
+n_atoms = 1e6/136*6.022e23
+assert isclose(n_atoms*log(2)/3.8e26, 8.08, rel_tol=.005)
+assert isclose(abs(10+10j), sqrt(200))
+assert isclose((3+hypot(3,4))/2,4)
+assert isclose((hypot(3,4)-3)/2,1)
+# 安定な小固有値の式で桁落ちを回避する。
+for md, heavy in [(100.,2e14),(1.,2e10),(10.,2e12)]:
+    light = 2*md*md/(hypot(heavy,2*md)+heavy)
+    assert isclose(light*1e9,.05,rel_tol=1e-12)
+    assert isclose(light*(hypot(heavy,2*md)+heavy)/2,md**2)
+assert isclose(100**2/(5e-11),2e14)
+print("第4章：旧式TeX検査・半減期・複素位相・質量固有値: OK")

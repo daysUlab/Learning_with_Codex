@@ -14,6 +14,7 @@ book:
     - chapters/01_discoveries.qmd
     - chapters/02_standard_model.qmd
     - chapters/03_oscillation.qmd
+    - chapters/04_neutrino_mass.qmd
     - references.qmd
 format:
   html:

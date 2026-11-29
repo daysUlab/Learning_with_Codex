@@ -36,3 +36,13 @@
 - [PMT実写真](https://commons.wikimedia.org/wiki/File:Groeeser.Hamamatsu.Photomultiplier.jpg) — Bautsch, 2017-07-23, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), 改変なし（SVGに原JPEGを内包）。[原画像](https://upload.wikimedia.org/wikipedia/commons/d/d9/Groeeser.Hamamatsu.Photomultiplier.jpg)。取得できない場合は案内図。公式水槽写真は利用条件に従いリンクのみ。
 
 2026-11-29確認。図10点は独自作成・模型曲線であり実測データではない。
+
+## 第4章：質量の起源
+
+- [Neutrino Masses from the Top Down (2012)](https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094925) — Dirac/Majorana、Weinberg演算子・シーソーの位置づけ（公開要旨）。
+- [Radiative type-I seesaw neutrino masses (2019)](https://doi.org/10.1103/PhysRevD.100.115021) — 通常のType-I機構と有効演算子への接続。本文の行列は実数一世代の独自導出。
+- [KamLAND-Zen 完全データ解析, PRL (2025-12-31)](https://pubmed.ncbi.nlm.nih.gov/41557375/) — 半減期下限3.8×10²⁶年、90% CL。
+- [LEGEND-200 初回探索, PRL (2026-01-16)](https://pubmed.ncbi.nlm.nih.gov/41616370/) — Ge76を用いた探索。
+- [LEGEND公式検出器解説](https://legend-exp.org/science/neutrinoless-bb-decay/legend-detectors)、[KamLAND写真集](https://web.stanford.edu/group/grattalab/kamland/Pictures/Pictures.html) — 装置の概念、写真はリンクのみ。
+
+確認日2026-11-29。原著公開要旨・装置解説を参照し、全論文の再解析は未実施。図は独自模式図と計算曲線で実測図ではない。

@@ -2,7 +2,7 @@
 ニュートリノの発見から逆向きに学ぶ現代物理学。高校数学III・C（行列・量子力学は未習）を出発点にする独立Quarto Book。旧QFT教材は保持する。
 
 - [編集設計・全体プロット](DESIGN.md)
-- [はじめに](index.qmd) / [第1章](chapters/01_discoveries.qmd) / [第2章](chapters/02_standard_model.qmd) / [第3章](chapters/03_oscillation.qmd)
+- [はじめに](index.qmd) / [第1章](chapters/01_discoveries.qmd) / [第2章](chapters/02_standard_model.qmd) / [第3章](chapters/03_oscillation.qmd) / [第4章](chapters/04_neutrino_mass.qmd)
 - [根拠と参照範囲](references.qmd) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md)
 
 ```sh
