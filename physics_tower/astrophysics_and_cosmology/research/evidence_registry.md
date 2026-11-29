@@ -216,3 +216,12 @@
 - 陽子崩壊：[Super-Kamiokande 2020](https://doi.org/10.1103/PhysRevD.102.112011)（A/C）。陽電子・中性パイ中間子経路の部分寿命下限2.4×10^34年、90%信頼水準。発見ではない。
 - ビッグリップ：[Caldwell et al. 2003](https://authors.library.caltech.edu/records/2jkg9-4yr41)（D）。一定のファントム型状態方程式を仮定。支配近似による時間尺度を計算。
 - 真空崩壊：[CERN Courier 2026](https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/)（C/D）。安定性・準安定性は測定と理論の仮定に依存。
+
+## 第24章（2026-11-29確認）
+- ワームホール：[Einstein & Rosen 1935](https://doi.org/10.1103/PhysRev.48.73)、[Morris & Thorne 1988](https://doi.org/10.1119/1.15620)、[時間旅行の条件](https://doi.org/10.1103/PhysRevLett.61.1446)（D）。数学的構成・物理的実現・安定性を区別。
+- 外観：[James et al. 2015](https://arxiv.org/abs/1502.03809)（D）。仮定された時空の計算、観測ではない。
+- 量子系実験：[Jafferis et al. 2022](https://doi.org/10.1038/s41586-022-05424-3)、[Caltech公式](https://www.caltech.edu/about/news/physicists-observe-wormhole-dynamics-using-a-quantum-computer)（A/D）。量子ビット実験と理論的対応を区別。
+- バウンス：[Ashtekar et al. 2006](https://doi.org/10.1103/PhysRevD.73.124038)（D）。一様等方・質量なしスカラー場のモデル内の結果。
+- マルチバース・微調整：[Guth 2007](https://arxiv.org/abs/hep-th/0702178)、[2024論考](https://pmc.ncbi.nlm.nih.gov/articles/PMC11189337/)（C/D）。測度問題・選択効果。
+- トポロジー：[Planck 2015 XVIII](https://doi.org/10.1051/0004-6361/201525829)、[COMPACT 2024](https://doi.org/10.1103/PhysRevLett.132.171501)（A/C）。一致円探索の制約と未排除のモデル。
+- 量子重力：[Einstein Online](https://www.einstein-online.info/en/spotlights/quantum/)、[RMP 2025](https://doi.org/10.1103/RevModPhys.97.015006)、[Nature 2025](https://doi.org/10.1038/s41586-025-09595-7)、[Physics Today 2026](https://physicstoday.aip.org/features/the-elusive-signatures-of-quantum-gravity)（C/D）。実験提案と理論確定を区別。原著は公開要旨中心。
