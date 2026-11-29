@@ -231,3 +231,58 @@ for n,stem,count,sections in [(35,"nuclear_fusion",5,7),(36,"quantum_statistics"
     assert "この章で学ぶ理由" in body
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 print("第35〜37章：核融合・縮退・惑星熱収支・自作17図の検査成功")
+
+# 第38〜40章：Lorentz変換、不変量、座標変換
+from math import sqrt, cos, sin
+def lorentz_factor(beta):
+    return 1/sqrt(1-beta*beta)
+def boost(ct,x,beta):
+    g=lorentz_factor(beta)
+    return g*(ct-beta*x),g*(x-beta*ct)
+def interval(ct,x,y=0,z=0):
+    return -ct*ct+x*x+y*y+z*z
+for beta in (-.9,-.6,0,.6,.8,.95):
+    for ct,x in ((5,4),(1,1),(0,2),(-2,1)):
+        t1,x1=boost(ct,x,beta)
+        assert isclose(interval(t1,x1),interval(ct,x),abs_tol=1e-10)
+        t2,x2=boost(t1,x1,-beta)
+        assert isclose(t2,ct,abs_tol=1e-10) and isclose(x2,x,abs_tol=1e-10)
+assert isclose(lorentz_factor(.8)*3,5)
+assert isclose(10/lorentz_factor(.8),6)
+assert isclose(boost(0,1,.6)[0],-.75)
+assert isclose((.6+.6)/(1+.36),.8823529411764706)
+assert isclose((.6+.8)/(1+.48),.9459459459459459)
+assert isclose(sqrt((1+.6)/(1-.6)),2)
+assert isclose((sqrt(2)-1)*511,212,rel_tol=.005)
+for beta in (.1,.6,.8,.99):
+    g=lorentz_factor(beta)
+    assert isclose(g*g*(-1+beta*beta),-1,abs_tol=1e-12)
+    assert isclose(g*g-(g*beta)**2,1,abs_tol=1e-12)
+for r,theta in ((2,0),(3,.6),(1.2,1.7)):
+    dr,dtheta=.7,-.4
+    dx=cos(theta)*dr-r*sin(theta)*dtheta
+    dy=sin(theta)*dr+r*cos(theta)*dtheta
+    assert isclose(dx*dx+dy*dy,dr*dr+r*r*dtheta*dtheta)
+    wr=cos(theta)+2*sin(theta)
+    wt=-r*sin(theta)+2*r*cos(theta)
+    assert isclose(wr*dr+wt*dtheta,dx+2*dy)
+    assert isclose(r*(cos(theta)**2+sin(theta)**2),r)
+assert isclose(sqrt(2**2+3**2*.5**2),2.5)
+from render_figures_35_37 import make
+import json
+source=json.loads((root/"scripts/figures_38_40.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(38,"special_relativity",6,7),(39,"minkowski_spacetime",4,7),(40,"multivariable_tensors",6,8)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==16
+print("第38〜40章：Lorentz変換・時空不変量・Jacobian・自作16図の検査成功")

@@ -49,6 +49,9 @@ jobs:
           test -s _book/chapters/35_nuclear_fusion.html
           test -s _book/chapters/36_quantum_statistics.html
           test -s _book/chapters/37_planetary_energy_balance.html
+          test -s _book/chapters/38_special_relativity.html
+          test -s _book/chapters/39_minkowski_spacetime.html
+          test -s _book/chapters/40_multivariable_tensors.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

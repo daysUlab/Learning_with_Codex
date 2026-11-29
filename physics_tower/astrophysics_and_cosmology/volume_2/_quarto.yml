@@ -24,6 +24,9 @@ book:
     - chapters/35_nuclear_fusion.qmd
     - chapters/36_quantum_statistics.qmd
     - chapters/37_planetary_energy_balance.qmd
+    - chapters/38_special_relativity.qmd
+    - chapters/39_minkowski_spacetime.qmd
+    - chapters/40_multivariable_tensors.qmd
 
 format:
   html:
