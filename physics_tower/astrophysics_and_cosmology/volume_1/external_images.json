@@ -286,12 +286,13 @@
       "license": "NASA Media Usage Guidelines",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "checked": "2026-11-29",
-      "render_file": "bh_sim_angle1.svg",
-      "allow_unavailable_notice": true,
-      "render_size": [
-        1024,
-        1024
-      ]
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 0,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
     },
     {
       "file": "bh_sim_angle2.jpg",
@@ -305,12 +306,13 @@
       "license": "NASA Media Usage Guidelines",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "checked": "2026-11-29",
-      "render_file": "bh_sim_angle2.svg",
-      "allow_unavailable_notice": true,
-      "render_size": [
-        1024,
-        1024
-      ]
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 6,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
     },
     {
       "file": "einstein_ring_smacs0028.jpg",
@@ -488,6 +490,44 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "checked": "2026-11-29",
       "render_file": "bullet_cluster_webb_2025.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "crab_multiband_2017.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/potw1720a.jpg",
+      "source": "https://esahubble.org/images/potw1720a/",
+      "credit": "NASA, ESA, G. Dubner (IAFE, CONICET-University of Buenos Aires) et al.; A. Loll et al.; T. Temim et al.; F. Seward et al.; VLA/NRAO/AUI/NSF; Chandra/CXC; Spitzer/JPL-Caltech; XMM-Newton/ESA; and Hubble/STScI",
+      "date": "2017-05-15",
+      "type": "五波長の観測データ合成",
+      "policy": "https://esahubble.org/copyright/",
+      "render_size": [
+        5290,
+        5290
+      ],
+      "chapter": 26,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "crab_multiband_2017.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "alma_array_aerial.jpg",
+      "url": "https://cdn.eso.org/images/publicationjpg/eso1312a.jpg",
+      "source": "https://www.eso.org/public/images/eso1312a/",
+      "credit": "Clem & Adri Bacri-Normier (wingsforscience.com)/ESO",
+      "date": "2013-03-13",
+      "type": "2012年12月撮影の観測施設写真",
+      "policy": "https://www.eso.org/public/copyright/",
+      "render_size": [
+        11520,
+        7680
+      ],
+      "chapter": 26,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "alma_array_aerial.svg",
       "allow_unavailable_notice": true
     }
   ]

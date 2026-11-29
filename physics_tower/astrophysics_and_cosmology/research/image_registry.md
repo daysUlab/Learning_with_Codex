@@ -78,3 +78,11 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 第23章：独自SVG9点（概念図・計算グラフ）。NASAの三つの宇宙の未来の公式アニメーションはリンクのみ。外部画像の新規転載なし。
 
 第24章：独自SVG9点。James et al. 2015のワームホール光線追跡の可視化はCaltech公式公開ページへのリンクのみ。自作外観図は光線追跡の結果ではなく、光の由来を区別する概念図。
+
+第25章：独自SVG10点。模式図・仮定に基づく時間・期待値・出力の計算図。観測された文明の画像や推定存在率ではない。新規外部画像なし。
+
+第26章：公式図版2点、無改変・指定クレジット・CC BY 4.0。ALMA JPEGはWeb表示確認、かに星雲JPEGは取得未成功。CI確認が必要。
+- crab_multiband_2017.jpg：2017-05-15、五波長の観測データ合成、NASA, ESA, G. Dubner (IAFE, CONICET-University of Buenos Aires) et al.; A. Loll et al.; T. Temim et al.; F. Seward et al.; VLA/NRAO/AUI/NSF; Chandra/CXC; Spitzer/JPL-Caltech; XMM-Newton/ESA; and Hubble/STScI、[公式出典](https://esahubble.org/images/potw1720a/)、[利用規則](https://esahubble.org/copyright/)
+- alma_array_aerial.jpg：2013-03-13、2012年12月撮影の観測施設写真、Clem & Adri Bacri-Normier (wingsforscience.com)/ESO、[公式出典](https://www.eso.org/public/images/eso1312a/)、[利用規則](https://www.eso.org/public/copyright/)
+
+2026-11-29：図11.10・11.11の欠落報告。NASA SVSの元JPEG2枚は公式ページから実画像を確認済み。CI取得失敗時は[同一NASA計算動画のCommonsミラー](https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm)の0秒・6秒をffmpegでJPEG化する。公式静止画を優先し、代替フレームの可能性をキャプションで明記。該当2点は取得不可のまま成功させない。直接JPEG参照に変更し、HTML出力の実ファイルもCI確認する。ミラー動画自体の実取得・切り出し・PDF目視は未検証。図9のNICERと図11の光路注釈は引き続き別途確認。

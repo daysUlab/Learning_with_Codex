@@ -4,6 +4,8 @@ project:
   pre-render: python3 scripts/fetch_images.py
 
 lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
 book:
   title: "数式なしでわかる宇宙のロマン"
   subtitle: "人類はどこまで宇宙を理解したのか"
@@ -38,6 +40,8 @@ book:
     - chapters/22_dark_energy.qmd
     - chapters/23_cosmic_fate.qmd
     - chapters/24_wormholes_quantum_gravity.qmd
+    - chapters/25_extraterrestrial_intelligence.qmd
+    - chapters/26_observing_the_universe.qmd
 
 format:
   html:
@@ -51,6 +55,6 @@ format:
     documentclass: scrreprt
     papersize: a5
     fontsize: 11pt
-    geometry: margin=17mm
+    geometry: margin=17mm,includefoot,footskip=8mm
     toc: true
     include-in-header: japanese.tex

@@ -95,7 +95,7 @@ M87*はいて座A*よりはるかに大きい一方、遠方にあります。�
 
 ![リング、影、事象の地平面の違いの概念図。左は画像の平面、右は物理空間の断面という別の図。両者を同じ半径として比較してはいけない。](../figures/black_hole_shadow.svg){#fig-black-hole-shadow width=100%}
 
-理想化した非回転ブラックホールでは、遠方で見た影の直径は事象の地平面の直径の約2.6倍です。観測される明るいリングの大きさは、放射する物質や光の曲がり方、観測と再構成の方法などにも依存します。影の外縁や明るいリングをそのまま地平面の境界と読み取ることはできません。
+理想化した非回転・無電荷ブラックホールを十分遠方から観測し、背後などに光源がある場合、光が捕獲される方向の境界で定まる理論的な影の直径は、事象の地平面の面積半径の2倍で定めた直径の約2.6倍です。これは画像面の見かけの直径と時空の座標半径から定めた直径の比較であり、地平面そのものを拡大撮影したという意味ではありません。観測される明るいリングの大きさは、放射する物質や光の曲がり方、観測と再構成の方法などにも依存します。影の外縁や明るいリングをそのまま地平面の境界と読み取ることはできません。
 
 EHTの成果はブラックホールの周辺が一般相対論の予測と整合していることを示す重要な証拠です。ただし内部の特異点を直接観測したことでも、すべての代替的なコンパクト天体の理論を一度に排除したことでもありません。
 
@@ -111,7 +111,7 @@ EHTの成果はブラックホールの周辺が一般相対論の予測と整�
 |---|---|
 | 水平の明るい帯 | 主に手前側の降着円盤の光 |
 | 上下の弧 | 重力レンズで曲げられた円盤の像。別の円盤があるわけではない |
-| 内側の細いリング | ブラックホール付近を回り込んで届く光（光子リングなど）。広い明るい帯全体とは別 |
+| 内側の細いリング | ブラックホール付近を回り込んで届く光による高次の像（光子リングなど）。広い明るい帯全体や物理空間の光子球とは別 |
 | 黒い中央 | 光が捕獲される効果などで暗く見える領域（影）。事象の地平面そのものではない |
 | 左右の明るさの違い | 円盤の高速運動による相対論的ドップラー効果、放射分布など |
 | 軸方向に伸びる細長い光 | ジェットがある場合、その放射。地平面内部からの噴出ではない（第13章） |
@@ -124,13 +124,13 @@ EHTの成果はブラックホールの周辺が一般相対論の予測と整�
 
 NASAの同じ非回転ブラックホールの可視化を、二つの異なる方向から比較します。
 
-![円盤を斜めから見た計算画像。中心の暗い影を囲む明るい円盤と細いリングが見える。 Credit: NASA’s Goddard Space Flight Center/Jeremy Schnittman。[出典](https://svs.gsfc.nasa.gov/13326/) ／ [NASA Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)。](../figures/external/bh_sim_angle1.svg){#fig-bh-sim-angle1 width=75%}
+![NASAの計算画像・視点1。中心の暗い影を囲む円盤と細いリング。公式静止画の取得に失敗した場合は同じ計算動画の開始フレームを用いる。 Credit: NASA’s Goddard Space Flight Center/Jeremy Schnittman。[出典](https://svs.gsfc.nasa.gov/13326/) ／ [NASA Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)。[公式静止画](https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/Black_Hole_Accretion_Disk_Sim_4k_ProRes.00386_print.jpg)／[計算動画の公開ミラー](https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm)。](../figures/external/bh_sim_angle1.jpg){#fig-bh-sim-angle1 width=75%}
 
-![別の方向から見た計算画像。円盤の見かけの幅や光の回り込み、左右の明るさが変わる。 Credit: NASA’s Goddard Space Flight Center/Jeremy Schnittman。[出典](https://svs.gsfc.nasa.gov/13326/) ／ [NASA Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)。](../figures/external/bh_sim_angle2.svg){#fig-bh-sim-angle2 width=75%}
+![NASAの計算画像・視点2。円盤の見かけの幅や光の回り込み、左右の明るさを比較する。公式静止画の取得に失敗した場合は同じ計算動画の6秒時点のフレームを用いる。 Credit: NASA’s Goddard Space Flight Center/Jeremy Schnittman。[出典](https://svs.gsfc.nasa.gov/13326/) ／ [NASA Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)。[公式静止画](https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_360_4k.00250_print.jpg)／[計算動画の公開ミラー](https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm)。](../figures/external/bh_sim_angle2.jpg){#fig-bh-sim-angle2 width=75%}
 
-左側の明るさにはこちらへ近づく高速のガスの相対論的ビーミングが関係しています。円盤を真上から見れば、この方向による明るさの差は小さくなります。どちらも画像の色・形は数値可視化の表現で、実際の可視光観測写真ではありません。
+このNASA可視化で横から見た際の明るい側には、こちらへ近づく高速のガスの相対論的ビーミングが関係しています。どちら側が明るいかは回転方向と観測方向で変わり、左側が常に明るいわけではありません。円盤を真上から見れば、この方向による明るさの差は小さくなります。どちらも画像の色・形は数値可視化の表現で、実際の可視光観測写真ではありません。
 
-※ NASA配布サーバーから画像を取得できない版では、取得不可表示が出るため、キャプションの公式出典リンクで実画像を参照してください。
+※ 公式静止画が取得できない場合は、キャプションに記した同一計算動画の静止フレームを予備経路として使用します。図版自体が欠落した場合は正式な公開用CIを合格としません。
 
 [NASA公式の回転する視点の動画・GIFを閲覧する](https://svs.gsfc.nasa.gov/13326/)。HTML版・PDF版では同じ静止画を掲載し、動画やGIFは公式ページへのリンクから参照します。
 
@@ -178,4 +178,4 @@ NASAの同じ非回転ブラックホールの可視化を、二つの異なる�
 7. [EHT (2019), M87*公開](https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole)、[ESO画像](https://www.eso.org/public/images/eso1907a/)
 8. [EHT (2022), いて座A*公開](https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy)、[ESO画像](https://www.eso.org/public/images/eso2208-eht-mwa/)
 
-確認日：2026-11-29。原著は書誌・公開要旨、観測発表は公式解説を参照した。シュワルツシルト半径はSIの標準的な定数による概算。自作図は観測データを再解析したものではない。M87*の公式配布画像は参照先を取得確認済み。いて座A*は公式配布URL・クレジットを確認したが本環境で画像取得に失敗したため、CIで再確認する。
+確認日：2026-11-29。原著は書誌・公開要旨、観測発表は公式解説を参照した。シュワルツシルト半径はSIの標準的な定数による概算。自作図は観測データを再解析したものではない。公式図版5点・自作6点。CI #26で公式画像を含む図版の取得・HTML実体検査が成功。NASA SVSの可視化説明を再照合し、影の直径比を検算した。PDF目視は未実施。

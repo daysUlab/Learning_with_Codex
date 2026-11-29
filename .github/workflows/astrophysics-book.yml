@@ -18,7 +18,7 @@ jobs:
       - name: 日本語PDF環境
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin
+          sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin ffmpeg poppler-utils python3-pil
           kpsewhich fontawesome5.sty
       - name: 公式画像の取得と前編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
@@ -27,6 +27,10 @@ jobs:
           quarto render
           test -s _book/index.html
           test -s _book/cosmic-romance.pdf
+          for name in bh_sim_angle1.jpg bh_sim_angle2.jpg; do
+            test -s "figures/external/$name"
+            test -n "$(find _book -type f -name "$name" -print -quit)"
+          done
       - name: 後編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_2
         run: |
@@ -43,3 +47,68 @@ jobs:
           name: cosmic-physics-book
           path: physics_tower/astrophysics_and_cosmology/volume_2/_book/
           if-no-files-found: error
+      - name: 公式図版全件の完全性検査
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          assets = json.loads(Path("external_images.json").read_text(encoding="utf-8"))["assets"]
+          source = Path("figures/external")
+          book = Path("_book")
+          failures = []
+          for asset in assets:
+              name = asset["file"]
+              original = source / name
+              if not original.is_file():
+                  failures.append(f"{name}: source JPEG missing")
+                  continue
+              data = original.read_bytes()
+              if not (len(data) > 1000 and data.startswith(bytes.fromhex("ffd8")) and data.endswith(bytes.fromhex("ffd9"))):
+                  failures.append(f"{name}: invalid JPEG")
+                  continue
+              rendered_name = asset.get("render_file", name)
+              candidates = [p for p in book.rglob(rendered_name) if p.is_file() and p.stat().st_size]
+              if not candidates:
+                  failures.append(f"{name}: HTML output asset missing ({rendered_name})")
+                  continue
+              if rendered_name.endswith(".svg") and not any(
+                  b"data:image/jpeg;base64," in p.read_bytes() and
+                  b"Official image unavailable in this build" not in p.read_bytes()
+                  for p in candidates
+              ):
+                  failures.append(f"{name}: SVG does not embed the official JPEG")
+                  continue
+              if rendered_name.endswith(".jpg") and not any(p.read_bytes() == data for p in candidates):
+                  failures.append(f"{name}: output JPEG differs from source")
+                  continue
+              print(f"PASS chapter {asset['chapter']}: {name}")
+          print(f"Official figures: {len(assets) - len(failures)}/{len(assets)} passed")
+          for failure in failures:
+              print(f"::error title=Official figure integrity::{failure}")
+          if failures:
+              raise SystemExit(1)
+          PY
+      - name: 前編全図版のHTML検査とPDFレビュー用画像生成
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: /usr/bin/python3 scripts/check_figures.py
+      - name: 前編PDFの文字座標診断
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: /usr/bin/python3 scripts/check_pdf_layout.py
+      - name: 前編HTML全ページの内部リンク検査
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: /usr/bin/python3 scripts/check_html.py
+      - name: 前編HTMLの3画面幅ブラウザ診断
+        continue-on-error: true
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: |
+          python3 -m venv "$RUNNER_TEMP/romance-browser"
+          "$RUNNER_TEMP/romance-browser/bin/pip" install playwright
+          "$RUNNER_TEMP/romance-browser/bin/python" scripts/check_html.py --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cosmic-romance-figure-review
+          path: physics_tower/astrophysics_and_cosmology/volume_1/_figure_review/
+          if-no-files-found: warn

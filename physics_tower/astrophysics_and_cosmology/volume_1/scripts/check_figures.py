@@ -1,0 +1,133 @@
+"""前編の図版参照検査とPDF目視レビュー用成果物の生成。"""
+import csv
+import re
+import subprocess
+import tempfile
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
+from PIL import Image, ImageDraw, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "_book"
+OUT = ROOT / "_figure_review"
+OUT.mkdir(exist_ok=True)
+PDF = BOOK / "cosmic-romance.pdf"
+REF = re.compile(r"\]\((\.\./figures/[^)]+)\)\s*\{#(fig-[\w-]+)")
+CAPTION = re.compile(r"^\s*(?:図|Figure)\s*(\d+)\s*[.．]\s*(\d+)\s*[:：]", re.M)
+
+class ChapterHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.images = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag == "img" and attrs.get("src"):
+            self.images.append(attrs["src"])
+
+failures = []
+rows = []
+seen = Counter()
+for chapter in sorted((ROOT / "chapters").glob("*.qmd")):
+    refs = REF.findall(chapter.read_text(encoding="utf-8"))
+    htmls = list(BOOK.rglob(chapter.stem + ".html"))
+    if len(htmls) != 1:
+        failures.append(f"{chapter.name}: expected one chapter HTML, found {len(htmls)}")
+        continue
+    html = htmls[0]
+    parser = ChapterHTML()
+    parser.feed(html.read_text(encoding="utf-8"))
+    rendered = {}
+    for src in parser.images:
+        url = urlsplit(src)
+        if not url.scheme and not url.netloc:
+            p = (html.parent / unquote(url.path)).resolve()
+            rendered.setdefault(p.name, []).append(p)
+    for ref, label in refs:
+        seen[label] += 1
+        original = (chapter.parent / ref).resolve()
+        issues = []
+        if label not in parser.ids:
+            issues.append("HTML figure ID missing")
+        candidates = rendered.get(original.name, [])
+        if not candidates:
+            issues.append("HTML img reference missing")
+        for p in [original, *candidates]:
+            try:
+                if not p.is_file():
+                    raise ValueError("file missing")
+                if p.suffix.lower() == ".svg":
+                    ElementTree.parse(p)
+                    if b"Official image unavailable in this build" in p.read_bytes():
+                        raise ValueError("unavailable placeholder")
+                else:
+                    with Image.open(p) as image:
+                        image.verify()
+                    with Image.open(p) as image:
+                        image.load()
+            except Exception as exc:
+                issues.append(f"{p.name}: {exc}")
+        if issues:
+            failures.append(f"{chapter.name} {label}: " + "; ".join(issues))
+        rows.append([chapter.name, label, original.name, "external" if "external" in original.parts else "original", "FAIL" if issues else "PASS", "; ".join(issues)])
+for label, count in seen.items():
+    if count != 1:
+        failures.append(f"{label}: duplicate source ID ({count})")
+if not rows:
+    failures.append("No source figure references detected")
+with (OUT / "html_figures.csv").open("w", encoding="utf-8", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["chapter", "figure_id", "asset", "type", "status", "detail"])
+    w.writerows(rows)
+
+# PDFのテキストとレンダリングを別々に保存。キャプション抽出は
+# レイアウト・文字抽出の影響を受けるため、目視確認の索引にのみ使用。
+pdftext = subprocess.check_output(["pdftotext", "-layout", str(PDF), "-"], text=True)
+pages = pdftext.split("\f")
+if pages and not pages[-1].strip():
+    pages.pop()
+with (OUT / "pdf_caption_pages.csv").open("w", encoding="utf-8", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["pdf_page", "chapter", "figure"])
+    for n, page in enumerate(pages, 1):
+        for match in CAPTION.finditer(page):
+            w.writerow([n, *match.groups()])
+(OUT / "pdfimages.txt").write_bytes(subprocess.check_output(["pdfimages", "-list", str(PDF)]))
+# 全PDFページを低解像度でレンダリングし、20ページごとの一覧にする。
+# 図の正しさ・文字の判読性を自動判定したとは扱わない。
+with tempfile.TemporaryDirectory() as tmp:
+    prefix = Path(tmp) / "page"
+    subprocess.run(["pdftoppm", "-r", "55", "-jpeg", str(PDF), str(prefix)], check=True)
+    files = sorted(Path(tmp).glob("page-*.jpg"), key=lambda p: int(p.stem.split("-")[-1]))
+    if len(files) != len(pages):
+        failures.append(f"PDF page count mismatch: text={len(pages)}, render={len(files)}")
+    if not files:
+        failures.append("PDF rendered zero pages")
+    for offset in range(0, len(files), 20):
+        group = files[offset:offset + 20]
+        sheet = Image.new("RGB", (5 * 340, 4 * 500), "white")
+        draw = ImageDraw.Draw(sheet)
+        for i, p in enumerate(group):
+            with Image.open(p) as image:
+                thumb = ImageOps.contain(image.convert("RGB"), (320, 465))
+            x, y = (i % 5) * 340, (i // 5) * 500
+            sheet.paste(thumb, (x + (340 - thumb.width) // 2, y + 25))
+            draw.text((x + 8, y + 5), f"PDF page {offset + i + 1}", fill="black")
+        sheet.save(OUT / f"pages_{offset+1:03d}_{offset+len(group):03d}.jpg", quality=82)
+    # 過去に欠落した4図のキャプション候補ページを高解像度保存。
+    targets = {(9, 7), (11, 8), (11, 10), (11, 11)}
+    for n, page in enumerate(pages, 1):
+        if any((int(m[1]), int(m[2])) in targets for m in CAPTION.finditer(page)):
+            subprocess.run(["pdftoppm", "-f", str(n), "-l", str(n), "-r", "150", "-png", "-singlefile", str(PDF), str(OUT / f"priority_page_{n:03d}")], check=True)
+
+counts = Counter(row[3] for row in rows)
+summary = f"HTML figure references: {len(rows)} (external={counts['external']}, original={counts['original']})\nPDF rendered pages: {len(files)}\nFailures: {len(failures)}\n" + "\n".join(failures) + "\nPDF visual review: NOT PERFORMED\n"
+(OUT / "summary.txt").write_text(summary, encoding="utf-8")
+print(summary)
+if failures:
+    raise SystemExit(1)

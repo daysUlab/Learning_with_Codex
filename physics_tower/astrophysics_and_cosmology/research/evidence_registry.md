@@ -225,3 +225,17 @@
 - マルチバース・微調整：[Guth 2007](https://arxiv.org/abs/hep-th/0702178)、[2024論考](https://pmc.ncbi.nlm.nih.gov/articles/PMC11189337/)（C/D）。測度問題・選択効果。
 - トポロジー：[Planck 2015 XVIII](https://doi.org/10.1051/0004-6361/201525829)、[COMPACT 2024](https://doi.org/10.1103/PhysRevLett.132.171501)（A/C）。一致円探索の制約と未排除のモデル。
 - 量子重力：[Einstein Online](https://www.einstein-online.info/en/spotlights/quantum/)、[RMP 2025](https://doi.org/10.1103/RevModPhys.97.015006)、[Nature 2025](https://doi.org/10.1038/s41586-025-09595-7)、[Physics Today 2026](https://physicstoday.aip.org/features/the-elusive-signatures-of-quantum-gravity)（C/D）。実験提案と理論確定を区別。原著は公開要旨中心。
+
+## 第25章（2026-11-29確認）
+- 惑星と生命：[NASA](https://science.nasa.gov/astrophysics/science-questions/what-are-characteristics-planetary-systems-orbiting-other-stars-and-do-they-harbor-life/)（A/C）。2025年6000超は歴史的な値、地球外生命の確定検出なし。
+- フェルミ・ドレイク：[SETI Institute](https://www.seti.org/research/seti-101/drake-equation/)（C/D）。7要因、定常形成近似。数値は架空の仮定。光の遅延と文明の寿命を区別。
+- SETI：[NASA technosignatures](https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/)、[Wright et al. 2018](https://arxiv.org/abs/1809.07252)（A/C）。探索条件に依存する非検出。
+- 候補検証：[BLC1公式2021](https://breakthroughinitiatives.org/news/33)、[3I/ATLAS](https://seti.berkeley.edu/atlas/overview.html)、[SETI@home 2026-01-12](https://news.berkeley.edu/2026/01/12/for-21-years-enthusiasts-used-their-home-computers-to-search-for-et-uc-berkeley-scientists-are-homing-in-on-100-signals-they-found/)（A/B）。候補と確認を区別。原著全文の独立検証なし。
+- カルダシェフ：[2020論文](https://doi.org/10.1051/0004-6361/202037597)、[G-HAT 2014](https://doi.org/10.1088/0004-637X/792/1/27)（D）。後世の一般化した分類と原著I型の桁を区別。原著全文未検証。
+
+## 第26章（2026-11-29確認）
+- 多波長：[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/wavelengths/)、[ESA/Hubble 2017](https://esahubble.org/images/potw1720a/)（A/B）。電波赤・赤外黄・可視緑・紫外青・X線紫。
+- 干渉計：[ESO](https://www.eso.org/public/teles-instr/technology/interferometry/)、[ALMA Basics](https://almascience.eso.org/about-alma/alma-basics)（A/B）。基線長と集光面積を区別。角度尺度は理想化計算。
+- 宇宙線：[Auger](https://www.auger.org/observatory)（A/B/C）。空気シャワー、磁場偏向、起源未解決。
+- ニュートリノ：[Hirata 1987](https://doi.org/10.1103/PhysRevLett.58.1490)、[IceCube](https://icecube.wisc.edu/science/icecube/)、[TXS公開データ](https://icecube.wisc.edu/data-releases/2018/07/icecube-data-from-2008-to-2017-related-to-analysis-of-txs-0506056/)（A/B）。
+- マルチメッセンジャー：[LIGO GW170817](https://ligo.org/science-summaries/gw170817mma/)（A/B）。ガンマ線約1.7秒遅れ、キロノバ・X線・電波、ニュートリノ確定検出とは区別。
