@@ -42,3 +42,24 @@
 - [Arunachalam et al.](https://academic.oup.com/mnras/article/550/2/stag1158/8735174)（検索取得範囲・公開要旨。本文再取得は失敗）
 
 次回：第7〜9章の一次レビュー、最新CI確認、PDF目視。
+
+## 2026-11-29 前編第7〜9章
+
+- 第4〜6章修正版CI #32（46239594004）成功。
+- 第7章：NASAの2025年9月確認済み6000個到達と51 Pegasi bの4.2日を照合。地球・太陽の半径比から減光約84 ppm、等方的な観測方向を仮定した円軌道のトランジット確率約0.47%を検算し、選択効果と視線速度の傾斜角依存を補強。公式2図・自作4図・演習6問。
+- 第8章：熱収支とハビタブルゾーンの両境界の物理的意味を補足。Kopparapuらの0.99・1.70 AU、TRAPPIST-1 eの公式透過分光の説明を照合。K2-18 bの生命指標について候補モデル間の比較と分子同定の区別、さらに非生物的生成経路を排除する必要性を明確化。Nature AstronomyおよびA&Aの公開検索取得範囲で確認（後者の本文再取得はCache miss）。公式2図・自作6図・演習6問。
+- 第9章：1.4太陽質量・半径12 kmの平均密度約3.85×10^17 kg/m³、小さじ5 mL相当約19億トン、ニュートン表面重力約1300億g、シュワルツシルト半径約4.13 kmを検算。NICERの2024年2解析の中央値・68%信用区間、電波観測由来の質量事前情報を照合。J0952−0607の2022年2.35±0.17から2026年2.35±0.11太陽質量への統計的不確かさ約35%縮小を明示。公式3図・自作5図・演習6問。欠落図の正式ビルド合格基準を現行CIに合わせた。
+- 3章の図版参照22点と演習18問・解答の対応を原稿で確認。PDF目視、全図の視覚的正確性、原著全文の精査、独立分光・状態方程式推定は未実施。修正後CIは未確認。
+
+### 再照合資料
+
+- [NASA, 30 Years of Exoplanets](https://science.nasa.gov/exoplanets/30-years-of-exoplanets-compilation/)
+- [NASA, How We Find and Characterize](https://science.nasa.gov/exoplanets/how-we-find-and-characterize/)
+- [Kopparapu et al. 2013](https://doi.org/10.1088/0004-637X/765/2/131)（公開書誌）
+- [ESA/Webb TRAPPIST-1 e](https://esawebb.org/images/trappist1e/)
+- [Challenges in the detection of gases in exoplanet atmospheres](https://www.nature.com/articles/s41550-025-02730-4)
+- [K2-18 b atmospheric composition (2026)](https://doi.org/10.1051/0004-6361/202557718)（検索取得範囲）
+- [NICER J0437−4715](https://scholars.unh.edu/faculty_pubs/2402/)、[J0740+6620](https://doi.org/10.3847/1538-4357/ad5f1f)
+- [Romani et al. 2022](https://doi.org/10.3847/2041-8213/ac8007)、[2026](https://arxiv.org/abs/2512.05099)
+
+次回：第10〜12章の一次レビュー、最新CI確認、PDF目視。
