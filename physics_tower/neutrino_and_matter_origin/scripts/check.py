@@ -246,3 +246,32 @@ for p in ["chapters/01_discoveries.qmd","chapters/02_standard_model.qmd"]:
 assert isclose(1.76/(1.76+3.41),.34,rel_tol=.002)
 assert isclose(3.41/(1.76+3.41),.66,rel_tol=.002)
 print("冒頭改稿：図の追加・SNO中心値の比率: OK")
+
+# 第I部改稿：仮想逆問題と厳密シーソー質量積。
+energies=(.4,.6,1.)
+counts=(49,2,36)
+def toy_loss(dm):
+    return sum((2+100*cos(1.267*dm*295/e)**2-n)**2 for e,n in zip(energies,counts))
+assert toy_loss(.0025)<min(toy_loss(.002),toy_loss(.003))
+for Mtoy in (0,3,8,100):
+    mheavy=(hypot(Mtoy,4)+Mtoy)/2
+    mlight=4/mheavy
+    assert isclose(mheavy*mlight,4)
+    assert isclose(mheavy-mlight,Mtoy)
+assert isclose((hypot(3,4)+3)/2,4)
+print("第I部改稿：仮想逆問題・厳密な質量積: OK")
+
+# 第II部改稿：表示数式の囲い、追加数値例。
+for p in chapters:
+    assert not re.search(r"(?m)^\s*\$\s*$",(root/p).read_text()),p
+assert isclose(sqrt(1-4*.4**2),.6)
+assert isclose(abs(1+.01j)**2,abs(1-.01j)**2)
+assert isclose(abs(1+.01j*1j)**2-abs(1-.01j*1j)**2,-.04)
+assert isclose(sqrt(1-4/9),.7453559924999299)
+assert isclose(hypot(3,4),5)
+A=np.array([[0,1],[0,0]])
+B=np.array([[0,0],[1,0]])
+v=np.array([1,0])
+assert np.array_equal(A@B@v,v)
+assert np.array_equal(B@A@v,np.zeros(2))
+print("第II部改稿：表示数式・位相空間・CP対照例・非可換操作: OK")
