@@ -158,3 +158,18 @@
 - [Kobrin et al.](https://doi.org/10.1038/s41586-025-08939-7)、[Jafferis et al. reply](https://doi.org/10.1038/s41586-025-08995-z)、[古典重力ともつれ 2025](https://doi.org/10.1038/s41586-025-09595-7)、[反論 2026](https://doi.org/10.1088/1361-6382/ae6f62)
 
 次回：第25〜26章一次レビュー、最新CI確認、PDF目視とmain統合前点検。
+
+## 2026-11-29 前編第25〜26章
+
+- 第22〜24章修正版CI #50（46250883286）成功。
+- 第25章：NASAの6000惑星到達時期（2025年9月）、Wrightらの8次元探索枠組み、BLC1の約982 MHz・類似干渉信号、3I/ATLASの観測条件付き非検出、SETI@homeの約120億→約100万→約100件の選別を確認。ドレイク方程式の定常的期待値と実際の検出数を区別。銀河横断1000万年、通信往復200年、期待値1/100/10000を検算。自作10図・6問。
+- 第26章：レイリー基準の0.12582/0.012582秒角、ALMAの波長/基線長0.01289秒角、EHTの26.81マイクロ秒角を検算。干渉計と開口の解像度の定義の違い、ALMAの短基線補完、IceCubeのNGC 1068信号79(-20,+22)個・4.2σを原著要旨と照合。推定事象数と粒子個別の帰属を区別。公式2図・自作8図・6問。
+- 前編全26章の一次内容レビュー完了。今回20図の原稿参照、12問の演習・解答を確認。修正後CI、PDF全ページ目視、全原著の全文精査、公開確認、前後編対応の最終点検は未完了。観測データの独立再解析なし。
+
+### 再照合資料
+
+- [NASA 30 years of exoplanets](https://science.nasa.gov/exoplanets/30-years-of-exoplanets-compilation/)、[Wright 2018](https://arxiv.org/abs/1809.07252)
+- [Smith 2021](https://doi.org/10.1038/s41550-021-01479-w)、[Sheikh 2021](https://doi.org/10.1038/s41550-021-01508-8)、[3I/ATLAS](https://seti.berkeley.edu/atlas/overview.html)、[SETI@home 2026](https://news.berkeley.edu/2026/01/12/for-21-years-enthusiasts-used-their-home-computers-to-search-for-et-uc-berkeley-scientists-are-homing-in-on-100-signals-they-found/)
+- [ALMA Basics](https://almascience.eso.org/about-alma/alma-basics)、[Crab](https://esahubble.org/images/potw1720a/)、[ALMA array](https://www.eso.org/public/images/eso1312a/)、[IceCube NGC 1068](https://arxiv.org/abs/2211.09972)
+
+次回：全26章の修正版CI、PDF目視と図版200点・参考文献リンク・前後編対応の最終点検、PR統合と公開検証。
