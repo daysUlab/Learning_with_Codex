@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="高校数学から専門分野へ。Learning with Codexの教科書一覧。HTMLとPDFで学ぶ。">
+<title>教科書ライブラリ | Learning with Codex</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f1;--panel:#fff;--ink:#202c37;--muted:#53616d;--line:#d9dedf;--accent:#235b71;--pale:#e6eceb}
+@media(prefers-color-scheme:dark){:root{--bg:#151b21;--panel:#202932;--ink:#edf1f4;--muted:#b0bec9;--line:#3b4954;--accent:#9ad4e4;--pale:#283946}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.65}a{color:inherit}a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{max-width:1160px;margin:auto;padding:0 24px}.mast{border-bottom:1px solid var(--line)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px}.brand{font-size:15px;font-weight:750;letter-spacing:.06em}.repo{font-size:14px;color:var(--muted);text-decoration:none}.hero{padding:58px 0 30px}.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:750;color:var(--accent);margin:0 0 8px}.hero h1{font-size:clamp(32px,5.3vw,56px);letter-spacing:-.035em;margin:0;line-height:1.28}.hero p{max-width:660px;color:var(--muted);margin:16px 0 0;font-size:16px}.count{font-size:13px;color:var(--muted);margin:14px 0}.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 18px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.search{flex:1;min-width:180px}.field label{font-size:12px;color:var(--muted);font-weight:650}input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px 12px;width:100%;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}.book{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.book[hidden]{display:none}.cover{height:148px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px;color:#f6f8fd;position:relative;isolation:isolate;overflow:hidden}.cover:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(122deg,transparent 0 41px,#ffffff10 42px 43px,transparent 44px 58px)}.indigo{background:#343e65}.teal{background:#215b5b}.navy{background:#223851}.blue{background:#315670}.violet{background:#504364}.series{font-size:12px;letter-spacing:.08em}.motif{font-family:Georgia,"Times New Roman",serif;font-size:44px;text-align:center;letter-spacing:.04em;line-height:1.15}.cover-foot{font-size:9px;letter-spacing:.18em;opacity:.8}.book-body{display:flex;flex-direction:column;padding:20px;flex:1}.meta{font-size:11px;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);justify-content:space-between}.meta span:first-child{color:var(--accent);font-weight:700}.book h2{font-size:20px;line-height:1.45;margin:10px 0 6px}.book h2 a{text-decoration:none}.book h2 a:hover{text-decoration:underline}.subtitle{font-size:13px;color:var(--muted);margin:0 0 12px}.description{font-size:14px;margin:0 0 12px}.level{font-size:12px;color:var(--muted);margin:0 0 7px}.topics{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}.topic{background:var(--pale);border-radius:4px;padding:3px 7px;font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:auto;align-items:center}.actions a{text-align:center;text-decoration:none;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:700;border:1px solid var(--accent)}.read{background:var(--accent);color:var(--panel);flex:1}.pdf{color:var(--accent)}.version{margin:12px 0 0;font-size:11px;color:var(--muted)}.notice{margin:30px 0;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 32px;font-size:13px;color:var(--muted)}.footer a{margin-right:16px}.empty{padding:16px;color:var(--muted)}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding-top:36px}.toolbar{display:grid;grid-template-columns:1fr}.field.search{min-width:0}.cover{height:132px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><span class="brand">Learning with Codex</span><a class="repo" href="https://github.com/daysUlab/Learning_with_Codex">GitHub / 原稿</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">TEXTBOOK LIBRARY</p><h1>教科書ライブラリ</h1><p>基礎から専門へ、発見から理論へ。数式・図解・演習を通して、自分の手で理解を積み重ねるための教科書です。HTMLとPDFで公開しています。</p></section>
+<p class="count" id="count" aria-live="polite">公開 {{COUNT}} 冊</p>
+<div class="toolbar" id="filters" hidden>
+<div class="field search"><label for="query">教科書を検索</label><input id="query" type="search" placeholder="タイトル・キーワード"></div>
+<div class="field"><label for="category">分野</label><select id="category">{{OPTIONS}}</select></div>
+</div>
+<section class="grid" aria-label="教科書一覧">
+{{CARDS}}
+</section>
+<p class="empty" id="empty" hidden>条件に合う教科書がありません。</p>
+<p class="notice">初稿・執筆中・設計段階の教材も公開しています。収録範囲や前提知識は各教科書のはじめにをご確認ください。</p>
+</main>
+<footer class="footer"><div class="wrap"><a href="textbook-versions.json">公開版情報</a><a href="https://github.com/daysUlab/Learning_with_Codex">原稿・更新履歴</a></div></footer>
+<script>
+(()=>{const filters=document.getElementById('filters'),query=document.getElementById('query'),category=document.getElementById('category'),books=[...document.querySelectorAll('.book')],count=document.getElementById('count'),empty=document.getElementById('empty');filters.hidden=false;const norm=s=>s.normalize('NFKC').toLocaleLowerCase();function update(){const words=norm(query.value.trim()).split(/\s+/).filter(Boolean);let n=0;for(const book of books){const ok=(!category.value||book.dataset.category===category.value)&&words.every(w=>norm(book.dataset.search).includes(w));book.hidden=!ok;if(ok)n++}count.textContent='表示 '+n+' / '+books.length+' 冊';empty.hidden=n!==0}query.addEventListener('input',update);category.addEventListener('change',update)})();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import publish_textbooks as p
+import render_textbook_portal as portal
 
 class PublicationTests(unittest.TestCase):
     def test_plan(self):
@@ -86,6 +87,17 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(versions["logic"]["fingerprint"],old)
             self.assertEqual(versions["neutrino"]["status"],"current")
             self.assertEqual(versions["neutrino"]["fingerprint"],key)
+            self.assertTrue((base/"site/qft/index.html").is_file())
+            self.assertTrue((base/"site/qft.pdf").is_file())
+            portal.render(base/"site")
+            page=(base/"site/index.html").read_text(encoding="utf-8")
+            self.assertIn("教科書ライブラリ",page)
+            self.assertIn('href="qft/"',page)
+            self.assertIn("旧版保持中",page)
+            self.assertEqual((base/"site/qft/index.html").read_text(),"<html>test</html>")
+            (base/"site/qft/qft.pdf").unlink()
+            with self.assertRaises(ValueError):
+                portal.render(base/"site")
             self.assertTrue((base/"site/logic/index.html").is_file())
             self.assertTrue((base/"site/neutrino/index.html").is_file())
             self.assertEqual(json.loads((base/"site/textbook-versions.json").read_text())["requested_commit"],sha)
