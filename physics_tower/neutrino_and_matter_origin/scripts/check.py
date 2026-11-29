@@ -246,3 +246,17 @@ for p in ["chapters/01_discoveries.qmd","chapters/02_standard_model.qmd"]:
 assert isclose(1.76/(1.76+3.41),.34,rel_tol=.002)
 assert isclose(3.41/(1.76+3.41),.66,rel_tol=.002)
 print("冒頭改稿：図の追加・SNO中心値の比率: OK")
+
+# 第I部改稿：仮想逆問題と厳密シーソー質量積。
+energies=(.4,.6,1.)
+counts=(49,2,36)
+def toy_loss(dm):
+    return sum((2+100*cos(1.267*dm*295/e)**2-n)**2 for e,n in zip(energies,counts))
+assert toy_loss(.0025)<min(toy_loss(.002),toy_loss(.003))
+for Mtoy in (0,3,8,100):
+    mheavy=(hypot(Mtoy,4)+Mtoy)/2
+    mlight=4/mheavy
+    assert isclose(mheavy*mlight,4)
+    assert isclose(mheavy-mlight,Mtoy)
+assert isclose((hypot(3,4)+3)/2,4)
+print("第I部改稿：仮想逆問題・厳密な質量積: OK")
