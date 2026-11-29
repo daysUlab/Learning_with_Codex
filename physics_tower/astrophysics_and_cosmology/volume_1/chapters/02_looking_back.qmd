@@ -24,7 +24,7 @@
 
 恒星の距離が遠いほど、見かけのずれは小さくなります。1パーセクは、地球と太陽の平均距離を基準とした年周視差が1秒角になる距離で、約3.26光年です。半年間の最大の位置差は、この視差角の約2倍です。
 
-欧州宇宙機関ESAのガイアは、恒星の位置の精密観測を通じて天の川銀河の立体地図を作る計画です。恒星は実際にも移動しているため、公転に伴う周期的なずれと恒星の固有運動を、多数回の観測から分離します。距離が遠く視差が測定誤差に近づくと、単純に視差を距離へ変換する方法にも限界があります。[1]
+欧州宇宙機関ESAのガイアは、恒星の位置の精密観測を通じて天の川銀河の立体地図を作る計画です。観測は2025年1月15日に終了しましたが、蓄積したデータの解析・公開は継続しています。恒星は実際にも移動しているため、公転に伴う周期的なずれと恒星の固有運動を、多数回の観測から分離します。距離が遠く視差が測定誤差に近づくと、単純に視差を距離へ変換する方法にも限界があります。[1]
 
 ## 星の明るさを距離の目印にする
 
@@ -38,7 +38,7 @@
 
 ![セファイドの明るさの変化の概念図。長周期の古典的セファイドほど一般に光度が高い。形状と値は説明用で実測データではない。](../figures/cepheid.svg){#fig-cepheid width=100%}
 
-セファイドは恒星自体が周期的に膨張・収縮する脈動変光星です。単に星の周囲を別の天体が通過して暗くなる現象とは異なります。周期だけで距離が正確に決まるわけではなく、化学組成、塵の影響、恒星の種類などの補正が必要です。
+セファイドは恒星自体が周期的に膨張・収縮する脈動変光星です。単に星の周囲を別の天体が通過して暗くなる現象とは異なります。周期だけで距離が正確に決まるわけではなく、化学組成、塵の影響、恒星の種類などの補正が必要です。同じ光度の星が2倍遠くなると、光が広がる面積は4倍になり、遮蔽物がなければ受け取る光の強さは4分の1になります。周期から推定した光度と観測した明るさを比較するのは、この関係を利用するためです。
 
 ## 宇宙の距離はしご
 
@@ -119,11 +119,11 @@ Ia型超新星はすべて全く同じ明るさではありませんが、光度
 
 ### 参考資料
 
-1. [ESA, Parallax](https://www.esa.int/ga/articles/about-us/directorates/science/gaia/parallax)、[How does Gaia study the Milky Way?](https://www.esa.int/nb/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way)
+1. [ESA, Parallax](https://www.esa.int/ga/articles/about-us/directorates/science/gaia/parallax)、[How does Gaia study the Milky Way?](https://www.esa.int/nb/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way)、[ESA, Gaia factsheet](https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet)
 2. [NASA, What is Dark Energy?](https://science.nasa.gov/missions/roman-space-telescope/the-universe-is-expanding-faster-these-days-and-dark-energy-is-responsible-so-what-is-dark-energy/)
 3. [NASA, Three Steps to the Hubble Constant](https://science.nasa.gov/asset/hubble/three-steps-to-the-hubble-constant-2/)、[Hubble Constant and Tension](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/)
 4. [NASA, Hubble Cosmological Redshift](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/)、[D. W. Hogg, Distance measures in cosmology (1999)](https://arxiv.org/abs/astro-ph/9905116)
 5. [NASA, Webb Pushes Boundaries of Observable Universe Closer to Big Bang (2026)](https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/)
 6. [David Tong, Cosmology, The Expanding Universe](https://www.damtp.cam.ac.uk/user/tong/cosmo/cosmohtml/S1.html)
 
-資料確認日：2026年11月28日。図はすべて独自の模式図。原著・観測データの全面レビューは未実施。
+資料確認日：2026年11月29日。独自模式図5点、公式観測画像1点。ガイアの観測終了とMoM-z14の観測値を公式資料で再確認。原著・観測データの全面レビューおよびPDF目視は未実施。
