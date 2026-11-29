@@ -17,7 +17,8 @@ class Links(HTMLParser):
 pages={}
 for page in root.rglob('*.html'):
     parser=Links(); parser.feed(page.read_text(encoding='utf-8')); pages[page.resolve()]=parser
-assert any('sec-relations' in p.ids for p in pages.values()), '章IDなし'
+for chapter_id in ('sec-relations', 'sec-functions-predicates'):
+    assert any(chapter_id in p.ids for p in pages.values()), chapter_id
 for page, parsed in pages.items():
     for link in parsed.links:
         url=urlsplit(link)

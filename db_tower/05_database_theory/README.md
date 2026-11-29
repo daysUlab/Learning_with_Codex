@@ -1,8 +1,8 @@
 # 集合論から学ぶデータベース理論
 
-関係モデル・正規化・SQL・データ基盤設計。全24章計画の第1章初稿のみ。
+関係モデル・正規化・SQL・データ基盤設計。全24章計画の第1〜2章初稿。
 
-[設計](DESIGN.md) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md) / [第1章](chapters/01_relations.qmd)
+[設計](DESIGN.md) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md) / [第1章](chapters/01_relations.qmd) / [第2章](chapters/02_functions_predicates.qmd)
 
 ## ローカルビルド
 Python 3.12、Quarto 1.7.34、日本語LuaLaTeX、Noto CJK、librsvg2-bin、poppler-utilsを用意する。

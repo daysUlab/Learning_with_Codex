@@ -64,7 +64,7 @@ class PublicationTests(unittest.TestCase):
             for book in ("qft", "database"):
                 plan={book:dict(mode="build",key="a"*64,artifact=None,fallback_artifact=None)}
                 with self.assertRaises(RuntimeError):
-                    p.assemble(plan,{book:"failure"},"a"*40,"run",True,Path(tmp)/"site")
+                    p.assemble(plan,{book:"failure"},"a"*40,"run",True,Path(tmp)/book)
 
     def test_root_collision(self):
         with tempfile.TemporaryDirectory() as tmp:

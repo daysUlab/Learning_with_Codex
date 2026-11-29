@@ -35,3 +35,43 @@ db = ns['db']
 assert db.execute('SELECT component, COUNT(*) FROM usage GROUP BY component ORDER BY component').fetchall() == [('A01',3),('A02',1)]
 assert db.execute('SELECT DISTINCT component FROM usage ORDER BY component').fetchall() == [('A01',),('A02',)]
 print('第1章の構造・図XML・集合・本文SQL・演習の代表検算: 合格')
+
+# 第2章：構造と有限モデルの全列挙・本文実験
+chapter = root/'chapters/02_functions_predicates.qmd'
+text = chapter.read_text(encoding='utf-8')
+for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+for section in re.split(r'^## ', text, flags=re.M)[1:]:
+    heading, _, body = section.partition('\n')
+    if '{.unnumbered}' not in heading:
+        assert body.strip().startswith('::: {.callout-tip}'), heading
+assert text.count('$$') % 2 == 0
+for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+    ET.parse(chapter.parent/path)
+P, F = ('P01','P02'), ('F01','F02')
+pairs = list(itertools.product(P,F))
+functions = []
+for mask in range(1 << len(pairs)):
+    A = {pair for i,pair in enumerate(pairs) if mask & (1 << i)}
+    total = all(any((p,f) in A for f in F) for p in P)
+    unique = all(sum((p,f) in A for f in F) <= 1 for p in P)
+    graph = all(sum((p,f) in A for f in F) == 1 for p in P)
+    assert graph == (total and unique)
+    if graph:
+        functions.append(A)
+assert len(functions) == 4
+A = {('P01','F01'),('P02','F02')}
+assert all(any((p,f) in A for f in F) for p in P)
+assert not any(all((p,f) in A for p in P) for f in F)
+code = re.search(r'```python\n(.*?)\n```', text, re.S).group(1)
+out = io.StringIO()
+ns = {}
+with contextlib.redirect_stdout(out):
+    exec(code, ns)
+assert ns['missing'] == [('P03',)]
+assert ns['multiple'] == [('P01',)]
+db = ns['db']
+db.execute("INSERT INTO assignment VALUES ('P02','F01')")
+assert db.execute("SELECT COUNT(*) FROM assignment WHERE product='P02'").fetchone() == (2,)
+assert db.execute("SELECT COUNT(DISTINCT factory) FROM assignment WHERE product='P02'").fetchone() == (1,)
+print('第2章の構造・有限関係全16件・本文SQL・演習の代表検算: 合格')

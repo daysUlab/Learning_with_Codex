@@ -15,6 +15,7 @@ book:
     - part: "数学的基礎"
       chapters:
         - chapters/01_relations.qmd
+        - chapters/02_functions_predicates.qmd
     - references.qmd
 format:
   html:

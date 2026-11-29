@@ -211,3 +211,5 @@
 - 専用ブランチ work-db-textbook で並行作業を分離する。個別CI database-theory-book.yml、予定公開 /database/。生成物のコミット・新規Releaseは行わない。
 
 - 共通公開のBOOKS/JOB_NAMES・workflow・ポータルにdatabaseを登録し、5系統6冊の公開構成へ拡張。初回公開・最新CIは未確認。以前の4系統5冊の記録は追加前の状態を示す。
+
+- 第2章初稿（関数・述語論理、有限関係全列挙とSQLite検算）を追加。共通CIの旧版なしテストのディレクトリ再利用エラーを修正。最新CI未確認。
