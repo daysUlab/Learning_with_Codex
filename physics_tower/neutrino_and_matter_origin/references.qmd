@@ -25,3 +25,14 @@
 - [Standard and Non-Standard Aspects of Neutrino Physics (2024)](https://www.mdpi.com/2218-1999/10/4/164) — Weinberg演算子と質量生成の概説。
 
 2026-11-29確認。公開解説・要旨を参照し、原著全体の再導出は未実施。3図は本文の内容から独自作成。
+
+## 第3章：振動と検出
+
+- [Super-Kamiokande, PRL 81, 1562 (1998)](https://doi.org/10.1103/PhysRevLett.81.1562) — 535日、方向依存のミュー型事象不足。
+- [Super-Kamiokande公式：検出器](https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/detector/) — 水槽寸法とチェレンコフ光。
+- [T2K event displays](https://t2k-experiment.org/super-kamiokande-event-displays/) — リングの形状・光検出。
+- [J-PARC公式](https://is.j-parc.jp/c/en/facilities/nuclear-and-particle-physics/neutrino.html)、[T2K, PRD 96, 011102 (2017)](https://doi.org/10.1103/PhysRevD.96.011102) — 295 km・0.6 GeV。
+- [PDG 2024 Neutrino Masses, Mixing, and Oscillations](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf) — 真空振動の標準的な定式化。本文の導出は二フレーバー近似。
+- [PMT実写真](https://commons.wikimedia.org/wiki/File:Groeeser.Hamamatsu.Photomultiplier.jpg) — Bautsch, 2017-07-23, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), 改変なし（SVGに原JPEGを内包）。[原画像](https://upload.wikimedia.org/wikipedia/commons/d/d9/Groeeser.Hamamatsu.Photomultiplier.jpg)。取得できない場合は案内図。公式水槽写真は利用条件に従いリンクのみ。
+
+2026-11-29確認。図10点は独自作成・模型曲線であり実測データではない。

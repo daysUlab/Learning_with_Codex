@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: _book
+  pre-render: python3 scripts/fetch_photo.py
 lang: ja
 book:
   title: "なぜ宇宙には物質が存在するのか"
@@ -12,6 +13,7 @@ book:
     - index.qmd
     - chapters/01_discoveries.qmd
     - chapters/02_standard_model.qmd
+    - chapters/03_oscillation.qmd
     - references.qmd
 format:
   html:

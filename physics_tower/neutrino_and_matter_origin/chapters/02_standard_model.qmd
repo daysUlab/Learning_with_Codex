@@ -91,11 +91,11 @@ $$
 概念的には次の部品に分けられる。
 
 $$
-\mathcal L_{\rm SM}=
-\mathcal L_{\rm gauge}
-+\mathcal L_{\rm fermion}
-+\mathcal L_{\rm Higgs}
-+\mathcal L_{\rm Yukawa}
+\mathcal L_{\mathrm{SM}}=
+\mathcal L_{\mathrm{gauge}}
++\mathcal L_{\mathrm{fermion}}
++\mathcal L_{\mathrm{Higgs}}
++\mathcal L_{\mathrm{Yukawa}}
 $$
 
 各項はそれぞれゲージ場、フェルミオンの運動とゲージ場との結合、ヒッグス場の運動とポテンシャル、フェルミオンとヒッグスの湯川相互作用を記述する。これは項の分類であり、完全な式ではない。
