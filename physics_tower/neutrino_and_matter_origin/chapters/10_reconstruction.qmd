@@ -206,9 +206,9 @@ $$
 とする。共役の規約によってY*が付く書き方もあるが、この節の絶対値二乗は同じである。娘レプトンは質量ゼロ、親Nは質量Mとする。スピノルの規格化を標準的な相対論的規格化としたとき、完全性関係は、
 
 $$
-\sum_s u_s(P)\bar u_s(P)=\slashed P+M,
+\sum_s u_s(P)\bar u_s(P)=\not P+M,
 \qquad
-\sum_r u_r(k)\bar u_r(k)=\slashed k
+\sum_r u_r(k)\bar u_r(k)=\not k
 $$
 
 である。斜線は γ^μ P_μ の略記である。これはDirac方程式の解を全スピンについて足した恒等式であり、本書ではそのスピノル解からの完全証明は借りる。質量ゼロの娘では二つの形式的なスピン状態を足しても、射影によって結合しない成分は消える。
@@ -218,18 +218,18 @@ $$
 $$
 \overline{|\mathcal A|^2}=
 \frac{|Y_{\alpha i}|^2}{2}
-\operatorname{Tr}[\slashed k P_R(\slashed P+M)P_L]
+\operatorname{Tr}[\not k P_R(\not P+M)P_L]
 $$
 
-となる。P_R P_L=0なので質量項は消える。さらに P_R \slashed P=\slashed P P_L、P_L²=P_L だから、
+となる。P_R P_L=0なので質量項は消える。さらに P_R \not P=\not P P_L、P_L²=P_L だから、
 
 $$
 \begin{aligned}
 \overline{|\mathcal A|^2}
 &=\frac{|Y_{\alpha i}|^2}{2}
-\operatorname{Tr}[\slashed k\slashed P P_L]\\
+\operatorname{Tr}[\not k\not P P_L]\\
 &=\frac{|Y_{\alpha i}|^2}{4}
-\operatorname{Tr}[\slashed k\slashed P(1-\gamma^5)]\\
+\operatorname{Tr}[\not k\not P(1-\gamma^5)]\\
 &=|Y_{\alpha i}|^2 k\cdot P
 \end{aligned}
 $$
@@ -329,7 +329,7 @@ $$
 4. g(p)=M−E₁−E₂ の微分の絶対値を求めよ。
 5. M=10 GeV、娘粒子がともに質量ゼロのときp₀はいくつか。
 6. トレースの循環性とDirac行列の反交換関係から Tr(γ^μγ^ν)=4g^μν を示せ。
-7. P_R(\slashed P+M)P_L の質量項が消える理由は何か。
+7. P_R(\not P+M)P_L の質量項が消える理由は何か。
 8. 一フレーバーでYの絶対値を二倍にするとツリー崩壊幅は何倍か。
 9. 本文の相対位相をπ/4から−π/4へ変えると、有効質量とε₁はどうなるか。
 10. 本文のベンチマークでバリオン量を再現したとまだ言えない理由は何か。

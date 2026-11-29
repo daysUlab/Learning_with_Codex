@@ -206,3 +206,14 @@ assert isclose(1e-6*1e10/(8*pi),397.89,rel_tol=.0001)
 assert isclose(1e-4*1e11/(8*pi),397887.36,rel_tol=.0001)
 assert isclose(.75*sin(1.267*.0025*295/.6)**2,.750,rel_tol=.001)
 print("第10章：位相空間、Clifford代数、射影トレース、共通入力: OK")
+
+# 第11章：実際の数値計算の出力を確認。
+import json
+data=json.loads((root/"figures/chapter11_data/summary.json").read_text())
+assert isclose(data["efficiency"]["thermal"],.188505119,rel_tol=1e-5)
+assert isclose(data["efficiency"]["zero"],.134710804,rel_tol=1e-5)
+assert isclose(data["eta_B"]["thermal"],1.22168945e-9,rel_tol=1e-5)
+assert isclose(data["eta_B"]["zero"],8.73051987e-10,rel_tol=1e-5)
+for path in chapters:
+    assert not re.search(r"\\slashed\b",(root/path).read_text()),path
+print("第11章：数値解、規格化、観測比較: OK")

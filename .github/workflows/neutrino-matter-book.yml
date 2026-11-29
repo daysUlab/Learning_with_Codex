@@ -30,9 +30,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
           rsvg-convert --version
+      - name: 数値計算の依存関係
+        working-directory: physics_tower/neutrino_and_matter_origin
+        run: python3 -m pip install -r requirements.txt
       - name: 原稿と数値検査
         working-directory: physics_tower/neutrino_and_matter_origin
-        run: python3 scripts/check.py
+        run: |
+          python3 scripts/leptogenesis.py --output figures
+          python3 scripts/check.py
       - name: HTMLとPDFの生成
         working-directory: physics_tower/neutrino_and_matter_origin
         run: |
