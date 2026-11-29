@@ -25,8 +25,8 @@ body=chapter.read_text(encoding="utf-8")
 assert body.startswith("# 第27章")
 assert "chapters/27_functions_scales.qmd" in (root/"_quarto.yml").read_text(encoding="utf-8")
 figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
-assert len(figs)==6 and len(set(figs))==6
+assert len(figs)==7 and len(set(figs))==7
 for fig in figs:
     ET.parse(root/"figures"/fig)
 assert len(re.findall(r"(?m)^## 27\.",body))==8
-print("第27章：数値例・章登録・自作図6点・8節の検算成功")
+print("第27章：数値例・章登録・自作図7点・8節の検算成功")

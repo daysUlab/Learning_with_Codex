@@ -1,4 +1,4 @@
-# 第27章　関数・指数・対数・次元解析 {.unnumbered #sec-27}
+# 第27章　関数・指数・対数・次元解析 {#sec-27 .unnumbered}
 
 ::: {.callout-note title="この章で学ぶ理由"}
 前編第1章では月から銀河までの距離を比べ、第2章では恒星の視差と明るさから距離を推定しました。第22章では宇宙の膨張率が観測されることを学びました。これらは別々の話に見えますが、測った量を関数で結び、極端に異なる尺度を比較し、単位を検査するという共通の計算でつながっています。
@@ -444,7 +444,7 @@ $$
 
 - [BIPM, SI Brochure](https://www.bipm.org/en/publications/si-brochure)：真空中の光速のSI定義。
 - [IAU, 2012 Resolution B2](https://www.iau.org/static/resolutions/IAU2012_English.pdf)：天文単位の定義。
-- [IAU, 2015 Resolution B2/B3](https://www.iau.org/static/resolutions/IAU2015_English.pdf)：パーセクの関係、太陽の公称質量パラメータ。
+- [IAU, 2015 Resolution B2/B3](https://www.iau.org/static/resolutions/IAU2015_English.pdf)：パーセクの関係と太陽の公称質量パラメータ（本文の代表値とは区別）。
 - 前編第1・2・11・18・22章：観測例、距離はしご、ブラックホール、宇宙膨張の背景。
 
 距離・視差・光度・膨張率の計算例は本文記載の仮定に基づく説明用の計算であり、観測データの再解析ではない。光年はユリウス年を採用。Gyrは10億ユリウス年。自作図は模式図または本文の式による計算図。上記資料は定義の参照先であり、この執筆回で外部リンク先を再取得して照合したものではない。
