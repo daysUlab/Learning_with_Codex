@@ -83,3 +83,22 @@
 - [Constraining spacetime metrics within and outside general relativity through the Galactic Center black hole shadow](https://doi.org/10.1140/epjc/s10052-023-11226-2)（捕獲半径の記述）
 
 次回：第13〜15章の一次レビュー、CI確認、PDF目視。
+
+## 2026-11-29 前編第13〜15章
+
+- 第7〜9章修正版CI #34（46240191115）、第10〜12章修正版CI #36（46240551180）とも成功。
+- 第13章：非回転ブラックホールの薄い円盤の標準モデル（ISCOでのトルクなし）で効率5.719%、1 kgあたり約5.14×10^15 Jを検算。J0529−4351の約170億太陽質量、500兆太陽光度超、1太陽質量/日の降着を2024年の原著要旨・ESO発表と照合。降着率とブラックホールの質量増加率を区別。視線角30度・速度0.9cで見かけの横速度約2.04cの例とGRBのT90の定義を追加。AT2024tvdはNASA公式発表を照合。公式1図・自作5図、演習6問。
+- 第14章：等速運動する二慣性系の時間遅れの相互性と遠隔同時性を補足。速度6条件の固有時（9.9499、8.6603、6、4.3589、1.4107、0.4471年）を再計算。双子の例では地球10年・宇宙船6年、折り返しの同時刻割当は地球時刻1.8→8.2年（実際の時計の跳躍ではない）。ミューオン659.54 m、GPSの38 μsを光伝播距離に換算すると11.39 km。Einstein OnlineとNISTの公開解説に照合。自作6図、演習6問。
+- 第15章：加速座標系と時空曲率の区別、重力レンズによる表面輝度保存（吸収なし・定常レンズ・幾何光学）、CassiniのPPN gammaの定義と符号を補足。水星の近日点移動42.981秒角/世紀、地上1 mの時計差9.431 ps/日、太陽縁の偏向1.7513秒角を検算。NISTの2022年実験とCassini 2003年原著要旨（gamma=1+(2.1±2.3)×10^-5）、ESA/Webbのレンズ画像説明を照合。公式2図・自作6図、演習6問。
+- 合計20図の原稿参照、18問の演習・解答を確認。新規画像転載なし。修正後のCI、PDF目視、全図の視覚的妥当性、原著全文の全面再精査は未完了。観測データの独立再解析は行っていない。
+
+### 再照合資料
+
+- [Wolf et al. 2024](https://www.nature.com/articles/s41550-024-02195-x)、[ESO J0529−4351](https://www.eso.org/public/news/eso2402/)
+- [NASA AT2024tvd](https://science.nasa.gov/missions/hubble/nasas-hubble-pinpoints-roaming-massive-black-hole/)
+- [Einstein Online 光時計](https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/)、[双子](https://www.einstein-online.info/en/spotlight/twins/)
+- [NIST GPS・原子時計](https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test)、[JILA 2022](https://www.nist.gov/news-events/news/2022/02/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale)
+- [Bertotti et al. 2003](https://doi.org/10.1038/nature01997)
+- [ESA/Webb RX J1131](https://esawebb.org/images/potm2406a/)、[SMACS](https://esawebb.org/images/potm2503a/)
+
+次回：第16〜18章の一次レビュー、最新CI確認、PDF目視。
