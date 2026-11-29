@@ -76,3 +76,12 @@
 - [Scalar One-Loop Integrals](https://qft.org/amplitudes/scalar-one-loop-integrals/) — 等質量バブル、紫外発散と二粒子閾値（検索結果の公開抜粋を参照）。
 
 2026-11-29確認。図は独自模式図・計算曲線。全ループの独立再導出、熱的補正と共鳴の再計算は未実施。
+
+## 第8章：自由場の量子化
+
+- [David Tong, Quantum Field Theory, §2 Free Fields](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S2.html) — 正準量子化、調和振動子、自由スカラー場、複素場、Feynman伝播関数。
+- [同 §4 The Dirac Equation](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S4.html) — Dirac行列、カイラリティ、Majorana条件。
+- [同 §5 Quantizing the Dirac Field](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S5.html) — 反交換関係、粒子・反粒子の展開、伝播関数。
+- [MIT OCW 8.323 (2023) Lecture Videos](https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/video_galleries/lecture-videos/) — 自由場の正準量子化、Green関数、Dirac場の量子化の参考。
+
+2026-11-29確認。公開講義ノートの関連節を参照。本文は有限箱規格化を採用した独自説明と導出、11図は自作。一般のスピン統計定理、完全な極積分評価は未導出。

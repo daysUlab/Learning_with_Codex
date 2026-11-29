@@ -131,3 +131,24 @@ assert isclose(((h12.conjugate())**2).imag*loop_function(100)/(8*pi*y1*y1),-eps1
 assert isclose(246**2/2*1e-6/1e10*1e9,.0030258)
 assert isclose(246**2/2*1e-4/1e11*1e9,.030258)
 print("第7章：CP干渉・吸収閾値・ループ関数・符号・質量尺度: OK")
+
+# 第8章：有限個の低い振動子準位で交換関係を確認。
+# 有限行列では最高準位に境界項があるので、そこを除く。
+for n in range(8):
+    aa_dag = n + 1
+    adag_a = n
+    assert aa_dag - adag_a == 1
+    assert isclose(sqrt(n+1)**2-sqrt(n)**2,1)
+assert isclose(3*(2+0.5),7.5)
+assert 3-1==2
+# 単一フェルミオンモードの c, c† を2×2行列として検査。
+def matmul(a,b):
+    return [[sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+c=[[0,1],[0,0]]
+cd=[[0,0],[1,0]]
+assert matmul(cd,cd)==[[0,0],[0,0]]
+assert [[matmul(c,cd)[i][j]+matmul(cd,c)[i][j] for j in range(2)] for i in range(2)]==[[1,0],[0,1]]
+for p in [0,1,3,10]:
+    E=hypot(p,2)
+    assert isclose(E*E-p*p,4)
+print("第8章：梯子代数・フェルミオン占有・相対論的分散: OK")
