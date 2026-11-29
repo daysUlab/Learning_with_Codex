@@ -67,3 +67,12 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 第20章：ESA/Webb公式図版2点、無改変・指定クレジット、[CC BY 4.0利用規則](https://esawebb.org/copyright/)。公式配布リンクを確認したがJPEGはWeb取得失敗、CIで確認する。取得不可表示を許容。
 - gs_z13_1_field.jpg：2025-03-26、NIRCam観測画像・拡大注釈合成、ESA/Webb, NASA, STScI, CSA, JADES Collaboration, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA), J. Witstok, P. Jakobsen, A. Pagan (STScI), M. Zamani (ESA/Webb)、[公式出典](https://esawebb.org/images/weic2505a/)
 - gs_z13_1_spectrum.jpg：2025-03-26、NIRSpec観測スペクトルの公式グラフ、ESA/Webb, NASA, CSA, STScI, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), P. Jakobsen、[公式出典](https://esawebb.org/images/weic2505c/)
+
+第20章の図版2点はCI run 46198480332でJPEG取得成功。
+第21章：ESA/Hubble・ESA/Webbの公式図版2点、無改変・指定クレジット・CC BY 4.0。JPEG直接取得失敗、CIで確認する。
+- bullet_cluster_2006.jpg：2012-11-01、可視光・X線・重力レンズ質量分布の合成（2006年研究）、X-ray: NASA/CXC/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.、[公式出典](https://esahubble.org/images/opo0639a/)、[利用規則](https://esahubble.org/copyright/)
+- bullet_cluster_webb_2025.jpg：2025-06-30、Webb NIRCam多波長観測画像、NASA, ESA, CSA, STScI, J. Jee (Yonsei University, UC Davis), S. Cha (Yonsei University), K. Finner (Caltech/IPAC)、[公式出典](https://esawebb.org/images/bullet-cluster/)、[利用規則](https://esawebb.org/copyright/)
+
+第22章：独自SVG10点。DESI公式図はリンクのみ。模式図、理論計算、公表値の再作図を区別。
+
+第23章：独自SVG9点（概念図・計算グラフ）。NASAの三つの宇宙の未来の公式アニメーションはリンクのみ。外部画像の新規転載なし。

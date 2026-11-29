@@ -451,6 +451,44 @@
       "checked": "2026-11-29",
       "render_file": "gs_z13_1_spectrum.svg",
       "allow_unavailable_notice": true
+    },
+    {
+      "file": "bullet_cluster_2006.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/opo0639a.jpg",
+      "source": "https://esahubble.org/images/opo0639a/",
+      "credit": "X-ray: NASA/CXC/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.",
+      "date": "2012-11-01",
+      "type": "可視光・X線・重力レンズ質量分布の合成（2006年研究）",
+      "policy": "https://esahubble.org/copyright/",
+      "render_size": [
+        3000,
+        2168
+      ],
+      "chapter": 21,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "bullet_cluster_2006.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "bullet_cluster_webb_2025.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/bullet-cluster.jpg",
+      "source": "https://esawebb.org/images/bullet-cluster/",
+      "credit": "NASA, ESA, CSA, STScI, J. Jee (Yonsei University, UC Davis), S. Cha (Yonsei University), K. Finner (Caltech/IPAC)",
+      "date": "2025-06-30",
+      "type": "Webb NIRCam多波長観測画像",
+      "policy": "https://esawebb.org/copyright/",
+      "render_size": [
+        11235,
+        4714
+      ],
+      "chapter": 21,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "bullet_cluster_webb_2025.svg",
+      "allow_unavailable_notice": true
     }
   ]
 }

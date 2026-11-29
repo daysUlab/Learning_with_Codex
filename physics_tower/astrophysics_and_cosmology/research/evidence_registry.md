@@ -196,3 +196,23 @@
 - 初期銀河：[ESA/Webb GS-z13-1 2025](https://esawebb.org/news/weic2505/)、[MoM-z14 2026](https://esawebb.org/news/weic2603/)（A/B）。赤方偏移13.05・14.44、推定宇宙年齢3.3億・2.8億年。輝線・再電離の解釈はモデル依存。
 - 21 cm：[HERA Phase II 2026](https://experts.azregents.edu/en/publications/first-results-from-hera-phase-ii/)（A/B/C）。検索結果の要旨、赤方偏移5.6〜24.4の8帯域の上限。検出ではない。
 - 構造形成：[NASA Cosmic Origins](https://science.nasa.gov/astrophysics/programs/cosmic-origins/about/)（B）。図は説明用の人工パターン、実測・数値計算ではない。
+
+## 第21章（2026-11-29確認）
+- 銀河回転曲線：[SPARC 2016](https://arxiv.org/abs/1606.09251)、[データベース](https://astroweb.cwru.edu/SPARC/)（A/B）。175銀河。自作グラフは概念曲線、内包質量表は球対称円軌道の計算、実測の再解析なし。
+- 弾丸銀河団：[Clowe et al. 2006](https://arxiv.org/abs/astro-ph/0608407)、[ESA/Hubble](https://esahubble.org/images/opo0639a/)、[Webb 2025](https://esawebb.org/images/bullet-cluster/)（A/B）。X線ガスとレンズ質量分離。青は代表色。粒子同定ではない。
+- 宇宙組成：[Planck VI](https://arxiv.org/abs/1807.06209)（A/B）。平坦ラムダCDMの丸め値。
+- 粒子候補・修正重力：[NASA](https://science.nasa.gov/dark-matter/)、[Carr et al. 2026](https://doi.org/10.1007/s40766-026-00080-z)（C/D）。[LZ 2026-09-01](https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/)は検索結果の公開発表で2.6シグマ、発見未確定。本文・追加解析未確認。
+
+## 第22章（2026-11-29確認）
+- 加速膨張：[Nobel 2011](https://www.nobelprize.org/prizes/physics/2011/summary/)、[NASA](https://science.nasa.gov/missions/roman-space-telescope/the-universe-is-expanding-faster-these-days-and-dark-energy-is-responsible-so-what-is-dark-energy/)（A/B）。
+- BAO：[NASA](https://science.nasa.gov/mission/roman-space-telescope/baryon-acoustic-oscillations/)、[DESI DR2](https://arxiv.org/abs/2503.14738)、[2025年公式発表](https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/)（A/B/C）。BAO単独は標準モデルと整合。組み合わせで2.8〜4.2シグマ。
+- 2026年：[DES-Dovekie公開要旨](https://doi.org/10.1093/mnras/stag632)（3.2シグマ）、[DESI 7月公式本文](https://www.desi.lbl.gov/2026/07/30/new-desi-dr2-lyman-alpha-results-shed-light-on-dark-energy/)（標準モデル側に中心値移動）、[5年観測完了](https://www.desi.lbl.gov/2026/04/15/desi-reaches-mapping-milestone-surpassing-expectations/)（全5年解析2027年予定）。未確定。
+- ハッブルテンション：[Planck](https://arxiv.org/abs/1807.06209)、[SH0ES](https://doi.org/10.3847/2041-8213/ac5c5b)、[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/)（A/B/C）。
+- 宇宙定数問題：[Berkeley Lab](https://newscenter.lbl.gov/2008/03/06/dark-energys-10th-anniversary/)（C）。120桁は仮定依存。
+
+## 第23章（2026-11-29確認）
+- 宇宙の未来：[NASA三シナリオ](https://science.nasa.gov/asset/hubble/the-fate-of-the-universe-three-scenarios/)、[DESI 2025](https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/)（B/C/D）。条件付き予測。未来の状態方程式は未確定。
+- 恒星時代：[NASA Sun](https://science.nasa.gov/sun/facts/)、[Adams & Laughlin 1997](https://doi.org/10.1103/RevModPhys.69.337)（B/D）。公開書誌・要旨・検索結果で時代区分確認、原著本文未取得。10^14年は桁の目安。
+- 陽子崩壊：[Super-Kamiokande 2020](https://doi.org/10.1103/PhysRevD.102.112011)（A/C）。陽電子・中性パイ中間子経路の部分寿命下限2.4×10^34年、90%信頼水準。発見ではない。
+- ビッグリップ：[Caldwell et al. 2003](https://authors.library.caltech.edu/records/2jkg9-4yr41)（D）。一定のファントム型状態方程式を仮定。支配近似による時間尺度を計算。
+- 真空崩壊：[CERN Courier 2026](https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/)（C/D）。安定性・準安定性は測定と理論の仮定に依存。
