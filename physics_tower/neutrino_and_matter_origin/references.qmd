@@ -1,0 +1,68 @@
+# 参考文献・根拠の範囲 {.unnumbered}
+
+確認日：2026-11-29。現段階では公開要旨・公式発表を参照した。全論文の手法・図・補助データの再解析は未実施。以下は出版状況を区別した根拠台帳である。
+
+- [Nobel Prize in Physics 2015](https://www.nobelprize.org/prizes/physics/2015/press-release/) — 振動発見の受賞理由、実験史。
+- [Nobel Prize in Physics 1901–2000](https://www.nobelprize.org/prizes/themes/the-nobel-prizes-in-physics-1901-2000/) — 反ニュートリノ検出と1995年賞。
+- [T2K and NOvA, Nature 646, 818–824 (2025)](https://www.nature.com/articles/s41586-025-09599-3) — 共同解析と質量二乗差・CP位相の制約。
+- [KATRIN, Science (2025), 公式発表](https://www.katrin.kit.edu/1271.php) — 0.45 eVの上限。
+- [KamLAND-Zen, PRL (2025)](https://journals.aps.org/prl/abstract/10.1103/jkf6-48j8) — 0νββ半減期下限。
+- [JUNO, Nature (2026)](https://www.nature.com/articles/s41586-026-10538-z) — 初期振動データ。
+- [JUNO arXiv:2609.37895](https://arxiv.org/abs/2609.37895)、[T2K arXiv:2611.32106](https://arxiv.org/abs/2611.32106) — 2026年の追加プレプリント。査読状況・更新は次章執筆時に再確認する。
+- [Planck 2018 VI](https://arxiv.org/abs/1807.06209) — 標準宇宙模型のバリオン密度（光子比はその換算の概数）。
+- [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 理論設計の参考。後半の式と数値計算は執筆時に原著の仮定・規約を確認する。
+
+外部図版の転載なし。
+
+## 第2章：標準模型
+
+- [CERN: The Standard Model](https://home.cern/science/physics/standard-model/) — 粒子分類、相互作用、標準模型の射程。
+- [CERN: 50 years of giant electroweak discoveries](https://home.cern/50-years-giant-electroweak-discoveries/) — 中性カレント、W・Z、ヒッグスの歴史。
+- [CERN: Origins of the Brout–Englert–Higgs mechanism](https://home.cern/science/physics/origins-brout-englert-higgs-mechanism/) — 電弱理論と質量生成の動機。
+- [Nobel Prize: All Nobel Prizes in Physics](https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/) — 1979、1984、1999、2013、2015年の受賞対象。
+- [PDG 2025 Summary Tables](https://pdg.lbl.gov/2025/tables/contents_tables.html) — 質量の参照先。本文は精密値でなく丸めた代表値を使用。
+- [CPT, Majorana Fermions, and Particle Physics Beyond the Standard Model (2024)](https://academic.oup.com/ptep/article/2024/8/08C101/7687822) — 右ニュートリノ不在と左Majorana質量のゲージ制約。
+- [Standard and Non-Standard Aspects of Neutrino Physics (2024)](https://www.mdpi.com/2218-1999/10/4/164) — Weinberg演算子と質量生成の概説。
+
+2026-11-29確認。公開解説・要旨を参照し、原著全体の再導出は未実施。3図は本文の内容から独自作成。
+
+## 第3章：振動と検出
+
+- [Super-Kamiokande, PRL 81, 1562 (1998)](https://doi.org/10.1103/PhysRevLett.81.1562) — 535日、方向依存のミュー型事象不足。
+- [Super-Kamiokande公式：検出器](https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/detector/) — 水槽寸法とチェレンコフ光。
+- [T2K event displays](https://t2k-experiment.org/super-kamiokande-event-displays/) — リングの形状・光検出。
+- [J-PARC公式](https://is.j-parc.jp/c/en/facilities/nuclear-and-particle-physics/neutrino.html)、[T2K, PRD 96, 011102 (2017)](https://doi.org/10.1103/PhysRevD.96.011102) — 295 km・0.6 GeV。
+- [PDG 2024 Neutrino Masses, Mixing, and Oscillations](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf) — 真空振動の標準的な定式化。本文の導出は二フレーバー近似。
+- [PMT実写真](https://commons.wikimedia.org/wiki/File:Groeeser.Hamamatsu.Photomultiplier.jpg) — Bautsch, 2017-07-23, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), 改変なし（SVGに原JPEGを内包）。[原画像](https://upload.wikimedia.org/wikipedia/commons/d/d9/Groeeser.Hamamatsu.Photomultiplier.jpg)。取得できない場合は案内図。公式水槽写真は利用条件に従いリンクのみ。
+
+2026-11-29確認。図10点は独自作成・模型曲線であり実測データではない。
+
+## 第4章：質量の起源
+
+- [Neutrino Masses from the Top Down (2012)](https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094925) — Dirac/Majorana、Weinberg演算子・シーソーの位置づけ（公開要旨）。
+- [Radiative type-I seesaw neutrino masses (2019)](https://doi.org/10.1103/PhysRevD.100.115021) — 通常のType-I機構と有効演算子への接続。本文の行列は実数一世代の独自導出。
+- [KamLAND-Zen 完全データ解析, PRL (2025-12-31)](https://pubmed.ncbi.nlm.nih.gov/41557375/) — 半減期下限3.8×10²⁶年、90% CL。
+- [LEGEND-200 初回探索, PRL (2026-01-16)](https://pubmed.ncbi.nlm.nih.gov/41616370/) — Ge76を用いた探索。
+- [LEGEND公式検出器解説](https://legend-exp.org/science/neutrinoless-bb-decay/legend-detectors)、[KamLAND写真集](https://web.stanford.edu/group/grattalab/kamland/Pictures/Pictures.html) — 装置の概念、写真はリンクのみ。
+
+確認日2026-11-29。原著公開要旨・装置解説を参照し、全論文の再解析は未実施。図は独自模式図と計算曲線で実測図ではない。
+
+## 第5章：初期宇宙とレプトジェネシス
+
+- [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 重粒子崩壊型レプトジェネシスのレビュー、有限温度とフレーバーの重要性。
+- [Fong, Nardi, Riotto, Leptogenesis in the Universe (2012)](https://doi.org/10.1155/2012/158303) — サハロフ条件、崩壊幅と膨張率、Boltzmann方程式、スファレロン換算。
+- [Garbrecht, Why is there more matter than antimatter? (2020)](https://www.sciencedirect.com/science/article/pii/S0146641019300626) — CMBからバリオン対光子比への換算、計算手法。
+- [Introduction to Electroweak Baryogenesis (2022)](https://www.mdpi.com/2075-4434/10/6/116) — 観測されたバリオンyieldとサハロフ条件。
+- [Current bounds on baryogenesis from complex Yukawa couplings of light fermions (2022)](https://doi.org/10.1103/PhysRevD.105.095037) — 標準模型の電弱バリオジェネシスの限界。
+- [Nardi et al., On Higgs and sphaleron effects during the leptogenesis era (2006)](https://arxiv.org/abs/hep-ph/0512052) — スファレロン、温度依存の化学平衡、washout。
+
+2026-11-29確認。関連する公開要旨・本文の公開抜粋を参照。全論文の再解析は未実施。本文の数値例と10図は独自の簡略計算または模式図であり、実験データや論文の図を転載していない。
+
+## 第6章：崩壊幅と位相空間
+
+- [Davidson, Nardi, Nir, Leptogenesis (2008)](https://arxiv.org/abs/0802.2962) — 湯川相互作用、共役崩壊、全ツリー幅。
+- [Phase Space, Cross Sections, and Decay Rates](https://qft.org/reference/phase-space/) — 相対論的規格化と二体位相空間。
+- [Leptogenesis from Heavy-Neutrino Decay](https://qft.org/standard-model/leptogenesis/) — 重粒子のツリー幅と成分数の確認。
+- [Quarto Book Structure](https://quarto.org/docs/books/book-structure.html) — 部構成の実装資料。
+
+確認日2026-11-29。公開解説とレビューを参照、本文の数式・図は自作。スピン和と位相空間規格化の詳細は第10章で回収する。
