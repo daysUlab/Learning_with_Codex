@@ -175,3 +175,6 @@
 - `physics_tower/neutrino_and_matter_origin/` に新設。高校数学から発見→標準模型→必要なQFT・基礎→再構築・数値検証をたどる。既存QFTを置換しない。
 - 設計と章順は DESIGN.md、進捗は PROGRESS.md、レビューは REVIEW.md。Quarto教材は章単位で本文化し、空の章は作らない。
 - 専用 neutrino-matter-book.yml で対象パスのPR/main push・手動ビルドを実行し、HTML/PDFを独立成果物として保存する。共通Pages組み込みは初回CI確認後の別工程。
+
+### 宇宙物理前編の図版品質検査
+- 公式図版は台帳の全件について取得・HTML出力実体・欠落案内の不在をCIで必須検査する。原稿の図版参照とHTMLのID・画像ファイル形式を `volume_1/scripts/check_figures.py` で検査し、PDF全ページ縮小一覧・キャプション索引・PDF画像一覧を `cosmic-romance-figure-review` artifactへ保存する。自動検査と目視・内容レビューを区別し、未確認の図版を完成と扱わない。
