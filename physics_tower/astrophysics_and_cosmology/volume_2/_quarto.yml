@@ -18,6 +18,9 @@ book:
     - chapters/29_differential_equations.qmd
     - chapters/30_newton_gravity.qmd
     - chapters/31_energy_angular_momentum.qmd
+    - chapters/32_waves_optics_spectroscopy.qmd
+    - chapters/33_thermodynamics_blackbody.qmd
+    - chapters/34_fluid_hydrostatic_equilibrium.qmd
 
 format:
   html:

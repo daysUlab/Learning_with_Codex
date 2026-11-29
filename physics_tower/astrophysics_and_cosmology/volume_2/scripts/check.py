@@ -110,3 +110,65 @@ for chapter in (root/"chapters").glob("*.qmd"):
     body=chapter.read_text(encoding="utf-8")
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),chapter
 print("第29〜31章：数値積分・保存則・数値例・全19図・章構成の検査成功")
+
+# 第32〜34章：分光、黒体、恒星内部
+from math import exp, expm1
+h_planck=6.62607015e-34
+kb=1.380649e-23
+mp=1.67262192369e-27
+ev=1.602176634e-19
+assert isclose(c/500e-9,6e14,rel_tol=0.001)
+assert isclose(1.22*500e-9/2.4*648000/pi,0.0524,rel_tol=0.002)
+assert isclose(c*.22/656.28/1000,100.5,rel_tol=0.002)
+assert isclose(h_planck*c/(13.6*(1/4-1/9)*ev)*1e9,656.4,rel_tol=0.002)
+assert isclose(h_planck*c/(13.6*(1/4-1/16)*ev)*1e9,486.2,rel_tol=0.002)
+assert isclose(sqrt(3*kb*1.5e7/mp)/1000,609,rel_tol=0.002)
+lo,hi=4.0,5.0
+for _ in range(60):
+    x=(lo+hi)/2
+    if 5*(1-exp(-x))-x>0:
+        lo=x
+    else:
+        hi=x
+x=(lo+hi)/2
+b=h_planck*c/(kb*x)
+sigma=2*pi**5*kb**4/(15*h_planck**3*c**2)
+assert isclose(x,4.965114,rel_tol=1e-6)
+assert isclose(b,2.898e-3,rel_tol=0.001)
+assert isclose(b/5772*1e9,502,rel_tol=0.002)
+assert isclose(b/3000*1e9,966,rel_tol=0.002)
+assert isclose(b/10000*1e9,290,rel_tol=0.002)
+assert isclose(sigma,5.6703744e-8,rel_tol=1e-7)
+# Simpson法によるPlanck積分の確認
+def integrand(x):
+    return x**3/expm1(x) if x else 0.0
+N=10000
+dx=50/N
+integral=dx/3*(integrand(0)+integrand(50)+sum((4 if i%2 else 2)*integrand(i*dx) for i in range(1,N)))
+assert isclose(integral,pi**4/15,rel_tol=1e-8)
+R_sun=6.957e8
+L_sun=3.828e26
+M_sun=mu_sun/G
+rho=3*M_sun/(4*pi*R_sun**3)
+P_c=3*G*M_sun**2/(8*pi*R_sun**4)
+T_c=.6*mp*mu_sun/(2*kb*R_sun)
+t_kh=mu_sun*M_sun/(R_sun*L_sun)/yr
+assert isclose(sqrt(L_sun/(4*pi*sigma*5772**4)),R_sun,rel_tol=0.001)
+assert isclose(rho,1.41e3,rel_tol=0.005)
+assert isclose(P_c,1.3447e14,rel_tol=0.001)
+assert isclose(T_c,6.93e6,rel_tol=0.001)
+assert isclose(t_kh,3.14e7,rel_tol=0.005)
+assert isclose(P_c/rho,mu_sun/(2*R_sun),rel_tol=1e-12)
+for n,stem,count,sections in [(32,"waves_optics_spectroscopy",6,7),(33,"thermodynamics_blackbody",6,7),(34,"fluid_hydrostatic_equilibrium",6,8)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+print("第32〜34章：分光・黒体積分・恒星模型・自作18図の検査成功")
