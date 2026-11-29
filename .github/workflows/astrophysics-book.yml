@@ -34,9 +34,12 @@ jobs:
       - name: 後編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_2
         run: |
+          python3 scripts/check.py
           quarto render
           test -s _book/index.html
           test -s _book/cosmic-physics.pdf
+          test -s _book/chapters/27_functions_scales.html
+          pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:
           name: cosmic-romance-book
