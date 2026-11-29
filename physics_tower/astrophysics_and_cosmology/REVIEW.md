@@ -19,3 +19,26 @@
 - [ESO, cosmic filament](https://www.eso.org/public/images/potw2504a/)
 
 次回：第4〜6章の一次レビュー、前編PDF目視の再試行。
+
+## 2026-11-29 前編第4〜6章
+
+- 第1〜3章の修正版CI #29（46236862901）成功。
+- 第4章：NASAの太陽中心温度約1500万℃・光球約5500℃、ESA/Webb L1527約460光年を照合。温度単位を明記し、水素融合の質量欠損約0.7%とニュートリノによるエネルギー輸送、有効温度の定義、SNOの電子成分と全活動的成分の測定の違いを補足。公式2図・自作4図・演習5問。
+- 第5章：OpenStaxの0.4太陽質量の主系列寿命約2000億年、1太陽質量約100億年、ESA/Webbのリング星雲約2500光年を確認。地球と同じ体積・0.6太陽質量という仮定で平均密度は約1.1×10^6 g/cm³、地球の約20万倍と検算。パウリの排他原理と縮退圧の説明を補足。核崩壊型とIa型の機構、初期質量だけでは残骸が決まらないことを確認。公式2図・自作4図・演習6問。
+- 第6章：原始水素・ヘリウムの質量比75:25と個数比約92:8（微量成分無視）の区別を追加。ベータマイナス崩壊の生成粒子、GW170817のストロンチウムと金の直接検出を区別。GRB 230307Aの2.15 μm放射のテルル解釈を具体化し、2026年論文の塵モデルを仮定した条件付きの反論と区別。公式2図・自作4図・演習6問。
+- 3章の図版参照18点と演習・解答の対応を原稿で確認。画像の表示品質、すべての図の視覚的正確性、原著全文・観測データの再解析は未実施。今回修正後のCIは未確認。
+
+### 再照合資料
+
+- [NASA Sun Facts](https://science.nasa.gov/sun/facts/)
+- [ESA/Webb L1527](https://esawebb.org/images/weic2219a/)
+- [Nobel Prize in Physics 2015](https://www.nobelprize.org/prizes/physics/2015/press-release/)
+- [OpenStax Astronomy 2e 22.1](https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants)
+- [ESA/Webb Ring Nebula](https://esawebb.org/images/weic2320b/)
+- [NASA Type Ia Supernovae](https://science.nasa.gov/mission/roman-space-telescope/type-ia-supernovae/)
+- [ESO 初期元素合成](https://supernova.eso.org/exhibition/1104/?lang=en)
+- [ESO GW170817ストロンチウム](https://www.eso.org/public/news/eso1917/)
+- [Levan et al.](https://www.nature.com/articles/s41586-023-06759-1)（本文該当箇所）
+- [Arunachalam et al.](https://academic.oup.com/mnras/article/550/2/stag1158/8735174)（検索取得範囲・公開要旨。本文再取得は失敗）
+
+次回：第7〜9章の一次レビュー、最新CI確認、PDF目視。
