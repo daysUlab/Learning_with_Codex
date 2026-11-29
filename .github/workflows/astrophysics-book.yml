@@ -46,6 +46,9 @@ jobs:
           test -s _book/chapters/32_waves_optics_spectroscopy.html
           test -s _book/chapters/33_thermodynamics_blackbody.html
           test -s _book/chapters/34_fluid_hydrostatic_equilibrium.html
+          test -s _book/chapters/35_nuclear_fusion.html
+          test -s _book/chapters/36_quantum_statistics.html
+          test -s _book/chapters/37_planetary_energy_balance.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

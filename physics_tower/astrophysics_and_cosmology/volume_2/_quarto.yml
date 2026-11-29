@@ -21,6 +21,9 @@ book:
     - chapters/32_waves_optics_spectroscopy.qmd
     - chapters/33_thermodynamics_blackbody.qmd
     - chapters/34_fluid_hydrostatic_equilibrium.qmd
+    - chapters/35_nuclear_fusion.qmd
+    - chapters/36_quantum_statistics.qmd
+    - chapters/37_planetary_energy_balance.qmd
 
 format:
   html:

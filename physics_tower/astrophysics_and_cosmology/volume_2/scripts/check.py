@@ -172,3 +172,62 @@ for n,stem,count,sections in [(32,"waves_optics_spectroscopy",6,7),(33,"thermody
     assert "この章で学ぶ理由" in body
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 print("第32〜34章：分光・黒体積分・恒星模型・自作18図の検査成功")
+
+# 第35〜37章：核融合、縮退圧、惑星熱収支
+from math import log10
+hbar=h_planck/(2*pi)
+me=9.10938e-31
+amu=1.66054e-27
+dm=4*1.00782503223-4.00260325413
+Q=dm*931.494
+eta=dm/(4*1.00782503223)
+assert isclose(Q,26.73,rel_tol=0.001)
+assert isclose(eta,0.00712,rel_tol=0.002)
+assert isclose(.1*eta*M_sun*c*c/L_sun/yr,1.05e10,rel_tol=0.005)
+assert isclose(L_sun/(Q*1e6*ev),8.94e37,rel_tol=0.005)
+kt=kb*1.5e7/ev/1000
+EG=938272*(pi/137.035999)**2
+E0=(EG*kt**2/4)**(1/3)
+assert isclose(kt,1.29,rel_tol=0.005)
+assert isclose(EG,493,rel_tol=0.005)
+assert isclose(E0,5.9,rel_tol=0.01)
+assert isclose(1/kt-sqrt(EG)/(2*E0**1.5),0,abs_tol=1e-12)
+rho_rel=2*amu*(me*c/hbar)**3/(3*pi**2)
+assert isclose(rho_rel,1.95e9,rel_tol=0.005)
+assert isclose((1e9/rho_rel)**(1/3),0.8,rel_tol=0.01)
+assert isclose(3*1.4*M_sun/(4*pi*12000**3),3.85e17,rel_tol=0.005)
+assert isclose(G*1.4*M_sun/(12000*c*c),0.172,rel_tol=0.005)
+assert isclose(5.83/4,1.46,rel_tol=0.005)
+def semimajor(M,T):
+    return (G*M*T*T/(4*pi*pi))**(1/3)
+def equilibrium(L,a,A):
+    return ((1-A)*L/(16*pi*sigma*a*a))**0.25
+assert isclose((6371e3/R_sun)**2,8.39e-5,rel_tol=0.005)
+assert isclose(semimajor(M_sun,8*86400)/au,0.078,rel_tol=0.01)
+M_earth=5.9722e24
+K_earth=(2*pi*G/yr)**(1/3)*M_earth/(M_sun+M_earth)**(2/3)
+assert isclose(K_earth,0.089,rel_tol=0.01)
+assert isclose(equilibrium(L_sun,au,.3),255,rel_tol=0.005)
+T=46.2*86400
+a=semimajor(.5*M_sun,T)
+Mp=(.5*M_sun)**(2/3)*(T/(2*pi*G))**(1/3)
+Rp=.01*R_sun
+assert isclose(a/au,.2,rel_tol=0.005)
+assert isclose(equilibrium(.04*L_sun,a,.3),255,rel_tol=0.005)
+
+assert isclose(Mp,2.111092770381445e+25,rel_tol=1e-12)
+assert isclose(3*Mp/(4*pi*Rp**3),14967.61829028954,rel_tol=1e-12)
+
+for n,stem,count,sections in [(35,"nuclear_fusion",5,7),(36,"quantum_statistics",6,7),(37,"planetary_energy_balance",6,8)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+print("第35〜37章：核融合・縮退・惑星熱収支・自作17図の検査成功")
