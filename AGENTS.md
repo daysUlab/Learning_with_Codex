@@ -22,20 +22,20 @@
 
 ### Git / PR Operation Policy
 
-- Always work on the agent branch `work` unless the user explicitly instructs otherwise.
-- For each task cycle, keep branch state clean and synchronized:
+- Use a separate `work-<theme>` branch per textbook or topic (e.g. `work-everyday-decision`). Use `work` only for legacy tasks or when explicitly requested. Never overwrite unrelated branches.
+- Set `theme_branch` to the selected branch name before using the commands below. For each task cycle, keep branch state clean and synchronized:
   - run `git fetch --all --prune`
   - run `git pull --ff-only` on the current branch before new changes when possible
-  - if `git pull --ff-only` fails due to no upstream, set tracking first (`git branch --set-upstream-to=origin/work work`) and retry
-  - if fast-forward is not possible, run `git rebase origin/work` first, then continue
+  - if `git pull --ff-only` fails due to no upstream, set tracking first (`git branch --set-upstream-to=origin/$theme_branch $theme_branch`) and retry
+  - if fast-forward is not possible, run `git rebase origin/$theme_branch` first, then continue
   - if needed, synchronize with `main` (e.g., `git pull --ff-only origin main` or rebase/merge as instructed)
 - After making changes:
   - run relevant tests/checks
-  - commit on `work`
+  - commit on the selected theme branch
   - push to `origin/work`
   - create a Pull Request
   - provide the PR URL to the user
-- For every interaction in Act mode, always run `git push origin work` and create/update a Pull Request.
+- For every interaction in Act mode, always run `git push origin "$theme_branch"` and create/update a Pull Request.
 - After sending a Pull Request, always include the PR URL in the user-facing report (if already included, no extra action is needed).
 - If push/PR fails, report exact error and fallback steps immediately.
 
@@ -83,6 +83,6 @@ If PR URL is not available via other tools, run GitHub CLI directly and return t
 Use single quotes in examples to avoid shell interpolation issues with parentheses/backticks.
 
 ```bash
-gh pr create --base main --head work --title 'docs: AGENTS.md運用ルールを更新' --body 'AGENTS.mdの運用ルールを更新'
-gh pr list --head work --state all
+gh pr create --base main --head "$theme_branch" --title 'docs: AGENTS.md運用ルールを更新' --body 'AGENTS.mdの運用ルールを更新'
+gh pr list --head "$theme_branch" --state all
 ```

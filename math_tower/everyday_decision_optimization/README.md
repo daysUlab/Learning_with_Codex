@@ -1,0 +1,20 @@
+# 日常の意思決定と行動最適化
+
+駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（初稿制作中）。
+
+- [設計・全18章目次](DESIGN.md)
+- [進捗](PROGRESS.md)
+- [レビュー](REVIEW.md)
+- [はじめに](index.qmd)
+- [第1章](chapters/01_parking.qmd)
+- [第2章](chapters/02_probability.qmd)
+- [研究横断監査](research/RESEARCH_REVIEW.md)
+
+## 再現
+Python 3.12、Quarto 1.7.34、LuaLaTeX、日本語TeX、Noto CJK、librsvg2-bin、poppler-utils が必要。
+```sh
+python3 scripts/check.py
+quarto render
+python3 scripts/check_rendered.py
+```
+生成先は _book/index.html と _book/everyday-decision.pdf。個別CIでビルドを検証する。Pages未登録・公開未確認。完成版と誤認させないため登録は一次レビュー後の別工程とする。

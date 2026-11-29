@@ -1,0 +1,39 @@
+name: 日常の意思決定 教科書ビルド
+on:
+  workflow_call:
+  pull_request:
+    paths:
+      - 'math_tower/everyday_decision_optimization/**'
+      - '.github/workflows/everyday-decision-book.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.7.34'
+      - name: 日本語TeX環境
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
+      - name: 原稿と数値検査
+        working-directory: math_tower/everyday_decision_optimization
+        run: python3 scripts/check.py
+      - name: HTMLとPDFの生成・検査
+        working-directory: math_tower/everyday_decision_optimization
+        run: |
+          quarto render
+          python3 scripts/check_rendered.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everyday-decision-book
+          path: math_tower/everyday_decision_optimization/_book
+          if-no-files-found: error
