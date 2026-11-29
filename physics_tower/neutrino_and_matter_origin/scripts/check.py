@@ -152,3 +152,19 @@ for p in [0,1,3,10]:
     E=hypot(p,2)
     assert isclose(E*E-p*p,4)
 print("第8章：梯子代数・フェルミオン占有・相対論的分散: OK")
+
+# 第9章：作用・Fourier直交・Dyson順序・Wick計数。
+from math import factorial
+from itertools import permutations
+for e in [-.3,0,.3]:
+    # 中点則で作用を積分し解析式と比較
+    nquad=10000
+    action=sum(.5*(1+e*pi*cos(pi*(j+.5)/nquad))**2/nquad for j in range(nquad))
+    assert isclose(action,.5+pi*pi*e*e/4,rel_tol=1e-10)
+for n1,n2 in [(1,1),(1,2),(2,5)]:
+    overlap=sum(exp(2j*pi*(n1-n2)*k/128) for k in range(128))/128
+    assert abs(overlap-int(n1==n2))<1e-12
+assert isclose(.5*2**2,2) # t0=0,t=2の順序領域
+assert len(list(permutations(range(4))))==factorial(4)
+assert len({tuple(sorted((tuple(sorted(p[:2])),tuple(sorted(p[2:]))))) for p in permutations(range(4))})==3
+print("第9章：作用・Fourier直交・時間順序・収縮計数: OK")

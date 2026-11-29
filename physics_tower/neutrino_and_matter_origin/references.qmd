@@ -85,3 +85,11 @@
 - [MIT OCW 8.323 (2023) Lecture Videos](https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/video_galleries/lecture-videos/) — 自由場の正準量子化、Green関数、Dirac場の量子化の参考。
 
 2026-11-29確認。公開講義ノートの関連節を参照。本文は有限箱規格化を採用した独自説明と導出、11図は自作。一般のスピン統計定理、完全な極積分評価は未導出。
+
+## 第9章：作用・対称性・摂動展開
+
+- [David Tong, Quantum Field Theory, §1 Classical Field Theory](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html) — 場のEuler–Lagrange方程式、Noether電流、Hamiltonian。
+- [同 §2 Free Fields](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S2.html) — 正準量子化と運動量モード。
+- [同 §3 Interacting Fields](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html) — 相互作用表示、Dyson展開、Wickの定理、ファインマン規則。
+
+2026-11-29確認。講義ノートの関連項目を参照し、高校数学への橋渡し・自由粒子の作用例・図14点は独自作成。ゲージ理論の完全な量子化やWickの一般証明は対象外。

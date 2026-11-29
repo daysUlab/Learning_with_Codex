@@ -23,6 +23,7 @@ book:
         - chapters/06_decay_width.qmd
         - chapters/07_cp_asymmetry.qmd
         - chapters/08_quantum_fields.qmd
+        - chapters/09_principles.qmd
     - references.qmd
 format:
   html:
