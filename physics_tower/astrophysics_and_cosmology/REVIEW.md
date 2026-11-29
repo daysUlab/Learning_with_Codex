@@ -63,3 +63,23 @@
 - [Romani et al. 2022](https://doi.org/10.3847/2041-8213/ac8007)、[2026](https://arxiv.org/abs/2512.05099)
 
 次回：第10〜12章の一次レビュー、最新CI確認、PDF目視。
+
+## 2026-11-29 前編第10〜12章
+
+- 第7〜9章修正版CI #34（46240191115）は着手時・確認時とも実行中。成功は未確認。
+- 第10章：Hesselsらの716 Hz、1.39665 ms、仮定半径12 kmの赤道速度0.1801cを確認・検算。NANOGrav 2023年の67天体のタイミング残差の角距離依存相関を明確化。磁場のモデル依存推定を補足。GECAMの2022-10-14と2022-11-20のFRB関連X線バーストの2026年論文を反映（後者は検索取得範囲のみ、本文再取得失敗）。公式1図・自作6図、演習6問。
+- 第11章：非回転解の影の直径比3√3/2 ≈2.598を検算。画像面の捕獲境界と面積半径、光子リングと光子球を区別。NASA SVSの光路・ビーミング説明を公式本文で再確認。明るい側は観測方向・回転方向に依存することを追記し、欠落時のCI基準とキャプションを整合。公式5図・自作6図、演習6問。
+- 第12章：静止時計4条件の秒換算3415.26、2545.58、1085.44、358.21を検算。2 mの間隔に対する地平面での潮汐加速度は10太陽質量で2.061×10^8 m/s²、400万太陽質量で1.288×10^-3 m/s²。質量の逆二乗依存を追記。面積半径と固有距離、ISCOの限界安定性、エルゴ領域と脱出不能領域を区別。自作8図、演習6問。
+- 3章の図版参照26点を確認。修正後CI、PDF目視、図版自体の視覚的妥当性、すべての観測原著全文の再精査は未完了。光線追跡・観測データの独立再解析は未実施。
+
+### 再照合資料
+
+- [Hessels et al. 716 Hz](https://arxiv.org/abs/astro-ph/0601337)
+- [NANOGrav 15 yr data](https://arxiv.org/abs/2306.16213)
+- [GECAM MXB 221014](https://academic.oup.com/mnras/article/546/4/stag312/8489504)（公開要旨・検索取得範囲）
+- [GECAM MXB 221120](https://doi.org/10.1051/0004-6361/202658841)（検索取得範囲）
+- [NASA SVS 13326](https://svs.gsfc.nasa.gov/13326/)（公式本文）
+- [Einstein Online: Changing places](https://www.einstein-online.info/en/spotlight/changing_places/)
+- [Constraining spacetime metrics within and outside general relativity through the Galactic Center black hole shadow](https://doi.org/10.1140/epjc/s10052-023-11226-2)（捕獲半径の記述）
+
+次回：第13〜15章の一次レビュー、CI確認、PDF目視。
