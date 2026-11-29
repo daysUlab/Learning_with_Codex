@@ -36,6 +36,7 @@ book:
     - chapters/20_cosmic_dawn.qmd
     - chapters/21_dark_matter.qmd
     - chapters/22_dark_energy.qmd
+    - chapters/23_cosmic_fate.qmd
 
 format:
   html:

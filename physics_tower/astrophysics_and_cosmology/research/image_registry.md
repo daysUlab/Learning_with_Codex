@@ -74,3 +74,5 @@ NASA SVSの取得エラー対策：run 46163747407 のHTTP 403を確認。NASA�
 - bullet_cluster_webb_2025.jpg：2025-06-30、Webb NIRCam多波長観測画像、NASA, ESA, CSA, STScI, J. Jee (Yonsei University, UC Davis), S. Cha (Yonsei University), K. Finner (Caltech/IPAC)、[公式出典](https://esawebb.org/images/bullet-cluster/)、[利用規則](https://esawebb.org/copyright/)
 
 第22章：独自SVG10点。DESI公式図はリンクのみ。模式図、理論計算、公表値の再作図を区別。
+
+第23章：独自SVG9点（概念図・計算グラフ）。NASAの三つの宇宙の未来の公式アニメーションはリンクのみ。外部画像の新規転載なし。

@@ -209,3 +209,10 @@
 - 2026年：[DES-Dovekie公開要旨](https://doi.org/10.1093/mnras/stag632)（3.2シグマ）、[DESI 7月公式本文](https://www.desi.lbl.gov/2026/07/30/new-desi-dr2-lyman-alpha-results-shed-light-on-dark-energy/)（標準モデル側に中心値移動）、[5年観測完了](https://www.desi.lbl.gov/2026/04/15/desi-reaches-mapping-milestone-surpassing-expectations/)（全5年解析2027年予定）。未確定。
 - ハッブルテンション：[Planck](https://arxiv.org/abs/1807.06209)、[SH0ES](https://doi.org/10.3847/2041-8213/ac5c5b)、[NASA](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/)（A/B/C）。
 - 宇宙定数問題：[Berkeley Lab](https://newscenter.lbl.gov/2008/03/06/dark-energys-10th-anniversary/)（C）。120桁は仮定依存。
+
+## 第23章（2026-11-29確認）
+- 宇宙の未来：[NASA三シナリオ](https://science.nasa.gov/asset/hubble/the-fate-of-the-universe-three-scenarios/)、[DESI 2025](https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/)（B/C/D）。条件付き予測。未来の状態方程式は未確定。
+- 恒星時代：[NASA Sun](https://science.nasa.gov/sun/facts/)、[Adams & Laughlin 1997](https://doi.org/10.1103/RevModPhys.69.337)（B/D）。公開書誌・要旨・検索結果で時代区分確認、原著本文未取得。10^14年は桁の目安。
+- 陽子崩壊：[Super-Kamiokande 2020](https://doi.org/10.1103/PhysRevD.102.112011)（A/C）。陽電子・中性パイ中間子経路の部分寿命下限2.4×10^34年、90%信頼水準。発見ではない。
+- ビッグリップ：[Caldwell et al. 2003](https://authors.library.caltech.edu/records/2jkg9-4yr41)（D）。一定のファントム型状態方程式を仮定。支配近似による時間尺度を計算。
+- 真空崩壊：[CERN Courier 2026](https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/)（C/D）。安定性・準安定性は測定と理論の仮定に依存。
