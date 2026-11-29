@@ -1,6 +1,6 @@
 # 教科書の独立ビルド・共通Pages公開
 
-公開URLは従来のまま。4系統の個別PR CIとmainの差分公開を区別する。
+Pagesを公開の正本とする。4系統5冊の個別PR検証とmainの差分公開を区別する。
 
 | 系統 | URL |
 |---|---|
@@ -9,10 +9,8 @@
 | 宇宙物理二巻 | /cosmic/ と /cosmic-physics/ |
 | ニュートリノ | /neutrino/ |
 
-mainでは各入力のGit tree/blobをハッシュ化し、専用Releaseの一致するZIPを優先する。初回のみ公開成功run 46251738352をハッシュ一致・期限内の条件で再利用する。不一致/欠落時はその系統だけビルドする。新規成功版を保存し、全5冊を検査して単一Pages artifactとして公開する。
+mainでは対象原稿・個別workflowの入力ハッシュを照合し、同じリポジトリのmain祖先コミット上で個別ビルド成功・期限内のActions artifactを再利用する。直近100件の完了済みmain共通CIと既知の復旧元（46251738352、46254819143）を検索する。全体CIが失敗しても個別ビルド成功なら再利用可。PR生成物は本番再利用しない。該当成果物なし・期限切れの場合のみ個別ビルド。全5冊の必須HTML/PDFと衝突を検査して単一Pages artifactへ組み立てる。
 
-一部ビルド失敗時、検証済み旧版がある系統は旧版を保持し他の成功版を公開する。旧版が確保できない場合は既存Pagesを上書きしない。部分公開はCI失敗を明示する。公開の textbook-versions.json で各系統の実際の原稿コミットと要求ハッシュ、current/fallback、再利用方式を確認できる。textbook-version.txt はサイト組立コミット。
+一部ビルド失敗時、検証済み旧版があれば保持し他の成功版を公開する。旧版がなければ既存Pagesを上書きしない。部分公開はCI失敗を明示する。textbook-versions.json で各系統の実際の原稿コミット、入力ハッシュ、要求ハッシュ、current/fallback、再利用方式、artifact_runを確認する。textbook-version.txt は組立要求コミット。
 
-手動の全冊再生成は共通workflowの force_rebuild=true。通常は不要。保存済みZIPは成功版の復元に用いる。ハッシュ別assetは自動削除しない（保管量を確認し、必要なら別PRで整理する）。新規PRからReleaseやPagesは更新しない。
-
-検証: python3 scripts/test_publish_textbooks.py（外部通信なし）。実際の初回公開と各系統の差分更新・失敗時挙動はActionsログと公開manifestで確認する。
+初回本番run 46254819143はRelease作成403で失敗した。2026-11-29のユーザー方針によりReleaseへの保存・取得・版別PDF作成を廃止する。既存Releaseは削除しない。手動全冊再生成は force_rebuild=true。検証は python3 scripts/test_publish_textbooks.py。初回本番公開・実障害時挙動はCIログで確認する。

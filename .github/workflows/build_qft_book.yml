@@ -76,7 +76,7 @@ jobs:
     if: always() && !cancelled() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
       actions: read
     outputs:
       partial: ${{ steps.assemble.outputs.partial }}
@@ -131,49 +131,6 @@ jobs:
           test "$version" = "$GITHUB_SHA"
           for path in /textbook-versions.json / /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
-          done
-  release:
-    if: always() && !cancelled() && needs.deploy.result == 'success' && (needs.build.result == 'success' || needs.logic.result == 'success')
-    needs: [build, logic, deploy]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        if: needs.build.result == 'success'
-        with:
-          name: qft-book
-          path: qft
-      - uses: actions/download-artifact@v4
-        if: needs.logic.result == 'success'
-        with:
-          name: logic-book
-          path: logic
-      - name: 再ビルド成功したQFT・logicのPDFを版別Releaseに保存
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          for book in qft logic; do
-            file="$book/$book.pdf"
-            if [ ! -d "$book" ]; then continue; fi
-            test -s "$file"
-            tag="$book-${GITHUB_SHA:0:12}"
-            if [ "$book" = qft ]; then
-              title="場の量子論 $tag"
-              url="https://daysulab.github.io/Learning_with_Codex/"
-              status="全18章収録・目視と実読は継続検査。"
-            else
-              title="数理論理学と超準解析 執筆途中版 $tag"
-              url="https://daysulab.github.io/Learning_with_Codex/logic/"
-              status="執筆途中の版。未執筆章は収録しない。"
-            fi
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" "$file" --clobber
-            else
-              gh release create "$tag" "$file" --target "$GITHUB_SHA" --prerelease --latest=false --title "$title" --notes "原稿コミット: $GITHUB_SHA。$status 最新版: $url"
-            fi
           done
   report:
     needs: [assemble, deploy]
