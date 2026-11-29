@@ -93,6 +93,9 @@ jobs:
       - name: 前編全図版のHTML検査とPDFレビュー用画像生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
         run: /usr/bin/python3 scripts/check_figures.py
+      - name: 前編PDFの文字座標診断
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_1
+        run: /usr/bin/python3 scripts/check_pdf_layout.py
       - name: 前編HTML全ページの内部リンク検査
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
         run: /usr/bin/python3 scripts/check_html.py
