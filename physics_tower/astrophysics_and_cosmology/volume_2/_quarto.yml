@@ -3,6 +3,7 @@ project:
   output-dir: _book
 
 lang: ja
+number-sections: false
 book:
   title: "高校数学から解き明かす宇宙物理学"
   subtitle: "宇宙のロマンを数学で再現する"
@@ -12,6 +13,11 @@ book:
   repo-url: https://github.com/daysUlab/Learning_with_Codex
   chapters:
     - index.qmd
+    - chapters/27_functions_scales.qmd
+    - chapters/28_vectors_calculus.qmd
+    - chapters/29_differential_equations.qmd
+    - chapters/30_newton_gravity.qmd
+    - chapters/31_energy_angular_momentum.qmd
 
 format:
   html:
@@ -25,6 +31,6 @@ format:
     documentclass: scrreprt
     papersize: a5
     fontsize: 11pt
-    geometry: margin=17mm
+    geometry: margin=17mm,includefoot,footskip=8mm
     toc: true
     include-in-header: japanese.tex

@@ -1,0 +1,112 @@
+"""後編第27章の数値例と図・章登録を検算する。標準ライブラリのみ。"""
+from math import pi, sqrt, log10, isclose, cos, sin
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+root=Path(__file__).resolve().parents[1]
+c=299792458
+au=149597870700
+yr=365.25*86400
+ly=c*yr
+pc=648000/pi*au
+assert isclose(au/c,499.0048,rel_tol=1e-6)
+assert isclose(384400e3/c,1.2822,rel_tol=1e-4)
+assert isclose(pc/ly,3.26156,rel_tol=1e-5)
+assert isclose((2.5e6*ly)/(384400e3),6.15e13,rel_tol=0.002)
+assert isclose(log10(4.24*ly),16.60,abs_tol=0.005)
+assert isclose(sqrt(1e27/(4*pi*1e-10))/pc,28.9,rel_tol=0.001)
+assert isclose(1.3271244e20/c**2/1000,1.477,rel_tol=0.001)
+assert isclose(1/(70/(pc*1e6/1000))/yr/1e9,13.97,rel_tol=0.001)
+assert isclose(1/(68/(pc*1e6/1000))/yr/1e9,14.38,rel_tol=0.001)
+assert isclose(10*10**((12-2)/5),1000)
+chapter=root/"chapters/27_functions_scales.qmd"
+body=chapter.read_text(encoding="utf-8")
+assert body.startswith("# 第27章")
+assert "chapters/27_functions_scales.qmd" in (root/"_quarto.yml").read_text(encoding="utf-8")
+figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+assert len(figs)==7 and len(set(figs))==7
+for fig in figs:
+    ET.parse(root/"figures"/fig)
+assert len(re.findall(r"(?m)^## 27\.",body))==8
+print("第27章：数値例・章登録・自作図7点・8節の検算成功")
+
+# 第28章のモデル計算
+R=au
+T=yr
+w=2*pi/T
+assert isclose(R*w/1000,29.7853,rel_tol=1e-5)
+assert isclose(R*w*w,0.0059303,rel_tol=1e-5)
+assert isclose(w*86400*180/pi,0.985626,rel_tol=1e-5)
+assert isclose(R*w*86400/1000,2.57345e6,rel_tol=1e-5)
+moon_R=384400e3
+moon_w=2*pi/(27.3217*86400)
+assert isclose(moon_R*moon_w/1000,1.02316,rel_tol=1e-5)
+assert isclose(moon_R*moon_w**2,0.00272333,rel_tol=1e-5)
+h=86400
+assert isclose(R*(1-cos(w*h))/1000,22135,rel_tol=0.002)
+assert isclose(0.5*R*w*w*h*h/1000,22135,rel_tol=0.002)
+assert isclose(30*cos(pi/3),15)
+assert isclose(30*sin(pi/3),25.98076,rel_tol=1e-5)
+assert isclose(5*3-3**2/2,10.5)
+assert isclose(2*pi*au/1000,9.40e8,rel_tol=0.001)
+chapter=root/"chapters/28_vectors_calculus.qmd"
+body=chapter.read_text(encoding="utf-8")
+assert body.startswith("# 第28章")
+assert "chapters/28_vectors_calculus.qmd" in (root/"_quarto.yml").read_text(encoding="utf-8")
+figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+assert len(figs)==7 and len(set(figs))==7
+for fig in figs:
+    ET.parse(root/"figures"/fig)
+assert len(re.findall(r"(?m)^## 28\.",body))==9
+print("第28章：数値例・章登録・自作図7点・9節の検算成功")
+
+# 第29〜31章：実際の積分・保存則と数値例
+from orbit_models import integrate, endpoint_error, invariants
+from math import hypot
+x,y,vx,vy=integrate("verlet",False,0.1,1)[-1]
+assert isclose(x,0.995) and isclose(y,0.1)
+assert isclose(vx,-0.09975) and isclose(vy,0.995)
+for kind,lo,hi in (("euler",1.9,2.2),("verlet",3.9,4.1)):
+    ratio=endpoint_error(kind,320)/endpoint_error(kind,640)
+    assert lo < ratio < hi,(kind,ratio)
+assert isclose(1/0.055,18.18,rel_tol=0.001)
+assert isclose(1/0.045,22.22,rel_tol=0.001)
+assert isclose(sqrt(0.10**2+0.06**2)/2,0.0583,rel_tol=0.001)
+G=6.67430e-11
+mu_sun=1.3271244e20
+assert isclose(sqrt(mu_sun/au)/1000,29.8,rel_tol=0.001)
+assert isclose(1000**3/16**2,3.90625e6)
+assert isclose(5*au*0.001/1.001/1000,7.47e5,rel_tol=0.002)
+assert isclose(10e3*pc*(200e3)**2/G,1.85e41,rel_tol=0.005)
+assert isclose(sqrt(2*3.9860044e14/6371e3)/1000,11.2,rel_tol=0.005)
+assert isclose(sqrt(3.9860044e14/6371e3)/1000,7.91,rel_tol=0.005)
+v=1.2
+eps=v*v/2-1
+a=-1/(2*eps)
+e=sqrt(1+2*eps*v*v)
+assert isclose(a,1.7857,rel_tol=0.0001)
+assert isclose(e,0.44,rel_tol=0.0001)
+assert isclose(a*(1+e),2.5714,rel_tol=0.0001)
+errs=[]
+for h in (0.02,0.01):
+    points=integrate("verlet",True,h,round(8/h),0.8)
+    e0,l0=invariants(points[0])
+    errs.append(max(abs(invariants(p)[0]-e0) for p in points))
+    assert max(abs(invariants(p)[1]-l0) for p in points)<1e-10
+assert errs[1]<errs[0]/3
+for n,stem,count,sections in [(29,"differential_equations",6,8),(30,"newton_gravity",6,8),(31,"energy_angular_momentum",7,9)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+for chapter in (root/"chapters").glob("*.qmd"):
+    body=chapter.read_text(encoding="utf-8")
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),chapter
+print("第29〜31章：数値積分・保存則・数値例・全19図・章構成の検査成功")
