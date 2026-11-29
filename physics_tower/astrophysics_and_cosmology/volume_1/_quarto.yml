@@ -38,6 +38,7 @@ book:
     - chapters/22_dark_energy.qmd
     - chapters/23_cosmic_fate.qmd
     - chapters/24_wormholes_quantum_gravity.qmd
+    - chapters/25_extraterrestrial_intelligence.qmd
 
 format:
   html:
