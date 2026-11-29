@@ -66,3 +66,13 @@
 - [Quarto Book Structure](https://quarto.org/docs/books/book-structure.html) — 部構成の実装資料。
 
 確認日2026-11-29。公開解説とレビューを参照、本文の数式・図は自作。スピン和と位相空間規格化の詳細は第10章で回収する。
+
+## 第7章：ループとCP非対称性
+
+- [Fong, Nardi, Riotto, Leptogenesis in the Universe (2012)](https://doi.org/10.1155/2012/158303) — ツリーとループの干渉・吸収部分・フレーバー効果（検索結果の公開抜粋を参照、本文アクセスは403）。
+- [Neutrino mixing and leptogenesis in a L_e−L_μ−L_τ model (2023)](https://link.springer.com/article/10.1140/epjc/s10052-023-11268-6) — 公開本文式(41)(42)、非縮退ループ関数と階層近似。本文のεは本書のレプトン生成正の規約に統一し、宇宙のB−L生成は第5章の負号を使う。
+- [Leptogenesis: beyond the minimal type I seesaw scenario (2012)](https://doi.org/10.1088/1367-2630/14/12/125014) — 吸収部分とオンシェル中間状態。
+- [University of Texas, QFT Lecture Log (2012)](https://web2.ph.utexas.edu/~vadim/Classes/2012f/lecturelog.html) — ループ自己エネルギー、発散、吸収部分。
+- [Scalar One-Loop Integrals](https://qft.org/amplitudes/scalar-one-loop-integrals/) — 等質量バブル、紫外発散と二粒子閾値（検索結果の公開抜粋を参照）。
+
+2026-11-29確認。図は独自模式図・計算曲線。全ループの独立再導出、熱的補正と共鳴の再計算は未実施。

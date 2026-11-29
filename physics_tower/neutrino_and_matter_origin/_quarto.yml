@@ -21,6 +21,7 @@ book:
     - part: "理論の根拠へさかのぼる"
       chapters:
         - chapters/06_decay_width.qmd
+        - chapters/07_cp_asymmetry.qmd
     - references.qmd
 format:
   html:

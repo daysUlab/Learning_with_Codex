@@ -110,3 +110,24 @@ for m in (20.,1e10):
 assert isclose(6.582e-25/width, 1.65e-27, rel_tol=.01)
 assert isclose(4e-6*1e10/(8*pi),1592,rel_tol=.001)
 print("第6章：二体位相空間・成分計数・崩壊幅・寿命: OK")
+
+# 第7章：CP差、閾値、非縮退ループ関数、符号の検算。
+from math import log1p
+for aa, bb, ii in [(1+2j,.1+.3j,.7-.4j),(1,.01j,1j),(1,.02j,1j),(1,.02j,1.)]:
+    lhs=abs(aa+bb*ii)**2-abs(complex(aa).conjugate()+complex(bb).conjugate()*ii)**2
+    rhs=-4*(complex(aa).conjugate()*bb).imag*complex(ii).imag
+    assert isclose(lhs,rhs,abs_tol=1e-12)
+assert isclose(sqrt(1-4/16),sqrt(3)/2)
+def loop_function(x):
+    return sqrt(x)*(1-(1+x)*log1p(1/x)+1/(1-x))
+assert isclose(loop_function(100),-.15084,rel_tol=.001)
+assert isclose(loop_function(10000),-3/(2*100),rel_tol=.001)
+y1=1e-3
+y2=1e-2*exp(1j*pi/4)
+h12=y1*y2
+eps1=(h12**2).imag*loop_function(100)/(8*pi*y1*y1)
+assert isclose(eps1,-6.00e-7,rel_tol=.002)
+assert isclose(((h12.conjugate())**2).imag*loop_function(100)/(8*pi*y1*y1),-eps1)
+assert isclose(246**2/2*1e-6/1e10*1e9,.0030258)
+assert isclose(246**2/2*1e-4/1e11*1e9,.030258)
+print("第7章：CP干渉・吸収閾値・ループ関数・符号・質量尺度: OK")
