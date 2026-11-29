@@ -142,3 +142,19 @@
 - [NASA Bullet Cluster](https://science.nasa.gov/missions/webb/nasa-webb-pierces-bullet-cluster-refines-its-mass/)、[LZ 2026](https://arxiv.org/abs/2609.02823)
 
 次回：第22〜24章一次レビュー、最新CI、PDF目視。
+
+## 2026-11-29 前編第22〜24章
+
+- 第19〜21章修正版CI #47（46250320763）：CI #47成功。
+- 第22章：平坦な物質・宇宙定数モデルの密度等価尺度0.77186、加速開始尺度0.61263（z=0.6323、約61.02億年前）、H0差の独立正規誤差による単純比較4.89σを検算。ハッブルパラメータと現在値、BAOのドラッグ時代とCMB最後の散乱の音響地平線を区別。DES-Dovekie本文・表11でΔχ²=-13.5、3.2σ、ベイズ比較約5:1（弱い支持）を確認。DESI Lyα DR2 IVの2026-08-04改訂要旨（2.7σ/3.2σ）を追記。自作10図・6問。
+- 第23章：宇宙定数支配極限で倍増時間121.50億年、一定ファントムモデルの発散まで1168.56/584.28/233.71億年を検算。加速と事象地平線の成立条件、収縮とクランチ、陽子部分寿命と崩壊時刻を区別。Super-Kの2026-10-26論文の別崩壊経路の90% CL下限7.2×10^33/4.5×10^33年を追記。CERN Courierの2026年公開解説を照合。自作9図・6問。
+- 第24章：ワームホールの経路長と時計の条件、静的球対称の喉のヌルエネルギー条件、プランク長1.616×10^-35 mを確認。2022年量子実験への2025年Natureの批判と原著者の反論を両方追加。重力によるもつれについて2025年Natureの主張と2026年Classical and Quantum Gravityの反論の公開取得箇所を照合し、媒介・局所性・物質の記述の仮定を明示。自作9図・6問。
+- 28図の原稿参照、18問の演習と解答を確認。新規外部画像なし。修正後CI、PDF目視、全論文全文の精査、観測や数値実験の独立再解析は未完了。
+
+### 再照合資料
+
+- [DES-Dovekie](https://doi.org/10.1093/mnras/stag632)（本文・表11）、[DESI DR2 IV](https://arxiv.org/abs/2607.27410)（v3要旨）、[公式発表](https://www.desi.lbl.gov/2026/07/30/new-desi-dr2-lyman-alpha-results-shed-light-on-dark-energy/)
+- [Super-K 2020](https://doi.org/10.1103/PhysRevD.102.112011)、[Super-K 2026](https://doi.org/10.1103/frxr-pk3t)（公開要旨）、[CERN Courier](https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/)
+- [Kobrin et al.](https://doi.org/10.1038/s41586-025-08939-7)、[Jafferis et al. reply](https://doi.org/10.1038/s41586-025-08995-z)、[古典重力ともつれ 2025](https://doi.org/10.1038/s41586-025-09595-7)、[反論 2026](https://doi.org/10.1088/1361-6382/ae6f62)
+
+次回：第25〜26章一次レビュー、最新CI確認、PDF目視とmain統合前点検。
