@@ -33,8 +33,11 @@ class ChapterHTML(HTMLParser):
 failures = []
 rows = []
 seen = Counter()
+expected_captions = Counter()
 for chapter in sorted((ROOT / "chapters").glob("*.qmd")):
     refs = REF.findall(chapter.read_text(encoding="utf-8"))
+    chapter_number = int(chapter.name.split("_", 1)[0])
+    expected_captions.update((chapter_number, i) for i in range(1, len(refs) + 1))
     htmls = list(BOOK.rglob(chapter.stem + ".html"))
     if len(htmls) != 1:
         failures.append(f"{chapter.name}: expected one chapter HTML, found {len(htmls)}")
@@ -85,18 +88,24 @@ with (OUT / "html_figures.csv").open("w", encoding="utf-8", newline="") as f:
     w.writerow(["chapter", "figure_id", "asset", "type", "status", "detail"])
     w.writerows(rows)
 
-# PDFのテキストとレンダリングを別々に保存。キャプション抽出は
-# レイアウト・文字抽出の影響を受けるため、目視確認の索引にのみ使用。
+# PDFの図番号の完全性を必須検査する。文字抽出できない場合も原因を調査する。
 pdftext = subprocess.check_output(["pdftotext", "-layout", str(PDF), "-"], text=True)
 pages = pdftext.split("\f")
 if pages and not pages[-1].strip():
     pages.pop()
+actual_captions = Counter()
 with (OUT / "pdf_caption_pages.csv").open("w", encoding="utf-8", newline="") as f:
     w = csv.writer(f)
     w.writerow(["pdf_page", "chapter", "figure"])
     for n, page in enumerate(pages, 1):
         for match in CAPTION.finditer(page):
             w.writerow([n, *match.groups()])
+            actual_captions[(int(match[1]), int(match[2]))] += 1
+for (chapter, figure), count in sorted((expected_captions - actual_captions).items()):
+    failures.append(f"PDF caption missing: {chapter}.{figure} ({count})")
+for (chapter, figure), count in sorted((actual_captions - expected_captions).items()):
+    failures.append(f"PDF caption duplicate/unexpected: {chapter}.{figure} ({count})")
+matched_captions = sum((actual_captions & expected_captions).values())
 (OUT / "pdfimages.txt").write_bytes(subprocess.check_output(["pdfimages", "-list", str(PDF)]))
 # 全PDFページを低解像度でレンダリングし、20ページごとの一覧にする。
 # 図の正しさ・文字の判読性を自動判定したとは扱わない。
@@ -120,13 +129,13 @@ with tempfile.TemporaryDirectory() as tmp:
             draw.text((x + 8, y + 5), f"PDF page {offset + i + 1}", fill="black")
         sheet.save(OUT / f"pages_{offset+1:03d}_{offset+len(group):03d}.jpg", quality=82)
     # 過去に欠落した4図のキャプション候補ページを高解像度保存。
-    targets = {(9, 7), (11, 8), (11, 10), (11, 11)}
+    targets = {(9, 7), (11, 8), (11, 10), (11, 11), (17, 2), (20, 3), (22, 10)}
     for n, page in enumerate(pages, 1):
         if any((int(m[1]), int(m[2])) in targets for m in CAPTION.finditer(page)):
             subprocess.run(["pdftoppm", "-f", str(n), "-l", str(n), "-r", "150", "-png", "-singlefile", str(PDF), str(OUT / f"priority_page_{n:03d}")], check=True)
 
 counts = Counter(row[3] for row in rows)
-summary = f"HTML figure references: {len(rows)} (external={counts['external']}, original={counts['original']})\nPDF rendered pages: {len(files)}\nFailures: {len(failures)}\n" + "\n".join(failures) + "\nPDF visual review: NOT PERFORMED\n"
+summary = f"HTML figure references: {len(rows)} (external={counts['external']}, original={counts['original']})\nPDF captions: {matched_captions}/{sum(expected_captions.values())}\nPDF rendered pages: {len(files)}\nFailures: {len(failures)}\n" + "\n".join(failures) + "\nPDF visual review: NOT PERFORMED\n"
 (OUT / "summary.txt").write_text(summary, encoding="utf-8")
 print(summary)
 if failures:

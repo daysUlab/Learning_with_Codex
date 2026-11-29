@@ -15,6 +15,9 @@ book:
     - index.qmd
     - chapters/27_functions_scales.qmd
     - chapters/28_vectors_calculus.qmd
+    - chapters/29_differential_equations.qmd
+    - chapters/30_newton_gravity.qmd
+    - chapters/31_energy_angular_momentum.qmd
 
 format:
   html:

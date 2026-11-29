@@ -40,6 +40,9 @@ jobs:
           test -s _book/cosmic-physics.pdf
           test -s _book/chapters/27_functions_scales.html
           test -s _book/chapters/28_vectors_calculus.html
+          test -s _book/chapters/29_differential_equations.html
+          test -s _book/chapters/30_newton_gravity.html
+          test -s _book/chapters/31_energy_angular_momentum.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

@@ -76,8 +76,8 @@ $$
 
 $$
 \begin{aligned}
-d_{\rm Moon}&\simeq3.844\times10^8\ \mathrm{m},\\
-d_{\rm M31}&\simeq2.5\times10^6
+d_{\mathrm{Moon}}&\simeq3.844\times10^8\ \mathrm{m},\\
+d_{\mathrm{M31}}&\simeq2.5\times10^6
  (9.46073\times10^{15})\ \mathrm{m}\\
 &\simeq2.37\times10^{22}\ \mathrm{m}.
 \end{aligned}
@@ -86,7 +86,7 @@ $$
 比を取ると
 
 $$
-\frac{d_{\rm M31}}{d_{\rm Moon}}
+\frac{d_{\mathrm{M31}}}{d_{\mathrm{Moon}}}
 \simeq6.15\times10^{13}.
 $$
 
@@ -169,10 +169,10 @@ $$
 \simeq3.08568\times10^{16}\ \mathrm{m}.
 $$
 
-したがって小角近似では、視差を秒角で表した数値 $p_{\rm as}$ と距離をpcで表した数値 $d_{\rm pc}$ の間に
+したがって小角近似では、視差を秒角で表した数値 $p_{\mathrm{as}}$ と距離をpcで表した数値 $d_{\mathrm{pc}}$ の間に
 
 $$
-d_{\rm pc}\simeq\frac{1}{p_{\rm as}}
+d_{\mathrm{pc}}\simeq\frac{1}{p_{\mathrm{as}}}
 $$
 
 が成り立ちます。
@@ -181,7 +181,7 @@ $$
 
 $$
 \begin{aligned}
-d_{\rm pc}&=\frac{1}{0.050}=20,\\
+d_{\mathrm{pc}}&=\frac{1}{0.050}=20,\\
 d&\simeq20(3.26156\ \mathrm{ly})\\
 &\simeq65.2\ \mathrm{ly}.
 \end{aligned}
