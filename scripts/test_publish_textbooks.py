@@ -42,6 +42,27 @@ class PublicationTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         p.unpack(book,archive,base/f"bad-{book}",key)
 
+    def test_recover_failed_run(self):
+        sha="a"*40
+        key="b"*64
+        record=dict(id=123,status="completed",head_branch="main",event="push",
+                    path=".github/workflows/build_qft_book.yml",head_sha=sha,conclusion="failure")
+        def fake_api(path,missing_ok=False):
+            if "workflows/" in path:
+                return {"workflow_runs":[record]}
+            if path.endswith("/jobs?filter=latest&per_page=100"):
+                return {"jobs":[{"name":"neutrino / build","conclusion":"success"},
+                                {"name":"logic / build","conclusion":"failure"}]}
+            if "/artifacts?" in path:
+                return {"artifacts":[{"name":"neutrino-matter-book","expired":False},
+                                     {"name":"logic-book","expired":False}]}
+            return None
+        with patch.object(p,"api",side_effect=fake_api), patch.object(p,"trusted_run",return_value=True), patch.object(p,"fingerprint",return_value=key), patch.object(p,"assets",return_value=[]):
+            plan=p.make_plan(sha)
+        self.assertEqual(plan["neutrino"]["mode"],"artifact")
+        self.assertEqual(plan["neutrino"]["artifact"]["run"],"123")
+        self.assertEqual(plan["logic"]["mode"],"build")
+
     def test_invalid_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp)
@@ -64,14 +85,17 @@ class PublicationTests(unittest.TestCase):
             key="b"*64
             old="c"*64
             sha="a"*40
-            plan={b:dict(mode="build",key=key,fallback=[],seed=True,seed_key=old)
+            plan={b:dict(mode="build",key=key,fallback=[],artifact=None,
+                         fallback_artifact=dict(run="old",sha=sha,key=old))
                   for b in p.BOOKS}
             results={b:"success" for b in p.BOOKS}
             results["logic"]="failure"
             def fake_download(book,run,directory):
                 return self.fixture(directory,book)
-            with patch.object(p,"download_run",side_effect=fake_download), patch.object(p,"save_snapshot"):
-                versions=p.assemble(plan,results,sha,"run",True,base/"site")
+            with patch.object(p,"download_run",side_effect=fake_download), patch.object(p,"save_snapshot",side_effect=RuntimeError("403")) as save:
+                versions=p.assemble(plan,results,sha,"run",True,base/"site",base/"bundles")
+                save.assert_not_called()
+            self.assertTrue((base/"bundles"/"neutrino"/f"bundle-{key}.zip").is_file())
             self.assertEqual(versions["logic"]["status"],"fallback")
             self.assertEqual(versions["logic"]["fingerprint"],old)
             self.assertEqual(versions["neutrino"]["status"],"current")

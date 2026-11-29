@@ -96,15 +96,60 @@ def choose(key, names, seed_hash=None, seed_available=False, force=False):
         return "seed"
     return "build"
 
+# 全体CI失敗でも、main上の個別ビルド成功とartifactの存在を確認して再利用する。
+RECOVERY_RUN = "46254819143"
+JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
+             "cosmic":"cosmic / render", "neutrino":"neutrino / build"}
+
+def trusted_run(run, sha):
+    source=run.get("head_sha","")
+    return (run.get("status")=="completed" and run.get("head_branch")=="main"
+            and run.get("event") in ("push","workflow_dispatch")
+            and run.get("path","").split("@")[0]==".github/workflows/build_qft_book.yml"
+            and re.fullmatch(r"[0-9a-f]{40}",source)
+            and subprocess.run(["git","merge-base","--is-ancestor",source,sha],
+                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0)
+
+def successful_books(run_id):
+    jobs=api(f"actions/runs/{run_id}/jobs?filter=latest&per_page=100")["jobs"]
+    names={j["name"] for j in jobs if j["conclusion"]=="success"}
+    items=api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+    present={a["name"] for a in items if not a["expired"]}
+    return {b for b,(_,_,parts) in BOOKS.items()
+            if JOB_NAMES[b] in names and all(n in present for n,_,_ in parts)}
+
+def verified_artifact_sources(sha, keys):
+    # 直近main実行と既知の復旧元を調べる。PR生成物は採用しない。
+    runs=api("actions/workflows/build_qft_book.yml/runs?branch=main&status=completed&per_page=20")["workflow_runs"]
+    seen=set()
+    candidates={b:[] for b in BOOKS}
+    for run in runs+[api("actions/runs/"+r,missing_ok=True) for r in (RECOVERY_RUN,SEED_RUN)]:
+        if not run or str(run["id"]) in seen:
+            continue
+        seen.add(str(run["id"]))
+        if not trusted_run(run,sha):
+            continue
+        for b in successful_books(run["id"]):
+            source=run["head_sha"]
+            key=fingerprint(b,source)
+            if not candidates[b] or (key==keys[b] and not any(c["key"]==key for c in candidates[b])):
+                candidates[b].append(dict(run=str(run["id"]),sha=source,key=key))
+        if all(any(c["key"]==keys[b] for c in candidates[b]) for b in BOOKS):
+            break
+    return candidates
+
 def make_plan(sha, force=False):
-    available = seed_books()
-    plan = {}
-    for b in BOOKS:
-        key = fingerprint(b,sha)
-        names = [a["name"] for a in assets(b)]
-        seed_hash = fingerprint(b,SEED_SHA) if b in available else None
-        plan[b] = dict(key=key, mode=choose(key,names,seed_hash,b in available,force),
-                       fallback=names, seed=b in available, seed_key=seed_hash)
+    keys={b:fingerprint(b,sha) for b in BOOKS}
+    candidates=verified_artifact_sources(sha,keys)
+    plan={}
+    for b,key in keys.items():
+        names=[a["name"] for a in assets(b)]
+        match=next((c for c in candidates[b] if c["key"]==key),None)
+        mode=choose(key,names,match["key"] if match else None,bool(match),force)
+        if mode=="seed":
+            mode="artifact"
+        plan[b]=dict(key=key,mode=mode,fallback=names,artifact=match,
+                     fallback_artifact=candidates[b][0] if candidates[b] else None)
     return plan
 
 def validate_site(book, directory):
@@ -193,7 +238,14 @@ def save_snapshot(book, archive, sha):
         command("gh","release","upload",tag(book),str(archive))
     # 既存assetを上書きしない。履歴の削除は別途判断。
 
-def assemble(plan, results, sha, run, publish, site):
+def stage_snapshot(book, archive, bundles):
+    # 公開後の独立ジョブに渡す。Release APIにはここで書き込まない。
+    if bundles is not None:
+        target=Path(bundles)/book
+        target.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(archive,target/archive.name)
+
+def assemble(plan, results, sha, run, publish, site, bundles=None):
     site = Path(site)
     site.mkdir(exist_ok=False)
     versions = {}
@@ -206,29 +258,31 @@ def assemble(plan, results, sha, run, publish, site):
             status="current"
             if mode=="snapshot":
                 directory,manifest=fetch_snapshot(book,f"bundle-{key}.zip",temp)
-            elif mode=="seed" or results[book]=="success":
-                source=SEED_SHA if mode=="seed" else sha
+            elif mode=="artifact" or results[book]=="success":
+                selected=item["artifact"] if mode=="artifact" else dict(run=run,sha=sha,key=key)
+                source=selected["sha"]
+                if selected["key"]!=key:
+                    raise ValueError("artifactの入力ハッシュ不一致")
                 directory=temp/"generated"
-                download_run(book,SEED_RUN if mode=="seed" else run,directory)
+                download_run(book,selected["run"],directory)
                 archive=temp/f"bundle-{key}.zip"
                 manifest=pack(book,directory,archive,source,key)
                 if publish:
-                    save_snapshot(book,archive,source)
+                    stage_snapshot(book,archive,bundles)
             else:
-                # 変更対象が失敗しても、他の成功版は公開できる。
-                # 旧版が確保できない場合は全体を上書きせず停止。
                 if not publish:
                     raise RuntimeError(f"PRビルド失敗: {book}")
                 status="fallback"
                 if item["fallback"]:
                     directory,manifest=fetch_snapshot(book,item["fallback"][0],temp)
-                elif item["seed"]:
+                elif item["fallback_artifact"]:
+                    selected=item["fallback_artifact"]
                     directory=temp/"generated"
-                    download_run(book,SEED_RUN,directory)
-                    old_key=item["seed_key"]
+                    download_run(book,selected["run"],directory)
+                    old_key=selected["key"]
                     archive=temp/f"bundle-{old_key}.zip"
-                    manifest=pack(book,directory,archive,SEED_SHA,old_key)
-                    save_snapshot(book,archive,SEED_SHA)
+                    manifest=pack(book,directory,archive,selected["sha"],old_key)
+                    stage_snapshot(book,archive,bundles)
                 else:
                     raise RuntimeError(f"旧版がないため公開中止: {book}")
             if status=="current" and manifest["fingerprint"]!=key:
@@ -259,10 +313,22 @@ def main():
         plan=json.loads(Path("publication-plan.json").read_text())
         results={b:os.environ[b.upper()+"_RESULT"] for b in BOOKS}
         publish=os.environ["GITHUB_REF"]=="refs/heads/main" and os.environ["GITHUB_EVENT_NAME"]!="pull_request"
-        versions=assemble(plan,results,sha,os.environ["GITHUB_RUN_ID"],publish,Path("site"))
+        versions=assemble(plan,results,sha,os.environ["GITHUB_RUN_ID"],publish,Path("site"),Path("publication-bundles"))
         with open(os.environ["GITHUB_OUTPUT"],"a") as out:
             print("partial="+str(any(v["status"]=="fallback" for v in versions.values())).lower(),file=out)
+            print("bundles="+str(Path("publication-bundles").is_dir()).lower(),file=out)
         print(json.dumps(versions,indent=2))
+    elif action=="save":
+        if os.environ["GITHUB_REF"]!="refs/heads/main" or os.environ["GITHUB_EVENT_NAME"]=="pull_request":
+            raise RuntimeError("main以外のRelease更新は禁止")
+        for book in BOOKS:
+            for archive in sorted((Path("publication-bundles")/book).glob("bundle-*.zip")):
+                match=ASSET.fullmatch(archive.name)
+                if not match:
+                    raise ValueError("不正な保存ファイル名")
+                with tempfile.TemporaryDirectory() as tmp:
+                    _,manifest=unpack(book,archive,Path(tmp)/"verified",match[1])
+                    save_snapshot(book,archive,manifest["source_sha"])
     else:
         raise ValueError(action)
 

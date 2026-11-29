@@ -177,3 +177,7 @@
 - `physics_tower/neutrino_and_matter_origin/` に新設。高校数学から発見→標準模型→必要なQFT・基礎→再構築・数値検証をたどる。既存QFTを置換しない。
 - 設計と章順は DESIGN.md、進捗は PROGRESS.md、レビューは REVIEW.md。Quarto教材は章単位で本文化し、空の章は作らない。
 - 専用 neutrino-matter-book.yml で対象パスのPR・手動ビルドと共通workflow_callを実行し、HTML/PDFを独立成果物として保存する。mainの重複pushビルドは廃止し、差分Pages公開に統合する。
+
+### 差分公開の障害修正（2026-11-29）
+- 初回main公開run 46254819143ではニュートリノビルド成功・3系統skipの後、Release新規作成がHTTP 403で失敗。個別成功artifactは有効。共通公開runのmain履歴から、同一リポジトリ・main・祖先コミット・個別job成功・期限内artifact・入力ハッシュ一致を確認して再利用する。全体runの成功は必須としないが個別jobの成功は必須。PRのartifactは採用しない。
+- 旧仕様のRelease長期保存は公開後の独立archiveジョブへ分離。公開組立は読み取り権限のみ。長期保存失敗は公開を妨げず、Actions artifactを期限内再利用できる。期限切れ・一致版なしは個別再ビルド。Release権限の原因解明と本番の再利用・公開確認は別途行う。

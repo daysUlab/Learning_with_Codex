@@ -76,9 +76,10 @@ jobs:
     if: always() && !cancelled() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
       actions: read
     outputs:
+      bundles: ${{ steps.assemble.outputs.bundles }}
       partial: ${{ steps.assemble.outputs.partial }}
     steps:
       - uses: actions/checkout@v4
@@ -100,6 +101,12 @@ jobs:
         with:
           name: publication-versions
           path: site/textbook-versions.json
+      - uses: actions/upload-artifact@v4
+        if: steps.assemble.outputs.bundles == 'true'
+        with:
+          name: publication-bundles
+          path: publication-bundles
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -132,6 +139,26 @@ jobs:
           for path in /textbook-versions.json / /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
+  archive:
+    needs: [assemble, deploy]
+    if: always() && !cancelled() && needs.deploy.result == 'success' && needs.assemble.outputs.bundles == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: publication-bundles
+          path: publication-bundles
+      - name: 公開成功後の長期保存（失敗しても公開は維持）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_textbooks.py save
   release:
     if: always() && !cancelled() && needs.deploy.result == 'success' && (needs.build.result == 'success' || needs.logic.result == 'success')
     needs: [build, logic, deploy]
