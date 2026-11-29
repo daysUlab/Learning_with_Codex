@@ -126,3 +126,10 @@
 - [Baryogenesis from the weak scale to the grand unification scale (2021)](https://doi.org/10.1103/RevModPhys.93.035004) — 競合する生成機構。
 
 2026-11-29確認。公開論文要旨・実験機関資料・公開抜粋を参照し、全データの独立再解析は行っていない。図10点は独自の模式図・説明用計算。
+
+## 冒頭改稿の追加資料
+
+- [SNO Collaboration, Direct Evidence for Neutrino Flavor Transformation, PRL 89, 011301 (2002)](https://doi.org/10.1103/PhysRevLett.89.011301) — 電子型・非電子型フラックスと5.3標準偏差。公開要旨・原著抜粋を参照。図は中心値から独自再作図。
+- [CERN, Gargamelle](https://home.cern/science/experiments/gargamelle/) — 1973年中性カレントの証拠、1983年W/Z発見。
+
+2026-11-29確認。追加図は自作模式図・計算図とSNO中心値の再作図。新規の実験写真は使用していない。
