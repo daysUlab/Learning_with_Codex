@@ -133,7 +133,7 @@
 - ユーザー指定の新規書籍を `logic_tower/06_logic_and_analysis/` に設計。既存00〜05・90_essaysを維持。独立のPLAN.md/PROGRESS.md/REVIEW.mdを正本とし、1章ずつ執筆・3章単位レビューとする。
 - 18章計画のうち第1〜16章を登録し、他は未執筆スケルトン。第1〜6章一次レビューCI成功・main統合済み、第7章初稿CI成功・PR #122統合済み、第8〜9章初稿・第1〜6章の数列を使った補強を反映し、最新CI未確認。第7〜9章一次レビュー・第10章初稿追加、数式区切りを修復。初回共存公開は46108611606成功。章冒頭に学ぶ理由、直感・定義・証明・具体例、演習と解答を配置。既存MarkdownのMermaid規則は維持し、本Quarto書籍ではPDF共通のPython生成静的図を採用する。
 - 超実数は自由超フィルターによる超冪から構成し、移行の言語・内部外部を区別。ブール値解析は完全ブール代数・名・混合・下降を扱い、強制法では可算推移モデルの仮定と相対的無矛盾性を区別する。
-- CIでHTML/PDFを生成しlogic-book成果物を保存。QFTと論理学を同じコミットからビルドし、共通workflowのassembleで統合。Pagesはmainのみ単一deployで公開し、qft-/logic-の版別PDF Releaseを作成する。既存QFTルートを維持、論理学は /logic/。初回共存公開確認待ち。
+- CIでHTML/PDFを生成しlogic-book成果物を保存。入力ハッシュごとの成功済み生成物を共通workflowのassembleで統合（差分公開の節を正本とする）。Pagesはmainのみ単一deployで公開し、qft-/logic-の版別PDF Releaseを作成する。既存QFTルートを維持、論理学は /logic/。初回共存公開確認待ち。
 
 - 数理論理学の第1〜3章一次レビューCI成功・main統合済み。第4章初稿CI待ち。Pages共存構成は `logic_tower/06_logic_and_analysis/PUBLICATION.md`。共通deployへの切替を実装し、初回CI・main公開の確認待ち。
 
@@ -165,13 +165,15 @@
 - `physics_tower/astrophysics_and_cosmology/` はQuarto二巻構成。前編は数式なし、後編は高校数学から数式を導出。詳細は同教材の DESIGN.md、PROGRESS.md を正本とする。
 - 未執筆の章は成果カタログで管理し、Quartoのビルド対象は原稿が存在する章のみとする。前後編の参照は通し章番号とし、後編のレンダリング時の番号整合は本文追加時に検証する。
 
-### 教科書別CIと共通Pages公開（2026-11-29）
-- PRの通常の本文変更は該当教科書だけを検証する。場の量子論は `.github/workflows/qft-book.yml`、論理学は `.github/workflows/build_logic_book.yml`、宇宙物理二巻は `.github/workflows/astrophysics-book.yml`。各workflowは対象パスと自身の変更をトリガーとし、共通公開処理からworkflow_callでも再利用する。
-- `.github/workflows/build_qft_book.yml` は共通Pages公開の正本。mainの対象変更・手動実行では全四冊を生成・組立・公開し、既存URL・版の検査・QFT/logicのReleaseを維持する。このファイル自体のPR変更では全冊の組立を検証するが公開しない。
-- 各PRの最新headに対応する必要な検証が成功してから統合する。PRで対象外の教科書のCI完了を待たない。ブランチ保護で固定required checkを使用する場合、パスフィルタによる未起動で待ち続けない設定か別途確認する。mainの全冊生成は公開の整合性確保のため残す。未検証のキャッシュや既存サイトのコピーで公開物を置き換えない。
+### 教科書別CIと差分Pages公開（2026-11-29）
+- 4系統5冊の個別PR検証は対象パスだけで起動。mainの公開は .github/workflows/build_qft_book.yml で管理し、Pagesの固定URLは維持する。GitHub Pagesへのdeploy自体はサイト全体で単一。
+- scripts/publish_textbooks.py が対象ディレクトリと個別workflowのGit tree/blobからSHA-256の入力ハッシュを計算する。成功済み生成物を系統別Release textbook-bundle-{qft,logic,cosmic,neutrino} にハッシュ別ZIPで保存し、完全一致する版を再利用する。PRからRelease・Pagesへの書き込みは行わない。初回は既存の公開成功run 46251738352（SHA 15340d3）を入力一致かつartifact有効の場合のみ再利用。該当版がなければその系統だけビルド。
+- 全体公開は直列化し、イベントの差分だけでなく全系統の入力ハッシュを毎回照合する。複数変更の一部ビルド失敗時は検証済み旧版が確保できる場合のみ旧版を維持して他の成功版を公開する。旧版がなければ公開中止。部分公開はCIを失敗扱いにし、textbook-versions.json に系統別source_sha・fingerprint・requested_fingerprint・statusを記録する。textbook-version.txt は組立要求コミットであり全冊の版一致を意味しない。
+- ZIPの出典・入力ハッシュ・CRC・必須HTML/PDF・ルート衝突を検査する。生成物は原稿ブランチにコミットしない。ハッシュ別Release assetは自動削除・上書きしない。保管量の見直しは別工程。手動 force_rebuild は全系統を再生成する。QFT/logicの版別PDF Releaseは再ビルド成功系統のみ作成する。
+- PRの最新headの必要検証が成功してから統合する。回帰試験は scripts/test_publish_textbooks.py。初回main公開と再利用・失敗時旧版保持の実CI検証は切替後に確認する。
 
 
 ## ニュートリノと物質の起源（独立Quarto教材）
 - `physics_tower/neutrino_and_matter_origin/` に新設。高校数学から発見→標準模型→必要なQFT・基礎→再構築・数値検証をたどる。既存QFTを置換しない。
 - 設計と章順は DESIGN.md、進捗は PROGRESS.md、レビューは REVIEW.md。Quarto教材は章単位で本文化し、空の章は作らない。
-- 専用 neutrino-matter-book.yml で対象パスのPR/main push・手動ビルドを実行し、HTML/PDFを独立成果物として保存する。共通Pages組み込みは初回CI確認後の別工程。
+- 専用 neutrino-matter-book.yml で対象パスのPR・手動ビルドと共通workflow_callを実行し、HTML/PDFを独立成果物として保存する。mainの重複pushビルドは廃止し、差分Pages公開に統合する。
