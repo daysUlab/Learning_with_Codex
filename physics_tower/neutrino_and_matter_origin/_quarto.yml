@@ -11,11 +11,16 @@ book:
   downloads: [pdf]
   chapters:
     - index.qmd
-    - chapters/01_discoveries.qmd
-    - chapters/02_standard_model.qmd
-    - chapters/03_oscillation.qmd
-    - chapters/04_neutrino_mass.qmd
-    - chapters/05_leptogenesis.qmd
+    - part: "発見から宇宙の謎へ"
+      chapters:
+        - chapters/01_discoveries.qmd
+        - chapters/02_standard_model.qmd
+        - chapters/03_oscillation.qmd
+        - chapters/04_neutrino_mass.qmd
+        - chapters/05_leptogenesis.qmd
+    - part: "理論の根拠へさかのぼる"
+      chapters:
+        - chapters/06_decay_width.qmd
     - references.qmd
 format:
   html:

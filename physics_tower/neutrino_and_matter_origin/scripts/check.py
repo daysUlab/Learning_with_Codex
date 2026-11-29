@@ -97,3 +97,16 @@ assert isclose(yn, .00390, rel_tol=.002)
 assert isclose(epsilon, -6.3e-7, rel_tol=.02)
 assert isclose(7.04*(28/79)*(-epsilon)*.1*yn, eta)
 print("第5章：膨張率、崩壊幅、符号、洗い流し、観測量の逆算: OK")
+
+# 部構成と第6章の代表計算。
+assert config.count("    - part:") == 2 or config.count("    - part:") == 3
+assert chapters.index("chapters/05_leptogenesis.qmd") < chapters.index("chapters/06_decay_width.qmd")
+for m in (20.,1e10):
+    p = m/2
+    y2 = 1e-6
+    one = p/(8*pi*m*m) * y2*m*m/2
+    assert isclose(one, y2*m/(32*pi))
+    assert isclose(4*one, y2*m/(8*pi))
+assert isclose(6.582e-25/width, 1.65e-27, rel_tol=.01)
+assert isclose(4e-6*1e10/(8*pi),1592,rel_tol=.001)
+print("第6章：二体位相空間・成分計数・崩壊幅・寿命: OK")
