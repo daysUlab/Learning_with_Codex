@@ -286,3 +286,47 @@ for n,stem,count,sections in [(38,"special_relativity",6,7),(39,"minkowski_space
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==16
 print("第38〜40章：Lorentz変換・時空不変量・Jacobian・自作16図の検査成功")
+
+# 第41〜43章：測地線・曲率・Newton極限
+for t in (-4,-1,0,1,4):
+    r=sqrt(4+t*t)
+    rd=t/r
+    thd=2/r**2
+    assert isclose(4/r**3-r*thd**2,0,abs_tol=1e-12)
+    assert isclose(-4*t/r**4+2*rd*thd/r,0,abs_tol=1e-12)
+for r in (.5,1,3,10):
+    assert isclose(-1-(-r)*(1/r),0,abs_tol=1e-12)
+    for theta in (.2,1,1.57,2.5):
+        R_component=sin(theta)**2-cos(theta)**2+sin(theta)*cos(theta)*(cos(theta)/sin(theta))
+        assert isclose(R_component,sin(theta)**2,abs_tol=1e-12)
+        assert isclose(r*r*R_component/(r**4*sin(theta)**2),1/r**2,rel_tol=1e-12)
+        assert isclose(1/r**2+sin(theta)**2/(r*r*sin(theta)**2),2/r**2)
+assert isclose(86400*9.81*100/c**2*1e9,.943,rel_tol=.005)
+assert isclose(86400*9.81*10/c**2*1e9,.0943,rel_tol=.005)
+for u in (.1,.5,.9):
+    hstep=1e-5
+    phi=lambda x: -(3-x*x)/2
+    assert isclose((phi(u+hstep)-phi(u-hstep))/(2*hstep),u,rel_tol=1e-8)
+assert isclose(-(3-1)/2,-1)
+assert isclose(mu_sun/(R_sun*c*c),2.12e-6,rel_tol=.005)
+rho_test=1400
+T00=rho_test*c*c
+trace=-T00
+R00=8*pi*G/c**4*(T00-.5*trace*(-1))
+assert isclose(R00*c*c,4*pi*G*rho_test,rel_tol=1e-12)
+source=json.loads((root/"scripts/figures_41_43.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(41,"metric_geodesics",5,7),(42,"riemann_curvature",5,8),(43,"einstein_equations",5,8)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第41〜43章：測地線・曲率・Newton極限・自作15図の検査成功")

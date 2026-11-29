@@ -27,6 +27,9 @@ book:
     - chapters/38_special_relativity.qmd
     - chapters/39_minkowski_spacetime.qmd
     - chapters/40_multivariable_tensors.qmd
+    - chapters/41_metric_geodesics.qmd
+    - chapters/42_riemann_curvature.qmd
+    - chapters/43_einstein_equations.qmd
 
 format:
   html:
