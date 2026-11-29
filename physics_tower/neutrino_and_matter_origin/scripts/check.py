@@ -260,3 +260,18 @@ for Mtoy in (0,3,8,100):
     assert isclose(mheavy-mlight,Mtoy)
 assert isclose((hypot(3,4)+3)/2,4)
 print("第I部改稿：仮想逆問題・厳密な質量積: OK")
+
+# 第II部改稿：表示数式の囲い、追加数値例。
+for p in chapters:
+    assert not re.search(r"(?m)^\s*\$\s*$",(root/p).read_text()),p
+assert isclose(sqrt(1-4*.4**2),.6)
+assert isclose(abs(1+.01j)**2,abs(1-.01j)**2)
+assert isclose(abs(1+.01j*1j)**2-abs(1-.01j*1j)**2,-.04)
+assert isclose(sqrt(1-4/9),.7453559924999299)
+assert isclose(hypot(3,4),5)
+A=np.array([[0,1],[0,0]])
+B=np.array([[0,0],[1,0]])
+v=np.array([1,0])
+assert np.array_equal(A@B@v,v)
+assert np.array_equal(B@A@v,np.zeros(2))
+print("第II部改稿：表示数式・位相空間・CP対照例・非可換操作: OK")
