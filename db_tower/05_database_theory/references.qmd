@@ -1,0 +1,7 @@
+# 参考文献 {.unnumbered}
+
+以下は今後の章の参考文献候補。原著本文は未照合であり、本文の根拠確認済みとは扱わない。確認した章で参照範囲と確認日を記録する。図と例題は本書独自の架空データである。
+
+- E. F. Codd, “A Relational Model of Data for Large Shared Data Banks,” Communications of the ACM 13(6), 1970, 377–387. DOI: 10.1145/362384.362685.
+- Serge Abiteboul, Richard Hull, Victor Vianu, Foundations of Databases, Addison-Wesley, 1995.
+- SQLite Documentation、Python標準ライブラリ sqlite3（実験仕様の確認先）。

@@ -16,3 +16,4 @@ db_tower の入口ページです。
   - [02_normalization/](02_normalization/)
   - [03_manufacturing_case_study/](03_manufacturing_case_study/)
   - [04_appendix/](04_appendix/)
+  - [05_database_theory/（独立Quarto教科書）](05_database_theory/README.md)

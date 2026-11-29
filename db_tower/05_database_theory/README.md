@@ -1,0 +1,15 @@
+# 集合論から学ぶデータベース理論
+
+関係モデル・正規化・SQL・データ基盤設計。全24章計画の第1章初稿のみ。
+
+[設計](DESIGN.md) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md) / [第1章](chapters/01_relations.qmd)
+
+## ローカルビルド
+Python 3.12、Quarto 1.7.34、日本語LuaLaTeX、Noto CJK、librsvg2-bin、poppler-utilsを用意する。
+```bash
+python3 scripts/generate_figures.py
+python3 scripts/check.py
+quarto render
+python3 scripts/check_rendered.py
+```
+成果物は _book/index.html と _book/database-theory.pdf。生成物はコミットしない。公開予定は /database/（現時点で未確認）。

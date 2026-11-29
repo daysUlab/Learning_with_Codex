@@ -1,0 +1,33 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/generate_figures.py
+lang: ja
+book:
+  title: "集合論から学ぶデータベース理論"
+  subtitle: "関係モデル・正規化・SQL・データ基盤設計"
+  author: "Learning with Codex"
+  output-file: database-theory
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "数学的基礎"
+      chapters:
+        - chapters/01_relations.qmd
+    - references.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: [margin=17mm, includefoot, footskip=10mm]
+    toc: true
+    include-in-header: japanese.tex
