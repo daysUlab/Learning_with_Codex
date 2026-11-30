@@ -22,6 +22,7 @@ book:
       chapters:
         - chapters/05_keys.qmd
         - chapters/06_functional_dependencies.qmd
+        - chapters/07_armstrong.qmd
     - references.qmd
 format:
   html:

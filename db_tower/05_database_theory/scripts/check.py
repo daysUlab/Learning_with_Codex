@@ -255,3 +255,50 @@ for mask in range(256):
             checks += 1
 assert checks == 16384
 print('第6章：本文SQL・FDの有限モデル16384条件照合: 合格')
+
+# 第7章：Armstrong推論・閉包・有限モデルによる含意の独立照合
+chapter = root/'chapters/07_armstrong.qmd'
+text = chapter.read_text(encoding='utf-8')
+for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+for section in re.split(r'^## ', text, flags=re.M)[1:]:
+    heading, _, body = section.partition('\n')
+    if '{.unnumbered}' not in heading:
+        assert body.strip().startswith('::: {.callout-tip}'), heading
+assert text.count('$$') % 2 == 0
+for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+    ET.parse(chapter.parent/path)
+code = re.search(r'```python\n(.*?)\n```', text, re.S).group(1)
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(code, ns)
+closure = ns['closure']
+assert closure('p', ns['fds']) == set('pfa')
+assert closure('pc', ns['fds']) == set('pcfaq')
+assert closure('c', ns['fds']) == {'c'}
+# 独立な意味論：3属性2値の全256関係で各FDの成立ビット集合を作る
+attrs = 'abc'
+subsets = [''.join(s) for k in range(4) for s in itertools.combinations(attrs,k)]
+tuples = [dict(zip(attrs,v)) for v in itertools.product((0,1),repeat=3)]
+models = [[t for i,t in enumerate(tuples) if m&(1<<i)] for m in range(256)]
+truth = {}
+for X in subsets:
+    for Y in subsets:
+        truth[X,Y] = sum(1<<i for i,r in enumerate(models)
+                         if ns['satisfies'](r,X,Y))
+pool = [('','a'),('a','b'),('b','c'),('c','a'),
+        ('ab','c'),('bc','a'),('ac','b'),('a','bc')]
+n = 0
+for mask in range(256):
+    F = [f for i,f in enumerate(pool) if mask&(1<<i)]
+    legal = (1<<256)-1
+    for f in F:
+        legal &= truth[f]
+    for X in subsets:
+        C = closure(X,F)
+        for Y in subsets:
+            semantic = (legal & ~truth[X,Y]) == 0
+            assert semantic == (set(Y)<=C), (F,X,Y)
+            n += 1
+assert n == 16384
+print('第7章：本文導出・有限モデル16384含意条件照合: 合格')
