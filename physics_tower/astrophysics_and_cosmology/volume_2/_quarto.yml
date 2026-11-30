@@ -30,6 +30,9 @@ book:
     - chapters/41_metric_geodesics.qmd
     - chapters/42_riemann_curvature.qmd
     - chapters/43_einstein_equations.qmd
+    - chapters/44_schwarzschild.qmd
+    - chapters/45_black_hole_orbits.qmd
+    - chapters/46_kerr_spacetime.qmd
 
 format:
   html:
