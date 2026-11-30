@@ -14,9 +14,6 @@ jobs:
   build:
     if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: db_tower/05_database_theory
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,11 +42,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
       - name: 原稿とSQL・数学の検査
+        working-directory: db_tower/05_database_theory
         run: |
           python3 scripts/generate_figures.py
           python3 scripts/check.py
           git diff --exit-code -- figures/
       - name: HTML・PDF生成と検査
+        working-directory: db_tower/05_database_theory
         run: |
           quarto render
           python3 scripts/check_rendered.py
@@ -59,8 +58,10 @@ jobs:
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install --with-deps chromium
       - name: HTML表示診断
+        working-directory: db_tower/05_database_theory
         run: python3 scripts/check_browser.py
       - name: PDF縮小画像保存
+        working-directory: db_tower/05_database_theory
         run: |
           mkdir -p quality
           pdfinfo _book/database-theory.pdf > quality/pdfinfo.txt
