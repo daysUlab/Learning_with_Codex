@@ -30,3 +30,6 @@ report = {"pages":len(pages), "outside_candidates":issues, "sparse_text_candidat
           "note":"PDF文字抽出で検出した候補。抽出不能な文字・図の欠けは目視で別途確認する。"}
 (OUT / "pdf_layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
 print(f"PDF boundary review: {len(pages)} pages, {len(issues)} outside-word candidates, {len(sparse)} sparse-text candidates")
+
+# ログから候補のページと文字座標も確認できるようにする。
+print('PDF outside-word detail:', json.dumps(issues,ensure_ascii=False))

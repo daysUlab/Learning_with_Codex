@@ -1,0 +1,29 @@
+/* 長い数式・表は本文の幅内でスクロールさせ、内容を隠さない。 */
+@media (max-width: 767px) {
+  main.content { min-width: 0; }
+  main.content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main.content .math.display,
+  main.content mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.2em;
+  }
+  main.content .math.inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+  main.content pre,
+  main.content div.sourceCode {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main.content img { max-width: 100%; height: auto; }
+}

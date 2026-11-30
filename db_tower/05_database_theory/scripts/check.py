@@ -598,3 +598,17 @@ for rel in chapter_names+['index.qmd','study_guide.qmd','references.qmd']:
     prose=re.sub(r'^```[^\n]*\n[\s\S]*?^```[ \t]*$', '', source, flags=re.M)
     assert not re.search(r'\\(?:rm|bf|it|sf|tt|sl|sc|cal)\b',prose), rel
 print('旧式LaTeXフォント命令検査: 合格')
+
+# 各番号付き節に、既習事項・初読範囲に加えて具体的な到達点を置く。
+motivation_count=0
+for rel in chapter_names:
+    source=(root/rel).read_text(encoding='utf-8')
+    prose=re.sub(r'^```[^\n]*\n[\s\S]*?^```[ \t]*$', '', source, flags=re.M)
+    for section in re.split(r'^## ',prose,flags=re.M)[1:]:
+        heading=section.splitlines()[0]
+        if '{.unnumbered}' in heading:
+            continue
+        assert section.split('\n',1)[1].lstrip().startswith('::: {.callout-tip}\n**なぜ学ぶのか・できるようになること**：'), (rel,heading)
+        motivation_count+=1
+assert motivation_count==122, motivation_count
+print(f'節別の学習動機・具体的到達点: {motivation_count}節 合格')

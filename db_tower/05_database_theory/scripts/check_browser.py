@@ -35,9 +35,11 @@ try:
                 page.evaluate("Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))])")
                 row=page.evaluate("""()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),math:document.querySelectorAll('.math').length,rendered_math:document.querySelectorAll('mjx-container').length,overflow_elements:Array.from(document.querySelectorAll('main.content *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1 && !e.closest('.math, mjx-container, table, pre')).slice(0,15).map(e=>({tag:e.tagName,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))})""")
                 row.update(width=width,file=file.relative_to(book).as_posix(),failed_requests=failed)
+                # 横にはみ出す要素を種類で除外せず、スクロール容器の有無も記録。
+                row['wide_elements']=page.evaluate("""()=>Array.from(document.querySelectorAll('main.content *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(e=>({tag:e.tagName,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right),scrollParent:!!e.closest('.math, mjx-container, table, pre, .sourceCode')}))""")
                 results.append(row)
-                if file.stem in ('index','01_relations','07_armstrong','11_lossless_chase','16_indexes','21_schema_sql','23_lakehouse','24_capstone','study_guide'):
-                    page.screenshot(path=str(output/f'{width}_{file.stem}.png'),timeout=15000,animations='disabled')
+                if file.stem in ('index','01_relations','06_functional_dependencies','07_armstrong','11_lossless_chase','16_indexes','20_manufacturing','21_schema_sql','23_lakehouse','24_capstone','study_guide'):
+                    page.screenshot(path=str(output/f'{width}_{file.stem}.png'),timeout=15000,animations='disabled',full_page=(width==390 and file.stem in ('06_functional_dependencies','20_manufacturing','21_schema_sql','study_guide')))
                 page.remove_listener('requestfailed',callback)
         browser.close()
 finally:

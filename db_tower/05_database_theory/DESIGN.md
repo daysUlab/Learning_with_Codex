@@ -46,7 +46,7 @@
 - 第24章：製造実績の架空ワークロードを使い、基準測定→仮説→変更→結果・整合性・性能再測定→費用対効果→採否の実験。読み書き比率、データ量、分布、並行数を変える。速度倍率は環境固有の測定結果として記録し、CIでは経過時間の閾値より結果同一性や再現性を検証する。
 
 ## 品質・公開
-qmd正本、Quarto MathJax HTML・日本語LuaLaTeX PDF（A5、11pt）。原稿・数値・SQL・内部リンク・図・PDF検査、表示診断、目視を区別する。予定URL /database/、PDF database-theory.pdf、個別artifact database-theory-book、診断 database-theory-quality。未執筆章はQuarto登録しない。新規Releaseは作らない。
+qmd正本、Quarto MathJax HTML・日本語LuaLaTeX PDF（A5、11pt）。原稿・数値・SQL・内部リンク・図・PDF検査、表示診断、目視を区別する。予定URL /database-theory/、PDF database-theory.pdf、個別artifact database-theory-book、診断 database-theory-quality。未執筆章はQuarto登録しない。新規Releaseは作らない。
 
 ## 共通基盤移行（2026-11-30）
 
@@ -58,3 +58,6 @@ qmd正本、Quarto MathJax HTML・日本語LuaLaTeX PDF（A5、11pt）。原稿�
 
 ## 公開基盤の再改修（2026-11-30、main a7f078375a954c7030eedf8d18233c8779429dc3）
 最新のAGENTS.md / TEXTBOOK_PUBLICATION.mdでは公開承認後のReady for reviewを個別候補CIの主経路とし、workflow_dispatchは予備に変更された。上の旧手動必須記述に優先する。本教材は現時点でDraft維持・未登録。公開準備時に新方式の個別workflow登録・head照合・カタログ・共通基盤登録を別工程で整合させる。起動専用workflowは作成しない。今回は教材内のみ更新しmain同期や統合を行わない。
+
+## 節単位の学習動機（2026-12-01）
+利用者の指示により、全24章の番号付き122節の冒頭calloutに「なぜ学ぶのか・できるようになること」を個別に記載する。単なる用語紹介や『理解する』ではなく、具体的な業務上の判断、検査、設計、実装に接続する。従来の既習事項との橋渡しと初読範囲を保持する。新節にも適用し、原稿検査で欠落を防止する。

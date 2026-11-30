@@ -54,6 +54,7 @@ format:
       light: cosmo
       dark: darkly
     html-math-method: mathjax
+    css: styles.css
     toc: true
   pdf:
     pdf-engine: lualatex
