@@ -1,7 +1,7 @@
 # 参考文献 {.unnumbered}
 
 - 第1・6章の駐車実験は本書の匿名仮想モデル（research/parking のコード・保存集計）。別集計実装で全455件一致。実測ではない。
-- 第1〜15章の数式・簡易例・図・演習は本書独自の説明と仮想モデル。
+- 全18章の数式・簡易例・図・演習は本書独自の説明と仮想モデル。
 - 災害編では公的資料の出典・確認日・参照範囲を明記する。非公開研究リンクや個人との対応は含めない。
 
 - 石川県「第15回災害対策本部員会議」2024-01-08、生活環境部水道関係（PDFの42–43ページ）、[公的資料](https://www.pref.ishikawa.lg.jp/saigai/documents/0108shiryou.pdf)。2026-11-30抽出本文確認。断水と給水対応が別記されることのみ参照。PDF画像照合失敗のため戸数は転載しない。
@@ -16,3 +16,5 @@
 - 農林水産省 [災害時のために、備えていますか？](https://www.maff.go.jp/j/syokuiku/plan/4_plan/togo/html/part8.html)、東京都 [在宅避難と備蓄](https://www.koho.metro.tokyo.lg.jp/2026/09/01-2.html)、[トイレの備蓄](https://www.koho.metro.tokyo.lg.jp/2025/09/01-1.html)。備蓄の目安と資源の区別。
 
 公的資料は安全制約・定義・準備の根拠であり、章の架空確率・時刻の推定元ではない。実際の指針は最新版を確認する。
+
+- 気象庁 [新たな防災気象情報について](https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/index.html)（2026-05-29運用開始、2026-11-30 HTML確認）。政府広報 [警戒レベル4までに危険な場所から全員避難](https://www.gov-online.go.jp/article/201906/entry-7786.html)（屋内安全確保条件、同日検索抜粋確認）。[在宅避難者・車中泊避難者の支援](https://www.bousai.go.jp/taisaku/shien/index.html)（同日HTML確認）。架空モデルの期限・確率・容量の推定元ではない。

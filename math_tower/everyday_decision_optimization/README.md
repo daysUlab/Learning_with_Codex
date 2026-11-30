@@ -1,6 +1,6 @@
 # 日常の意思決定と行動最適化
 
-駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（第1〜15章初稿・自己一次レビュー済み）。
+駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（全18章初稿・自己一次レビュー済み）。
 
 - [設計・全18章目次](DESIGN.md)
 - [進捗](PROGRESS.md)
@@ -21,6 +21,9 @@
 - [第13章](chapters/13_safety_constraints.qmd)
 - [第14章](chapters/14_family_and_travel.qmd)
 - [第15章](chapters/15_home_resources.qmd)
+- [第16章](chapters/16_flood_deadlines.qmd)
+- [第17章](chapters/17_compound_disasters.qmd)
+- [第18章](chapters/18_synthesis.qmd)
 - [駐車研究再現コード](research/parking/README.md)
 - [研究横断監査](research/RESEARCH_REVIEW.md)
 
@@ -32,6 +35,7 @@ python3 scripts/check_parking.py
 python3 scripts/decision_models.py
 python3 scripts/everyday_models.py
 python3 scripts/disaster_models.py
+python3 scripts/final_models.py
 quarto render
 python3 scripts/check_rendered.py
 ```

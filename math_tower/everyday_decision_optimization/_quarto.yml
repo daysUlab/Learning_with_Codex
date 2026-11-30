@@ -27,6 +27,9 @@ book:
     - chapters/13_safety_constraints.qmd
     - chapters/14_family_and_travel.qmd
     - chapters/15_home_resources.qmd
+    - chapters/16_flood_deadlines.qmd
+    - chapters/17_compound_disasters.qmd
+    - chapters/18_synthesis.qmd
     - references.qmd
 format:
   html:

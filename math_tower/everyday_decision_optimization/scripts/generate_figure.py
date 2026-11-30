@@ -196,6 +196,34 @@ def render_part5():
         body+=f'<text x="12" y="{y+12}" font-size="11">B={z["b"]}, k={z["k"]}</text><rect x="110" y="{y}" width="{z["l"]*32}" height="12" fill="{orange}"/><rect x="110" y="{y+13}" width="{z["stay"]*32}" height="12" fill="{blue}"/><text x="{115+z["l"]*32}" y="{y+10}" font-size="10">{z["l"]:.2f}</text><text x="{115+z["stay"]*32}" y="{y+23}" font-size="10">{z["stay"]:.2f}</text>'
     save('15_sensitivity.svg',body,250)
 
+def render_part6():
+    from final_models import flood,capacity
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=240):
+        (out/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>',encoding='utf-8')
+    save('16_deadline.svg','<path d="M45 120 H475" stroke="#263548" fill="none"/><rect x="135" y="80" width="150" height="25" fill="#246b94"/><text x="210" y="97" fill="white" text-anchor="middle">Estimated travel</text><path d="M135 65 V145 M285 65 V145 M350 45 V145 M430 45 V145" stroke="#64748b" stroke-dasharray="4 3"/><text x="135" y="163" text-anchor="middle">Ready</text><text x="285" y="163" text-anchor="middle">Estimated end</text><text x="350" y="35" text-anchor="middle" fill="#a64a22">Actual cutoff</text><text x="430" y="190" text-anchor="middle">Forecast cutoff</text><path d="M285 55 H430" stroke="#246b94"/><text x="357" y="69" text-anchor="middle">Estimated slack</text>',210)
+    body='<text x="12" y="18">Gray: no departure / Blue: complete / Orange: incomplete</text>'
+    for i,(t,m) in enumerate(((4,0),(4,2),(6,0),(6,2))):
+        y=40+i*39; x=110
+        body+=f'<text x="12" y="{y+17}">t={t}, m={m}</text>'
+        for n,color in zip(flood(t,m),(gray,blue,orange)):
+            if n:
+                body+=f'<rect x="{x}" y="{y}" width="{n*46}" height="25" fill="{color}"/><text x="{x+n*23}" y="{y+17}" text-anchor="middle" fill="white">{n}</text>'
+            x+=n*46
+    save('16_outcomes.svg',body,210)
+    save('17_states.svg','<rect x="25" y="25" width="180" height="48" rx="5" fill="#eef1f4" stroke="#64748b"/><text x="115" y="54" text-anchor="middle">Home / facility</text><rect x="310" y="25" width="185" height="48" rx="5" fill="#f9ede5" stroke="#a64a22"/><text x="402" y="54" text-anchor="middle">Emergency refuge R</text><path d="M205 49 H310 l-8 -4 m8 4 -8 4" stroke="#a64a22" fill="none"/><text x="257" y="37" text-anchor="middle" font-size="11">Unsafe</text><path d="M402 73 V120 H260 V150" stroke="#64748b" fill="none"/><text x="335" y="112" text-anchor="middle">Verified acceptance</text><rect x="135" y="150" width="250" height="50" rx="5" fill="#e5eff8" stroke="#246b94"/><text x="260" y="179" text-anchor="middle">Living support A / B</text>',220)
+    ts=list(range(3))
+    lineplot('17_capacity.svg','Period','Households at R',2,6,[(gray,[(t,z[2]) for t,z in enumerate(capacity(False,True))],'A only, closure'),(blue,[(t,z[2]) for t,z in enumerate(capacity(True,True))],'A and B, closure'),(orange,[(t,z[2]) for t,z in enumerate(capacity(True,False))],'A and B, no closure')],ts,[0,2,4,6])
+    body=''
+    labels=['Question and safety constraints','State / observations / feasible actions','Model and small-case verification','Sensitivity and independent validation','Report limits and revise']
+    for i,label in enumerate(labels):
+        y=10+i*50
+        body+=f'<rect x="60" y="{y}" width="400" height="34" rx="5" fill="white" stroke="{blue if i else orange}"/><text x="260" y="{y+21}" text-anchor="middle">{label}</text>'
+        if i<4: body+=f'<path d="M260 {y+34} v16 l-4 -6 m4 6 4 -6" fill="none" stroke="#64748b"/>'
+    save('18_workflow.svg',body,260)
+    lineplot('18_sensitivity.svg','Earlier cutoff (hours)','Completed plans / 8',4,8,[(blue,[(s,flood(4,0,-s)[1]) for s in (0,2,4)],'Ready 4, margin 0'),(gray,[(s,flood(6,0,-s)[1]) for s in (0,2,4)],'Ready 6, margin 0'),(orange,[(s,flood(4,2,-s)[1]) for s in (0,2,4)],'Ready 4, margin 2')],[0,2,4],[0,2,4,6,8])
+
 if __name__=='__main__':
     render()
     render_bayes()
@@ -204,3 +232,4 @@ if __name__=='__main__':
     render_part3()
     render_part4()
     render_part5()
+    render_part6()
