@@ -330,3 +330,72 @@ for n,stem,count,sections in [(41,"metric_geodesics",5,7),(42,"riemann_curvature
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第41〜43章：測地線・曲率・Newton極限・自作15図の検査成功")
+
+# 第44〜46章：Schwarzschild・円軌道・Kerr
+m_sun=mu_sun/c**2
+assert isclose(2*m_sun/1000,2.953,rel_tol=.001)
+assert isclose(2/3/sqrt(2)*(4**1.5-2**1.5)*10*m_sun/c*1e6,120,rel_tol=.005)
+for x in (2.1,3,6,10,100):
+    f=1-2/x
+    fp=2/x**2
+    fpp=-4/x**3
+    assert isclose(1-f-x*fp,0,abs_tol=1e-12)
+    assert isclose(fpp/2+fp/x,0,abs_tol=1e-12)
+    assert isclose((1/f-1)*f,2/x,abs_tol=1e-12)
+assert isclose(48/2**6,.75)
+assert isclose(1/3**2-2/3**3,1/27)
+assert isclose(-2/3**3+6/3**4,0,abs_tol=1e-12)
+for x in (3.1,4,6,8,20):
+    l2=x*x/(x-3)
+    vp=2/x**2-2*l2/x**3+6*l2/x**4
+    vpp=-4/x**3+6*l2/x**4-24*l2/x**5
+    assert isclose(vp,0,abs_tol=1e-12)
+    assert isclose(vpp,2*(x-6)/(x**3*(x-3)),abs_tol=1e-12)
+    assert isclose((1-2/x)*(1+l2/x**2),(1-2/x)**2/(1-3/x))
+assert isclose(1-sqrt(8/9),.0572,rel_tol=.001)
+assert isclose(2*pi*6**1.5*10*m_sun/c*1000,4.55,rel_tol=.005)
+assert isclose(4*m_sun/R_sun*180/pi*3600,1.75,rel_tol=.005)
+shadow=6*sqrt(3)*m_sun*6.5e9/(16.8e6*3.085677581491367e16)*180/pi*3600*1e6
+assert isclose(shadow,39.7,rel_tol=.005)
+def outer_horizon(s):
+    return 1+sqrt(1-s*s)
+def kerr_isco(s):
+    lo,hi=outer_horizon(s),10.
+    def polynomial(x):
+        return x*x-6*x+8*s*sqrt(x)-3*s*s
+    assert polynomial(lo)<0<polynomial(hi)
+    for _ in range(75):
+        mid=(lo+hi)/2
+        if polynomial(mid)>0:
+            hi=mid
+        else:
+            lo=mid
+    x=(lo+hi)/2
+    assert isclose(polynomial(x),0,abs_tol=1e-10)
+    return x
+for s,expected in ((0,6),(.5,4.23),(-.5,7.55),(.8,2.91),(-.8,8.43),(.9,2.32),(-.9,8.72)):
+    x=kerr_isco(s)
+    assert isclose(x,expected,abs_tol=.006)
+    r=outer_horizon(s)
+    assert x>r
+    assert isclose(r*r-2*r+s*s,0,abs_tol=1e-12)
+    assert isclose(s/(r*r+s*s),s/(2*r),abs_tol=1e-12)
+assert isclose(c/(10*m_sun)*.8/(2*outer_horizon(.8)),5076,rel_tol=.001)
+assert isclose(1-sqrt(1-2/(3*kerr_isco(.8))),.122,rel_tol=.005)
+assert isclose(1-sqrt(1-2/(3*kerr_isco(-.8))),.040,rel_tol=.02)
+source=json.loads((root/"scripts/figures_44_46.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(44,"schwarzschild",5,7),(45,"black_hole_orbits",5,7),(46,"kerr_spacetime",5,7)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第44〜46章：真空解・円軌道・Kerr限界軌道・自作15図の検査成功")

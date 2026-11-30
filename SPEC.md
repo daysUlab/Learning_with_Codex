@@ -7,6 +7,11 @@
 
 - `logic_tower` は本線のv1.0品質更新と、`90_essays` の発展・応用65記事の本文化を完了済み。今後の追加は `logic_tower/PROGRESS.md` に新しいキューを登録してから行う。
 
+## 日常の意思決定と行動最適化（独立Quarto教材）
+- `math_tower/everyday_decision_optimization/` は6部18章、第1〜3章初稿・原稿自己一次レビュー。今後はユーザー指定により原則3章執筆・3章レビュー。DESIGN/PROGRESS/REVIEWを正本とする。匿名設定・非公開研究リンクと個人情報なし。
+- 個別workflow everyday-decision-book.yml。原稿・数値・図・生成物検査。前回headのCI成功。目視・公開未完了。Pagesは公開前検査後に登録。
+- テーマ別 `work-<theme>` ブランチ。最新headのCI成功後にmainへ統合。
+
 ## 運用ルール
 - 目次タワーにない章やファイルは勝手に追加しない。
 - 入口ページは `00_overview.md` 優先、なければ `README.md` を使用する。
@@ -213,7 +218,4 @@
 
 - 後編第41〜43章初稿、自作15図・演習22問・再生成器・検算を追加。計量から測地線・接続・曲率を導き、Einstein方程式を物理的入力として採用しNewton極限で係数を確認。曲率規約は共変微分の交換式、計量符号は (-,+,+,+)。前編7部構成変更を保持。最新CI・公開・目視未確認。
 
-## 日常の意思決定と行動最適化（独立Quarto教材）
-- `math_tower/everyday_decision_optimization/` は6部18章、第1〜3章初稿・原稿自己一次レビュー。DESIGN/PROGRESS/REVIEWを正本に1章執筆・3章一次レビュー。研究前提監査をresearchに記録。公開用匿名設定、非公開研究リンク・個人情報を収録しない。
-- 個別workflow everyday-decision-book.yml。旧式TeX命令・各節の橋渡し・数値・最適停止の全列挙・図・生成物検査。前回headのCI成功。今回headのCI・目視・研究再現は未完了。Pages登録は公開前検査後の別工程。
-- テーマごとに `work-<theme>` ブランチを作成・再利用し、他テーマPRを混ぜない。最新headのCI成功後にmainへ統合する。
+- 第41〜43章まで個別・共通CI成功、PR #161 main統合。第44〜46章初稿、自作15図・演習21問・検算を追加。Schwarzschild真空解と座標変換、光子球・ISCO・弱重力偏向、Kerrの地平面・エルゴ領域・順逆行軌道を本線とする。Kerr計量と限界軌道公式は借りた結果と明記。最新CI・公開・目視未確認。

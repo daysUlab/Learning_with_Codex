@@ -55,6 +55,9 @@ jobs:
           test -s _book/chapters/41_metric_geodesics.html
           test -s _book/chapters/42_riemann_curvature.html
           test -s _book/chapters/43_einstein_equations.html
+          test -s _book/chapters/44_schwarzschild.html
+          test -s _book/chapters/45_black_hole_orbits.html
+          test -s _book/chapters/46_kerr_spacetime.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:
