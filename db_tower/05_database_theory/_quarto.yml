@@ -46,6 +46,7 @@ book:
         - chapters/22_dimensional.qmd
         - chapters/23_lakehouse.qmd
         - chapters/24_capstone.qmd
+    - study_guide.qmd
     - references.qmd
 format:
   html:
