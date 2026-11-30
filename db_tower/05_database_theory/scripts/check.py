@@ -206,3 +206,52 @@ candidate = {k for k in superkeys if not any(j < k for j in superkeys)}
 assert candidate == {frozenset({'i'}),frozenset({'s','n'})}
 assert len(superkeys) == 5
 print('第5章：候補キー列挙・制約違反4例・索引前後の結果照合: 合格')
+
+# 第6章：FDの定義・反例・SQL違反検出の照合
+chapter = root/'chapters/06_functional_dependencies.qmd'
+text = chapter.read_text(encoding='utf-8')
+for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+for section in re.split(r'^## ', text, flags=re.M)[1:]:
+    heading, _, body = section.partition('\n')
+    if '{.unnumbered}' not in heading:
+        assert body.strip().startswith('::: {.callout-tip}'), heading
+assert text.count('$$') % 2 == 0
+for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+    ET.parse(chapter.parent/path)
+code = re.search(r'```python\n(.*?)\n```', text, re.S).group(1)
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(code, ns)
+assert ns['clean'] == []
+assert ns['qty_conflict'] == [('A01',)]
+assert ns['accidental'] == []
+assert ns['later'] == [(2,)]
+assert ns['bad'] == [('A01',)]
+def fd(rows, X, Y):
+    return all(not all(t[i]==u[i] for i in X)
+               or all(t[i]==u[i] for i in Y)
+               for t in rows for u in rows)
+# 3属性2値の全8タプル、全256関係、左右各8属性集合
+universe = list(itertools.product(range(2), repeat=3))
+subsets = [tuple(c) for k in range(4)
+           for c in itertools.combinations(range(3),k)]
+db = ns['db']
+db.execute('CREATE TABLE model(a INTEGER NOT NULL,b INTEGER NOT NULL,c INTEGER NOT NULL)')
+cols = ('a','b','c')
+checks = 0
+for mask in range(256):
+    rows = [t for i,t in enumerate(universe) if mask & (1<<i)]
+    db.execute('DELETE FROM model')
+    db.executemany('INSERT INTO model VALUES (?,?,?)', rows)
+    for X in subsets:
+        for Y in subsets:
+            lhs = ' AND '.join(f'l.{cols[i]}=r.{cols[i]}' for i in X) or '1'
+            rhs = ' OR '.join(f'l.{cols[i]}<>r.{cols[i]}' for i in Y) or '0'
+            sql = f'SELECT EXISTS(SELECT 1 FROM model l CROSS JOIN model r WHERE ({lhs}) AND ({rhs}))'
+            assert fd(rows,X,Y) == (db.execute(sql).fetchone()[0]==0)
+            if set(Y)<=set(X):
+                assert fd(rows,X,Y)
+            checks += 1
+assert checks == 16384
+print('第6章：本文SQL・FDの有限モデル16384条件照合: 合格')

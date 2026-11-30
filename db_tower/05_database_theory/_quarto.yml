@@ -21,6 +21,7 @@ book:
     - part: "関数従属性とキー"
       chapters:
         - chapters/05_keys.qmd
+        - chapters/06_functional_dependencies.qmd
     - references.qmd
 format:
   html:
