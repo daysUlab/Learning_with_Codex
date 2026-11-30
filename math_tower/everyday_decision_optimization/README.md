@@ -1,6 +1,6 @@
 # 日常の意思決定と行動最適化
 
-駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（第1〜15章初稿・自己一次レビュー済み）。
+駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（全18章・原稿最終点検実施済み、最新統合CI・生成物確認待ち）。
 
 - [設計・全18章目次](DESIGN.md)
 - [進捗](PROGRESS.md)
@@ -21,6 +21,12 @@
 - [第13章](chapters/13_safety_constraints.qmd)
 - [第14章](chapters/14_family_and_travel.qmd)
 - [第15章](chapters/15_home_resources.qmd)
+- [第16章](chapters/16_flood_deadlines.qmd)
+- [第17章](chapters/17_compound_disasters.qmd)
+- [第18章](chapters/18_synthesis.qmd)
+- [学習ロードマップ](roadmap.qmd)
+- [用語集](glossary.qmd)
+- [数式索引](formula_index.qmd)
 - [駐車研究再現コード](research/parking/README.md)
 - [研究横断監査](research/RESEARCH_REVIEW.md)
 
@@ -32,7 +38,18 @@ python3 scripts/check_parking.py
 python3 scripts/decision_models.py
 python3 scripts/everyday_models.py
 python3 scripts/disaster_models.py
+python3 scripts/final_models.py
 quarto render
 python3 scripts/check_rendered.py
 ```
-生成先は _book/index.html と _book/everyday-decision.pdf。個別CIでビルドを検証する。Pages未登録・公開未確認。完成版と誤認させないため登録は一次レビュー後の別工程とする。
+生成先は _book/index.html と _book/everyday-decision.pdf。通常pushは軽量CIで原稿・数値検査のみ。個別フルビルドは公開承認時に手動実行する。Pages未登録・公開未確認。登録は別PR、公開承認まではDraft PRで制作を続ける。
+
+在宅資源研究の独立再現：`node research/disaster/verify_phase2.js`（架空条件・570数値照合）。詳細は [再現手順](research/disaster/README.md)。
+
+家族分散・外出先の独立再現：`python3 research/disaster/verify_phase1.py`、`node research/disaster/verify_phase3.js`（架空条件、詳細は再現手順）。
+
+水害・複合災害の独立再現：`node research/disaster/verify_phase4.js`、`node research/disaster/verify_phase5.js`（架空条件。詳細は再現手順）。
+
+## 公開候補前の確認
+
+原稿段階の最終点検：18章、76本文節、95演習・解答、33図、52用語、27代表式。最新の全体検査とHTML/PDF表示の合格は別判定。公開承認後に個別フルCIの成果物を取得し、全PDFページの縮小画像と問題箇所拡大、HTMLの390/820/1280px幅・数式・図表・章移動・索引を確認する。PDFの縮小画像は取得済み成果物を別ディレクトリに置き `pdftoppm -r 35 -png everyday-decision.pdf page` で生成できる。生成物・診断画像は原稿ブランチにコミットしない。共通公開登録は別PR。実災害数値の公開本文への採用は保留。

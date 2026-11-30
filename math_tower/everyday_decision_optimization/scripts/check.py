@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3, render_part4, render_part5
+from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3, render_part4, render_part5, render_part6
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -191,4 +191,49 @@ for name,figs in [('13_safety_constraints',['13_constraint','13_facilities']),('
 render_part5()
 for fig in ('13_constraint','13_facilities','14_communication','14_gates','15_deficit','15_sensitivity'):
     ElementTree.parse(root/'figures'/f'{fig}.svg')
-print('第1〜15章の構造・数値・全列挙・図形式検査成功')
+from final_models import flood,capacity
+assert [flood(t,m) for t,m in product((4,6),(0,2))]==[[2,6,0],[2,6,0],[2,5,1],[6,2,0]]
+assert [flood(4,0,s) for s in (0,-2,-4)]==[[2,6,0],[2,5,1],[6,2,0]]
+assert [flood(6,0,s) for s in (0,-2,-4)]==[[2,5,1],[6,2,0],[6,1,1]]
+assert [flood(4,2,s) for s in (0,-2,-4)]==[[2,6,0],[6,2,0],[6,2,0]]
+for t,m,s in product(range(15),range(5),range(-4,5)):
+    assert sum(flood(t,m,s))==8
+for a,c in product((False,True),repeat=2):
+    z=capacity(a,c)
+    assert len(z)==3 and all(sum(row)==6 for row in z)
+assert [sum(row[2] for row in capacity(a,c)) for c,a in product((False,True),repeat=2)]==[12,6,16,10]
+for name,figs in [('16_flood_deadlines',['16_deadline','16_outcomes']),('17_compound_disasters',['17_states','17_capacity']),('18_synthesis',['18_workflow','18_sensitivity'])]:
+    ch=(root/'chapters'/f'{name}.qmd').read_text()
+    for marker in ('この章で学ぶ理由','演習と解答','到達目標と次章','適用限界'):
+        assert marker in ch,(name,marker)
+    for fig in figs:
+        assert f'../figures/{fig}.svg' in ch,(name,fig)
+render_part6()
+for fig in ('16_deadline','16_outcomes','17_states','17_capacity','18_workflow','18_sensitivity'):
+    ElementTree.parse(root/'figures'/f'{fig}.svg')
+print('全18章の構造・数値・全列挙・図形式検査成功')
+
+# 巻末資料・全章の章順とcalloutを検査。
+import runpy
+runpy.run_path(str(root/'scripts'/'check_index.py'))
+
+# 既存の在宅資源実験を別実装で再現（Node.jsを使用）。
+import subprocess
+subprocess.run(['node',str(root/'research/disaster/verify_phase2.js')],check=True)
+# 同一の学習点を用いた指数モデルの比較。
+from math import log
+hfit=-(7*log(.6)+30*log(.4))/(7**2+30**2)
+assert isclose(hfit,0.03273393184677196)
+assert isclose(100*(abs(exp(-60*hfit)-.15)+abs(exp(-90*hfit)-.05))/2,0.6127789467884934)
+
+# 家族分散・外出先モデルの独立再現。
+import sys
+subprocess.run([sys.executable,str(root/'research/disaster/verify_phase1.py')],check=True)
+subprocess.run(['node',str(root/'research/disaster/verify_phase3.js')],check=True)
+
+# 水害・複合災害の固定条件での独立再現。
+subprocess.run(['node',str(root/'research/disaster/verify_phase4.js')],check=True)
+subprocess.run(['node',str(root/'research/disaster/verify_phase5.js')],check=True)
+
+# 公的復旧集計の探索モデルの計算照合（実測外部検証ではない）。
+subprocess.run(['node',str(root/'research/disaster/verify_phase6.js')],check=True)

@@ -27,12 +27,19 @@ book:
     - chapters/13_safety_constraints.qmd
     - chapters/14_family_and_travel.qmd
     - chapters/15_home_resources.qmd
+    - chapters/16_flood_deadlines.qmd
+    - chapters/17_compound_disasters.qmd
+    - chapters/18_synthesis.qmd
+    - roadmap.qmd
+    - glossary.qmd
+    - formula_index.qmd
     - references.qmd
 format:
   html:
     theme:
       light: cosmo
       dark: darkly
+    css: responsive.css
     html-math-method: mathjax
     toc: true
   pdf:
@@ -40,6 +47,6 @@ format:
     documentclass: scrreprt
     papersize: a5
     fontsize: 11pt
-    geometry: margin=17mm
+    geometry: margin=17mm,includefoot,footskip=8mm
     toc: true
     include-in-header: japanese.tex

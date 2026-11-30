@@ -54,6 +54,19 @@ jobs:
         run: |
           quarto render
           python3 scripts/check_rendered.py
+      - name: HTML表示診断環境
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+      - name: HTML表示診断
+        working-directory: math_tower/everyday_decision_optimization
+        run: python3 scripts/check_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everyday-decision-quality
+          path: math_tower/everyday_decision_optimization/_quality
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: everyday-decision-book

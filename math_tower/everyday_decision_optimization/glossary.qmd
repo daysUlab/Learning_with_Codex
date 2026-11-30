@@ -1,0 +1,58 @@
+# 用語集 {.unnumbered}
+
+初出・主要説明の章へ戻るための索引。ここでの定義は本書の範囲に限定する。
+
+| 用語 | 本書での意味 | 参照 |
+|---|---|---|
+| 目的関数 | 比較したい時間や費用を数式にしたもの。制約とは別。 | [第1章](chapters/01_parking.qmd) |
+| 実行可能集合 | 制約を満たす候補の集合。空集合なら最適解はない。 | [第1章](chapters/01_parking.qmd) |
+| 期待値 | 各結果を確率で重み付けした平均。 | [第1章](chapters/01_parking.qmd) |
+| P95 | 95%分位点。残り5%の平均でも最大値でもない。 | [第1章](chapters/01_parking.qmd) |
+| 条件付き確率 | 観測や条件で対象を絞った確率。 | [第2章](chapters/02_probability.qmd) |
+| 事前確率・事後確率 | 観測前と観測後の確率。 | [第2章](chapters/02_probability.qmd) |
+| ベイズ更新 | 尤度と事前確率から事後確率を求める。 | [第2章](chapters/02_probability.qmd) |
+| 最適停止 | 停止と継続の期待費用を比較する。 | [第3章](chapters/03_optimal_stopping.qmd) |
+| 後ろ向き帰納法 | 終端条件から残り機会の価値を順に計算。 | [第3章](chapters/03_optimal_stopping.qmd) |
+| 生存関数 | 待ち時間が時刻を超える確率。人の生存率を意味するとは限らない。 | [第4章](chapters/04_stochastic_process.qmd) |
+| 指数分布 | 一定ハザード率を仮定した待ち時間分布。 | [第4章](chapters/04_stochastic_process.qmd) |
+| 無記憶性 | 既に待った時間に残り待ちの分布が依存しない性質。 | [第4章](chapters/04_stochastic_process.qmd) |
+| CTMC | 連続時間マルコフ過程。状態遷移率で時間発展を表す。 | [第4章](chapters/04_stochastic_process.qmd) |
+| 定常分布 | 時間発展で分布が変化しない状態。 | [第4章](chapters/04_stochastic_process.qmd) |
+| 再占有・競争 | 出庫後に他車が空車を確保する影響。 | [第5章](chapters/05_multilevel_search.qmd) |
+| 観測遅延 | 観測対象時刻と判断時刻のずれ。 | [第5章](chapters/05_multilevel_search.qmd) |
+| モンテカルロ法 | 乱数反復によって期待値などを推定する方法。 | [第6章](chapters/06_monte_carlo.qmd) |
+| 標準誤差（MCSE） | 乱数による標本平均のばらつきの尺度。 | [第6章](chapters/06_monte_carlo.qmd) |
+| 評価ペナルティ | 未達等に与える評価値。実時間とは限らない。 | [第6章](chapters/06_monte_carlo.qmd) |
+| 共通乱数 | 政策比較に共通の乱数を使う。事象との対応を別途保証する必要がある。 | [第6章](chapters/06_monte_carlo.qmd) |
+| MDP | 状態・行動・遷移・費用からなるマルコフ意思決定過程。 | [第7章](chapters/07_dynamic_programming.qmd) |
+| 政策 | 状態や観測履歴に応じて行動を選ぶ規則。 | [第7章](chapters/07_dynamic_programming.qmd) |
+| Bellman方程式 | 現在の費用と将来価値の和を最小化する再帰式。 | [第7章](chapters/07_dynamic_programming.qmd) |
+| 信念状態 | 観測できない状態についての条件付き確率分布。 | [第8章](chapters/08_partial_observation.qmd) |
+| POMDP | 真の状態が部分観測である意思決定過程。 | [第8章](chapters/08_partial_observation.qmd) |
+| 情報価値 | 追加観測による最適期待費用の改善。確認費用は別。 | [第8章](chapters/08_partial_observation.qmd) |
+| Pareto優越 | 全指標で同等以上、少なくとも一つで優れる関係。 | [第9章](chapters/09_robust_optimization.qmd) |
+| 最大後悔 | 各条件の候補内最善との差の最大値。 | [第9章](chapters/09_robust_optimization.qmd) |
+| ロバスト最適化 | 不確かな条件の集合に対して性能を比較する。 | [第9章](chapters/09_robust_optimization.qmd) |
+| M/M/1 | Poisson到着・指数処理・一窓口の待ち行列モデル。 | [第10章](chapters/10_queues_and_routes.qmd) |
+| 利用率 | 到着率と処理率の比。 | [第10章](chapters/10_queues_and_routes.qmd) |
+| Littleの法則 | 長時間平均の人数、到着率、滞在時間の関係。 | [第10章](chapters/10_queues_and_routes.qmd) |
+| 長さバイアス | 無作為時刻では長い間隔に遭遇しやすい性質。 | [第10章](chapters/10_queues_and_routes.qmd) |
+| 先行制約 | ある作業を他の作業より前に終える条件。 | [第11章](chapters/11_scheduling.qmd) |
+| 部分集合DP | 訪問済集合と現在地を使う再帰。 | [第11章](chapters/11_scheduling.qmd) |
+| 右打切り | 観測終了までに事象が起きていない観測。 | [第12章](chapters/12_model_validation.qmd) |
+| 尤度 | 観測を得るモデルパラメータの関数。 | [第12章](chapters/12_model_validation.qmd) |
+| Kaplan–Meier推定量 | リスク集合と事象数から生存関数を推定する方法。 | [第12章](chapters/12_model_validation.qmd) |
+| 校正・外部検証 | 観測による推定と、未使用データによる評価。 | [第12章](chapters/12_model_validation.qmd) |
+| MAE | 絶対誤差の平均。単位を明示する。 | [第12章](chapters/12_model_validation.qmd) |
+| 安全制約 | 災害時の公的指示・危険回避等を費用最小化より先に扱う。 | [第13章](chapters/13_safety_constraints.qmd) |
+| 緊急避難場所・避難所 | 危険回避の場所と避難生活の施設。 | [第13章](chapters/13_safety_constraints.qmd) |
+| 共通障害 | 複数の手段が同時に失われる要因。 | [第14章](chapters/14_family_and_travel.qmd) |
+| 制限平均 | 評価上限で打ち切った時間の平均。達成者だけの平均ではない。 | [第14章](chapters/14_family_and_travel.qmd) |
+| 資源不足区間 | 必要量が確保できない期間。健康被害とは別。 | [第15章](chapters/15_home_resources.qmd) |
+| 代替供給 | 通常供給とは別の必要資源の供給。 | [第15章](chapters/15_home_resources.qmd) |
+| 予報誤差 | 予報値と事後の実現値との差。 | [第16章](chapters/16_flood_deadlines.qmd) |
+| 計画余裕 | 予報期限と準備・見積り移動・追加余裕の差。安全保証ではない。 | [第16章](chapters/16_flood_deadlines.qmd) |
+| 有限容量 | 共有施設・資源の利用上限。 | [第17章](chapters/17_compound_disasters.qmd) |
+| エージェントモデル | 主体ごとの状態と規則、相互作用を更新するモデル。 | [第17章](chapters/17_compound_disasters.qmd) |
+| 対応差 | 同一潜在世界における政策間の評価差。 | [第18章](chapters/18_synthesis.qmd) |
+| 感度分析 | 仮定やパラメータを変え結論の変化を検査する。 | [第18章](chapters/18_synthesis.qmd) |

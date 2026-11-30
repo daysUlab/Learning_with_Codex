@@ -1,0 +1,967 @@
+{
+  "seed": 20261130,
+  "n": 20000,
+  "horizon_h": 336,
+  "assumptions": {
+    "configs": {
+      "軽度": {
+        "base": [
+          24,
+          30,
+          36
+        ],
+        "support": 12
+      },
+      "広域": {
+        "base": [
+          96,
+          84,
+          120
+        ],
+        "support": 36
+      },
+      "長期断水": {
+        "base": [
+          192,
+          96,
+          120
+        ],
+        "support": 48
+      },
+      "長期トイレ停止": {
+        "base": [
+          96,
+          84,
+          240
+        ],
+        "support": 48
+      },
+      "支援遅延": {
+        "base": [
+          120,
+          96,
+          168
+        ],
+        "support": 168
+      }
+    },
+    "policies": {
+      "A_早期移動3日": {
+        "stocks": [
+          72,
+          72,
+          72
+        ],
+        "reserve": 72
+      },
+      "B_在宅3日_残24h": {
+        "stocks": [
+          72,
+          72,
+          72
+        ],
+        "reserve": 24
+      },
+      "C_在宅7日_残24h": {
+        "stocks": [
+          168,
+          168,
+          168
+        ],
+        "reserve": 24
+      },
+      "D_在宅7日_残48h": {
+        "stocks": [
+          168,
+          168,
+          168
+        ],
+        "reserve": 48
+      },
+      "E_在宅14日_残24h": {
+        "stocks": [
+          336,
+          336,
+          336
+        ],
+        "reserve": 24
+      },
+      "F_在宅7日_トイレ3日": {
+        "stocks": [
+          168,
+          168,
+          72
+        ],
+        "reserve": 24
+      },
+      "G_在宅7日_残0h": {
+        "stocks": [
+          168,
+          168,
+          168
+        ],
+        "reserve": 0
+      }
+    },
+    "distribution": "median * exp(0.45 common N(0,1) + 0.45 individual N(0,1)); ceil hours; common factor shared",
+    "resource_order": [
+      "water",
+      "food",
+      "toilet"
+    ]
+  },
+  "results": {
+    "軽度": {
+      "A_早期移動3日": {
+        "n": 20000,
+        "move_rate": 0.99105,
+        "shortage_rate": 0.00175,
+        "mean_home_shortage_h": 0.02485,
+        "mean_shelter_days": 13.172866666666666,
+        "mean_travel_h": 1.9814,
+        "mean_departure_h_movers": 14.99682155289844,
+        "mean_resource_shortage_h": [
+          0.01665,
+          0.0169,
+          0.02335
+        ]
+      },
+      "B_在宅3日_残24h": {
+        "n": 20000,
+        "move_rate": 0.4495,
+        "shortage_rate": 0.00175,
+        "mean_home_shortage_h": 0.02485,
+        "mean_shelter_days": 5.349739583333334,
+        "mean_travel_h": 0.8968,
+        "mean_departure_h_movers": 48.36807563959955,
+        "mean_resource_shortage_h": [
+          0.01665,
+          0.0169,
+          0.02335
+        ]
+      },
+      "C_在宅7日_残24h": {
+        "n": 20000,
+        "move_rate": 0.02375,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.187975,
+        "mean_travel_h": 0.0486,
+        "mean_departure_h_movers": 144,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "D_在宅7日_残48h": {
+        "n": 20000,
+        "move_rate": 0.0462,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.41189375,
+        "mean_travel_h": 0.0937,
+        "mean_departure_h_movers": 120.00108225108225,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "E_在宅14日_残24h": {
+        "n": 20000,
+        "move_rate": 0.0003,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.00027708333333333334,
+        "mean_travel_h": 0.00055,
+        "mean_departure_h_movers": 312,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "F_在宅7日_トイレ3日": {
+        "n": 20000,
+        "move_rate": 0.32735,
+        "shortage_rate": 0.0016,
+        "mean_home_shortage_h": 0.02335,
+        "mean_shelter_days": 3.889025,
+        "mean_travel_h": 0.6526,
+        "mean_departure_h_movers": 48.87857033755919,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0.02335
+        ]
+      },
+      "G_在宅7日_残0h": {
+        "n": 20000,
+        "move_rate": 0.01245,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.08608333333333333,
+        "mean_travel_h": 0.0256,
+        "mean_departure_h_movers": 168,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "広域": {
+      "A_早期移動3日": {
+        "n": 20000,
+        "move_rate": 0.99555,
+        "shortage_rate": 0.1384,
+        "mean_home_shortage_h": 4.28,
+        "mean_shelter_days": 12.023429166666666,
+        "mean_travel_h": 1.98985,
+        "mean_departure_h_movers": 44.14911355532118,
+        "mean_resource_shortage_h": [
+          3.7045,
+          3.45555,
+          4.03345
+        ]
+      },
+      "B_在宅3日_残24h": {
+        "n": 20000,
+        "move_rate": 0.9731,
+        "shortage_rate": 0.1384,
+        "mean_home_shortage_h": 4.28,
+        "mean_shelter_days": 11.206722916666665,
+        "mean_travel_h": 1.94555,
+        "mean_departure_h_movers": 57.60425444455863,
+        "mean_resource_shortage_h": [
+          3.7045,
+          3.45555,
+          4.03345
+        ]
+      },
+      "C_在宅7日_残24h": {
+        "n": 20000,
+        "move_rate": 0.51885,
+        "shortage_rate": 0.00715,
+        "mean_home_shortage_h": 0.27205,
+        "mean_shelter_days": 4.087802083333333,
+        "mean_travel_h": 1.03475,
+        "mean_departure_h_movers": 144.91972631781826,
+        "mean_resource_shortage_h": [
+          0.212,
+          0.17455,
+          0.23895
+        ]
+      },
+      "D_在宅7日_残48h": {
+        "n": 20000,
+        "move_rate": 0.6443,
+        "shortage_rate": 0.00715,
+        "mean_home_shortage_h": 0.27205,
+        "mean_shelter_days": 5.70561875,
+        "mean_travel_h": 1.2868,
+        "mean_departure_h_movers": 121.47004501008847,
+        "mean_resource_shortage_h": [
+          0.212,
+          0.17455,
+          0.23895
+        ]
+      },
+      "E_在宅14日_残24h": {
+        "n": 20000,
+        "move_rate": 0.09815,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.09000000000000001,
+        "mean_travel_h": 0.19415,
+        "mean_departure_h_movers": 312.01477330616405,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "F_在宅7日_トイレ3日": {
+        "n": 20000,
+        "move_rate": 0.9169,
+        "shortage_rate": 0.13405,
+        "mean_home_shortage_h": 4.06655,
+        "mean_shelter_days": 10.517362499999999,
+        "mean_travel_h": 1.83255,
+        "mean_departure_h_movers": 58.707765296106444,
+        "mean_resource_shortage_h": [
+          0.212,
+          0.17455,
+          4.03345
+        ]
+      },
+      "G_在宅7日_残0h": {
+        "n": 20000,
+        "move_rate": 0.4141,
+        "shortage_rate": 0.00715,
+        "mean_home_shortage_h": 0.27205,
+        "mean_shelter_days": 2.8542124999999996,
+        "mean_travel_h": 0.825,
+        "mean_departure_h_movers": 168.5860903163487,
+        "mean_resource_shortage_h": [
+          0.212,
+          0.17455,
+          0.23895
+        ]
+      }
+    },
+    "長期断水": {
+      "A_早期移動3日": {
+        "n": 20000,
+        "move_rate": 0.99485,
+        "shortage_rate": 0.26115,
+        "mean_home_shortage_h": 10.31585,
+        "mean_shelter_days": 11.423464583333333,
+        "mean_travel_h": 1.98795,
+        "mean_departure_h_movers": 58.41935970246771,
+        "mean_resource_shortage_h": [
+          10.11965,
+          8.126,
+          9.10325
+        ]
+      },
+      "B_在宅3日_残24h": {
+        "n": 20000,
+        "move_rate": 0.99015,
+        "shortage_rate": 0.26115,
+        "mean_home_shortage_h": 10.31585,
+        "mean_shelter_days": 11.022947916666666,
+        "mean_travel_h": 1.97875,
+        "mean_departure_h_movers": 66.81906781800737,
+        "mean_resource_shortage_h": [
+          10.11965,
+          8.126,
+          9.10325
+        ]
+      },
+      "C_在宅7日_残24h": {
+        "n": 20000,
+        "move_rate": 0.74305,
+        "shortage_rate": 0.0238,
+        "mean_home_shortage_h": 1.0838,
+        "mean_shelter_days": 5.816245833333333,
+        "mean_travel_h": 1.4842,
+        "mean_departure_h_movers": 146.1418477895162,
+        "mean_resource_shortage_h": [
+          1.02785,
+          0.66425,
+          0.8
+        ]
+      },
+      "D_在宅7日_残48h": {
+        "n": 20000,
+        "move_rate": 0.83295,
+        "shortage_rate": 0.0238,
+        "mean_home_shortage_h": 1.0838,
+        "mean_shelter_days": 7.308827083333333,
+        "mean_travel_h": 1.66465,
+        "mean_departure_h_movers": 123.4104087880425,
+        "mean_resource_shortage_h": [
+          1.02785,
+          0.66425,
+          0.8
+        ]
+      },
+      "E_在宅14日_残24h": {
+        "n": 20000,
+        "move_rate": 0.26025,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.23850208333333334,
+        "mean_travel_h": 0.5181,
+        "mean_departure_h_movers": 312.0147934678194,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "F_在宅7日_トイレ3日": {
+        "n": 20000,
+        "move_rate": 0.9331,
+        "shortage_rate": 0.24735,
+        "mean_home_shortage_h": 9.38705,
+        "mean_shelter_days": 10.207460416666667,
+        "mean_travel_h": 1.8666,
+        "mean_departure_h_movers": 71.45638195263102,
+        "mean_resource_shortage_h": [
+          1.02785,
+          0.66425,
+          9.10325
+        ]
+      },
+      "G_在宅7日_残0h": {
+        "n": 20000,
+        "move_rate": 0.6527,
+        "shortage_rate": 0.0238,
+        "mean_home_shortage_h": 1.0838,
+        "mean_shelter_days": 4.477560416666667,
+        "mean_travel_h": 1.3026,
+        "mean_departure_h_movers": 169.36287727899494,
+        "mean_resource_shortage_h": [
+          1.02785,
+          0.66425,
+          0.8
+        ]
+      }
+    },
+    "長期トイレ停止": {
+      "A_早期移動3日": {
+        "n": 20000,
+        "move_rate": 0.99685,
+        "shortage_rate": 0.26135,
+        "mean_home_shortage_h": 10.38525,
+        "mean_shelter_days": 11.43585625,
+        "mean_travel_h": 1.9931,
+        "mean_departure_h_movers": 58.67276922305262,
+        "mean_resource_shortage_h": [
+          8.08155,
+          7.40705,
+          10.32335
+        ]
+      },
+      "B_在宅3日_残24h": {
+        "n": 20000,
+        "move_rate": 0.9946,
+        "shortage_rate": 0.26135,
+        "mean_home_shortage_h": 10.38525,
+        "mean_shelter_days": 11.064572916666668,
+        "mean_travel_h": 1.9887,
+        "mean_departure_h_movers": 67.00899859239895,
+        "mean_resource_shortage_h": [
+          8.08155,
+          7.40705,
+          10.32335
+        ]
+      },
+      "C_在宅7日_残24h": {
+        "n": 20000,
+        "move_rate": 0.807,
+        "shortage_rate": 0.02415,
+        "mean_home_shortage_h": 1.12775,
+        "mean_shelter_days": 6.318560416666667,
+        "mean_travel_h": 1.6119,
+        "mean_departure_h_movers": 146.09002478314747,
+        "mean_resource_shortage_h": [
+          0.67365,
+          0.5543,
+          1.1047
+        ]
+      },
+      "D_在宅7日_残48h": {
+        "n": 20000,
+        "move_rate": 0.87765,
+        "shortage_rate": 0.02415,
+        "mean_home_shortage_h": 1.12775,
+        "mean_shelter_days": 7.702052083333334,
+        "mean_travel_h": 1.7533,
+        "mean_departure_h_movers": 123.38386600581097,
+        "mean_resource_shortage_h": [
+          0.67365,
+          0.5543,
+          1.1047
+        ]
+      },
+      "E_在宅14日_残24h": {
+        "n": 20000,
+        "move_rate": 0.3502,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.32098125,
+        "mean_travel_h": 0.69825,
+        "mean_departure_h_movers": 312.00856653340946,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "F_在宅7日_トイレ3日": {
+        "n": 20000,
+        "move_rate": 0.99125,
+        "shortage_rate": 0.261,
+        "mean_home_shortage_h": 10.3464,
+        "mean_shelter_days": 11.0257875,
+        "mean_travel_h": 1.9814,
+        "mean_departure_h_movers": 67.04635561160151,
+        "mean_resource_shortage_h": [
+          0.67365,
+          0.5543,
+          10.32335
+        ]
+      },
+      "G_在宅7日_残0h": {
+        "n": 20000,
+        "move_rate": 0.729,
+        "shortage_rate": 0.02415,
+        "mean_home_shortage_h": 1.12775,
+        "mean_shelter_days": 5.0024875,
+        "mean_travel_h": 1.4582,
+        "mean_departure_h_movers": 169.3087791495199,
+        "mean_resource_shortage_h": [
+          0.67365,
+          0.5543,
+          1.1047
+        ]
+      }
+    },
+    "支援遅延": {
+      "A_早期移動3日": {
+        "n": 20000,
+        "move_rate": 0.5629,
+        "shortage_rate": 0.8867,
+        "mean_home_shortage_h": 91.7583,
+        "mean_shelter_days": 4.48728125,
+        "mean_travel_h": 1.12615,
+        "mean_departure_h_movers": 142.67907265944217,
+        "mean_resource_shortage_h": [
+          57.80235,
+          42.6144,
+          80.3718
+        ]
+      },
+      "B_在宅3日_残24h": {
+        "n": 20000,
+        "move_rate": 0.5616,
+        "shortage_rate": 0.8867,
+        "mean_home_shortage_h": 91.7583,
+        "mean_shelter_days": 4.463672916666667,
+        "mean_travel_h": 1.12365,
+        "mean_departure_h_movers": 143.2449252136752,
+        "mean_resource_shortage_h": [
+          57.80235,
+          42.6144,
+          80.3718
+        ]
+      },
+      "C_在宅7日_残24h": {
+        "n": 20000,
+        "move_rate": 0.4367,
+        "shortage_rate": 0.39365,
+        "mean_home_shortage_h": 30.7254,
+        "mean_shelter_days": 2.8222020833333334,
+        "mean_travel_h": 0.8739,
+        "mean_departure_h_movers": 178.89855736203344,
+        "mean_resource_shortage_h": [
+          14.8742,
+          9.2691,
+          25.3272
+        ]
+      },
+      "D_在宅7日_残48h": {
+        "n": 20000,
+        "move_rate": 0.4855,
+        "shortage_rate": 0.39365,
+        "mean_home_shortage_h": 30.7254,
+        "mean_shelter_days": 3.41568125,
+        "mean_travel_h": 0.9703,
+        "mean_departure_h_movers": 165.15324407826984,
+        "mean_resource_shortage_h": [
+          14.8742,
+          9.2691,
+          25.3272
+        ]
+      },
+      "E_在宅14日_残24h": {
+        "n": 20000,
+        "move_rate": 0.1337,
+        "shortage_rate": 0,
+        "mean_home_shortage_h": 0,
+        "mean_shelter_days": 0.11834583333333333,
+        "mean_travel_h": 0.2652,
+        "mean_departure_h_movers": 312.77673896783847,
+        "mean_resource_shortage_h": [
+          0,
+          0,
+          0
+        ]
+      },
+      "F_在宅7日_トイレ3日": {
+        "n": 20000,
+        "move_rate": 0.53605,
+        "shortage_rate": 0.84845,
+        "mean_home_shortage_h": 85.77,
+        "mean_shelter_days": 4.177895833333333,
+        "mean_travel_h": 1.0721,
+        "mean_departure_h_movers": 146.94851226564685,
+        "mean_resource_shortage_h": [
+          14.8742,
+          9.2691,
+          80.3718
+        ]
+      },
+      "G_在宅7日_残0h": {
+        "n": 20000,
+        "move_rate": 0.3848,
+        "shortage_rate": 0.39365,
+        "mean_home_shortage_h": 30.7254,
+        "mean_shelter_days": 2.2351791666666667,
+        "mean_travel_h": 0.7698,
+        "mean_departure_h_movers": 194.59264553014552,
+        "mean_resource_shortage_h": [
+          14.8742,
+          9.2691,
+          25.3272
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "support_median_h": 24,
+      "toilet_stock_h": 24,
+      "n": 20000,
+      "move_rate": 0.99635,
+      "shortage_rate": 0.501,
+      "mean_home_shortage_h": 9.77855,
+      "mean_shelter_days": 12.627127083333333,
+      "mean_travel_h": 1.9922,
+      "mean_departure_h_movers": 29.83926331108546,
+      "mean_resource_shortage_h": [
+        0.02145,
+        0.0201,
+        9.77815
+      ]
+    },
+    {
+      "support_median_h": 24,
+      "toilet_stock_h": 72,
+      "n": 20000,
+      "move_rate": 0.9252,
+      "shortage_rate": 0.0396,
+      "mean_home_shortage_h": 0.96225,
+      "mean_shelter_days": 10.88564375,
+      "mean_travel_h": 1.84985,
+      "mean_departure_h_movers": 51.623324686554255,
+      "mean_resource_shortage_h": [
+        0.02145,
+        0.0201,
+        0.96185
+      ]
+    },
+    {
+      "support_median_h": 24,
+      "toilet_stock_h": 168,
+      "n": 20000,
+      "move_rate": 0.51965,
+      "shortage_rate": 0.00085,
+      "mean_home_shortage_h": 0.02275,
+      "mean_shelter_days": 4.111735416666667,
+      "mean_travel_h": 1.0365,
+      "mean_departure_h_movers": 144.10516693928605,
+      "mean_resource_shortage_h": [
+        0.02145,
+        0.0201,
+        0.02235
+      ]
+    },
+    {
+      "support_median_h": 24,
+      "toilet_stock_h": 336,
+      "n": 20000,
+      "move_rate": 0.36615,
+      "shortage_rate": 0.0008,
+      "mean_home_shortage_h": 0.02215,
+      "mean_shelter_days": 2.8049583333333334,
+      "mean_travel_h": 0.7297,
+      "mean_departure_h_movers": 150.15075788611225,
+      "mean_resource_shortage_h": [
+        0.02145,
+        0.0201,
+        0
+      ]
+    },
+    {
+      "support_median_h": 72,
+      "toilet_stock_h": 24,
+      "n": 20000,
+      "move_rate": 0.8359,
+      "shortage_rate": 0.9557,
+      "mean_home_shortage_h": 57.1705,
+      "mean_shelter_days": 8.774489583333333,
+      "mean_travel_h": 1.66975,
+      "mean_departure_h_movers": 82.07309486780716,
+      "mean_resource_shortage_h": [
+        2.1975,
+        1.8055,
+        56.2066
+      ]
+    },
+    {
+      "support_median_h": 72,
+      "toilet_stock_h": 72,
+      "n": 20000,
+      "move_rate": 0.80325,
+      "shortage_rate": 0.45485,
+      "mean_home_shortage_h": 22.76195,
+      "mean_shelter_days": 8.244808333333333,
+      "mean_travel_h": 1.60475,
+      "mean_departure_h_movers": 87.65869903516962,
+      "mean_resource_shortage_h": [
+        2.1975,
+        1.8055,
+        21.79805
+      ]
+    },
+    {
+      "support_median_h": 72,
+      "toilet_stock_h": 168,
+      "n": 20000,
+      "move_rate": 0.4899,
+      "shortage_rate": 0.07455,
+      "mean_home_shortage_h": 3.92465,
+      "mean_shelter_days": 3.7087916666666665,
+      "mean_travel_h": 0.97575,
+      "mean_departure_h_movers": 152.31608491528883,
+      "mean_resource_shortage_h": [
+        2.1975,
+        1.8055,
+        2.96075
+      ]
+    },
+    {
+      "support_median_h": 72,
+      "toilet_stock_h": 336,
+      "n": 20000,
+      "move_rate": 0.33655,
+      "shortage_rate": 0.05825,
+      "mean_home_shortage_h": 2.91845,
+      "mean_shelter_days": 2.4211708333333335,
+      "mean_travel_h": 0.66955,
+      "mean_departure_h_movers": 161.35239934630812,
+      "mean_resource_shortage_h": [
+        2.1975,
+        1.8055,
+        0
+      ]
+    },
+    {
+      "support_median_h": 168,
+      "toilet_stock_h": 24,
+      "n": 20000,
+      "move_rate": 0.34935,
+      "shortage_rate": 0.9945,
+      "mean_home_shortage_h": 106.8827,
+      "mean_shelter_days": 2.83936875,
+      "mean_travel_h": 0.69665,
+      "mean_departure_h_movers": 138.94489766709603,
+      "mean_resource_shortage_h": [
+        9.1945,
+        6.68015,
+        100.7588
+      ]
+    },
+    {
+      "support_median_h": 168,
+      "toilet_stock_h": 72,
+      "n": 20000,
+      "move_rate": 0.34605,
+      "shortage_rate": 0.75265,
+      "mean_home_shortage_h": 63.7491,
+      "mean_shelter_days": 2.7932625000000004,
+      "mean_travel_h": 0.6897,
+      "mean_departure_h_movers": 140.28348504551366,
+      "mean_resource_shortage_h": [
+        9.1945,
+        6.68015,
+        57.6252
+      ]
+    },
+    {
+      "support_median_h": 168,
+      "toilet_stock_h": 168,
+      "n": 20000,
+      "move_rate": 0.2558,
+      "shortage_rate": 0.29845,
+      "mean_home_shortage_h": 20.7858,
+      "mean_shelter_days": 1.6841187499999999,
+      "mean_travel_h": 0.509,
+      "mean_departure_h_movers": 176.00175918686475,
+      "mean_resource_shortage_h": [
+        9.1945,
+        6.68015,
+        14.6619
+      ]
+    },
+    {
+      "support_median_h": 168,
+      "toilet_stock_h": 336,
+      "n": 20000,
+      "move_rate": 0.16195,
+      "shortage_rate": 0.2048,
+      "mean_home_shortage_h": 13.01285,
+      "mean_shelter_days": 0.9497604166666668,
+      "mean_travel_h": 0.3211,
+      "mean_departure_h_movers": 193.27045384377894,
+      "mean_resource_shortage_h": [
+        9.1945,
+        6.68015,
+        0
+      ]
+    },
+    {
+      "support_median_h": 240,
+      "toilet_stock_h": 24,
+      "n": 20000,
+      "move_rate": 0.1654,
+      "shortage_rate": 0.99545,
+      "mean_home_shortage_h": 118.929,
+      "mean_shelter_days": 1.1809583333333333,
+      "mean_travel_h": 0.32845,
+      "mean_departure_h_movers": 162.6553808948005,
+      "mean_resource_shortage_h": [
+        11.5268,
+        8.20515,
+        110.4836
+      ]
+    },
+    {
+      "support_median_h": 240,
+      "toilet_stock_h": 72,
+      "n": 20000,
+      "move_rate": 0.1644,
+      "shortage_rate": 0.78745,
+      "mean_home_shortage_h": 75.1852,
+      "mean_shelter_days": 1.1679333333333333,
+      "mean_travel_h": 0.32655,
+      "mean_departure_h_movers": 163.5139902676399,
+      "mean_resource_shortage_h": [
+        11.5268,
+        8.20515,
+        66.7398
+      ]
+    },
+    {
+      "support_median_h": 240,
+      "toilet_stock_h": 168,
+      "n": 20000,
+      "move_rate": 0.1314,
+      "shortage_rate": 0.36895,
+      "mean_home_shortage_h": 27.70495,
+      "mean_shelter_days": 0.7861541666666666,
+      "mean_travel_h": 0.2615,
+      "mean_departure_h_movers": 190.42199391171994,
+      "mean_resource_shortage_h": [
+        11.5268,
+        8.20515,
+        19.25955
+      ]
+    },
+    {
+      "support_median_h": 240,
+      "toilet_stock_h": 336,
+      "n": 20000,
+      "move_rate": 0.07945,
+      "shortage_rate": 0.2426,
+      "mean_home_shortage_h": 16.53485,
+      "mean_shelter_days": 0.4013395833333333,
+      "mean_travel_h": 0.159,
+      "mean_departure_h_movers": 212.76651982378854,
+      "mean_resource_shortage_h": [
+        11.5268,
+        8.20515,
+        0
+      ]
+    }
+  ],
+  "reserves": [
+    {
+      "reserve_h": 0,
+      "n": 20000,
+      "move_rate": 0.3848,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 2.2351791666666667,
+      "mean_travel_h": 0.7698,
+      "mean_departure_h_movers": 194.59264553014552,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    },
+    {
+      "reserve_h": 12,
+      "n": 20000,
+      "move_rate": 0.4093,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 2.512725,
+      "mean_travel_h": 0.8188,
+      "mean_departure_h_movers": 186.66296115318838,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    },
+    {
+      "reserve_h": 24,
+      "n": 20000,
+      "move_rate": 0.4367,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 2.8222020833333334,
+      "mean_travel_h": 0.8739,
+      "mean_departure_h_movers": 178.89855736203344,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    },
+    {
+      "reserve_h": 48,
+      "n": 20000,
+      "move_rate": 0.4855,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 3.41568125,
+      "mean_travel_h": 0.9703,
+      "mean_departure_h_movers": 165.15324407826984,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    },
+    {
+      "reserve_h": 72,
+      "n": 20000,
+      "move_rate": 0.5276,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 3.9596250000000004,
+      "mean_travel_h": 1.05475,
+      "mean_departure_h_movers": 153.882486732373,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    },
+    {
+      "reserve_h": 96,
+      "n": 20000,
+      "move_rate": 0.55195,
+      "shortage_rate": 0.39365,
+      "mean_home_shortage_h": 30.7254,
+      "mean_shelter_days": 4.31095625,
+      "mean_travel_h": 1.10465,
+      "mean_departure_h_movers": 146.54977805960684,
+      "mean_resource_shortage_h": [
+        14.8742,
+        9.2691,
+        25.3272
+      ]
+    }
+  ],
+  "checks": 6,
+  "strategy_trials": 1140000
+}
