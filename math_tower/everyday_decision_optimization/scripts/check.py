@@ -230,3 +230,7 @@ assert isclose(100*(abs(exp(-60*hfit)-.15)+abs(exp(-90*hfit)-.05))/2,0.612778946
 import sys
 subprocess.run([sys.executable,str(root/'research/disaster/verify_phase1.py')],check=True)
 subprocess.run(['node',str(root/'research/disaster/verify_phase3.js')],check=True)
+
+# 水害・複合災害の固定条件での独立再現。
+subprocess.run(['node',str(root/'research/disaster/verify_phase4.js')],check=True)
+subprocess.run(['node',str(root/'research/disaster/verify_phase5.js')],check=True)

@@ -47,3 +47,5 @@ python3 scripts/check_rendered.py
 在宅資源研究の独立再現：`node research/disaster/verify_phase2.js`（架空条件・570数値照合）。詳細は [再現手順](research/disaster/README.md)。
 
 家族分散・外出先の独立再現：`python3 research/disaster/verify_phase1.py`、`node research/disaster/verify_phase3.js`（架空条件、詳細は再現手順）。
+
+水害・複合災害の独立再現：`node research/disaster/verify_phase4.js`、`node research/disaster/verify_phase5.js`（架空条件。詳細は再現手順）。
