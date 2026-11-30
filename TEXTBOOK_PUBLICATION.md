@@ -164,3 +164,12 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - [PR #157](https://github.com/daysUlab/Learning_with_Codex/pull/157)、[本番run 46271029482](https://github.com/daysUlab/Learning_with_Codex/actions/runs/46271029482)：宇宙物理のみ再ビルド、他3系統再利用。公式39図・HTML200図・PDFキャプション200図、81/81画面診断、公開用HTML109ページへの戻りリンク追加、deploy・公開版確認成功。公開サイト実ブラウザでの往復操作、外部リンク全件到達性、全PDFの高解像度目視は未完了。数値はこのrunの実績であって将来の固定値ではない。
 
 各冊の詳細な内容レビューは教材側のREVIEW.mdを参照し、共通の手順・障害対策だけを本書に集約する。
+
+## 2026-11-30 公開候補昇格方式（移行仕様・上記の旧手順に優先）
+
+- 作業中は work-教材名 に蓄積し、draft PRを維持。pushで変更教材の原稿・数値検査のみ実行する。通常のpushでQuarto/TeXを実行しない。
+- 公開承認時は対象教材の個別workflowを workflow_dispatch で work-教材名 上の最新headに実行し、必須検査の成功・成果物・非ブロッキング診断を確認する。公開時はmerge commitを使用し、候補原稿コミットをmainの祖先として保持する。未承認の候補を本番採用しない。
+- main公開は従来の単一Pages assemble/deploy。既存main成果物または同一リポジトリの成功した手動候補CIを、workflowパス・個別job成功・期限内artifact・main祖先・入力fingerprint一致で検証して再利用する。PRイベントの生成物は採用しない。候補はfallbackにしない。期限切れ・一致なしは対象教材のみ再生成する。
+- 宇宙物理前編（cosmic）と後編（cosmic_physics）を別ビルド単位に分割。URLは不変。カタログは textbook_portal/catalog/ の教材別JSONに分離。公開共通PRは回帰試験のみ、mainでのみ組立・公開する。旧版保持の条件と公開manifestの照合は維持する。
+- fingerprint v2は各冊の入力ファイルと個別workflowを対象にし、直下の管理文書だけ除外する。旧版artifactは移行時のfallbackに利用できる。初回はworkflow・fingerprint変更のため再ビルドが発生し得る。成果物はActions artifact（期限あり）に保持し、公開manifestのrunを探索ヒントにする。新規Release・生成物の原稿ブランチ保存はしない。
+- 新規教材の登録は別PRで個別CI・公開BOOKS・カタログ・共通workflowを整合させる。既存の執筆PRは勝手に変更しない。

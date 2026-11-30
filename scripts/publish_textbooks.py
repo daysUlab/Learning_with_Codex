@@ -16,9 +16,10 @@ BOOKS = {
             (("qft-book", "", "qft.pdf"),)),
     "logic": ("logic_tower/06_logic_and_analysis", "build_logic_book.yml",
               (("logic-book", "logic", "logic.pdf"),)),
-    "cosmic": ("physics_tower/astrophysics_and_cosmology", "astrophysics-book.yml",
-               (("cosmic-romance-book", "cosmic", "cosmic-romance.pdf"),
-                ("cosmic-physics-book", "cosmic-physics", "cosmic-physics.pdf"))),
+    "cosmic": ("physics_tower/astrophysics_and_cosmology/volume_1", "astrophysics-book.yml",
+               (("cosmic-romance-book", "cosmic", "cosmic-romance.pdf"),)),
+    "cosmic_physics": ("physics_tower/astrophysics_and_cosmology/volume_2", "cosmic-physics-book.yml",
+                       (("cosmic-physics-book", "cosmic-physics", "cosmic-physics.pdf"),)),
     "neutrino": ("physics_tower/neutrino_and_matter_origin", "neutrino-matter-book.yml",
                   (("neutrino-matter-book", "neutrino", "neutrino-matter.pdf"),)),
 }
@@ -28,7 +29,8 @@ SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
 RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino",
             "textbook-version.txt", "textbook-versions.json")
 
-SCHEMA = 1
+SCHEMA = 2
+MANAGEMENT_FILES = {'README.md', 'SPEC.md', 'PROGRESS.md', 'REVIEW.md', 'DESIGN.md', 'PLAN.md', 'PUBLICATION.md'}
 
 def command(*args, capture=False):
     return subprocess.run(args, check=True, text=True,
@@ -36,11 +38,19 @@ def command(*args, capture=False):
 
 def fingerprint(book, sha):
     folder, workflow, _ = BOOKS[book]
-    paths = (folder, ".github/workflows/" + workflow)
-    value = command("git", "ls-tree", sha, "--", *paths, capture=True)
-    if len(value.splitlines()) != len(paths):
+    workflow_path = ".github/workflows/" + workflow
+    if book == "cosmic_physics" and not command("git", "ls-tree", sha, "--", workflow_path, capture=True).strip():
+        # 移行前の二巻一括成果物を旧版保持に限り検証できるようにする。
+        workflow_path = ".github/workflows/astrophysics-book.yml"
+    source = command("git", "ls-tree", "-r", sha, "--", folder, capture=True)
+    build = command("git", "ls-tree", sha, "--", workflow_path, capture=True)
+    if not source.strip() or not build.strip():
         raise ValueError(f"入力パス不足: {book} {sha}")
-    return hashlib.sha256(f"textbook-bundle-v{SCHEMA}\n{value}".encode()).hexdigest()
+    # 直接の管理文書だけを除外。原稿、図、設定、コードはすべて対象。
+    excluded = {folder + "/" + name for name in MANAGEMENT_FILES}
+    entries = [line for line in source.splitlines() if line.split("\t", 1)[-1] not in excluded]
+    value = "\n".join(entries) + "\n" + build
+    return hashlib.sha256(f"textbook-bundle-v{SCHEMA}\\n{value}".encode()).hexdigest()
 
 def api(path, missing_ok=False):
     url = os.environ.get("GITHUB_API_URL", "https://api.github.com")
@@ -61,7 +71,7 @@ def choose(key, candidate, force=False):
 # 全体CI失敗でも、main上の個別ビルド成功とartifactの存在を確認して再利用する。
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
-             "cosmic":"cosmic / render", "neutrino":"neutrino / build"}
+             "cosmic":"cosmic / render", "cosmic_physics":"cosmic_physics / render", "neutrino":"neutrino / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")
@@ -78,14 +88,61 @@ def successful_books(run_id):
     items=api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
     present={a["name"] for a in items if not a["expired"]}
     return {b for b,(_,_,parts) in BOOKS.items()
-            if JOB_NAMES[b] in names and all(n in present for n,_,_ in parts)}
+            if (JOB_NAMES[b] in names or (b=="cosmic_physics" and "cosmic / render" in names))
+            and all(n in present for n,_,_ in parts)}
+
+def ancestor(source, sha):
+    return bool(re.fullmatch(r"[0-9a-f]{40}", source or "") and
+                subprocess.run(["git", "merge-base", "--is-ancestor", source, sha],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
+
+def trusted_candidate(run, book, sha):
+    """同一repoの手動公開候補のみ。mainへ取り込まれた実コミットを要求。"""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    return bool(repo and run.get("status") == "completed"
+                and run.get("conclusion") == "success"
+                and run.get("event") == "workflow_dispatch"
+                and run.get("head_branch", "").startswith("work-")
+                and (run.get("head_repository") or {}).get("full_name") == repo
+                and (run.get("repository") or {}).get("full_name") == repo
+                and run.get("path", "").split("@")[0] == ".github/workflows/" + BOOKS[book][1]
+                and ancestor(run.get("head_sha"), sha))
+
+def candidate_artifact(run, book, sha, key):
+    if not trusted_candidate(run, book, sha):
+        return None
+    source = run["head_sha"]
+    if fingerprint(book, source) != key:
+        return None
+    jobs = api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
+    expected = "render" if book in ("cosmic", "cosmic_physics") else "build"
+    if not any(j["name"] == expected and j["conclusion"] == "success" for j in jobs):
+        return None
+    items = api(f"actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]
+    present = {a["name"] for a in items if not a["expired"]}
+    if not all(n in present for n, _, _ in BOOKS[book][2]):
+        return None
+    return dict(run=str(run["id"]), sha=source, key=key, origin="candidate")
+
+def published_run_ids():
+    """公開manifestは探索のヒント。信頼判定はGitHub APIとGitで別途行う。"""
+    if os.environ.get("GITHUB_REPOSITORY") != "daysUlab/Learning_with_Codex":
+        return []
+    try:
+        with urlopen("https://daysulab.github.io/Learning_with_Codex/textbook-versions.json", timeout=10) as response:
+            books = json.load(response)["books"]
+        return list(dict.fromkeys(str(v["artifact_run"]) for v in books.values()
+                                  if str(v.get("artifact_run", "")).isdigit()))
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
 
 def verified_artifact_sources(sha, keys):
-    # 直近main実行と既知の復旧元を調べる。PR生成物は採用しない。
     runs=api("actions/workflows/build_qft_book.yml/runs?branch=main&status=completed&per_page=100")["workflow_runs"]
+    # 最新公開manifestを優先し、履歴も探索。候補版はfallbackに使わない。
+    hints=[api("actions/runs/"+r,missing_ok=True) for r in published_run_ids()]
     seen=set()
     candidates={b:[] for b in BOOKS}
-    for run in runs+[api("actions/runs/"+r,missing_ok=True) for r in (RECOVERY_RUN,SEED_RUN)]:
+    for run in hints+runs+[api("actions/runs/"+r,missing_ok=True) for r in (RECOVERY_RUN,SEED_RUN)]:
         if not run or str(run["id"]) in seen:
             continue
         seen.add(str(run["id"]))
@@ -93,11 +150,25 @@ def verified_artifact_sources(sha, keys):
             continue
         for b in successful_books(run["id"]):
             source=run["head_sha"]
-            key=fingerprint(b,source)
+            try:
+                key=fingerprint(b,source)
+            except (ValueError, subprocess.CalledProcessError):
+                continue
             if not candidates[b] or (key==keys[b] and not any(c["key"]==key for c in candidates[b])):
-                candidates[b].append(dict(run=str(run["id"]),sha=source,key=key))
+                candidates[b].append(dict(run=str(run["id"]),sha=source,key=key,origin="main"))
         if all(any(c["key"]==keys[b] for c in candidates[b]) for b in BOOKS):
             break
+    # mainで一致する版がない教材だけ、専用手動ビルドを探索。
+    for b in BOOKS:
+        if any(c["key"]==keys[b] for c in candidates[b]):
+            continue
+        workflow=BOOKS[b][1]
+        listing=api(f"actions/workflows/{workflow}/runs?event=workflow_dispatch&status=success&per_page=100",missing_ok=True)
+        for run in (listing or {}).get("workflow_runs", []):
+            selected=candidate_artifact(run,b,sha,keys[b])
+            if selected:
+                candidates[b].append(selected)
+                break
     return candidates
 
 def make_plan(sha, force=False):
@@ -108,7 +179,7 @@ def make_plan(sha, force=False):
         match=next((c for c in candidates[b] if c["key"]==key),None)
         mode=choose(key,match,force)
         plan[b]=dict(key=key,mode=mode,artifact=match,
-                     fallback_artifact=candidates[b][0] if candidates[b] else None)
+                     fallback_artifact=next((c for c in candidates[b] if c.get("origin") != "candidate"), None))
     return plan
 
 def validate_site(book, directory):
@@ -176,7 +247,7 @@ def assemble(plan, results, sha, run, publish, site):
             shutil.copytree(directory,site,dirs_exist_ok=True)
             if book=="qft":
                 shutil.copytree(directory,site/"qft")
-            versions[book]=dict(manifest,requested_fingerprint=key,status=status,mode=mode)
+            versions[book]=dict(manifest,requested_fingerprint=key,status=status,mode=mode,origin=selected.get("origin","main"))
     for _,_,parts in BOOKS.values():
         for _,sub,pdf in parts:
             for p in (site/sub/"index.html",site/sub/pdf):

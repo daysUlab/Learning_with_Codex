@@ -1,10 +1,6 @@
 name: 場の量子論 教科書ビルド
 on:
   workflow_call:
-  pull_request:
-    paths:
-      - 'physics_tower/12_quantum_field_theory/**'
-      - '.github/workflows/qft-book.yml'
   workflow_dispatch:
 permissions:
   contents: read
