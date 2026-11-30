@@ -94,7 +94,7 @@ $n$ 項関係も同様に $D_1\times\cdots\times D_n$ の部分集合として�
 集合では重複がないが、実装では重複を許す表やクエリ結果が存在する。初読では集合とSQLの結果を区別する。
 :::
 
-Python標準のsqlite3で次の実験を実行できる。CREATE TABLEは表の作成、INSERTは行の追加、SELECTは行を取り出す命令と理解すればよい。
+Python標準のsqlite3で次の実験を実行できる。Python 3.12を用意し、Pythonと書かれたコードブロックの中身を例えば example.py に保存して、端末で python example.py（環境によっては python3 example.py）を実行する。以後の章も原則として独立したコード例である。SQLだけのブロックは説明用のSQLであり、対応するPython実験で確認する。CREATE TABLEは表の作成、INSERTは行の追加、SELECTは行を取り出す命令と理解すればよい。
 
 ```python
 import sqlite3

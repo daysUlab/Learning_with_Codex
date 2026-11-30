@@ -102,8 +102,8 @@
 | 2 | $\forall p\ \exists f:A(p,f)$ | 全域性。一意性は別条件 |
 | 3 | $U\div B=\pi_p(U)-\pi_p((\pi_p(U)\times B)-U)$ | 集合意味論・候補はUに出現するp |
 | 4 | $m_{R\uplus S}(t)=m_R(t)+m_S(t)$ | UNION ALLの重複度 |
-| 5 | $t|_K=u|_K\Rightarrow t=u$ | 全合法インスタンスのスーパーキー |
-| 6 | $t|_X=u|_X\Rightarrow t|_Y=u|_Y$ | NULLなしのFD |
+| 5 | $t\vert_K=u\vert_K\Rightarrow t=u$ | 全合法インスタンスのスーパーキー |
+| 6 | $t\vert_X=u\vert_X\Rightarrow t\vert_Y=u\vert_Y$ | NULLなしのFD |
 | 7 | $F\models X\to Y\iff F\vdash X\to Y$ | FDのみ・各ドメイン二値以上。健全性と完全性 |
 | 8 | $X_F^+=\{a\in A\mid F\models X\to a\}$ | 閉包。候補キーは全属性を決定し包含極小 |
 | 9 | 非自明FDの左辺がスーパーキー、または右辺が素属性 | 3NF、全含意FDを対象 |

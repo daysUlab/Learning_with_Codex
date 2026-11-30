@@ -524,9 +524,14 @@ print('第20〜22章：BOM100条件・CSV復元・制約5件・SCD2集計/期間
 # 第23〜24章：データ配置と総合比較
 n23=load_chapter('23_lakehouse.qmd')
 n24=load_chapter('24_capstone.qmd')
+counts=[0]; sums=[0]
+for day in range(100):
+    qty=[q for d,q in n23['rows'] if d==day]
+    counts.append(counts[-1]+len(qty))
+    sums.append(sums[-1]+sum(qty))
 for a,b in itertools.combinations(range(101),2):
-    # 計算量を抑え、同じ意味の基準結果を日別集計から独立計算
-    assert n23['query'](n23['unclustered'],a,b)[1:]==n23['query'](n23['clustered'],a,b)[1:]
+    baseline=(counts[b]-counts[a], sums[b]-sums[a])
+    assert n23['query'](n23['unclustered'],a,b)[1:]==n23['query'](n23['clustered'],a,b)[1:]==baseline
 assert len(list(itertools.combinations(range(101),2)))==5050
 assert n23['before']==(100,300,2682)
 assert n23['after']==(3,300,2682)
@@ -535,3 +540,54 @@ assert all(len(r)==12 for r in n24['reports'].values())
 assert 35*(10-2)==100*(3-1)+80
 assert 36*(10-2)>100*(3-1)+80
 print('第23〜24章：5050範囲のスキップ同値・12設計ケース・損益分岐検査: 合格')
+
+# 横断レビュー：目次・演習番号・図参照・Python構文・巻末索引
+config=(root/'_quarto.yml').read_text(encoding='utf-8')
+chapter_names=re.findall(r'- (chapters/\S+\.qmd)',config)
+assert len(chapter_names)==24
+assert [int(Path(p).name[:2]) for p in chapter_names]==list(range(1,25))
+assert set(chapter_names)=={str(p.relative_to(root)) for p in (root/'chapters').glob('*.qmd')}
+ids=set()
+figures=set()
+exercise_count=0
+python_blocks=0
+for rel in chapter_names+['index.qmd','study_guide.qmd','references.qmd']:
+    p=root/rel
+    source=p.read_text(encoding='utf-8')
+    # フェンス内のPythonコメントを見出しと誤認しない。
+    prose=re.sub(r'^```[^\n]*\n[\s\S]*?^```[ \t]*$', '', source, flags=re.M)
+    for marker in re.findall(r'\{#([A-Za-z0-9_-]+)',prose):
+        assert marker not in ids,(rel,marker)
+        ids.add(marker)
+    for target in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',prose):
+        f=(p.parent/target).resolve()
+        assert f.is_file(),(rel,target)
+        ET.parse(f)
+        figures.add(f)
+    for target in re.findall(r'(?<!!)\[[^\]]*\]\(([^)]+\.qmd)\)',prose):
+        assert (p.parent/target).is_file(),(rel,target)
+    for code in re.findall(r'^```python\n([\s\S]*?)^```$',source,re.M):
+        compile(code,rel,'exec')
+        python_blocks+=1
+    if rel in chapter_names:
+        q,sep,a=prose.partition('### 解答 {.unnumbered}')
+        assert sep,rel
+        q=q.split('## 演習と解答 {.unnumbered}',1)[1]
+        a=a.split('## 初読の到達目標',1)[0]
+        nums=lambda s:[int(x) for x in re.findall(r'^(\d+)\. ',s,re.M)]
+        expected=list(range(1,len(nums(q))+1))
+        assert nums(q)==nums(a)==expected and len(expected)>=5,rel
+        exercise_count+=len(expected)
+assert exercise_count==186
+assert len(figures)==34
+assert python_blocks>=24
+guide=(root/'study_guide.qmd').read_text(encoding='utf-8')
+for i,rel in enumerate(chapter_names,1):
+    assert f'[{i}]({rel})' in guide,rel
+# 最小被覆が一意でない例
+G1=[('a','b'),('b','c'),('c','a')]
+G2=[('a','c'),('c','b'),('b','a')]
+for G in (G1,G2):
+    assert all(closure(x,G)==set('abc') for x in 'abc')
+    assert all(y not in closure(x,[g for g in G if g!=(x,y)]) for x,y in G)
+print(f'横断検査: 24章、演習{exercise_count}問、図{len(figures)}点、Python {python_blocks}ブロック、索引リンク: 合格')
