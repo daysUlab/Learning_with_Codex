@@ -234,3 +234,6 @@ subprocess.run(['node',str(root/'research/disaster/verify_phase3.js')],check=Tru
 # 水害・複合災害の固定条件での独立再現。
 subprocess.run(['node',str(root/'research/disaster/verify_phase4.js')],check=True)
 subprocess.run(['node',str(root/'research/disaster/verify_phase5.js')],check=True)
+
+# 公的復旧集計の探索モデルの計算照合（実測外部検証ではない）。
+subprocess.run(['node',str(root/'research/disaster/verify_phase6.js')],check=True)
