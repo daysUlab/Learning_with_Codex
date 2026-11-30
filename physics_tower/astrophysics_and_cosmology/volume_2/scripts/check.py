@@ -593,3 +593,17 @@ for n,stem in [(56,"black_hole_thermodynamics"),(57,"limits_modern_physics")]:
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==10
 print("第56〜57章：黒体蒸発・量子情報・Planck尺度・自作10図の検査成功")
+
+# 一括レビューの追加数値例
+assert isclose(299792.458/20000,14.9896229,rel_tol=1e-7)
+for z in (0,.5,2):
+    fsrc=100.
+    fobs=fsrc/(1+z)
+    assert isclose(fdot(fsrc)/(1+z)**2,fdot(fobs)*(1+z)**(5/3),rel_tol=1e-12)
+target=13.8e9*bh.year
+m=(target*bh.hbar*bh.c**4/(5120*pi*bh.G**2))**(1/3)
+assert isclose(m,1.73e11,rel_tol=.005)
+assert isclose(bh.lifetime(m),target,rel_tol=1e-12)
+assert isclose(bh.page_bound(9,12),3*log(2))
+assert 9*log(2)>bh.page_bound(9,12)
+print("後編一括レビュー：分光・赤方偏移チャープ・黒体寿命逆算・情報上限の検算成功")
