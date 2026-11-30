@@ -45,3 +45,5 @@ python3 scripts/check_rendered.py
 生成先は _book/index.html と _book/everyday-decision.pdf。通常pushは軽量CIで原稿・数値検査のみ。個別フルビルドは公開承認時に手動実行する。Pages未登録・公開未確認。登録は別PR、公開承認まではDraft PRで制作を続ける。
 
 在宅資源研究の独立再現：`node research/disaster/verify_phase2.js`（架空条件・570数値照合）。詳細は [再現手順](research/disaster/README.md)。
+
+家族分散・外出先の独立再現：`python3 research/disaster/verify_phase1.py`、`node research/disaster/verify_phase3.js`（架空条件、詳細は再現手順）。

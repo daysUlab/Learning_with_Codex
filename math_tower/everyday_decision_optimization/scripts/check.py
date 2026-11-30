@@ -225,3 +225,8 @@ from math import log
 hfit=-(7*log(.6)+30*log(.4))/(7**2+30**2)
 assert isclose(hfit,0.03273393184677196)
 assert isclose(100*(abs(exp(-60*hfit)-.15)+abs(exp(-90*hfit)-.05))/2,0.6127789467884934)
+
+# 家族分散・外出先モデルの独立再現。
+import sys
+subprocess.run([sys.executable,str(root/'research/disaster/verify_phase1.py')],check=True)
+subprocess.run(['node',str(root/'research/disaster/verify_phase3.js')],check=True)

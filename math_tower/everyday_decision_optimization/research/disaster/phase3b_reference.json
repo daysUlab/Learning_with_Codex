@@ -1,0 +1,489 @@
+{
+  "seed": 20261130,
+  "n": 10000,
+  "horizon_h": 120,
+  "results": [
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9681,
+      "mean_shortage_h": 77.8772,
+      "local_transfer_rate": 0.5984,
+      "return_120h": 0.0319
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.6868,
+      "mean_shortage_h": 53.665,
+      "local_transfer_rate": 0.5984,
+      "return_120h": 0.3131
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.4999,
+      "mean_shortage_h": 42.6138,
+      "local_transfer_rate": 0.5984,
+      "return_120h": 0.499
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.3994,
+      "mean_shortage_h": 40.4584,
+      "local_transfer_rate": 0.5984,
+      "return_120h": 0.5438
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9681,
+      "mean_shortage_h": 65.0449,
+      "local_transfer_rate": 0.9968,
+      "return_120h": 0.05
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.6805,
+      "mean_shortage_h": 27.8381,
+      "local_transfer_rate": 0.9968,
+      "return_120h": 0.4541
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.485,
+      "mean_shortage_h": 10.0953,
+      "local_transfer_rate": 0.9968,
+      "return_120h": 0.723
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.3778,
+      "mean_shortage_h": 6.1739,
+      "local_transfer_rate": 0.9968,
+      "return_120h": 0.7973
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.3521,
+      "mean_shortage_h": 19.6041,
+      "local_transfer_rate": 0.8619,
+      "return_120h": 0.6478
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.2164,
+      "mean_shortage_h": 12.1925,
+      "local_transfer_rate": 0.8619,
+      "return_120h": 0.7824
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.1272,
+      "mean_shortage_h": 10.8132,
+      "local_transfer_rate": 0.8619,
+      "return_120h": 0.8169
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.127,
+      "mean_shortage_h": 10.813,
+      "local_transfer_rate": 0.8619,
+      "return_120h": 0.8169
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.3495,
+      "mean_shortage_h": 12.3418,
+      "local_transfer_rate": 0.9879,
+      "return_120h": 0.7078
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.2116,
+      "mean_shortage_h": 3.5411,
+      "local_transfer_rate": 0.9879,
+      "return_120h": 0.8638
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.1196,
+      "mean_shortage_h": 1.9566,
+      "local_transfer_rate": 0.9879,
+      "return_120h": 0.9015
+    },
+    {
+      "scenario": "モール10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.1194,
+      "mean_shortage_h": 1.9564,
+      "local_transfer_rate": 0.9879,
+      "return_120h": 0.9015
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9999,
+      "mean_shortage_h": 103.8576,
+      "local_transfer_rate": 0.1464,
+      "return_120h": 0.0001
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.9916,
+      "mean_shortage_h": 99.9917,
+      "local_transfer_rate": 0.1464,
+      "return_120h": 0.0084
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.8667,
+      "mean_shortage_h": 93.0731,
+      "local_transfer_rate": 0.1464,
+      "return_120h": 0.1333
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.8536,
+      "mean_shortage_h": 92.6882,
+      "local_transfer_rate": 0.1464,
+      "return_120h": 0.1429
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9999,
+      "mean_shortage_h": 76.1323,
+      "local_transfer_rate": 0.9955,
+      "return_120h": 0.0547
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.9907,
+      "mean_shortage_h": 43.3863,
+      "local_transfer_rate": 0.9955,
+      "return_120h": 0.3619
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.8458,
+      "mean_shortage_h": 21.0264,
+      "local_transfer_rate": 0.9955,
+      "return_120h": 0.7335
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.8286,
+      "mean_shortage_h": 18.0749,
+      "local_transfer_rate": 0.9955,
+      "return_120h": 0.7954
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.7494,
+      "mean_shortage_h": 52.6937,
+      "local_transfer_rate": 0.6078,
+      "return_120h": 0.2506
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.4443,
+      "mean_shortage_h": 37.1265,
+      "local_transfer_rate": 0.6078,
+      "return_120h": 0.5557
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.4005,
+      "mean_shortage_h": 35.9336,
+      "local_transfer_rate": 0.6078,
+      "return_120h": 0.5851
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.3921,
+      "mean_shortage_h": 35.9199,
+      "local_transfer_rate": 0.6078,
+      "return_120h": 0.5858
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.7396,
+      "mean_shortage_h": 28.3009,
+      "local_transfer_rate": 0.9954,
+      "return_120h": 0.4831
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.4277,
+      "mean_shortage_h": 8.9252,
+      "local_transfer_rate": 0.9954,
+      "return_120h": 0.8553
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.3811,
+      "mean_shortage_h": 7.1799,
+      "local_transfer_rate": 0.9954,
+      "return_120h": 0.8981
+    },
+    {
+      "scenario": "駅10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.3727,
+      "mean_shortage_h": 7.1662,
+      "local_transfer_rate": 0.9954,
+      "return_120h": 0.8988
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9999,
+      "mean_shortage_h": 107.3486,
+      "local_transfer_rate": 0.0165,
+      "return_120h": 0.0001
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.995,
+      "mean_shortage_h": 106.7529,
+      "local_transfer_rate": 0.0165,
+      "return_120h": 0.005
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.9849,
+      "mean_shortage_h": 106.2069,
+      "local_transfer_rate": 0.0165,
+      "return_120h": 0.0151
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.9835,
+      "mean_shortage_h": 106.1737,
+      "local_transfer_rate": 0.0165,
+      "return_120h": 0.016
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9999,
+      "mean_shortage_h": 78.0101,
+      "local_transfer_rate": 0.8697,
+      "return_120h": 0.237
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.9936,
+      "mean_shortage_h": 60.3954,
+      "local_transfer_rate": 0.8697,
+      "return_120h": 0.4615
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.982,
+      "mean_shortage_h": 55.2363,
+      "local_transfer_rate": 0.8697,
+      "return_120h": 0.5456
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 6,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.9803,
+      "mean_shortage_h": 54.6544,
+      "local_transfer_rate": 0.8697,
+      "return_120h": 0.5584
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9193,
+      "mean_shortage_h": 80.6238,
+      "local_transfer_rate": 0.1345,
+      "return_120h": 0.0807
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.8782,
+      "mean_shortage_h": 78.4849,
+      "local_transfer_rate": 0.1345,
+      "return_120h": 0.1218
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.8657,
+      "mean_shortage_h": 78.2241,
+      "local_transfer_rate": 0.1345,
+      "return_120h": 0.1281
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": false,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.8654,
+      "mean_shortage_h": 78.2237,
+      "local_transfer_rate": 0.1345,
+      "return_120h": 0.1281
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 24,
+      "shortage_rate": 0.9134,
+      "mean_shortage_h": 43.78,
+      "local_transfer_rate": 0.8696,
+      "return_120h": 0.54
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 48,
+      "shortage_rate": 0.8706,
+      "mean_shortage_h": 38.3978,
+      "local_transfer_rate": 0.8696,
+      "return_120h": 0.6426
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 72,
+      "shortage_rate": 0.8566,
+      "mean_shortage_h": 37.8347,
+      "local_transfer_rate": 0.8696,
+      "return_120h": 0.6567
+    },
+    {
+      "scenario": "支援遅延10km",
+      "stock_h": 24,
+      "assisted": true,
+      "facility_supply_h": 120,
+      "shortage_rate": 0.8563,
+      "mean_shortage_h": 37.8343,
+      "local_transfer_rate": 0.8696,
+      "return_120h": 0.6567
+    }
+  ],
+  "trials": 480000,
+  "baseline_cases_verified": 6
+}
