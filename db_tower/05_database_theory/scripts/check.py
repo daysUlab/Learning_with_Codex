@@ -458,3 +458,40 @@ for N in (1,100,101,20000,20001,1_000_000,4_000_000,4_000_001):
 for k,expected in ((1000,1012),(10000,10102),(50000,50502)):
     assert 3+(k+99)//100-1+k==expected
 print('第14〜16章：期間784条件・SQLite検索結果・ページモデル検査: 合格')
+
+# 第17〜19章：結合・直列化・WAL/スナップショット
+n17=load_chapter('17_join_optimization.qmd')
+n18=load_chapter('18_transactions.qmd')
+n19=load_chapter('19_recovery_mvcc.qmd')
+from collections import Counter
+bags=[tuple((k,'v') for k in ks)
+      for size in range(3)
+      for ks in itertools.product((0,1,None),repeat=size)]
+for R,S in itertools.product(bags,repeat=2):
+    ref=Counter(n17['nested'](R,S))
+    assert Counter(n17['hashed'](R,S))==Counter(n17['merged'](R,S))==ref
+    r=Counter(x[0] for x in R if x[0] is not None)
+    s=Counter(x[0] for x in S if x[0] is not None)
+    assert sum(ref.values())==sum(v*s[k] for k,v in r.items())
+assert len(bags)**2==169
+# 3トランザクション、各read/write一回の全90合法な交差
+ops=[(i,a,'x') for i in range(3) for a in ('r','w')]
+count=serial=0
+for p in itertools.permutations(ops):
+    if any(p.index((i,'r','x'))>p.index((i,'w','x')) for i in range(3)):
+        continue
+    edges=n18['conflict_edges'](p)
+    brute=any(all(o.index(i)<o.index(j) for i,j in edges)
+              for o in itertools.permutations(range(3)))
+    order=n18['serial_order'](p)
+    assert (order is not None)==brute
+    if order is not None:
+        assert all(order.index(i)<order.index(j) for i,j in edges)
+    serial+=brute
+    count+=1
+assert (count,serial)==(90,6)
+assert n18['balances']=={'A':7,'B':3}
+assert n19['observed']==(10,10,7,'SQLITE_BUSY_SNAPSHOT')
+assert [n19['recover'](n19['base'],n19['log'][:i])
+        for i in range(5)]==[{'A':10,'B':0}]*3+[{'A':7,'B':3}]*2
+print('第17〜19章：結合169条件・直列化90スケジュール・復旧5接頭辞・WAL実験: 合格')

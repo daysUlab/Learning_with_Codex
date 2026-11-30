@@ -104,11 +104,14 @@ db.executemany("INSERT INTO stock VALUES (?,?)",[('A',10),('B',0)])
 def move(q):
     db.execute("BEGIN")
     try:
-        assert q>0
+        if q<=0:
+            raise ValueError("数量は正である必要がある")
         cur=db.execute("UPDATE stock SET n=n-? WHERE p='A' AND n>=?",(q,q))
         if cur.rowcount!=1:
             raise ValueError("在庫不足")
-        db.execute("UPDATE stock SET n=n+? WHERE p='B'",(q,))
+        dest=db.execute("UPDATE stock SET n=n+? WHERE p='B'",(q,))
+        if dest.rowcount!=1:
+            raise ValueError("移動先が存在しない")
         db.execute("COMMIT")
         return True
     except Exception:
@@ -123,6 +126,15 @@ else:
     raise AssertionError("在庫不足が拒否されない")
 balances=dict(db.execute("SELECT * FROM stock"))
 assert balances=={'A':7,'B':3} and sum(balances.values())==10
+# 減算後に移動先が見つからない場合も全体を取り消す
+db.execute("DELETE FROM stock WHERE p='B'")
+try:
+    move(2)
+except ValueError:
+    pass
+else:
+    raise AssertionError("移動先なしが拒否されない")
+assert db.execute("SELECT n FROM stock WHERE p='A'").fetchone()==(7,)
 ```
 
 この例は一接続でのトランザクションと条件付きUPDATEを示す。業務上の引当では更新対象の存在と件数、操作IDの一意性を確認し、失敗時は全体を取り消す。複数行にまたがる制約については適切な分離性やロックが必要である。SQLiteで先ほどの更新消失スケジュールをそのまま再現したという意味ではない。

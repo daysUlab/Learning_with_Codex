@@ -36,6 +36,9 @@ book:
       chapters:
         - chapters/15_query_plans.qmd
         - chapters/16_indexes.qmd
+        - chapters/17_join_optimization.qmd
+        - chapters/18_transactions.qmd
+        - chapters/19_recovery_mvcc.qmd
     - references.qmd
 format:
   html:
