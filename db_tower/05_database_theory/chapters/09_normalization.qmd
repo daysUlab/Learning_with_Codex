@@ -1,0 +1,152 @@
+# 正規化：更新異常と第1〜第3正規形 {#sec-normalization}
+
+## この章で学ぶ理由 {.unnumbered}
+
+第II部ではキーと関数従属性を求められるようになった。しかし複数の粒度の事実を一つの表に詰め込むと、正しいデータを維持するために余計な更新が必要になる。正規形を導入し、異常を生む従属性を発見し、関係を分解する理由を説明できるようにする。
+
+製品p、部品c、数量q、部品名n、担当工場f、所在地aを持つ使用関係Rを考える。一製品・一部品の組を一行とし、各製品には担当工場が一つ、工場には所在地が一つ、部品には名称が一つあると仮定する。名称の履歴や複数言語は扱わない。第8章の略記に従いpcは属性集合である。
+
+## 三種類の異常
+
+::: {.callout-tip}
+前章で部品コードが名称を決める規則を扱った。ここでは名称を使用行に繰り返し持つと何が起こるかを考える。
+:::
+
+| p | c | q | n | f | a |
+|---|---|---:|---|---|---|
+| P01 | A01 | 2 | ボルト | F01 | 東京 |
+| P01 | A02 | 1 | ナット | F01 | 東京 |
+| P02 | A01 | 3 | ボルト | F02 | 千葉 |
+
+更新異常は、例えばA01の名称変更時に二行を同期しなければならず、一行だけの変更で $c\to n$ に違反することである。挿入異常は、未使用の新部品A03を登録したくても、使用関係に製品pが必要なので部品情報だけを登録できないことである。削除異常は、A02の最後の使用行を削除すると、その部品名も失われることである。
+
+これらは単なるSQL操作の失敗ではない。独立して管理すべき事実が異なる粒度で混在しているために起こる。重複した事実を意図的に持つ場合は、同期と履歴の責務を別途定める必要がある。
+
+## 第1正規形：属性値の扱いを決める
+
+::: {.callout-tip}
+第1章ではタプルの各属性がドメインに属する値だった。初読では繰返し項目を個々の使用事実へ分ける意味を理解する。
+:::
+
+古典的な関係モデルの第1正規形（1NF）は各属性が単一の値を持つ関係として扱う。例えば一行の部品欄にA01,A02というリストを格納して、数量欄にも2,1というリストを置くと、個々の使用事実と数量の対応が表の構造から読み取れない。製品と部品の組ごとに行を分けることでキー、外部キー、集合演算を個々の事実に適用できる。
+
+単一の値という考え方はドメインと操作の定義に依存する。文字列は文字に分割できるからといって常に違反するわけではない。現代のDBMSが持つ配列・JSONを一律に禁止する話でもない。入れ子データを保持する理由と、要素単位に制約・検索を適用する必要性を区別する。
+
+## 第2正規形：キーの一部分で決まる事実を分ける
+
+::: {.callout-tip}
+第5章の候補キーと第6章のFDを使う。初読では複合キーの一部分から非キー属性が決まる場合を探す。
+:::
+
+属性集合AとFD集合Fについて、いずれかの候補キーに含まれる属性を素属性（prime attribute）、どの候補キーにも含まれない属性を非素属性と呼ぶ。主キーに含まれる属性だけを素属性とするわけではない。
+
+第2正規形（2NF）は1NFであり、すべての非素属性がすべての候補キーに完全関数従属すること、すなわち候補キーの真部分集合からその非素属性が決まらないことを要求する。
+
+例では
+
+$$
+F=\{pc\to q,\ c\to n,\ p\to f,\ f\to a\}
+$$
+
+とし、これら以外の独立したFDを仮定しない。pとcは必須属性なので唯一の候補キーはpc。非素属性はq,n,f,aである。cからn、pからfとaが決まり、pcの真部分集合から非素属性が決まるため2NFではない。
+
+部品C(c,n)、製品P(p,f,a)、使用U(p,c,q)に分ける。Cではc、Pではp、Uではpcがキーである。Pでpが単一属性だからといって、空集合から非素属性が決まる例外を無視できない。本例のFDでは空集合から非素属性は決まらず、3関係は2NFを満たす。
+
+## 第3正規形：非キーの決定項を検査する
+
+::: {.callout-tip}
+2NFで部分従属を除いても、工場から所在地が決まるような別粒度の事実が残る。初読では決定項がスーパーキーか、右辺が素属性かを検査する。
+:::
+
+第3正規形（3NF）は、すべての含意される非自明な単一右辺FD $X\to b$ について、
+
+- Xがスーパーキーである、または
+- bが素属性である
+
+の少なくとも一方を要求する（1NFを前提とする）。ここで非自明とはbがXに含まれないことをいう。これは全候補キーとFDの論理的帰結についての条件であり、宣言された一つの主キーだけを見る定義ではない。
+
+P(p,f,a)ではpが唯一の候補キーで、$p\to f$ はキーからの従属である。しかし $f\to a$ ではfはスーパーキーではなくaも非素属性なので3NFではない。そこでP(p,f)と工場T(f,a)に分ける。いずれもキーが決定項となる。
+
+![非正規化された使用関係から4関係へ分解する流れ（模式図）。](../figures/09_normalize.svg){#fig-normalize width=100%}
+
+この例では4関係から元の使用情報をJOINで復元できる。各分解の共通属性が一方の関係を決定することが理由である。一般の場合の無損失結合と従属性保存の条件は第11章で厳密に扱う。単に表を細分化すれば正しい分解になるわけではない。
+
+## SQLiteで更新異常と分解後の整合性を比較する
+
+::: {.callout-tip}
+同じデータを一表方式と四表方式で管理する。初読では行数と名称変更の対象件数を比較し、復元結果が同じことを確認する。
+:::
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys=ON")
+db.executescript("""
+CREATE TABLE raw(p TEXT,c TEXT,q INTEGER,n TEXT,f TEXT,a TEXT);
+INSERT INTO raw VALUES
+ ('P01','A01',2,'ボルト','F01','東京'),
+ ('P01','A02',1,'ナット','F01','東京'),
+ ('P02','A01',3,'ボルト','F02','千葉');
+CREATE TABLE factory(f TEXT NOT NULL PRIMARY KEY,a TEXT NOT NULL);
+CREATE TABLE product(p TEXT NOT NULL PRIMARY KEY,
+ f TEXT NOT NULL REFERENCES factory(f));
+CREATE TABLE component(c TEXT NOT NULL PRIMARY KEY,n TEXT NOT NULL);
+CREATE TABLE usage(p TEXT NOT NULL REFERENCES product(p),
+ c TEXT NOT NULL REFERENCES component(c),q INTEGER NOT NULL,
+ PRIMARY KEY(p,c));
+INSERT INTO factory SELECT DISTINCT f,a FROM raw;
+INSERT INTO product SELECT DISTINCT p,f FROM raw;
+INSERT INTO component SELECT DISTINCT c,n FROM raw;
+INSERT INTO usage SELECT p,c,q FROM raw;
+""")
+joined = """SELECT u.p,u.c,u.q,c.n,p.f,f.a FROM usage u
+ JOIN component c ON u.c=c.c JOIN product p ON u.p=p.p
+ JOIN factory f ON p.f=f.f"""
+original = set(db.execute("SELECT * FROM raw"))
+rebuilt = set(db.execute(joined))
+assert original == rebuilt
+raw_updates = db.execute(
+ "UPDATE raw SET n='新ボルト' WHERE c='A01'").rowcount
+master_updates = db.execute(
+ "UPDATE component SET n='新ボルト' WHERE c='A01'").rowcount
+assert raw_updates == 2 and master_updates == 1
+assert set(db.execute("SELECT * FROM raw")) == set(db.execute(joined))
+db.execute("INSERT INTO component VALUES ('A03','座金')")
+db.execute("DELETE FROM usage WHERE c='A02'")
+assert db.execute("SELECT n FROM component WHERE c='A02'").fetchone() == ('ナット',)
+print(raw_updates, master_updates)
+```
+
+名称変更の対象は2行から1行に減る。また部品だけの登録と使用事実の削除が独立する。制約違反のあるrawを単純にSELECT DISTINCTして移行すれば矛盾が消えるわけではない。マスタのキー制約で拒否される場合があり、移行前の品質検査が必要である。
+
+更新対象件数は性能指標の一つだが、実行時間を直接示さない。読み出しのJOIN、索引、キャッシュ、書き込みログ、データ分布を考慮する。分析用途で名称を冗長に保存するなら、更新同期やスナップショットの意味を明示する。詳細な性能計測は第15〜17章と第24章で扱う。
+
+## 演習と解答 {.unnumbered}
+
+1. A02の最後の使用行を消したとき部品名が消える現象は何か。
+2. 未使用部品をrawへ登録できない理由は何か。
+3. 例の候補キーと素属性を求めよ。
+4. 例の2NF違反を一つ示せ。
+5. P(p,f,a)の3NF違反を示せ。
+6. 工場T(f,a)が3NFである理由は何か。
+7. 3NFの判定で候補キーをすべて考慮する理由は何か。
+8. 名称変更対象が2行から1行になったことだけで高速化を断言できるか。
+
+### 解答 {.unnumbered}
+
+1. 削除異常。
+2. 使用事実のキーpcを埋めなければならず、部品単独の事実を表す場所がない。
+3. pcが唯一の候補キー、p,cが素属性。
+4. $c\to n$。cはpcの真部分集合でnは非素属性。
+5. $f\to a$。fはスーパーキーではなくaも非素属性。
+6. 本例の制約では非自明なFDの決定項はキーfを含む。
+7. 素属性の定義と部分従属の判定が全候補キーに依存するから。
+8. 断言できない。更新件数の違いは確認できるが、時間や読み出し費用は別途測定する。
+
+## 初読の到達目標 {.unnumbered}
+
+異常を説明し、1NF・2NF・3NFの判定条件を候補キーとFDから述べ、分解前後のデータをSQLで比較できる。
+
+## 次章へ {.unnumbered}
+
+3NFでは右辺が素属性である場合に非スーパーキーの決定項を許す。次章ではこの例外を許さないBCNFを学ぶ。

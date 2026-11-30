@@ -1,0 +1,149 @@
+# BCNF：すべての決定項をスーパーキーにする {#sec-bcnf}
+
+## この章で学ぶ理由 {.unnumbered}
+
+第9章の3NFは素属性への従属性を例外として許す。しかし候補キーが重なり合うと、その例外によって冗長性が残ることがある。Boyce–Codd正規形（BCNF）を導入し、より強い正規形と、分解によって失われ得る制約を区別できるようにする。
+
+## 3NFとBCNFの違い
+
+::: {.callout-tip}
+3NFの判定式から右辺が素属性であるという例外を除く。初読では両者の包含関係と、例外が必要になる場合を理解する。
+:::
+
+BCNFは1NFを前提とし、Fから含意されるすべての非自明なFDについて、その左辺がスーパーキーであることを要求する。単一右辺bで書けば
+
+$$
+b\notin X,\quad F\models X\to b
+\quad\Rightarrow\quad X_F^+=A
+$$
+
+である。複合右辺のFDも分解律によって同じ条件に還元できる。BCNFなら3NFを満たすが、逆は一般に成立しない。
+
+| 正規形 | 非自明なFDに要求する条件 |
+|---|---|
+| 3NF | 左辺がスーパーキー、または右辺が素属性 |
+| BCNF | 左辺がスーパーキー |
+
+この条件は観測されたデータでなくスキーマの全許容状態に対するFDを用いる。たまたま決定項が全行を識別するだけではBCNFを保証しない。
+
+## 3NFだがBCNFではない製造業の例
+
+::: {.callout-tip}
+複合候補キーが重なる例を作る。初読ではすべての属性が素属性でもBCNF違反が生じることを確認する。
+:::
+
+調達契約R(p,c,s)を考える。pは製品、cは部品、sは供給元である。本例に限り、各製品・部品の組には供給元が一つ、各供給元は一種類の部品だけを供給する、と仮定する。実際の供給元が多種類を扱う場合は別のモデルになる。
+
+$$
+F=\{pc\to s,\ s\to c\}
+$$
+
+| p | c | s |
+|---|---|---|
+| P01 | A01 | S01 |
+| P02 | A01 | S01 |
+| P01 | A02 | S02 |
+
+pcの閉包はpcs、psの閉包もpcsである。p、c、sの単独閉包はいずれも全属性でなく、csはpを決定できない。従って候補キーはpcとpsの二つである。すべての属性がどちらかの候補キーに含まれるため素属性となり、3NFの右辺の条件を満たす。
+
+しかし $s\to c$ の左辺sの閉包はscで、pを含まない。非自明なFDの決定項がスーパーキーでないのでBCNFではない。S01の部品を変更するには複数の製品の行を同期する必要があり、冗長性が残る。
+
+![3NFの例外とBCNF違反（架空の調達契約の模式図）。](../figures/10_bcnf.svg){#fig-bcnf width=100%}
+
+## BCNF分解と無損失性
+
+::: {.callout-tip}
+第9章のマスタ分離をBCNF違反のFDから構成する。初読では分解後のJOINが元の行を復元できる理由を追う。
+:::
+
+BCNF違反 $X\to Y$ があるとき、属性集合Aを
+
+$$
+A_1=X\cup Y,\qquad
+A_2=A-(Y-X)
+$$
+
+に分ける。ここではYを非自明な部分に限り、$Y-X$ が空でないものとする。共通属性はXである。合法な関係rから射影した二関係を自然結合しても、余計な行は生じない。
+
+実際、結合によってできる行は、rの二行t,uからXが一致する組を選び、A1の値をt、A2の値をuから取る。FDによってXだけでなくYも一致する。したがって結合結果はuと同じ行でありrに属する。逆にrの各行は自分自身の二つの射影を結合すれば復元できる。両包含が成立するので無損失である。
+
+例ではS(s,c)とT(p,s)へ分解する。SはsがキーでBCNF、Tには非自明なFDが含意されないのでBCNFである（射影されたFDの全体を考慮する）。一般の分解アルゴリズムと停止条件は第12章で扱う。
+
+## 無損失でも制約を保存できない場合
+
+::: {.callout-tip}
+元の合法なデータを復元できることと、分解後の任意の更新で元の制約を守れることは別である。初読では反例によって違いを理解する。
+:::
+
+分解後のSに(S01,A01),(S03,A01)、Tに(P01,S01),(P01,S03)があるとする。SのキーsとTのキーpsには違反せず、TのsもSに存在する。しかし結合すると(P01,A01,S01),(P01,A01,S03)となり、元の $pc\to s$ に違反する。
+
+従って分解後の各表のFDを独立に検査するだけでは元の制約を保証できない。これは無損失性の反例ではない。無損失性は元の合法なrを射影して結合した場合の性質であり、上の局所的に合法な二表は元のFを満たすrの射影としては同時に得られない。
+
+このようにBCNFを選ぶと、従属性保存が失われることがある。3NF合成を採用するか、追加の整合性検査を実装してBCNFを採用するかは業務要件に依存する。第11〜12章で形式的に比較する。
+
+## SQLiteで分解の性質を検証する
+
+::: {.callout-tip}
+制約を持つ二表へ移行した後に、局所制約が受け入れる違反を実験する。初読ではJOINした結果の意味を確認する。
+:::
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys=ON")
+db.executescript("""
+CREATE TABLE raw(p TEXT NOT NULL,c TEXT NOT NULL,s TEXT NOT NULL,
+ PRIMARY KEY(p,c));
+INSERT INTO raw VALUES ('P01','A01','S01'),
+ ('P02','A01','S01'),('P01','A02','S02');
+CREATE TABLE supplier(s TEXT NOT NULL PRIMARY KEY,c TEXT NOT NULL);
+CREATE TABLE contract(p TEXT NOT NULL,
+ s TEXT NOT NULL REFERENCES supplier(s),PRIMARY KEY(p,s));
+INSERT INTO supplier SELECT DISTINCT s,c FROM raw;
+INSERT INTO contract SELECT DISTINCT p,s FROM raw;
+""")
+join = """SELECT t.p,s.c,t.s FROM contract t
+ JOIN supplier s ON t.s=s.s"""
+assert set(db.execute(join)) == set(db.execute("SELECT * FROM raw"))
+db.execute("INSERT INTO supplier VALUES ('S03','A01')")
+db.execute("INSERT INTO contract VALUES ('P01','S03')")
+violations = db.execute(f"""SELECT p,c FROM ({join})
+ GROUP BY p,c HAVING COUNT(DISTINCT s)>1""").fetchall()
+assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+assert violations == [('P01','A01')]
+print(violations)
+```
+
+この例の局所的な主キー・外部キーを守っても元のFDに違反する。元の制約を保証するには、例えばトランザクション内の整合性検査などが必要である。同時更新時に検査だけを別々に実行すると競合で違反を見逃し得るため、分離レベルやロックも設計する（第18章）。
+
+チューニングでは、BCNF化による更新件数・結合回数・制約検査の費用を分けて測る。正規形は論理的な性質であり、実行時間の順位ではない。
+
+## 演習と解答 {.unnumbered}
+
+1. BCNFが3NFを含意する理由は何か。
+2. 調達例の候補キーをすべて求めよ。
+3. sの閉包を求めよ。
+4. 調達例が3NFを満たす理由は何か。
+5. BCNFに違反するFDを示せ。
+6. SとTの共通属性を求め、無損失性を説明せよ。
+7. 分解後の局所制約を守ることと元のFDを守ることは同じか。
+8. BCNF化によって常に高速になるか。
+
+### 解答 {.unnumbered}
+
+1. BCNFでは各非自明FDの左辺がスーパーキーであり、3NFの第一条件を満たす。
+2. pcとps。どちらも全属性を決定し、真部分集合では決定できない。
+3. s,c。
+4. 全属性が素属性であるため、3NFの第二条件が常に成立する。
+5. $s\to c$。sはスーパーキーでない。
+6. s。sが同じ行ではcも同じなので、結合は元の合法な行のみを返す。
+7. 同じではない。S01とS03が同じ部品を供給し、一製品が双方を参照すると元のFDに違反する。
+8. 保証されない。整合性・結合・更新・制約検査の負担とワークロードを比較する。
+
+## 初読の到達目標 {.unnumbered}
+
+3NFとBCNFの条件を区別し、BCNF違反を発見して二表に分解し、無損失性と従属性保存の違いを説明できる。
+
+## 次章へ {.unnumbered}
+
+次章では無損失結合と従属性保存を一般の分解について形式化し、chaseによる検査へ進む。
