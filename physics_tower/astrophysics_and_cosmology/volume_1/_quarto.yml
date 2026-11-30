@@ -57,6 +57,11 @@ book:
         - chapters/25_extraterrestrial_intelligence.qmd
         - chapters/26_observing_the_universe.qmd
 
+  appendices:
+    - roadmap.qmd
+    - glossary.qmd
+    - references.qmd
+
 format:
   html:
     theme:
