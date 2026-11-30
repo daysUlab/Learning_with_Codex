@@ -11,7 +11,7 @@ BOOK = ROOT / "_book"
 OUT = ROOT / "_figure_review"
 OUT.mkdir(exist_ok=True)
 PAGES = ["index.html", *[str(Path(p).with_suffix(".html")) for p in re.findall(
-    r"^\s*- (chapters/[^\s]+\.qmd)\s*$", (ROOT / "_quarto.yml").read_text(encoding="utf-8"), re.M)]]
+    r"^\s*- (chapters/[^\s]+\.qmd|(?:roadmap|glossary|references)\.qmd)\s*$", (ROOT / "_quarto.yml").read_text(encoding="utf-8"), re.M)]]
 
 class Page(HTMLParser):
     def __init__(self):

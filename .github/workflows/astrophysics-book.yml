@@ -20,6 +20,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin ffmpeg poppler-utils python3-pil
           kpsewhich fontawesome5.sty
+      - name: 二巻の原稿構造・章番号・巻末参照検査
+        run: python3 physics_tower/astrophysics_and_cosmology/scripts/check_cross_volume.py
       - name: 公式画像の取得と前編HTML・PDFの生成
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
         run: |
@@ -144,4 +146,27 @@ jobs:
         with:
           name: cosmic-romance-figure-review
           path: physics_tower/astrophysics_and_cosmology/volume_1/_figure_review/
+          if-no-files-found: warn
+
+      - name: 後編全図版のHTML検査とPDFレビュー用画像生成
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_figures.py
+      - name: 後編PDFの文字座標診断
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_pdf_layout.py
+      - name: 後編HTML全ページの内部リンク検査
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_html.py
+      - name: 後編HTMLの3画面幅ブラウザ診断
+        continue-on-error: true
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: |
+          python3 -m venv "$RUNNER_TEMP/physics-browser"
+          "$RUNNER_TEMP/physics-browser/bin/pip" install playwright
+          "$RUNNER_TEMP/physics-browser/bin/python" scripts/check_html.py --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cosmic-physics-figure-review
+          path: physics_tower/astrophysics_and_cosmology/volume_2/_figure_review/
           if-no-files-found: warn

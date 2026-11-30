@@ -1,0 +1,164 @@
+# 用語・記号集 {.unnumbered}
+
+主要62用語を初読順に整理します。同じ記号が章によって異なる量を表すため、数式は各章の定義を優先してください。
+
+## 数学と数値計算 {.unnumbered}
+
+**天文単位・光年・パーセク** — 天体距離の単位。光年は時間ではなく長さ。（[第27章](chapters/27_functions_scales.qmd)）
+
+**年周視差** — 地球の公転に伴う見かけの角度変化。小角近似で距離を推定する。（[第27章](chapters/27_functions_scales.qmd)）
+
+**速度・加速度** — 位置の時間微分とその二階微分。（[第28章](chapters/28_vectors_calculus.qmd)）
+
+**Taylor近似** — 滑らかな関数の近くの値を微分係数で近似する。（[第28章](chapters/28_vectors_calculus.qmd)）
+
+**数値積分** — 微分方程式を離散的な更新で近似する。（[第29章](chapters/29_differential_equations.qmd)）
+
+**誤差伝播** — 入力の測定誤差を出力の不確実性へ変換する。（[第29章](chapters/29_differential_equations.qmd)）
+
+## 古典力学と光の観測 {.unnumbered}
+
+**万有引力** — 弱重力・低速での逆二乗の引力。（[第30章](chapters/30_newton_gravity.qmd)）
+
+**重心** — 質量で重み付けした位置。二体は共通重心の周囲を運動する。（[第30章](chapters/30_newton_gravity.qmd)）
+
+**角運動量** — 回転運動の保存量。中心力では一定。（[第31章](chapters/31_energy_angular_momentum.qmd)）
+
+**有効ポテンシャル** — 保存された角運動量を半径方向の運動に組み込む量。（[第31章](chapters/31_energy_angular_momentum.qmd)）
+
+**赤方偏移** — 波長が長くなる変化。原因は運動・重力・宇宙膨張など。（[第32章](chapters/32_waves_optics_spectroscopy.qmd)）
+
+**Rayleigh基準** — 理想円形開口による二点の角分離の尺度。（[第32章](chapters/32_waves_optics_spectroscopy.qmd)）
+
+## 熱・恒星・惑星の物理 {.unnumbered}
+
+**黒体放射** — 熱平衡の理想的な放射スペクトル。（[第33章](chapters/33_thermodynamics_blackbody.qmd)）
+
+**有効温度** — 同じ面積・全光度を持つ黒体の温度。（[第33章](chapters/33_thermodynamics_blackbody.qmd)）
+
+**静水圧平衡** — 圧力勾配と重力の釣合い。安定性とは別。（[第34章](chapters/34_fluid_hydrostatic_equilibrium.qmd)）
+
+**ビリアル関係** — 定常的な束縛系の運動エネルギー等と重力エネルギーの関係。（[第34章](chapters/34_fluid_hydrostatic_equilibrium.qmd)）
+
+**結合エネルギー** — 構成粒子を分離するのに必要なエネルギー。（[第35章](chapters/35_nuclear_fusion.qmd)）
+
+**Gamowピーク** — 熱分布とトンネル抑制が決める反応しやすいエネルギーの尺度。（[第35章](chapters/35_nuclear_fusion.qmd)）
+
+**縮退圧** — 量子状態の占有制約に由来する圧力。（[第36章](chapters/36_quantum_statistics.qmd)）
+
+**Fermi運動量** — 温度ゼロの理想Fermi気体で占有される最大運動量。（[第36章](chapters/36_quantum_statistics.qmd)）
+
+**トランジット** — 惑星が恒星面を横切る際の減光。（[第37章](chapters/37_planetary_energy_balance.qmd)）
+
+**平衡温度** — 吸収・放射の熱収支に基づく温度尺度。表面温度とは別。（[第37章](chapters/37_planetary_energy_balance.qmd)）
+
+## 特殊相対論と時空の数学 {.unnumbered}
+
+**Lorentz変換** — 光速不変と相対性原理に整合する慣性系間変換。（[第38章](chapters/38_special_relativity.qmd)）
+
+**同時性** — 離れた事象が同時かどうかは慣性系に依存する。（[第38章](chapters/38_special_relativity.qmd)）
+
+**固有時** — 時間的世界線に沿って時計が測る時間。（[第39章](chapters/39_minkowski_spacetime.qmd)）
+
+**四元運動量** — エネルギーと三次元運動量をまとめた四元ベクトル。（[第39章](chapters/39_minkowski_spacetime.qmd)）
+
+**テンソル** — 座標変換に対して定められた変換則を持つ幾何学的量。（[第40章](chapters/40_multivariable_tensors.qmd)）
+
+**計量** — 微小な時空間隔や内積を定めるテンソル。（[第40章](chapters/40_multivariable_tensors.qmd)）
+
+**測地線** — 接ベクトルが自らに沿って平行移動される曲線。（[第41章](chapters/41_metric_geodesics.qmd)）
+
+**共変微分** — 座標基底の変化を補って幾何学的な微分を表す。（[第41章](chapters/41_metric_geodesics.qmd)）
+
+**Riemann曲率** — 共変微分の交換子に現れる曲率。（[第42章](chapters/42_riemann_curvature.qmd)）
+
+**潮汐力** — 近接する自由落下軌道の相対加速度に対応する効果。（[第42章](chapters/42_riemann_curvature.qmd)）
+
+## 一般相対論と強重力天体 {.unnumbered}
+
+**Einstein方程式** — 時空の曲率とエネルギー運動量を結ぶ場の方程式。（[第43章](chapters/43_einstein_equations.qmd)）
+
+**完全流体** — 局所静止系で等方的な圧力を持つ流体の模型。（[第43章](chapters/43_einstein_equations.qmd)）
+
+**Schwarzschild解** — 球対称・静的な真空の計量（宇宙定数なし）。（[第44章](chapters/44_schwarzschild.qmd)）
+
+**事象の地平面** — 未来の因果的な到達可能性で定義される境界。（[第44章](chapters/44_schwarzschild.qmd)）
+
+**光子球** — 非回転ブラックホールで円形の光的測地線が存在する半径。（[第45章](chapters/45_black_hole_orbits.qmd)）
+
+**ISCO** — 最内安定円軌道。物質の進入限界ではない。（[第45章](chapters/45_black_hole_orbits.qmd)）
+
+**Kerr解** — 回転する非電荷ブラックホールの真空計量。（[第46章](chapters/46_kerr_spacetime.qmd)）
+
+**エルゴ領域** — 外側地平面の外でも座標的静止ができない領域。（[第46章](chapters/46_kerr_spacetime.qmd)）
+
+**TOV方程式** — 静的球対称な完全流体の相対論的圧力平衡式。（[第47章](chapters/47_relativistic_stellar_structure.qmd)）
+
+**状態方程式** — 密度・圧力・温度などを結び付ける物質の関係式。（[第47章](chapters/47_relativistic_stellar_structure.qmd)）
+
+**重力波** — 時空の計量摂動として伝播する波。（[第48章](chapters/48_gravitational_waves.qmd)）
+
+**チャープ質量** — 連星の先頭次数の周波数変化を決める質量の組合せ。（[第48章](chapters/48_gravitational_waves.qmd)）
+
+## 数理宇宙論 {.unnumbered}
+
+**尺度因子** — 一様等方宇宙の共動距離と固有距離の比。（[第49章](chapters/49_flrw_geometry.qmd)）
+
+**共動距離** — 膨張に従う座標で表した距離。（[第49章](chapters/49_flrw_geometry.qmd)）
+
+**Friedmann方程式** — 一様等方宇宙の膨張と密度・圧力・曲率を結ぶ。（[第50章](chapters/50_friedmann_equations.qmd)）
+
+**臨界密度** — 現在または指定時刻の膨張率から定義する密度尺度。（[第50章](chapters/50_friedmann_equations.qmd)）
+
+**Saha方程式** — 熱平衡における電離率の関係式。（[第51章](chapters/51_thermal_history.qmd)）
+
+**再結合** — 宇宙の冷却に伴って自由電子が原子に束縛される過程。（[第51章](chapters/51_thermal_history.qmd)）
+
+**密度コントラスト** — 平均密度からの相対的なずれ。（[第52章](chapters/52_structure_formation.qmd)）
+
+**Jeans長** — 重力による成長と圧力の競合を示す長さ尺度。（[第52章](chapters/52_structure_formation.qmd)）
+
+**宇宙定数** — Einstein方程式の定数項。正の値は加速に寄与する。（[第53章](chapters/53_dark_energy.qmd)）
+
+**状態方程式パラメータ** — 圧力とエネルギー密度の比。（[第53章](chapters/53_dark_energy.qmd)）
+
+**ビッグリップ** — 一定のファントム状態方程式などの模型における有限時間の膨張発散。（[第54章](chapters/54_future_cosmology.qmd)）
+
+**宇宙の事象の地平面** — 未来にわたる光の共動距離から定まる因果境界。（[第54章](chapters/54_future_cosmology.qmd)）
+
+## 量子場・ブラックホール熱力学・物理の限界 {.unnumbered}
+
+**Bogoliubov変換** — 生成・消滅演算子の混合を表す正準変換。（[第55章](chapters/55_quantum_fields_curved_spacetime.qmd)）
+
+**Unruh効果** — 一様加速する理想検出器がMinkowski真空に熱的応答を示す現象。（[第55章](chapters/55_quantum_fields_curved_spacetime.qmd)）
+
+**ホーキング温度** — 半古典的ブラックホール放射の熱因子を特徴づける温度。（[第56章](chapters/56_black_hole_thermodynamics.qmd)）
+
+**Bekenstein–Hawkingエントロピー** — 地平面の面積に比例する熱力学的エントロピー。（[第56章](chapters/56_black_hole_thermodynamics.qmd)）
+
+**Page曲線** — 放射の微視的エントロピーの発展を表す曲線。（[第57章](chapters/57_limits_modern_physics.qmd)）
+
+**Planck尺度** — 重力・量子・相対論が同時に関係する次元解析上の尺度。（[第57章](chapters/57_limits_modern_physics.qmd)）
+
+## 共通の記号と単位 {.unnumbered}
+
+| 記号 | 意味・使い分け |
+|---|---|
+| $c$ | 真空中の光速。SIで厳密に299792458 m/s。 |
+| $G$ | 重力定数。代表値は6.67430 × 10⁻¹¹ m³ kg⁻¹ s⁻²。 |
+| $h,\hbar$ | Planck定数と換算Planck定数。$h=2\pi\hbar$。第29章の時間刻み $h$ とは別。 |
+| $k_B$ | Boltzmann定数。$k_{\mathrm B}$ と同義。 |
+| $\rho,\varepsilon$ | 宇宙論・TOVでは $\rho$ は質量相当密度、$\varepsilon=\rho c^2$ はエネルギー密度。第31章の $\varepsilon$ は比エネルギー。 |
+| $M,m$ | 質量。第44〜46章の $m=GM/c^2$ は長さ。 |
+| $a$ | 加速度、軌道長半径、Kerrの回転長さ、宇宙の尺度因子など。章の定義を確認。 |
+| $P,p$ | 圧力・運動量・確率など。第47章の $p$ は規格化圧力。 |
+| $H,H_0$ | Hubble率と現在値。第55章の演算子 $\hat H$ はHamiltonian。 |
+| $R$ | 半径、スカラー曲率、第57章の放射領域など。 |
+| $\mu$ | 質量パラメータ、換算質量、化学ポテンシャルなど。 |
+| $\kappa$ | 第56章では加速度の次元を持つ表面重力。 |
+| $\Lambda$ | 宇宙定数。長さの逆二乗。 |
+| $\Omega$ | 宇宙論の密度比、連星の角速度など。 |
+| $w$ | 宇宙論の圧力とエネルギー密度の比。 |
+
+時空の符号は第39章以降で $(-,+,+,+)$ を用います。第39〜43章などの時間座標 $x^0=ct$ と、第44章以降で使う $t$ を区別します。第55章の場の式は自然単位、振動子・温度の式では必要に応じて定数を復元しています。第57章のアイランド公式も自然単位です。太陽質量の例は丸めた代表値で、太陽の公称質量パラメータとは区別します。
+
