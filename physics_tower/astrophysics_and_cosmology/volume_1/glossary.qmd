@@ -1,0 +1,127 @@
+# 用語集 {.unnumbered}
+
+数式を使わず、前編の問いを読むための語彙を整理します。厳密な定義・計算は後編を参照してください。
+
+**天文単位・光年・パーセク** — 天体距離の単位。光年は時間ではなく長さ。（[第27章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/27_functions_scales.html)）
+
+**年周視差** — 地球の公転に伴う見かけの角度変化。小角近似で距離を推定する。（[第27章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/27_functions_scales.html)）
+
+**速度・加速度** — 位置の時間微分とその二階微分。（[第28章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/28_vectors_calculus.html)）
+
+**Taylor近似** — 滑らかな関数の近くの値を微分係数で近似する。（[第28章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/28_vectors_calculus.html)）
+
+**数値積分** — 微分方程式を離散的な更新で近似する。（[第29章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/29_differential_equations.html)）
+
+**誤差伝播** — 入力の測定誤差を出力の不確実性へ変換する。（[第29章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/29_differential_equations.html)）
+
+**万有引力** — 弱重力・低速での逆二乗の引力。（[第30章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/30_newton_gravity.html)）
+
+**重心** — 質量で重み付けした位置。二体は共通重心の周囲を運動する。（[第30章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/30_newton_gravity.html)）
+
+**角運動量** — 回転運動の保存量。中心力では一定。（[第31章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/31_energy_angular_momentum.html)）
+
+**有効ポテンシャル** — 保存された角運動量を半径方向の運動に組み込む量。（[第31章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/31_energy_angular_momentum.html)）
+
+**赤方偏移** — 波長が長くなる変化。原因は運動・重力・宇宙膨張など。（[第32章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/32_waves_optics_spectroscopy.html)）
+
+**Rayleigh基準** — 理想円形開口による二点の角分離の尺度。（[第32章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/32_waves_optics_spectroscopy.html)）
+
+**黒体放射** — 熱平衡の理想的な放射スペクトル。（[第33章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/33_thermodynamics_blackbody.html)）
+
+**有効温度** — 同じ面積・全光度を持つ黒体の温度。（[第33章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/33_thermodynamics_blackbody.html)）
+
+**静水圧平衡** — 圧力勾配と重力の釣合い。安定性とは別。（[第34章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/34_fluid_hydrostatic_equilibrium.html)）
+
+**ビリアル関係** — 定常的な束縛系の運動エネルギー等と重力エネルギーの関係。（[第34章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/34_fluid_hydrostatic_equilibrium.html)）
+
+**結合エネルギー** — 構成粒子を分離するのに必要なエネルギー。（[第35章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/35_nuclear_fusion.html)）
+
+**Gamowピーク** — 熱分布とトンネル抑制が決める反応しやすいエネルギーの尺度。（[第35章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/35_nuclear_fusion.html)）
+
+**縮退圧** — 量子状態の占有制約に由来する圧力。（[第36章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/36_quantum_statistics.html)）
+
+**Fermi運動量** — 温度ゼロの理想Fermi気体で占有される最大運動量。（[第36章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/36_quantum_statistics.html)）
+
+**トランジット** — 惑星が恒星面を横切る際の減光。（[第37章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/37_planetary_energy_balance.html)）
+
+**平衡温度** — 吸収・放射の熱収支に基づく温度尺度。表面温度とは別。（[第37章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/37_planetary_energy_balance.html)）
+
+**Lorentz変換** — 光速不変と相対性原理に整合する慣性系間変換。（[第38章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/38_special_relativity.html)）
+
+**同時性** — 離れた事象が同時かどうかは慣性系に依存する。（[第38章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/38_special_relativity.html)）
+
+**固有時** — 時間的世界線に沿って時計が測る時間。（[第39章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/39_minkowski_spacetime.html)）
+
+**四元運動量** — エネルギーと三次元運動量をまとめた四元ベクトル。（[第39章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/39_minkowski_spacetime.html)）
+
+**テンソル** — 座標変換に対して定められた変換則を持つ幾何学的量。（[第40章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/40_multivariable_tensors.html)）
+
+**計量** — 微小な時空間隔や内積を定めるテンソル。（[第40章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/40_multivariable_tensors.html)）
+
+**測地線** — 接ベクトルが自らに沿って平行移動される曲線。（[第41章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/41_metric_geodesics.html)）
+
+**共変微分** — 座標基底の変化を補って幾何学的な微分を表す。（[第41章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/41_metric_geodesics.html)）
+
+**Riemann曲率** — 共変微分の交換子に現れる曲率。（[第42章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/42_riemann_curvature.html)）
+
+**潮汐力** — 近接する自由落下軌道の相対加速度に対応する効果。（[第42章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/42_riemann_curvature.html)）
+
+**Einstein方程式** — 時空の曲率とエネルギー運動量を結ぶ場の方程式。（[第43章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/43_einstein_equations.html)）
+
+**完全流体** — 局所静止系で等方的な圧力を持つ流体の模型。（[第43章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/43_einstein_equations.html)）
+
+**Schwarzschild解** — 球対称・静的な真空の計量（宇宙定数なし）。（[第44章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/44_schwarzschild.html)）
+
+**事象の地平面** — 未来の因果的な到達可能性で定義される境界。（[第44章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/44_schwarzschild.html)）
+
+**光子球** — 非回転ブラックホールで円形の光的測地線が存在する半径。（[第45章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/45_black_hole_orbits.html)）
+
+**ISCO** — 最内安定円軌道。物質の進入限界ではない。（[第45章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/45_black_hole_orbits.html)）
+
+**Kerr解** — 回転する非電荷ブラックホールの真空計量。（[第46章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/46_kerr_spacetime.html)）
+
+**エルゴ領域** — 外側地平面の外でも座標的静止ができない領域。（[第46章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/46_kerr_spacetime.html)）
+
+**TOV方程式** — 静的球対称な完全流体の相対論的圧力平衡式。（[第47章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/47_relativistic_stellar_structure.html)）
+
+**状態方程式** — 密度・圧力・温度などを結び付ける物質の関係式。（[第47章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/47_relativistic_stellar_structure.html)）
+
+**重力波** — 時空の計量摂動として伝播する波。（[第48章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/48_gravitational_waves.html)）
+
+**チャープ質量** — 連星の先頭次数の周波数変化を決める質量の組合せ。（[第48章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/48_gravitational_waves.html)）
+
+**尺度因子** — 一様等方宇宙の共動距離と固有距離の比。（[第49章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/49_flrw_geometry.html)）
+
+**共動距離** — 膨張に従う座標で表した距離。（[第49章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/49_flrw_geometry.html)）
+
+**Friedmann方程式** — 一様等方宇宙の膨張と密度・圧力・曲率を結ぶ。（[第50章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/50_friedmann_equations.html)）
+
+**臨界密度** — 現在または指定時刻の膨張率から定義する密度尺度。（[第50章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/50_friedmann_equations.html)）
+
+**Saha方程式** — 熱平衡における電離率の関係式。（[第51章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/51_thermal_history.html)）
+
+**再結合** — 宇宙の冷却に伴って自由電子が原子に束縛される過程。（[第51章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/51_thermal_history.html)）
+
+**密度コントラスト** — 平均密度からの相対的なずれ。（[第52章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/52_structure_formation.html)）
+
+**Jeans長** — 重力による成長と圧力の競合を示す長さ尺度。（[第52章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/52_structure_formation.html)）
+
+**宇宙定数** — Einstein方程式の定数項。正の値は加速に寄与する。（[第53章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/53_dark_energy.html)）
+
+**状態方程式パラメータ** — 圧力とエネルギー密度の比。（[第53章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/53_dark_energy.html)）
+
+**ビッグリップ** — 一定のファントム状態方程式などの模型における有限時間の膨張発散。（[第54章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/54_future_cosmology.html)）
+
+**宇宙の事象の地平面** — 未来にわたる光の共動距離から定まる因果境界。（[第54章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/54_future_cosmology.html)）
+
+**Bogoliubov変換** — 生成・消滅演算子の混合を表す正準変換。（[第55章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/55_quantum_fields_curved_spacetime.html)）
+
+**Unruh効果** — 一様加速する理想検出器がMinkowski真空に熱的応答を示す現象。（[第55章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/55_quantum_fields_curved_spacetime.html)）
+
+**ホーキング温度** — 半古典的ブラックホール放射の熱因子を特徴づける温度。（[第56章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/56_black_hole_thermodynamics.html)）
+
+**Bekenstein–Hawkingエントロピー** — 地平面の面積に比例する熱力学的エントロピー。（[第56章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/56_black_hole_thermodynamics.html)）
+
+**Page曲線** — 放射の微視的エントロピーの発展を表す曲線。（[第57章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/57_limits_modern_physics.html)）
+
+**Planck尺度** — 重力・量子・相対論が同時に関係する次元解析上の尺度。（[第57章](https://daysulab.github.io/Learning_with_Codex/cosmic-physics/chapters/57_limits_modern_physics.html)）

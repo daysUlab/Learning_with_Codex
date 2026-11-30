@@ -1,10 +1,6 @@
 name: データベース理論 教科書ビルド
 on:
   workflow_call:
-  pull_request:
-    paths:
-      - 'db_tower/05_database_theory/**'
-      - '.github/workflows/database-theory-book.yml'
   workflow_dispatch:
 permissions:
   contents: read

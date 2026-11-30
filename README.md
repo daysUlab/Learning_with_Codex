@@ -31,8 +31,6 @@
 - [共通仕様](SPEC.md)・[エージェント作業規則](AGENTS.md)：作業開始時に参照
 
 ## Quarto版教科書
-- [集合論から学ぶデータベース理論](db_tower/05_database_theory/README.md)（全24章計画・第1〜6章初稿）
-
 - [高校数学から学ぶ場の量子論](physics_tower/12_quantum_field_theory/README.md)（HTML・PDF生成対応、初稿版）
 
 - [高校数学から学ぶ数理論理学と超準解析](logic_tower/06_logic_and_analysis/README.md)（全18章初稿）
@@ -41,4 +39,4 @@
 
 - [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、全12章初稿・用語集・数式索引）
 
-- [日常の意思決定と行動最適化](math_tower/everyday_decision_optimization/README.md)（全18章設計、第1〜12章初稿・自己一次レビュー済み・公開未登録）
+- [日常の意思決定と行動最適化](math_tower/everyday_decision_optimization/README.md)（全18章設計、第1〜15章初稿・自己一次レビュー済み・公開未登録）

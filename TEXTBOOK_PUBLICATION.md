@@ -1,6 +1,6 @@
 # 教科書の独立ビルド・共通Pages公開
 
-Pagesを公開の正本とする。5系統6冊の個別PR検証とmainの差分公開を区別する。
+Pagesを公開の正本とする。4系統5冊の個別PR検証とmainの差分公開を区別する。
 
 | 系統 | URL |
 |---|---|
@@ -9,9 +9,8 @@ Pagesを公開の正本とする。5系統6冊の個別PR検証とmainの差分�
 | 数理論理学 | /logic/ |
 | 宇宙物理二巻 | /cosmic/ と /cosmic-physics/ |
 | ニュートリノ | /neutrino/ |
-| データベース理論 | /database/（追加PRで検証中） |
 
-mainでは対象原稿・個別workflowの入力ハッシュを照合し、同じリポジトリのmain祖先コミット上で個別ビルド成功・期限内のActions artifactを再利用する。直近100件の完了済みmain共通CIと既知の復旧元（46251738352、46254819143）を検索する。全体CIが失敗しても個別ビルド成功なら再利用可。PR生成物は本番再利用しない。該当成果物なし・期限切れの場合のみ個別ビルド。全6冊の必須HTML/PDFと衝突を検査して単一Pages artifactへ組み立てる。
+mainでは対象原稿・個別workflowの入力ハッシュを照合し、同じリポジトリのmain祖先コミット上で個別ビルド成功・期限内のActions artifactを再利用する。直近100件の完了済みmain共通CIと既知の復旧元（46251738352、46254819143）を検索する。全体CIが失敗しても個別ビルド成功なら再利用可。PR生成物は本番再利用しない。該当成果物なし・期限切れの場合のみ個別ビルド。全5冊の必須HTML/PDFと衝突を検査して単一Pages artifactへ組み立てる。
 
 一部ビルド失敗時、検証済み旧版があれば保持し他の成功版を公開する。旧版がなければ既存Pagesを上書きしない。部分公開はCI失敗を明示する。textbook-versions.json で各系統の実際の原稿コミット、入力ハッシュ、要求ハッシュ、current/fallback、再利用方式、artifact_runを確認する。textbook-version.txt は組立要求コミット。
 
@@ -32,7 +31,7 @@ flowchart TD
   D --> E[共通CI: plan・入力ハッシュ照合]
   E --> F[未変更系統のartifact再利用]
   E --> G[必要な系統だけworkflow_call]
-  F --> H[assemble: 6冊を検査・統合]
+  F --> H[assemble: 5冊を検査・統合]
   G --> H
   H --> I[ライブラリ生成・戻りリンク・版情報]
   I --> J[単一Pages artifact・deploy]
@@ -49,7 +48,6 @@ PRの原稿変更は対象系統の個別workflow、共通公開コード・カ�
 | 数理論理学 | build_logic_book.yml | logic-book | logic-quality |
 | 宇宙物理二巻 | astrophysics-book.yml | cosmic-romance-book、cosmic-physics-book | cosmic-romance-figure-review（前編） |
 | ニュートリノ | neutrino-matter-book.yml | neutrino-matter-book | 専用診断artifact未設定 |
-| データベース理論 | database-theory-book.yml | database-theory-book | database-theory-quality（PDF縮小画像） |
 
 個別workflowは workflow_call / pull_request / workflow_dispatch に対応。共通公開は歴史的なファイル名の `.github/workflows/build_qft_book.yml`（表示名「教科書差分ビルド・Pages公開」）が正本。名前が似ていてもQFT単独CIとは別。
 
@@ -99,7 +97,7 @@ continue-on-error の診断はworkflow全体が緑でも失敗し得る。ステ
 
 ## 差分公開・版管理の詳細
 
-- plan: `scripts/publish_textbooks.py plan` が5系統それぞれの教材ディレクトリ全体と個別workflowのGit tree/blobからSHA-256のfingerprintを計算する。READMEやREVIEWなど教材ディレクトリ内の文書変更もfingerprintに影響する。ポータルだけの変更は影響しない。
+- plan: `scripts/publish_textbooks.py plan` が4系統それぞれの教材ディレクトリ全体と個別workflowのGit tree/blobからSHA-256のfingerprintを計算する。READMEやREVIEWなど教材ディレクトリ内の文書変更もfingerprintに影響する。ポータルだけの変更は影響しない。
 - 再利用元はmain上の共通workflowの完了runで、要求コミットの祖先、個別job成功、書籍artifact全点が期限内、fingerprint一致を要求する。全体runが失敗でも成功した個別jobは再利用可能。PRの成果物は本番に流用しない。
 - assemble: `scripts/publish_textbooks.py assemble` が必要なartifactをghで取得し、必須HTML/PDF、PDFヘッダー、symlink、配置衝突、由来のfingerprintを検証。旧QFTのルートURLを保持し専用/qft/にもコピーする。
 - ポータル: `scripts/render_textbook_portal.py site` がカタログとBOOKSの一致・入口・PDF・重複IDを検査してトップページを生成。各main付きHTMLへ階層に応じた戻りリンクを挿入する。旧版保持時はカードに旧版と表示する。
@@ -167,5 +165,11 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 
 各冊の詳細な内容レビューは教材側のREVIEW.mdを参照し、共通の手順・障害対策だけを本書に集約する。
 
-## データベース理論の追加（2026-11-30）
-新規系統databaseを登録する。原稿は第1章初稿のみで、最新個別CI・共通CI・本番公開は未確認。初回ビルドに失敗し旧版がない場合は既存Pagesを上書きしない。過去の実績における4系統5冊の記録は当時の対象数である。
+## 2026-11-30 公開候補昇格方式（移行仕様・上記の旧手順に優先）
+
+- 作業中は work-教材名 に蓄積し、draft PRを維持。pushで変更教材の原稿・数値検査のみ実行する。通常のpushでQuarto/TeXを実行しない。
+- 公開承認時は対象教材の個別workflowを workflow_dispatch で work-教材名 上の最新headに実行し、必須検査の成功・成果物・非ブロッキング診断を確認する。公開時はmerge commitを使用し、候補原稿コミットをmainの祖先として保持する。未承認の候補を本番採用しない。
+- main公開は従来の単一Pages assemble/deploy。既存main成果物または同一リポジトリの成功した手動候補CIを、workflowパス・個別job成功・期限内artifact・main祖先・入力fingerprint一致で検証して再利用する。PRイベントの生成物は採用しない。未公開の候補はfallbackにしない。一度公開された候補は公開manifestとrun・原稿コミット・ハッシュを照合できる場合のみ既公開版として保持する。期限切れ・一致なしは対象教材のみ再生成する。
+- 宇宙物理前編（cosmic）と後編（cosmic_physics）を別ビルド単位に分割。URLは不変。カタログは textbook_portal/catalog/ の教材別JSONに分離。公開共通PRは回帰試験のみ、mainでのみ組立・公開する。旧版保持の条件と公開manifestの照合は維持する。
+- fingerprint v2は各冊の入力ファイルと個別workflowを対象にし、直下の管理文書だけ除外する。旧版artifactは移行時のfallbackに利用できる。初回はworkflow・fingerprint変更のため再ビルドが発生し得る。成果物はActions artifact（期限あり）に保持し、公開manifestのrunを探索ヒントにする。新規Release・生成物の原稿ブランチ保存はしない。
+- 新規教材の登録は別PRで個別CI・公開BOOKS・カタログ・共通workflowを整合させる。既存の執筆PRは勝手に変更しない。

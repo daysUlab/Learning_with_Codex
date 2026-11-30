@@ -1,0 +1,20 @@
+{
+  "id": "cosmic",
+  "group": "cosmic",
+  "category": "物理学",
+  "series": "宇宙物理 前編",
+  "title": "数式なしでわかる宇宙のロマン",
+  "subtitle": "人類はどこまで宇宙を理解したのか",
+  "description": "銀河、恒星、惑星、ブラックホール、重力波、ビッグバンを観測と発見から読み解く。",
+  "level": "数式なし・入門",
+  "status": "全26章・一次レビュー済み",
+  "topics": [
+    "宇宙",
+    "天文学",
+    "ブラックホール"
+  ],
+  "html": "cosmic/",
+  "pdf": "cosmic/cosmic-romance.pdf",
+  "motif": "◉  ✦  ○",
+  "color": "navy"
+}

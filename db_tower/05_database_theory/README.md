@@ -12,4 +12,4 @@ python3 scripts/check.py
 quarto render
 python3 scripts/check_rendered.py
 ```
-成果物は _book/index.html と _book/database-theory.pdf。生成物はコミットしない。公開予定は /database/（現時点で未確認）。
+成果物は _book/index.html と _book/database-theory.pdf。生成物はコミットしない。公開予定は /database/（未登録）。制作中は専用ブランチとDraft PRで原稿・数値のみ検査し、公開承認時に候補版を生成する。詳細はDESIGN.mdを参照。

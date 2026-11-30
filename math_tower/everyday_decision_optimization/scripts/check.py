@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3, render_part4
+from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3, render_part4, render_part5
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -167,4 +167,28 @@ for name,figs in [('10_queues_and_routes',['10_queue','10_routes']),('11_schedul
 render_part4()
 for fig in ('10_queue','10_routes','11_network','11_orders','12_survival','12_validation'):
     ElementTree.parse(root/'figures'/f'{fig}.svg')
-print('第1〜12章の構造・数値・全列挙・図形式検査成功')
+from disaster_models import communication,pickup,home,home_grid,deficit,union_length
+assert all(isclose(a,b) for a,b in zip(communication(.2,.6,.5),(.48,.64)))
+assert communication(1,1,1)==(0,0)
+assert [pickup(72,0,0,6),pickup(36,0,0,2),pickup(72,0,0,2)]==[78,38,74]
+assert union_length([(4,7),(6,9)])==5
+assert isclose(deficit(7,14,30),10*(exp(-.7)-exp(-1.4)))
+assert deficit(7,5,30)==0
+assert [tuple(z[k] for k in ('b','k','r','l','stay')) for z in home_grid()]==[tuple(z) for z in [[3,1,0.75,2.5,8.75],[3,2,0.75,2.5,8.75],[7,1,0.25,0.5,7.25],[7,2,0.25,0.5,8],[14,1,0,0,0],[14,2,0,0,0]]]
+# 全列挙で閾値によらない不足区間の恒等式を独立検査。
+for stocks in product((1,3,7),repeat=3):
+    for restores in product((2,5,10),repeat=3):
+        for g in (0,2,5,9,15):
+            for k in range(min(stocks)+1):
+                expected=union_length((b,min(r,g,14)) for b,r in zip(stocks,restores))
+                assert home(stocks,k,g,restores)['loss']==expected
+for name,figs in [('13_safety_constraints',['13_constraint','13_facilities']),('14_family_and_travel',['14_communication','14_gates']),('15_home_resources',['15_deficit','15_sensitivity'])]:
+    ch=(root/'chapters'/f'{name}.qmd').read_text()
+    for marker in ('この章で学ぶ理由','演習と解答','到達目標と次章','適用限界'):
+        assert marker in ch,(name,marker)
+    for fig in figs:
+        assert f'../figures/{fig}.svg' in ch,(name,fig)
+render_part5()
+for fig in ('13_constraint','13_facilities','14_communication','14_gates','15_deficit','15_sensitivity'):
+    ElementTree.parse(root/'figures'/f'{fig}.svg')
+print('第1〜15章の構造・数値・全列挙・図形式検査成功')

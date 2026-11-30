@@ -47,3 +47,11 @@
 
 ## 品質・公開
 qmd正本、Quarto MathJax HTML・日本語LuaLaTeX PDF（A5、11pt）。原稿・数値・SQL・内部リンク・図・PDF検査、表示診断、目視を区別する。予定URL /database/、PDF database-theory.pdf、個別artifact database-theory-book、診断 database-theory-quality。未執筆章はQuarto登録しない。新規Releaseは作らない。
+
+## 共通基盤移行（2026-11-30）
+
+- PR #173（main: bf788f20c6349e76edd6f224603a46ae6511b1cc）の新方式を採用。work-db-textbookとDraft PR #163で制作を続け、公開承認までmainへ統合しない。別教材の進捗だけを理由に同期しない。
+- 原稿・図・Quarto設定・検算を保持し、旧共通公開workflow、公開スクリプト、旧単一カタログ、ルート文書、db_tower入口の未統合変更は新mainを正本として取り除く。管理情報は本教材内に置く。
+- 新mainの共通軽量検査にはまだDBの登録がないため、暫定の教材専用 database-theory-source.yml でpush時に図再生成・原稿/数値/SQL検査・図の差分を確認する。Quarto/TeXは起動しない。database-theory-book.yml は workflow_call / workflow_dispatch のみとする。
+- 公開登録は未実施。公開承認時に別PR（共通基盤変更は work-publication-infrastructure）で、個別workflowのmain登録、共通原稿検査、BOOKS/JOB_NAMES、共通公開workflow、教材別 textbook_portal/catalog/database.json、回帰試験を整合させる。workflow_dispatch は既定ブランチ上のworkflow登録が必要なため、登録順序と未承認公開の防止を確認してから実行する。公開対象に登録するまでは既存5冊の公開対象を増やさない。暫定軽量CIは共通登録後に重複しないよう整理する。
+- 検証済み候補の入力ハッシュ・成果物の目視・公開承認を確認し、merge commitで昇格する。通常の章追加ではルートや共通workflowを変更しない。

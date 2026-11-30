@@ -512,3 +512,98 @@ for n,stem,count,sections in [(50,"friedmann_equations",5,8),(51,"thermal_histor
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第50〜52章：膨張史・Saha平衡・RK4成長・自作15図の検査成功")
+
+# 第53〜55章：暗黒エネルギー・未来宇宙・量子振動子
+import cosmology_53_55 as future
+assert isclose(.3/2-.7,-.55)
+atr=(.3/1.4)**(1/3)
+assert isclose(1/atr-1,.671,abs_tol=.002)
+for w in (-.8,-1,-1.2):
+    assert isclose(future.E(1,w),1)
+    assert isclose(future.elapsed(10,w,4000),future.elapsed(10,w,8000),rel_tol=1e-9)
+assert future.elapsed(10,-1.2)<future.elapsed(10,-1)<future.elapsed(10,-.8)
+
+assert isclose(future.rip(-1.2),54.858695744594975,rel_tol=1e-8)
+
+assert isclose(future.rip(-1.2,4000),future.rip(-1.2,8000),rel_tol=1e-9)
+assert future.rip(-1.2)<future.Htime/(.3*sqrt(.7))
+assert future.elapsed(1e8,-1.2)<future.rip(-1.2)
+for r in (.25,.5,1,2,4):
+    al,be=future.bogoliubov(r)
+    assert isclose(al*al-be*be,1)
+    assert isclose(be*be,(r+1/r-2)/4,abs_tol=1e-12)
+assert isclose(future.bogoliubov(2)[1]**2,1/8)
+assert isclose(future.bogoliubov(4)[1]**2,9/16)
+assert isclose(future.unruh(9.81),3.98e-20,rel_tol=.005,abs_tol=0)
+assert isclose(future.unruh(1e20),.405,rel_tol=.005)
+source=json.loads((root/"scripts/figures_53_55.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(53,"dark_energy",5,7),(54,"future_cosmology",5,7),(55,"quantum_fields_curved_spacetime",5,7)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第53〜55章：未来積分・Bogoliubov変換・Unruh温度・自作15図の検査成功")
+
+# 第56〜57章：黒体蒸発・量子情報・Planck尺度
+import black_holes_56_57 as bh
+assert isclose(bh.temperature(bh.M_sun),6.17e-8,rel_tol=.005,abs_tol=0)
+assert isclose(bh.entropy(bh.M_sun),1.05e77,rel_tol=.005)
+assert isclose(bh.power(1e12),3.56e8,rel_tol=.005)
+assert isclose(bh.lifetime(1e12)/bh.year,2.67e12,rel_tol=.005)
+assert isclose(bh.lifetime(bh.M_sun)/bh.year,2.10e67,rel_tol=.005)
+assert isclose(bh.temperature(1)/2.725,4.50e22,rel_tol=.005)
+for M in (1e12,bh.M_sun):
+    rs=2*bh.G*M/bh.c**2
+    A=4*pi*rs*rs
+    sigma_bh=pi**2*bh.kb**4/(60*bh.hbar**3*bh.c**2)
+    assert isclose(bh.power(M),A*sigma_bh*bh.temperature(M)**4,rel_tol=1e-12,abs_tol=0)
+    assert isclose(bh.entropy(M),A/(4*bh.lp**2),rel_tol=1e-12)
+    assert isclose(bh.lifetime(M)*bh.power(M),M*bh.c**2/3,rel_tol=1e-12)
+assert isclose(bh.mass_fraction(7/8),.5)
+assert isclose(bh.binary_entropy(.5),log(2))
+assert bh.binary_entropy(0)==bh.binary_entropy(1)==0
+assert isclose(bh.page_bound(9,12),3*log(2))
+assert isclose(bh.lp,1.616e-35,rel_tol=.001,abs_tol=0)
+assert isclose(bh.tp,5.39e-44,rel_tol=.001,abs_tol=0)
+assert isclose(bh.mp,2.18e-8,rel_tol=.005,abs_tol=0)
+m=bh.mp/sqrt(2)
+assert isclose(2*bh.G*m/bh.c**2,bh.hbar/(m*bh.c),rel_tol=1e-12,abs_tol=0)
+source=json.loads((root/"scripts/figures_56_57.json").read_text(encoding="utf-8"))
+for n,stem in [(56,"black_hole_thermodynamics"),(57,"limits_modern_physics")]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==len(set(figs))==5
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==7
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==10
+print("第56〜57章：黒体蒸発・量子情報・Planck尺度・自作10図の検査成功")
+
+# 一括レビューの追加数値例
+assert isclose(299792.458/20000,14.9896229,rel_tol=1e-7)
+for z in (0,.5,2):
+    fsrc=100.
+    fobs=fsrc/(1+z)
+    assert isclose(fdot(fsrc)/(1+z)**2,fdot(fobs)*(1+z)**(5/3),rel_tol=1e-12)
+target=13.8e9*bh.year
+m=(target*bh.hbar*bh.c**4/(5120*pi*bh.G**2))**(1/3)
+assert isclose(m,1.73e11,rel_tol=.005)
+assert isclose(bh.lifetime(m),target,rel_tol=1e-12)
+assert isclose(bh.page_bound(9,12),3*log(2))
+assert 9*log(2)>bh.page_bound(9,12)
+print("後編一括レビュー：分光・赤方偏移チャープ・黒体寿命逆算・情報上限の検算成功")
