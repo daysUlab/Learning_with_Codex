@@ -71,3 +71,19 @@ for p in chapters:
     for marker in ('**この章で答えたい問い**','**先に結論**','**なぜこの数学が必要か**','**読み進め方**'):
         assert marker in intro,(p,marker)
 print('巻頭6図・全18章の具体的な学習動機を検査')
+
+
+# 節の具体的な動機と章末の判断への接続を検査する。
+motives=[]
+for p in all_qmd:
+    s=p.read_text(encoding='utf-8')
+    assert '既習' not in s and '初読の範囲' not in s and '初読の理解範囲' not in s,p
+    if p.parent != root/'chapters': continue
+    notes=re.findall(r'(?m)^::: \{\.callout-note\}\n\*\*この節で解決すること\*\*：([^\n]+)\n:::',s)
+    expected=[x for x in re.findall(r'^## (.+)$',s,re.M) if x not in ('演習と解答','到達目標と次章')]
+    assert len(notes)==len(expected) and all(len(x)>=35 for x in notes),p
+    assert s.count('**判断に戻る**：')==1,p
+    assert s.split('## 到達目標と次章',1)[1].lstrip().startswith('**判断に戻る**：'),p
+    motives.extend(notes)
+assert len(motives)==len(set(motives))==76
+print('全76節の課題導入・18章末の判断への接続・他教材前提の旧ラベル除去を検査')

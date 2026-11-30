@@ -72,7 +72,7 @@ for path in sorted((root/'chapters').glob('*.qmd')):
         if title in ('演習と解答','到達目標と次章'): continue
         assert body.lstrip().startswith('::: {.callout-note}'),(path,title)
         bridge=body.split(':::',2)[1]
-        assert all(x in bridge for x in ('既習との違い','具体','初読')),(path,title)
+        assert '**この節で解決すること**' in bridge,(path,title)
 render_stopping()
 ElementTree.parse(root/'figures/stopping_threshold.svg')
 from math import exp,sqrt
