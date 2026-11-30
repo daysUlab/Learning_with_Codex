@@ -1,0 +1,35 @@
+# 参考資料の案内 {.unnumbered}
+
+各章末の出典・計算条件が一次の参照先です。資料の参照範囲は章末記載に従います。ここでは章ごとの資料への導線をまとめ、観測・理論・説明用模型の区別を維持します。外部リンクの現時点での到達性や原著の全件精読を保証するものではありません。
+
+- [第27章 関数・指数・対数・次元解析](chapters/27_functions_scales.qmd) — 本文末の資料・出典・計算条件
+- [第28章 ベクトルと微積分](chapters/28_vectors_calculus.qmd) — 本文末の資料・出典・計算条件
+- [第29章 微分方程式と数値計算・不確実性](chapters/29_differential_equations.qmd) — 本文末の資料・出典・計算条件
+- [第30章 ニュートン力学と万有引力](chapters/30_newton_gravity.qmd) — 本文末の資料・出典・計算条件
+- [第31章 エネルギーと角運動量](chapters/31_energy_angular_momentum.qmd) — 本文末の資料・出典・計算条件
+- [第32章 波動・光学・分光](chapters/32_waves_optics_spectroscopy.qmd) — 本文末の資料・出典・計算条件
+- [第33章 熱力学と黒体放射](chapters/33_thermodynamics_blackbody.qmd) — 本文末の資料・出典・計算条件
+- [第34章 流体力学と静水圧平衡](chapters/34_fluid_hydrostatic_equilibrium.qmd) — 本文末の資料・出典・計算条件
+- [第35章 核物理と核融合](chapters/35_nuclear_fusion.qmd) — 本文末の資料・出典・計算条件
+- [第36章 量子統計と縮退圧](chapters/36_quantum_statistics.qmd) — 本文末の資料・出典・計算条件
+- [第37章 惑星の力学と熱収支](chapters/37_planetary_energy_balance.qmd) — 本文末の資料・出典・計算条件
+- [第38章 特殊相対性理論](chapters/38_special_relativity.qmd) — 本文末の資料・出典・計算条件
+- [第39章 ミンコフスキー時空](chapters/39_minkowski_spacetime.qmd) — 本文末の資料・出典・計算条件
+- [第40章 多変数微積分とテンソル](chapters/40_multivariable_tensors.qmd) — 本文末の資料・出典・計算条件
+- [第41章 計量と測地線](chapters/41_metric_geodesics.qmd) — 本文末の資料・出典・計算条件
+- [第42章 曲率とリーマン幾何学](chapters/42_riemann_curvature.qmd) — 本文末の資料・出典・計算条件
+- [第43章 アインシュタイン方程式](chapters/43_einstein_equations.qmd) — 本文末の資料・出典・計算条件
+- [第44章 シュワルツシルト解](chapters/44_schwarzschild.qmd) — 本文末の資料・出典・計算条件
+- [第45章 ブラックホール周辺の運動](chapters/45_black_hole_orbits.qmd) — 本文末の資料・出典・計算条件
+- [第46章 回転時空とカー解](chapters/46_kerr_spacetime.qmd) — 本文末の資料・出典・計算条件
+- [第47章 相対論的恒星構造](chapters/47_relativistic_stellar_structure.qmd) — 本文末の資料・出典・計算条件
+- [第48章 重力波の方程式](chapters/48_gravitational_waves.qmd) — 本文末の資料・出典・計算条件
+- [第49章 一様・等方な宇宙の幾何学](chapters/49_flrw_geometry.qmd) — 本文末の資料・出典・計算条件
+- [第50章 フリードマン方程式](chapters/50_friedmann_equations.qmd) — 本文末の資料・出典・計算条件
+- [第51章 宇宙の熱的進化](chapters/51_thermal_history.qmd) — 本文末の資料・出典・計算条件
+- [第52章 密度揺らぎと構造形成](chapters/52_structure_formation.qmd) — 本文末の資料・出典・計算条件
+- [第53章 宇宙定数と状態方程式](chapters/53_dark_energy.qmd) — 本文末の資料・出典・計算条件
+- [第54章 宇宙の未来の数値計算](chapters/54_future_cosmology.qmd) — 本文末の資料・出典・計算条件
+- [第55章 曲がった時空上の量子場](chapters/55_quantum_fields_curved_spacetime.qmd) — 本文末の資料・出典・計算条件
+- [第56章 ブラックホール熱力学](chapters/56_black_hole_thermodynamics.qmd) — 本文末の資料・出典・計算条件
+- [第57章 現代物理学の限界](chapters/57_limits_modern_physics.qmd) — 本文末の資料・出典・計算条件

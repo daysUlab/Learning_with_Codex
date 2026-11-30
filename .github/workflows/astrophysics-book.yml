@@ -1,10 +1,6 @@
-name: 宇宙物理教科書 HTML・PDF 検証
+name: 宇宙物理前編 HTML・PDF 検証
 on:
   workflow_call:
-  pull_request:
-    paths:
-      - 'physics_tower/astrophysics_and_cosmology/**'
-      - '.github/workflows/astrophysics-book.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,50 +27,6 @@ jobs:
             test -s "figures/external/$name"
             test -n "$(find _book -type f -name "$name" -print -quit)"
           done
-      - name: 後編HTML・PDFの生成
-        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
-        run: |
-          python3 scripts/check.py
-          quarto render
-          test -s _book/index.html
-          test -s _book/cosmic-physics.pdf
-          test -s _book/chapters/27_functions_scales.html
-          test -s _book/chapters/28_vectors_calculus.html
-          test -s _book/chapters/29_differential_equations.html
-          test -s _book/chapters/30_newton_gravity.html
-          test -s _book/chapters/31_energy_angular_momentum.html
-          test -s _book/chapters/32_waves_optics_spectroscopy.html
-          test -s _book/chapters/33_thermodynamics_blackbody.html
-          test -s _book/chapters/34_fluid_hydrostatic_equilibrium.html
-          test -s _book/chapters/35_nuclear_fusion.html
-          test -s _book/chapters/36_quantum_statistics.html
-          test -s _book/chapters/37_planetary_energy_balance.html
-          test -s _book/chapters/38_special_relativity.html
-          test -s _book/chapters/39_minkowski_spacetime.html
-          test -s _book/chapters/40_multivariable_tensors.html
-          test -s _book/chapters/41_metric_geodesics.html
-          test -s _book/chapters/42_riemann_curvature.html
-          test -s _book/chapters/43_einstein_equations.html
-          test -s _book/chapters/44_schwarzschild.html
-          test -s _book/chapters/45_black_hole_orbits.html
-          test -s _book/chapters/46_kerr_spacetime.html
-          test -s _book/chapters/47_relativistic_stellar_structure.html
-          test -s _book/chapters/48_gravitational_waves.html
-          test -s _book/chapters/49_flrw_geometry.html
-          test -s _book/chapters/50_friedmann_equations.html
-          test -s _book/chapters/51_thermal_history.html
-          test -s _book/chapters/52_structure_formation.html
-          pdfinfo _book/cosmic-physics.pdf
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cosmic-romance-book
-          path: physics_tower/astrophysics_and_cosmology/volume_1/_book/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cosmic-physics-book
-          path: physics_tower/astrophysics_and_cosmology/volume_2/_book/
-          if-no-files-found: error
       - name: 公式図版全件の完全性検査
         working-directory: physics_tower/astrophysics_and_cosmology/volume_1
         run: |
@@ -140,3 +92,9 @@ jobs:
           name: cosmic-romance-figure-review
           path: physics_tower/astrophysics_and_cosmology/volume_1/_figure_review/
           if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cosmic-romance-book
+          path: physics_tower/astrophysics_and_cosmology/volume_1/_book/
+          if-no-files-found: error

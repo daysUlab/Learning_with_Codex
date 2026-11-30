@@ -39,4 +39,4 @@ python3 scripts/final_models.py
 quarto render
 python3 scripts/check_rendered.py
 ```
-生成先は _book/index.html と _book/everyday-decision.pdf。個別CIでビルドを検証する。Pages未登録・公開未確認。完成版と誤認させないため登録は一次レビュー後の別工程とする。
+生成先は _book/index.html と _book/everyday-decision.pdf。通常pushは軽量CIで原稿・数値検査のみ。個別フルビルドは公開承認時に手動実行する。Pages未登録・公開未確認。登録は別PR、公開承認まではDraft PRで制作を続ける。

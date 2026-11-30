@@ -14,10 +14,18 @@ on:
       - '.github/workflows/qft-book.yml'
       - 'physics_tower/astrophysics_and_cosmology/**'
       - '.github/workflows/astrophysics-book.yml'
+      - '.github/workflows/cosmic-physics-book.yml'
       - 'physics_tower/neutrino_and_matter_origin/**'
       - '.github/workflows/neutrino-matter-book.yml'
   pull_request:
     paths:
+      - '.github/workflows/astrophysics-book.yml'
+      - '.github/workflows/cosmic-physics-book.yml'
+      - '.github/workflows/qft-book.yml'
+      - '.github/workflows/build_logic_book.yml'
+      - '.github/workflows/neutrino-matter-book.yml'
+      - '.github/workflows/textbook-source-check.yml'
+      - 'scripts/check_textbook_sources.py'
       - '.github/workflows/build_qft_book.yml'
       - 'scripts/publish_textbooks.py'
       - 'scripts/test_publish_textbooks.py'
@@ -42,20 +50,25 @@ jobs:
       qft: ${{ steps.plan.outputs.qft }}
       logic: ${{ steps.plan.outputs.logic }}
       cosmic: ${{ steps.plan.outputs.cosmic }}
+      cosmic_physics: ${{ steps.plan.outputs.cosmic_physics }}
       neutrino: ${{ steps.plan.outputs.neutrino }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: 公開ロジックの回帰試験
-        run: python3 scripts/test_publish_textbooks.py
+        run: |
+          python3 scripts/test_publish_textbooks.py
+          python3 physics_tower/astrophysics_and_cosmology/scripts/check_cross_volume.py
       - id: plan
+        if: github.event_name != 'pull_request'
         name: 入力ハッシュと保存済み生成物を照合
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE_REBUILD: ${{ inputs.force_rebuild }}
         run: python3 scripts/publish_textbooks.py plan
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: publication-plan
           path: publication-plan.json
@@ -71,13 +84,17 @@ jobs:
     needs: plan
     if: needs.plan.outputs.cosmic == 'build'
     uses: ./.github/workflows/astrophysics-book.yml
+  cosmic_physics:
+    needs: plan
+    if: needs.plan.outputs.cosmic_physics == 'build'
+    uses: ./.github/workflows/cosmic-physics-book.yml
   neutrino:
     needs: plan
     if: needs.plan.outputs.neutrino == 'build'
     uses: ./.github/workflows/neutrino-matter-book.yml
   assemble:
-    needs: [plan, build, logic, cosmic, neutrino]
-    if: always() && !cancelled() && needs.plan.result == 'success'
+    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino]
+    if: always() && !cancelled() && needs.plan.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -98,6 +115,7 @@ jobs:
           QFT_RESULT: ${{ needs.build.result }}
           LOGIC_RESULT: ${{ needs.logic.result }}
           COSMIC_RESULT: ${{ needs.cosmic.result }}
+          COSMIC_PHYSICS_RESULT: ${{ needs.cosmic_physics.result }}
           NEUTRINO_RESULT: ${{ needs.neutrino.result }}
         run: python3 scripts/publish_textbooks.py assemble
       - name: 教科書ポータルの生成とリンク検査

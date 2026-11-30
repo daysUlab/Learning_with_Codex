@@ -61,9 +61,11 @@ def add_portal_links(site, books):
         raise ValueError("教科書ライブラリへのリンク追加対象不足")
     print(f"教科書ライブラリへの戻りリンク: {count}ページ")
 
-def render(site, catalog_path=ROOT/"textbook_portal/catalog.json"):
+def render(site, catalog_path=ROOT/"textbook_portal/catalog"):
     site=Path(site)
-    books=json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+    catalog_path=Path(catalog_path)
+    books=([json.loads(f.read_text(encoding="utf-8")) for f in sorted(catalog_path.glob("*.json"))]
+           if catalog_path.is_dir() else json.loads(catalog_path.read_text(encoding="utf-8")))
     versions=json.loads((site/"textbook-versions.json").read_text(encoding="utf-8"))
     from publish_textbooks import BOOKS
     expected={(group,("qft" if group=="qft" else sub)+"/",
