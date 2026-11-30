@@ -156,6 +156,8 @@ class PublicationTests(unittest.TestCase):
         folder=p.BOOKS["cosmic"][0]
         workflow=".github/workflows/"+p.BOOKS["cosmic"][1]
         def fake_command(*args, capture=False):
+            if args[1]=="show":
+                return "旧workflow"
             if args[-1]==workflow:
                 return "100644 blob workflow\t"+workflow+"\n"
             revision=args[3]
@@ -163,6 +165,44 @@ class PublicationTests(unittest.TestCase):
         with patch.object(p,"command",side_effect=fake_command):
             self.assertEqual(p.fingerprint("cosmic","one"),p.fingerprint("cosmic","two"))
             self.assertNotEqual(p.fingerprint("cosmic","one"),p.fingerprint("cosmic","chapter"))
+
+    def test_ready_pr_candidate(self):
+        repo="daysUlab/Learning_with_Codex"
+        sha="a"*40
+        record=dict(id=8,status="completed",conclusion="success",event="pull_request",
+                    head_branch="work-qft",head_repository={"full_name":repo},
+                    repository={"full_name":repo},path=".github/workflows/qft-book.yml",
+                    head_sha=sha,pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-qft"}}])
+        artifacts={"artifacts":[{"name":"qft-book","expired":False}]}
+        job={"name":"build","conclusion":"success","steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(record,"qft",sha,"key")["origin"],"candidate")
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[])]}):
+                self.assertIsNone(p.candidate_artifact(record,"qft",sha,"key"))
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[{"name":p.CANDIDATE_STEP,"conclusion":"skipped"}])]}):
+                self.assertIsNone(p.candidate_artifact(record,"qft",sha,"key"))
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},{"artifacts":[{"name":"qft-book","expired":True}]}]):
+                self.assertIsNone(p.candidate_artifact(record,"qft",sha,"key"))
+            self.assertFalse(p.trusted_candidate(dict(record,pull_requests=[]),"qft",sha))
+            self.assertFalse(p.trusted_candidate(dict(record,head_repository={"full_name":"fork/repo"}),"qft",sha))
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(record,"qft",sha))
+            self.assertIsNone(p.candidate_artifact(record,"qft",sha,"different"))
+
+    def test_trigger_only_fingerprint_compatibility(self):
+        folder, workflow, _=p.BOOKS["qft"]
+        original="name: test\non:\n  workflow_call:\n  workflow_dispatch:\njobs:\n  build:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - run: quarto render\n"
+        modified=original.replace("  workflow_dispatch:\n","  workflow_dispatch:\n"+p.candidate_trigger_block(folder,workflow)).replace("  build:\n","  build:\n"+p.CANDIDATE_GUARD).replace("      - uses: actions/checkout@v4\n",p.CANDIDATE_CHECKOUT)
+        self.assertEqual(p.canonical_workflow(modified,folder,workflow),original)
+        self.assertNotEqual(p.canonical_workflow(modified.replace("quarto render","quarto render --to html"),folder,workflow),original)
+        self.assertEqual(p.canonical_workflow(modified.replace("CANDIDATE_SHA:", "OTHER_SHA:"),folder,workflow),modified.replace("CANDIDATE_SHA:", "OTHER_SHA:"))
+        data=original.encode()
+        blob=p.subprocess.run(["git","hash-object","--stdin"], input=data, stdout=p.subprocess.PIPE, check=True).stdout.decode().strip()
+        path=".github/workflows/"+workflow
+        line="100644 blob "+("a"*40)+"\t"+path+"\n"
+        with patch.object(p,"command",return_value=modified):
+            self.assertEqual(p.workflow_fingerprint_line("sha",path,folder,workflow,line),"100644 blob "+blob+"\t"+path+"\n")
 
     def test_candidate_not_fallback(self):
         with patch.object(p,"fingerprint",return_value="key"), patch.object(p,"verified_artifact_sources",

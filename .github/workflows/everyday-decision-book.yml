@@ -2,13 +2,34 @@ name: 日常の意思決定 教科書ビルド
 on:
   workflow_call:
   workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+    paths:
+      - 'math_tower/everyday_decision_optimization/**'
+      - '.github/workflows/everyday-decision-book.yml'
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: 公開候補の原稿コミット確認
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          workflow="${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}"
+          workflow="${workflow%@*}"
+          case "$workflow" in .github/workflows/*.yml) ;; *) exit 1;; esac
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- "$workflow"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

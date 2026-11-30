@@ -38,6 +38,39 @@ def command(*args, capture=False):
     return subprocess.run(args, check=True, text=True,
                           stdout=subprocess.PIPE if capture else None).stdout
 
+def candidate_trigger_block(folder, workflow):
+    return (
+        "  pull_request:\n"
+        "    types: [opened, reopened, ready_for_review, synchronize]\n"
+        "    branches: [main]\n"
+        "    paths:\n"
+        f"      - '{folder}/**'\n"
+        f"      - '.github/workflows/{workflow}'\n"
+    )
+
+CANDIDATE_GUARD = "    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))\n"
+CANDIDATE_CHECKOUT = "      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}\n      - name: 公開候補の原稿コミット確認\n        if: github.event_name == 'pull_request'\n        env:\n          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = \"$CANDIDATE_SHA\"\n          workflow=\"${GITHUB_WORKFLOW_REF#\"$GITHUB_REPOSITORY/\"}\"\n          workflow=\"${workflow%@*}\"\n          case \"$workflow\" in .github/workflows/*.yml) ;; *) exit 1;; esac\n          git fetch --no-tags --depth=1 origin \"$GITHUB_SHA\"\n          git diff --exit-code \"$CANDIDATE_SHA\" \"$GITHUB_SHA\" -- \"$workflow\"\n"
+CANDIDATE_STEP = "公開候補の原稿コミット確認"
+
+def canonical_workflow(content, folder, workflow):
+    """起動・head確認だけの既知の追加を厳密に除外。ビルド手順変更は保持。"""
+    trigger = candidate_trigger_block(folder, workflow)
+    if all(content.count(block) == 1 for block in (trigger, CANDIDATE_GUARD, CANDIDATE_CHECKOUT)):
+        return (content.replace(trigger, "", 1)
+                .replace(CANDIDATE_GUARD, "", 1)
+                .replace(CANDIDATE_CHECKOUT, "      - uses: actions/checkout@v4\n", 1))
+    return content
+
+def workflow_fingerprint_line(sha, path, folder, workflow, line):
+    content = command("git", "show", f"{sha}:{path}", capture=True)
+    normalized = canonical_workflow(content, folder, workflow)
+    if normalized == content:
+        return line
+    data = normalized.encode("utf-8")
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+    # git ls-treeのモード・パスはそのまま保持する。
+    return re.sub(r"(?<= blob )[0-9a-f]{40}(?=\t)", blob, line, count=1)
+
 def fingerprint(book, sha):
     folder, workflow, _ = BOOKS[book]
     workflow_path = ".github/workflows/" + workflow
@@ -51,6 +84,7 @@ def fingerprint(book, sha):
     # 直接の管理文書だけを除外。原稿、図、設定、コードはすべて対象。
     excluded = {folder + "/" + name for name in MANAGEMENT_FILES}
     entries = [line for line in source.splitlines() if line.split("\t", 1)[-1] not in excluded]
+    build = workflow_fingerprint_line(sha, workflow_path, folder, workflow, build)
     value = "\n".join(entries) + "\n" + build
     return hashlib.sha256(f"textbook-bundle-v{SCHEMA}\\n{value}".encode()).hexdigest()
 
@@ -100,11 +134,15 @@ def ancestor(source, sha):
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
 
 def trusted_candidate(run, book, sha):
-    """同一repoの手動公開候補のみ。mainへ取り込まれた実コミットを要求。"""
+    """同一repoの公開候補。mainへ取り込まれた実コミットを要求。"""
     repo = os.environ.get("GITHUB_REPOSITORY")
     return bool(repo and run.get("status") == "completed"
                 and run.get("conclusion") == "success"
-                and run.get("event") == "workflow_dispatch"
+                and run.get("event") in ("workflow_dispatch", "pull_request")
+                and (run.get("event") != "pull_request" or any(
+                    pr.get("base", {}).get("ref") == "main" and
+                    pr.get("head", {}).get("ref") == run.get("head_branch")
+                    for pr in run.get("pull_requests", [])))
                 and run.get("head_branch", "").startswith("work-")
                 and (run.get("head_repository") or {}).get("full_name") == repo
                 and (run.get("repository") or {}).get("full_name") == repo
@@ -119,7 +157,12 @@ def candidate_artifact(run, book, sha, key):
         return None
     jobs = api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
     expected = "render" if book in ("cosmic", "cosmic_physics") else "build"
-    if not any(j["name"] == expected and j["conclusion"] == "success" for j in jobs):
+    successful = [j for j in jobs if j["name"] == expected and j["conclusion"] == "success"]
+    if not successful:
+        return None
+    if run.get("event") == "pull_request" and not any(
+            s.get("name") == CANDIDATE_STEP and s.get("conclusion") == "success"
+            for j in successful for s in j.get("steps", [])):
         return None
     items = api(f"actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]
     present = {a["name"] for a in items if not a["expired"]}
@@ -184,16 +227,19 @@ def verified_artifact_sources(sha, keys):
                 candidates[b].append(dict(run=str(run["id"]),sha=source,key=key,origin="main"))
         if all(any(c["key"]==keys[b] for c in candidates[b]) for b in BOOKS):
             break
-    # mainで一致する版がない教材だけ、専用手動ビルドを探索。
+    # mainで一致する版がない教材だけ、成功したPR/手動候補を探索。
     for b in BOOKS:
         if any(c["key"]==keys[b] for c in candidates[b]):
             continue
         workflow=BOOKS[b][1]
-        listing=api(f"actions/workflows/{workflow}/runs?event=workflow_dispatch&status=success&per_page=100",missing_ok=True)
-        for run in (listing or {}).get("workflow_runs", []):
-            selected=candidate_artifact(run,b,sha,keys[b])
-            if selected:
-                candidates[b].append(selected)
+        for event in ("pull_request", "workflow_dispatch"):
+            listing=api(f"actions/workflows/{workflow}/runs?event={event}&status=success&per_page=100",missing_ok=True)
+            for run in (listing or {}).get("workflow_runs", []):
+                selected=candidate_artifact(run,b,sha,keys[b])
+                if selected:
+                    candidates[b].append(selected)
+                    break
+            if any(c["key"] == keys[b] for c in candidates[b]):
                 break
     return candidates
 

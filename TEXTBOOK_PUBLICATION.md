@@ -168,14 +168,20 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 ## 2026-11-30 公開候補昇格方式（移行仕様・上記の旧手順に優先）
 
 - 作業中は work-教材名 に蓄積し、draft PRを維持。pushで変更教材の原稿・数値検査のみ実行する。通常のpushでQuarto/TeXを実行しない。
-- 公開承認時は対象教材の個別workflowを workflow_dispatch で work-教材名 上の最新headに実行し、必須検査の成功・成果物・非ブロッキング診断を確認する。公開時はmerge commitを使用し、候補原稿コミットをmainの祖先として保持する。未承認の候補を本番採用しない。
-- main公開は従来の単一Pages assemble/deploy。既存main成果物または同一リポジトリの成功した手動候補CIを、workflowパス・個別job成功・期限内artifact・main祖先・入力fingerprint一致で検証して再利用する。PRイベントの生成物は採用しない。未公開の候補はfallbackにしない。一度公開された候補は公開manifestとrun・原稿コミット・ハッシュを照合できる場合のみ既公開版として保持する。期限切れ・一致なしは対象教材のみ再生成する。
+- 公開承認時はDraft PRをReady for reviewに変更して対象教材の個別workflowを起動する。Ready状態の追加pushでも再実行される。workflow_dispatchは任意の予備経路。PRは同一repo・main向け・work-ブランチに限定し、head SHAを明示checkout・照合する。必須検査の成功・成果物・非ブロッキング診断を確認する。公開時はmerge commitを使用し、候補原稿コミットをmainの祖先として保持する。未承認の候補を本番採用しない。
+- main公開は従来の単一Pages assemble/deploy。既存main成果物または同一リポジトリの成功したPR/手動候補CIを、workflowパス・個別job成功・期限内artifact・main祖先・入力fingerprint一致で検証して再利用する。PR候補はさらに原稿コミット確認ステップの成功を要求する。旧PR成果物、fork、未統合コミット、期限切れは採用しない。未公開の候補はfallbackにしない。一度公開された候補は公開manifestとrun・原稿コミット・ハッシュを照合できる場合のみ既公開版として保持する。期限切れ・一致なしは対象教材のみ再生成する。
 - 宇宙物理前編（cosmic）と後編（cosmic_physics）を別ビルド単位に分割。URLは不変。カタログは textbook_portal/catalog/ の教材別JSONに分離。公開共通PRは回帰試験のみ、mainでのみ組立・公開する。旧版保持の条件と公開manifestの照合は維持する。
 - fingerprint v2は各冊の入力ファイルと個別workflowを対象にし、直下の管理文書だけ除外する。旧版artifactは移行時のfallbackに利用できる。初回はworkflow・fingerprint変更のため再ビルドが発生し得る。成果物はActions artifact（期限あり）に保持し、公開manifestのrunを探索ヒントにする。新規Release・生成物の原稿ブランチ保存はしない。
 - 新規教材の登録は別PRで個別CI・公開BOOKS・カタログ・共通workflowを整合させる。既存の執筆PRは勝手に変更しない。
+
+### PR状態による公開候補起動（2026-11-30追補）
+
+- Draftで通常push→軽量CI。公開承認後にReady for review→対象個別フルCI。追加修正は原則Draftに戻してpushし、改めてReadyにする。手動起動を必須にしない。一時起動workflowは不要。
+- PRイベントでは仮マージコミットでなくPR headを明示checkoutし、git rev-parseで一致を検査し、PR仮マージコミットとheadの個別workflowも完全一致させる。異なる場合は対象ブランチへmainの基盤変更を取り込んでから再検証する。APIのrun head・同一repo・main向けPR・成功jobのコミット確認ステップ・artifact有効期限・main祖先・入力一致を検証して本番採用。
+- 指定された起動・checkout・head照合ブロックのみをfingerprint上で正規化し、従来の手動候補と保存済み成果物のハッシュ互換性を維持する。その他のビルド手順変更は従来通りハッシュを変える。共通基盤専用work-publication-*では教材フルCIを起動しない。
 
 ## 第6冊：日常の意思決定と行動最適化の登録
 
 - 公開キー `decision`、入力 `math_tower/everyday_decision_optimization/`、個別 `everyday-decision-book.yml`、artifact `everyday-decision-book`、共通job `decision / build`。
 - `/decision/` と `/decision/everyday-decision.pdf`、カタログ `textbook_portal/catalog/06-decision.json`。QFT旧URL・他5冊のキー・入力ハッシュは変更しない。
-- この登録PRは教材本体PR #172の最新候補の手動CI・生成物品質検査成功を確認し、教材本体をmerge commitでmainへ統合した後にのみマージする。先に登録をマージすると未承認原稿のビルドが始まるため禁止。登録PRの回帰試験が成功しても教材の品質検査に代用しない。
+- この登録PRは教材本体PR #172の最新候補のReady for reviewまたは互換性が確認された手動CI・生成物品質検査成功を確認し、教材本体をmerge commitでmainへ統合した後にのみマージする。先に登録をマージすると未承認原稿のビルドが始まるため禁止。登録PRの回帰試験が成功しても教材の品質検査に代用しない。
