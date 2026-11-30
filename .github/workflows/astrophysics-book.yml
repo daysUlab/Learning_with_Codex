@@ -58,6 +58,9 @@ jobs:
           test -s _book/chapters/44_schwarzschild.html
           test -s _book/chapters/45_black_hole_orbits.html
           test -s _book/chapters/46_kerr_spacetime.html
+          test -s _book/chapters/47_relativistic_stellar_structure.html
+          test -s _book/chapters/48_gravitational_waves.html
+          test -s _book/chapters/49_flrw_geometry.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

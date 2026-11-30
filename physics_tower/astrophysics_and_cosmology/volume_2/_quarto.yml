@@ -33,6 +33,9 @@ book:
     - chapters/44_schwarzschild.qmd
     - chapters/45_black_hole_orbits.qmd
     - chapters/46_kerr_spacetime.qmd
+    - chapters/47_relativistic_stellar_structure.qmd
+    - chapters/48_gravitational_waves.qmd
+    - chapters/49_flrw_geometry.qmd
 
 format:
   html:

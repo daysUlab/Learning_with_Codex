@@ -399,3 +399,76 @@ for n,stem,count,sections in [(44,"schwarzschild",5,7),(45,"black_hole_orbits",5
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第44〜46章：真空解・円軌道・Kerr限界軌道・自作15図の検査成功")
+
+# 第47〜49章：TOV、重力波、FLRW
+from math import sinh, cosh, log
+def tov_pressure(x,C):
+    A=sqrt(1-2*C)
+    B=sqrt(1-2*C*x*x)
+    return (B-A)/(3*A-B)
+def tov_rhs(x,p,C):
+    return -C*x*(1+p)*(1+3*p)/(1-2*C*x*x)
+# 解析解を微分して方程式と比較。表面からのRK4積分でも独立に照合。
+for C in (.00001,.1,.1723,.35):
+    assert isclose(tov_pressure(1,C),0,abs_tol=1e-12)
+    for x in (.1,.5,.9):
+        dx=1e-5
+        p=tov_pressure(x,C)
+        assert isclose((tov_pressure(x+dx,C)-tov_pressure(x-dx,C))/(2*dx),tov_rhs(x,p,C),rel_tol=2e-5,abs_tol=1e-10)
+    p=0.
+    nstep=2000
+    dt=-1/nstep
+    for i in range(nstep):
+        x=1+i*dt
+        k1=tov_rhs(x,p,C)
+        k2=tov_rhs(x+dt/2,p+dt*k1/2,C)
+        k3=tov_rhs(x+dt/2,p+dt*k2/2,C)
+        k4=tov_rhs(x+dt,p+dt*k3,C)
+        p+=dt*(k1+2*k2+2*k3+k4)/6
+    assert isclose(p,tov_pressure(0,C),rel_tol=1e-7,abs_tol=1e-12)
+assert isclose(tov_pressure(0,1e-5),.5e-5,rel_tol=1e-4)
+C=1.4*mu_sun/(12000*c*c)
+rho=3*1.4*M_sun/(4*pi*12000**3)
+assert isclose(C,.1723,rel_tol=.001)
+assert isclose(rho,3.85e17,rel_tol=.005)
+
+assert isclose(C/2*rho*c*c,2.9773509309235655e+33,rel_tol=.001)
+assert isclose(tov_pressure(0,C)*rho*c*c,4.606112782125045e+33,rel_tol=.001)
+
+# 波動方程式・差動干渉計・チャープの例
+assert isclose(4000*1e-21,4e-18)
+assert isclose(4*pi*4e-18/(1064e-9),4.7e-11,rel_tol=.01)
+mc=1.4*2**(-1/5)
+assert isclose(mc,1.219,rel_tol=.001)
+def chirp_time(f):
+    return 5/256*(mu_sun*mc/c**3)**(-5/3)*(pi*f)**(-8/3)
+def fdot(f):
+    return 96/5*pi**(8/3)*(mu_sun*mc/c**3)**(5/3)*f**(11/3)
+assert isclose(chirp_time(100)*fdot(100)/100,3/8)
+assert isclose(chirp_time(200)/chirp_time(100),2**(-8/3))
+
+assert isclose(chirp_time(100),2.159622161981034,rel_tol=.001)
+
+# FLRW空間の座標変換・赤方偏移・距離
+for x in (.2,.5,1):
+    assert isclose(cos(x)**2,1-sin(x)**2)
+    assert isclose(cosh(x)**2,1+sinh(x)**2)
+assert isclose(1/(1+2),1/3)
+assert isclose(3.085677581491367e22/70000/yr/1e9,14,rel_tol=.005)
+assert isclose(log(3),1.0986122886681098)
+source=json.loads((root/"scripts/figures_47_49.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(47,"relativistic_stellar_structure",5,7),(48,"gravitational_waves",5,7),(49,"flrw_geometry",5,7)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第47〜49章：TOV解析・RK4照合・チャープ・FLRW・自作15図の検査成功")
