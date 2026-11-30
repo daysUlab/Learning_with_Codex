@@ -36,6 +36,9 @@ book:
     - chapters/47_relativistic_stellar_structure.qmd
     - chapters/48_gravitational_waves.qmd
     - chapters/49_flrw_geometry.qmd
+    - chapters/50_friedmann_equations.qmd
+    - chapters/51_thermal_history.qmd
+    - chapters/52_structure_formation.qmd
 
 format:
   html:

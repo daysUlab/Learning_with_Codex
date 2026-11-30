@@ -1,5 +1,25 @@
 [
   {
+    "id": "database",
+    "group": "database",
+    "category": "情報科学",
+    "series": "データベース理論",
+    "title": "集合論から学ぶデータベース理論",
+    "subtitle": "関係モデル・正規化・SQL・データ基盤設計",
+    "description": "集合・直積・関係から出発し、関数従属性と正規化、DBMSの内部構造、製造業と分析基盤の設計へ進む計画。",
+    "level": "高校数学から専門へ",
+    "status": "第1〜4章初稿・第1〜3章原稿一次レビュー",
+    "topics": [
+      "集合論",
+      "正規化",
+      "SQL"
+    ],
+    "html": "database/",
+    "pdf": "database/database-theory.pdf",
+    "motif": "R ⊆ D₁ × D₂",
+    "color": "teal"
+  },
+  {
     "id": "qft",
     "group": "qft",
     "category": "物理学",
@@ -68,7 +88,7 @@
     "subtitle": "宇宙のロマンを数学で再現する",
     "description": "前編の発見を数理モデルから理解する。古典力学、相対論、微分幾何学、宇宙論へ進む計画。",
     "level": "高校数学から専門へ",
-    "status": "第27〜49章初稿",
+    "status": "第27〜52章初稿",
     "topics": [
       "宇宙論",
       "相対論",
@@ -98,25 +118,5 @@
     "pdf": "neutrino/neutrino-matter.pdf",
     "motif": "νₑ → νμ",
     "color": "violet"
-  },
-  {
-    "id": "database",
-    "group": "database",
-    "category": "情報科学",
-    "series": "データベース理論",
-    "title": "集合論から学ぶデータベース理論",
-    "subtitle": "関係モデル・正規化・SQL・データ基盤設計",
-    "description": "集合・直積・関係から出発し、関数従属性と正規化、DBMSの内部構造、製造業と分析基盤の設計へ進む計画。",
-    "level": "高校数学から専門へ",
-    "status": "第1〜4章初稿・第1〜3章原稿一次レビュー",
-    "topics": [
-      "集合論",
-      "正規化",
-      "SQL"
-    ],
-    "html": "database/",
-    "pdf": "database/database-theory.pdf",
-    "motif": "R ⊆ D₁ × D₂",
-    "color": "teal"
   }
 ]
