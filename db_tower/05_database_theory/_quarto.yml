@@ -44,6 +44,8 @@ book:
         - chapters/20_manufacturing.qmd
         - chapters/21_schema_sql.qmd
         - chapters/22_dimensional.qmd
+        - chapters/23_lakehouse.qmd
+        - chapters/24_capstone.qmd
     - references.qmd
 format:
   html:

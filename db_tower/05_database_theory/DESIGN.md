@@ -55,3 +55,6 @@ qmd正本、Quarto MathJax HTML・日本語LuaLaTeX PDF（A5、11pt）。原稿�
 - 新mainの共通軽量検査にはまだDBの登録がないため、暫定の教材専用 database-theory-source.yml でpush時に図再生成・原稿/数値/SQL検査・図の差分を確認する。Quarto/TeXは起動しない。database-theory-book.yml は workflow_call / workflow_dispatch のみとする。
 - 公開登録は未実施。公開承認時に別PR（共通基盤変更は work-publication-infrastructure）で、個別workflowのmain登録、共通原稿検査、BOOKS/JOB_NAMES、共通公開workflow、教材別 textbook_portal/catalog/database.json、回帰試験を整合させる。workflow_dispatch は既定ブランチ上のworkflow登録が必要なため、登録順序と未承認公開の防止を確認してから実行する。公開対象に登録するまでは既存5冊の公開対象を増やさない。暫定軽量CIは共通登録後に重複しないよう整理する。
 - 検証済み候補の入力ハッシュ・成果物の目視・公開承認を確認し、merge commitで昇格する。通常の章追加ではルートや共通workflowを変更しない。
+
+## 公開基盤の再改修（2026-11-30、main a7f078375a954c7030eedf8d18233c8779429dc3）
+最新のAGENTS.md / TEXTBOOK_PUBLICATION.mdでは公開承認後のReady for reviewを個別候補CIの主経路とし、workflow_dispatchは予備に変更された。上の旧手動必須記述に優先する。本教材は現時点でDraft維持・未登録。公開準備時に新方式の個別workflow登録・head照合・カタログ・共通基盤登録を別工程で整合させる。起動専用workflowは作成しない。今回は教材内のみ更新しmain同期や統合を行わない。

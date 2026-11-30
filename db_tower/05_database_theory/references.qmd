@@ -38,3 +38,12 @@
 - Ralph Kimball, [Fact Tables](https://www.kimballgroup.com/2008/11/fact-tables/) (2008-11)：粒度の宣言、イベント・定期・累積スナップショットの説明を確認。
 - Kimball Group, [Additive, Semi-Additive, and Non-Additive Facts](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/)：加法性、比率の分子・分母の集約を確認。
 - Microsoft Learn, [Understand star schema and the importance for Power BI](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)：スター型、代理キー、スノーフレーク型、Type 1/2 SCDの該当節を確認。Power BI固有の実装を一般のDBMSへ一般化しない。本書の製造業データ・図・SQLは独自の架空例。
+
+## 第23〜24章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Apache Parquet, [File Format](https://parquet.apache.org/docs/file-format/)（2024-07-07更新）、[Concepts](https://parquet.apache.org/docs/concepts/)：row group、column chunk、page、メタデータによる読み取り。
+- Snowflake, [Micro-partitions & Data Clustering](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions)、[Overview of warehouses](https://docs.snowflake.com/en/user-guide/warehouses-overview)：標準テーブルの自動マイクロパーティション、pruning、計算資源。継続更新型サービスの2026-11-30閲覧時点の説明。
+- Databricks on AWS, [What is Delta Lake in Databricks?](https://docs.databricks.com/aws/en/delta/)（2026-07-10更新）、[Data skipping](https://docs.databricks.com/aws/en/tables/data-skipping)（2026-06-18更新）、[Use liquid clustering for tables](https://docs.databricks.com/aws/en/tables/clustering)（2026-07-10更新）：Delta Lakeのログ、ファイル統計、DeltaテーブルのRuntime 15.4 LTS以降の一般提供を確認。
+- Databricks on AWS, [Best practices for performance efficiency](https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices)：小ファイル・配置の保守。
+- Apache Spark 3.5.7, [Performance Tuning](https://spark.apache.org/docs/3.5.7/sql-performance-tuning.html)：AQE、shuffle後の区画結合、broadcastへの切替、skew対処。各機能は設定と実行条件に依存する。
+- 本章の配置・費用の計算とSQLite実験は独自の教育用モデル。Snowflake・Databricks・Spark実機の測定や実際の料金比較ではない。

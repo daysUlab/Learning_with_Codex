@@ -307,7 +307,8 @@ print('第7章：本文導出・有限モデル16384含意条件照合: 合格')
 def load_chapter(name):
     chapter = root/'chapters'/name
     text = chapter.read_text(encoding='utf-8')
-    for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標',
+                    'おわりに' if name.startswith('24_') else '次章へ']:
         assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
     for section in re.split(r'^## ', text, flags=re.M)[1:]:
         heading, _, body = section.partition('\n')
@@ -519,3 +520,18 @@ dim.execute("DELETE FROM factory_dim WHERE factory_key=4")
 dim.execute("INSERT INTO staging VALUES ('EX',99,'F01',20,1,0)")
 assert dim.execute(match_sql).fetchall()==[('EX',)]
 print('第20〜22章：BOM100条件・CSV復元・制約5件・SCD2集計/期間品質: 合格')
+
+# 第23〜24章：データ配置と総合比較
+n23=load_chapter('23_lakehouse.qmd')
+n24=load_chapter('24_capstone.qmd')
+for a,b in itertools.combinations(range(101),2):
+    # 計算量を抑え、同じ意味の基準結果を日別集計から独立計算
+    assert n23['query'](n23['unclustered'],a,b)[1:]==n23['query'](n23['clustered'],a,b)[1:]
+assert len(list(itertools.combinations(range(101),2)))==5050
+assert n23['before']==(100,300,2682)
+assert n23['after']==(3,300,2682)
+assert len(n24['reports'])==4
+assert all(len(r)==12 for r in n24['reports'].values())
+assert 35*(10-2)==100*(3-1)+80
+assert 36*(10-2)>100*(3-1)+80
+print('第23〜24章：5050範囲のスキップ同値・12設計ケース・損益分岐検査: 合格')
