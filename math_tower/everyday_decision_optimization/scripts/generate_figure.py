@@ -67,7 +67,7 @@ def lineplot(name,xlabel,ylabel,xmax,ymax,curves,xticks,yticks):
     lines=''
     for i,(color,points,label) in enumerate(curves):
         pts=' '.join(f'{x(a):.2f},{y(b):.2f}' for a,b in points)
-        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="76" y="{15+i*14}" fill="{color}">{label}</text>'
+        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="{76 if len(curves)<=2 else 76+220*(i%2)}" y="{15+i*14 if len(curves)<=2 else 15+14*(i//2)}" fill="{color}">{label}</text>'
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330"><rect width="520" height="330" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{labels}<path d="M70 40 V278 H470" stroke="#263548" fill="none"/>{lines}<text x="270" y="321" text-anchor="middle">{xlabel}</text><text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">{ylabel}</text></g></svg>'
     p=Path(__file__).resolve().parents[1]/'figures'/name
     p.parent.mkdir(exist_ok=True)
@@ -138,9 +138,69 @@ def render_part3():
     scatter('09_pareto.svg','Mean score (min)','P95 score (min)',[(z['mean'],z['p95']) for z in normal],3.5,7.1,5,7.3,[4,5,6,7],[5,5.5,6,6.5,7])
     scatter('09_robust.svg','Worst mean (min)','Maximum regret (min)',[(z['worst'],z['regret']) for z in rr],9,12.2,0,3.2,[9,10,11,12],[0,1,2,3])
 
+def render_part4():
+    from everyday_models import queue,orders,km,recovery,OBS
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=250):
+        (out/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>',encoding='utf-8')
+    rhos=[i/100 for i in range(1,97)]
+    lineplot('10_queue.svg','Utilization','Mean total time (min)',1,65,[(blue,[(p,queue(p*24,24)['W']) for p in rhos],'M/M/1: service 24/h')],[0,.25,.5,.75,1],[0,15,30,45,60])
+    ts=range(0,41)
+    lineplot('10_routes.svg','Trip time (min)','Cumulative probability',40,1,[(blue,[(t,max(0,min(1,(t-25)/10))) for t in ts],'Route A'),(orange,[(t,max(0,min(1,(t-20)/20))) for t in ts],'Route B')],[0,10,20,30,40],[0,.25,.5,.75,1])
+    pos={'S':(70,125),'A':(230,45),'B':(450,125),'C':(230,205)}
+    body=''
+    for a,b,d in [('S','A',4),('S','B',8),('S','C',6),('A','B',4),('A','C',7),('B','C',3)]:
+        x,y=pos[a]; u,v=pos[b]; dx,dy=(14,-12) if (a,b)==('A','C') else (0,-8)
+        body+=f'<path d="M{x} {y} L{u} {v}" stroke="#94a3b8" fill="none"/><text x="{(x+u)/2+dx}" y="{(y+v)/2+dy}" text-anchor="middle">{d} min</text>'
+    for a,(x,y) in pos.items():
+        body+=f'<circle cx="{x}" cy="{y}" r="21" fill="#e5eff8" stroke="{blue}"/><text x="{x}" y="{y+5}" text-anchor="middle">{a}</text>'
+    save('11_network.svg',body)
+    body='<text x="16" y="17">Total time (min); blue = feasible</text>'
+    for i,o in enumerate(orders()):
+        y=28+i*33; width=o['total']*5.6; color=blue if o['feasible'] else gray
+        body+=f'<text x="20" y="{y+16}">{o["order"]}</text><rect x="80" y="{y}" width="{width}" height="21" fill="{color}"/><text x="{85+width}" y="{y+16}">{o["total"]}</text>'
+    save('11_orders.svg',body,242)
+    points=[(0,1),(2,1),(2,.8),(4,.8),(4,.6),(5,.6),(5,.4),(6,.4)]
+    lineplot('12_survival.svg','Observed time (days)','Survival probability',6,1,[(blue,points,'Kaplan-Meier'),(orange,[(i/20,exp(-3/23*i/20)) for i in range(121)],'Exponential fit')],[0,1,2,3,4,5,6],[0,.2,.4,.6,.8,1])
+    ts=range(91)
+    lineplot('12_validation.svg','Time (days)','Unrestored fraction',90,1,[(blue,[(t,recovery(t)[0]) for t in ts],'A: exponential'),(orange,[(t,recovery(t)[1]) for t in ts],'B: Weibull'),(gray,[(t,recovery(t)[2]) for t in ts],'C: piecewise'),('#18212b',OBS,'Synthetic points (joined)')],[0,15,30,45,60,75,90],[0,.25,.5,.75,1])
+
+def render_part5():
+    from disaster_models import communication,home_grid
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=240):
+        (out/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>',encoding='utf-8')
+    def blocks(labels):
+        body=''
+        for i,(label,detail,color) in enumerate(labels):
+            y=10+i*74
+            body+=f'<rect x="60" y="{y}" width="400" height="50" rx="7" fill="white" stroke="{color}" stroke-width="2"/><text x="260" y="{y+20}" text-anchor="middle" font-weight="bold">{label}</text><text x="260" y="{y+38}" text-anchor="middle">{detail}</text>'
+            if i<len(labels)-1: body+=f'<path d="M260 {y+50} v24 l-5 -8 m5 8 5 -8" fill="none" stroke="#64748b"/>'
+        return body
+    save('13_constraint.svg',blocks([('Public instructions and urgent needs','Protect life; stop model if assumptions fail',orange),('Allowed actions only','Safety, access, acceptance, ability',gray),('Compare conditional costs','No unsafe action in the optimization',blue)]),230)
+    save('13_facilities.svg',blocks([('Emergency refuge','Immediate protection from specific hazards',orange),('Temporary stay','Support for stranded people',gray),('Evacuation shelter','Living support when return is not possible',blue)]).replace('v24 l-5 -8 m5 8 5 -8','v0'),230)
+    qs=[i/100 for i in range(101)]
+    lineplot('14_communication.svg','Common outage probability','Contact success probability',1,1,[(blue,[(q,communication(q,.6,.5)[0]) for q in qs],'One channel'),(orange,[(q,communication(q,.6,.5)[1]) for q in qs],'Two channels')],[0,.25,.5,.75,1],[0,.25,.5,.75,1])
+    body='<text x="15" y="20">Waiting / verified conditions (gray), travel (blue)</text>'
+    for i,(label,g,d) in enumerate([('Distant',72,6),('Nearby',36,2),('Nearby, same gate',72,2)]):
+        y=40+i*57
+        body+=f'<text x="12" y="{y+15}" font-size="11">{label}</text><rect x="135" y="{y}" width="{g*4}" height="22" fill="{gray}"/><rect x="{135+g*4}" y="{y}" width="{d*4}" height="22" fill="{blue}"/><text x="{140+(g+d)*4}" y="{y+16}">{g+d} h</text>'
+    save('14_gates.svg',body,218)
+    ts=range(31)
+    lineplot('15_deficit.svg','Days','Unrestored probability',30,1,[(blue,[(t,exp(-t/10)) for t in ts],'Synthetic recovery survival'),(orange,[(t,exp(-t/10)) for t in range(7,15)],'Integrate from day 7 to 14')],[0,7,14,21,30],[0,.25,.5,.75,1])
+    body='<text x="12" y="17">Mean days: home shortage (orange), support stay (blue)</text>'
+    for i,z in enumerate(home_grid()):
+        y=35+i*34
+        body+=f'<text x="12" y="{y+12}" font-size="11">B={z["b"]}, k={z["k"]}</text><rect x="110" y="{y}" width="{z["l"]*32}" height="12" fill="{orange}"/><rect x="110" y="{y+13}" width="{z["stay"]*32}" height="12" fill="{blue}"/><text x="{115+z["l"]*32}" y="{y+10}" font-size="10">{z["l"]:.2f}</text><text x="{115+z["stay"]*32}" y="{y+23}" font-size="10">{z["stay"]:.2f}</text>'
+    save('15_sensitivity.svg',body,250)
+
 if __name__=='__main__':
     render()
     render_bayes()
     render_stopping()
     render_part2()
     render_part3()
+    render_part4()
+    render_part5()

@@ -1,5 +1,18 @@
 # 参考文献 {.unnumbered}
 
 - 第1・6章の駐車実験は本書の匿名仮想モデル（research/parking のコード・保存集計）。別集計実装で全455件一致。実測ではない。
-- 第1〜9章の数式・簡易例・図・演習は本書独自の説明と仮想モデル。
+- 第1〜15章の数式・簡易例・図・演習は本書独自の説明と仮想モデル。
 - 災害編では公的資料の出典・確認日・参照範囲を明記する。非公開研究リンクや個人との対応は含めない。
+
+- 石川県「第15回災害対策本部員会議」2024-01-08、生活環境部水道関係（PDFの42–43ページ）、[公的資料](https://www.pref.ishikawa.lg.jp/saigai/documents/0108shiryou.pdf)。2026-11-30抽出本文確認。断水と給水対応が別記されることのみ参照。PDF画像照合失敗のため戸数は転載しない。
+
+## 災害編の公的資料（2026-11-30、HTML本文・検索抜粋を確認）
+
+- 消防庁 [地震に自信を：まず落ち着いて身の安全を確保する](https://www.fdma.go.jp/publication/database/jishin2jishin/post17.html)、[地震防災マニュアル：火災に遭遇した場合](https://www.fdma.go.jp/relocation/bousai_manual/lat/later32.html)。初動と退避の区別。[雲南消防本部：火災からの避難方法](https://www.unnan.jp/unnan119/s_prevention/s_43/s_p203)（避難後に戻らない）。
+- 気象庁 [津波から身を守るために](https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/)。津波時の避難。
+- [避難情報に関するガイドラインの改定（令和8年3月）](https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/)、政府広報 [警戒レベル4までに危険な場所から全員避難](https://www.gov-online.go.jp/article/201906/entry-7786.html)。警戒レベル。
+- 令和8年版防災白書 [地震が起こったら](https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/t1_3s_04_03.html)、[指定緊急避難場所と指定避難所の確保](https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/1b_1s_02_04.html)。一斉帰宅抑制・分散帰宅・施設役割。
+- NTT東日本 [災害用伝言板（web171）](https://www.ntt-east.co.jp/saigai/web171/index.html)。運用状況を確認すること。
+- 農林水産省 [災害時のために、備えていますか？](https://www.maff.go.jp/j/syokuiku/plan/4_plan/togo/html/part8.html)、東京都 [在宅避難と備蓄](https://www.koho.metro.tokyo.lg.jp/2026/09/01-2.html)、[トイレの備蓄](https://www.koho.metro.tokyo.lg.jp/2025/09/01-1.html)。備蓄の目安と資源の区別。
+
+公的資料は安全制約・定義・準備の根拠であり、章の架空確率・時刻の推定元ではない。実際の指針は最新版を確認する。
