@@ -13,7 +13,7 @@ $$
 ## 2. 追加探索の期待費用
 
 $$
-E[T_{\rm search}]=60+50p+300(1-p)
+E[T_{\mathrm{search}}]=60+50p+300(1-p)
 $$
 
 条件：成功・失敗費用はこの例のみ。 参照：[第1章](chapters/01_parking.qmd)。
@@ -32,7 +32,7 @@ $$
 P(A\mid D)=\frac{P(D\mid A)P(A)}{P(D\mid A)P(A)+P(D\mid A^c)P(A^c)}
 $$
 
-条件：二状態。 参照：[第2章](chapters/02_probability.qmd)。
+条件：二状態、観測の周辺確率が正。 参照：[第2章](chapters/02_probability.qmd)。
 
 ## 5. 有限最適停止
 
@@ -120,7 +120,7 @@ $$
 L=\lambda W,\quad W=\frac1{\mu-\lambda}
 $$
 
-条件：後式はM/M/1、到着率<処理率。 参照：[第10章](chapters/10_queues_and_routes.qmd)。
+条件：後式は安定なM/M/1、到着率は処理率未満。 参照：[第10章](chapters/10_queues_and_routes.qmd)。
 
 ## 16. 更新間隔の残余待ち
 
@@ -157,7 +157,7 @@ $$
 ## 20. 許容行動のみの比較
 
 $$
-a^*(s)\in\arg\min_{a\in\mathcal A_{\rm allowed}(s)} C(s,a)
+a^*(s)\in\arg\min_{a\in\mathcal A_{\mathrm{allowed}}(s)} C(s,a)
 $$
 
 条件：安全は計算の外で確認、空集合なら解なし。 参照：[第13章](chapters/13_safety_constraints.qmd)。

@@ -151,8 +151,8 @@ def render_part4():
     pos={'S':(70,125),'A':(230,45),'B':(450,125),'C':(230,205)}
     body=''
     for a,b,d in [('S','A',4),('S','B',8),('S','C',6),('A','B',4),('A','C',7),('B','C',3)]:
-        x,y=pos[a]; u,v=pos[b]; dx,dy=(14,-12) if (a,b)==('A','C') else (0,-8)
-        body+=f'<path d="M{x} {y} L{u} {v}" stroke="#94a3b8" fill="none"/><text x="{(x+u)/2+dx}" y="{(y+v)/2+dy}" text-anchor="middle">{d} min</text>'
+        x,y=pos[a]; u,v=pos[b]; dx,dy={('S','B'):(-65,-9),('A','C'):(16,-35)}.get((a,b),(0,-8))
+        body+=f'<path d="M{x} {y} L{u} {v}" stroke="#94a3b8" fill="none"/><text x="{(x+u)/2+dx}" y="{(y+v)/2+dy}" text-anchor="middle" stroke="white" stroke-width="3" paint-order="stroke">{d} min</text>'
     for a,(x,y) in pos.items():
         body+=f'<circle cx="{x}" cy="{y}" r="21" fill="#e5eff8" stroke="{blue}"/><text x="{x}" y="{y+5}" text-anchor="middle">{a}</text>'
     save('11_network.svg',body)

@@ -31,13 +31,14 @@ function verifyOutside(d,e){
  let rows=0,values=0,maxDiff=0,errors=[],trial=0;
  function check(name,ws,c,p,expected,assist=false,cover=H,keys=Object.keys(expected).filter(k=>k==="n"||k.endsWith("_rate")||k.startsWith("mean_")||k.startsWith("return_")||k.startsWith("restricted_"))){
   let sums=Object.fromEntries(keys.map(k=>[k,0]));for(let w of ws){const z=solve(w,c,p,assist,cover);for(let k of keys)sums[k]+=z[k]}
-  rows++;trial+=ws.length;for(let k of keys){values++;const actual=k==="n"?sums[k]:sums[k]/N,diff=Math.abs(actual-expected[k]);maxDiff=Math.max(maxDiff,diff);if(diff>1e-9)errors.push({name,k,actual,expected:expected[k]})}
+  rows++;trial+=ws.length;for(let k of keys){values++;const actual=k==="n"?sums[k]:sums[k]/N,diff=Math.abs(actual-expected[k]);maxDiff=Math.max(maxDiff,diff);if(!Number.isFinite(diff)||diff>1e-9)errors.push({name,k,actual,expected:expected[k]})}
  }
  for(let [name,c]of Object.entries(d.configs)){let ws=worlds(c);for(let [id,p]of Object.entries(d.policies))check(name+"/"+id,ws,c,p,d.results[name][id])}
  for(let g of [6,12,24,48,72]){let c={...d.configs["駅10km"],local:g},ws=worlds(c);for(let row of d.sensitivity.filter(x=>x.local_median_h===g))check("sensitivity/"+g+"/"+row.stock_h,ws,c,{...d.policies.C,stock:row.stock_h},row)}
  for(let speed of [1,2,3,4]){let c={...d.configs["モール10km"],speed},ws=worlds(c);for(let row of d.mobility.filter(x=>x.speed===speed))check("mobility/"+speed+"/"+row.policy,ws,c,d.policies[row.policy],row)}
  const first={rows,values,trial,maxDiff};
  for(let name of new Set(e.results.map(x=>x.scenario))){let c=d.configs[name],ws=worlds(c);for(let row of e.results.filter(x=>x.scenario===name))check("extension/"+name+"/"+row.stock_h+"/"+row.assisted+"/"+row.facility_supply_h,ws,c,{...d.policies.C,stock:row.stock_h},row,row.assisted,row.facility_supply_h,["shortage_rate","mean_shortage_h","local_transfer_rate","return_120h"])}
+ if(first.rows!==64||first.values!==640||rows!==112||values!==832)throw Error('coverage');
  return {phase3:first,total:{rows,values,trial,maxDiff},errors:errors.slice(0,20),errorCount:errors.length};
 }
 const fs=require('node:fs'),path=require('node:path');

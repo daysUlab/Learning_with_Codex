@@ -13,10 +13,12 @@
 - [避難情報に関するガイドラインの改定（令和8年3月）](https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/)、政府広報 [警戒レベル4までに危険な場所から全員避難](https://www.gov-online.go.jp/article/201906/entry-7786.html)。警戒レベル。
 - 令和8年版防災白書 [地震が起こったら](https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/t1_3s_04_03.html)、[指定緊急避難場所と指定避難所の確保](https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/1b_1s_02_04.html)。一斉帰宅抑制・分散帰宅・施設役割。
 - NTT東日本 [災害用伝言板（web171）](https://www.ntt-east.co.jp/saigai/web171/index.html)。運用状況を確認すること。
-- 農林水産省 [災害時のために、備えていますか？](https://www.maff.go.jp/j/syokuiku/plan/4_plan/togo/html/part8.html)、東京都 [在宅避難と備蓄](https://www.koho.metro.tokyo.lg.jp/2026/09/01-2.html)、[トイレの備蓄](https://www.koho.metro.tokyo.lg.jp/2025/09/01-1.html)。備蓄の目安と資源の区別。
+- 農林水産省 [災害時のために、備えていますか？](https://www.maff.go.jp/j/syokuiku/plan/4_plan/togo/html/part8.html)、農林水産省 [災害時に備えた食品ストックガイド](https://www.maff.go.jp/j/zyukyu/foodstock/chapter01.html)、東京都 [トイレの備蓄](https://www.koho.metro.tokyo.lg.jp/2025/09/01-1.html)。備蓄の目安と資源の区別。
 
 公的資料は安全制約・定義・準備の根拠であり、章の架空確率・時刻の推定元ではない。実際の指針は最新版を確認する。
 
 - 気象庁 [新たな防災気象情報について](https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/index.html)（2026-05-29運用開始、2026-11-30 HTML確認）。政府広報 [警戒レベル4までに危険な場所から全員避難](https://www.gov-online.go.jp/article/201906/entry-7786.html)（屋内安全確保条件、同日検索抜粋確認）。[在宅避難者・車中泊避難者の支援](https://www.bousai.go.jp/taisaku/shien/index.html)（同日HTML確認）。架空モデルの期限・確率・容量の推定元ではない。
 
-- 北陸地方整備局 [令和6年能登半島地震発生から1年の復旧・復興状況](https://www.hrr.mlit.go.jp/press/2024/12/241224hokuriku.pdf)（2024年12月、データで見る・冊子p.9）。2026-11-30抽出本文と図注記を確認。石川県1月8日資料とともに research/disaster/phase6_source_audit.md に照合記録。ページ画像未取得・集計対象の一貫性未検証につき数値の公開本文への採用を保留。
+- 北陸地方整備局 [令和6年能登半島地震発生から1年の復旧・復興状況](https://www.hrr.mlit.go.jp/press/2024/12/241224hokuriku.pdf)（2024年12月、データで見る・冊子p.9）。[同資料の別掲載](https://www.hrr.mlit.go.jp/bosai/R6notojishin/pdf/1nentorikumi.pdf)の抽出図注記も確認。2026-11-30抽出本文と図注記を確認。石川県1月8日資料とともに research/disaster/phase6_source_audit.md に照合記録。ページ画像未取得・集計対象の一貫性未検証につき数値の公開本文への採用を保留。
+
+最終点検（2026-11-30）：消防庁・雲南消防本部・気象庁・内閣府・NTT東日本・農林水産省・東京都トイレ資料のHTMLを取得。政府広報は直接取得403のため検索抜粋で警戒レベルと屋内安全確保条件を確認。取得できなかった東京都2026年9月記事を除外。石川県1月8日資料の抽出表と北陸地整資料の別掲載の図注記を再確認したが、PDFページ画像取得は失敗。原図照合・外部検証は未完了。
