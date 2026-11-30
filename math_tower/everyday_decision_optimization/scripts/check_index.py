@@ -60,3 +60,14 @@ assert len(ids)==len(figures)==33
 assert exercises==95 and sections==76,(exercises,sections)
 assert len(all_qmd)==23
 print(f'最終原稿検査：{len(chapters)}章、{sections}節、{exercises}演習、{len(figures)}図、巻末資料の相対参照')
+
+# 巻頭は番号付き本文33図と独立した比較図6枚。
+overview=re.findall(r'\]\((figures/overview_[a-z_]+\.svg)\)',(root/'index.qmd').read_text())
+assert len(overview)==len(set(overview))==6
+for f in overview:
+    assert ET.parse(root/f).getroot().tag.endswith('}svg')
+for p in chapters:
+    intro=p.read_text().split('\n## ',1)[0]
+    for marker in ('**この章で答えたい問い**','**先に結論**','**なぜこの数学が必要か**','**読み進め方**'):
+        assert marker in intro,(p,marker)
+print('巻頭6図・全18章の具体的な学習動機を検査')

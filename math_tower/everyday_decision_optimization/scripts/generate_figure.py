@@ -233,3 +233,6 @@ if __name__=='__main__':
     render_part4()
     render_part5()
     render_part6()
+
+    from generate_overview import render_overview
+    render_overview()

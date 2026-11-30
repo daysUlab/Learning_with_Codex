@@ -215,6 +215,8 @@ print('全18章の構造・数値・全列挙・図形式検査成功')
 
 # 巻末資料・全章の章順とcalloutを検査。
 import runpy
+from generate_overview import render_overview
+render_overview()
 runpy.run_path(str(root/'scripts'/'check_index.py'))
 
 # 既存の在宅資源実験を別実装で再現（Node.jsを使用）。
