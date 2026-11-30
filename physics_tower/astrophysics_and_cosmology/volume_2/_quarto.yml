@@ -3,6 +3,8 @@ project:
   output-dir: _book
 
 lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
 number-sections: false
 book:
   title: "高校数学から解き明かす宇宙物理学"
@@ -79,4 +81,5 @@ format:
     fontsize: 11pt
     geometry: margin=17mm,includefoot,footskip=8mm
     toc: true
+    toc-depth: 1
     include-in-header: japanese.tex

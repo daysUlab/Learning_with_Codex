@@ -113,8 +113,9 @@ def browser_check():
                             viewport: innerWidth,
                             pageWidth: document.documentElement.scrollWidth,
                             images: document.querySelectorAll('main img').length,
+                            mathContainers: document.querySelectorAll('main mjx-container').length,
                             brokenImages: [...document.querySelectorAll('main img')].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
-                            overflow: [...document.querySelectorAll('main img, main table, main pre')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).map(e => ({tag:e.tagName, id:e.id, src:e.getAttribute('src')}))
+                            overflow: [...document.querySelectorAll('main img, main table, main pre, main mjx-container')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).map(e => ({tag:e.tagName, id:e.id, src:e.getAttribute('src')}))
                         })""")
                         results.append({"page":name, "width":width, "http":response.status if response else None, "metrics":metrics, "js_errors":js_errors})
                         if name in sample or metrics["brokenImages"] or metrics["pageWidth"] > width + 2:
@@ -133,7 +134,7 @@ def browser_check():
         errors.append({"error":str(exc)})
     finally:
         server.shutdown()
-        (OUT / "html_browser.json").write_text(json.dumps({"results":results,"errors":errors,"visual_review":"NOT PERFORMED","external_requests":"BLOCKED FOR LOCAL DIAGNOSTICS"}, ensure_ascii=False, indent=2), encoding="utf-8")
+        (OUT / "html_browser.json").write_text(json.dumps({"results":results,"errors":errors,"visual_review":"NOT PERFORMED","external_requests":"BLOCKED FOR LOCAL DIAGNOSTICS", "mathjax_note":"CDN blocked; math typesetting not validated"}, ensure_ascii=False, indent=2), encoding="utf-8")
     bad = [r for r in results if r["http"] != 200 or r["metrics"]["brokenImages"]]
     overflow = [r for r in results if r["metrics"]["pageWidth"] > r["width"] + 2 or r["metrics"]["overflow"]]
     print(f"Browser pages: {len(results)}/{3*len(PAGES)}; failed load/image: {len(bad)}; overflow candidates: {len(overflow)}; exceptions: {len(errors)}")
