@@ -38,6 +38,9 @@ try:
                 results.append(row)
                 if file.stem in ('index','01_parking','03_optimal_stopping','06_monte_carlo','08_partial_observation','11_scheduling','17_compound_disasters','formula_index'):
                     page.screenshot(path=str(output/f'{width}_{file.stem}.png'),timeout=15000,animations='disabled')
+                if file.stem=='index':
+                    # 巻頭は長いため、全体スクリーンショットを別に保存。
+                    page.screenshot(path=str(output/f'{width}_overview_full.png'),full_page=True,timeout=30000,animations='disabled')
                 page.remove_listener('requestfailed',callback)
         browser.close()
 finally:
