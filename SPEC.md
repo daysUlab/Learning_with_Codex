@@ -8,8 +8,8 @@
 - `logic_tower` は本線のv1.0品質更新と、`90_essays` の発展・応用65記事の本文化を完了済み。今後の追加は `logic_tower/PROGRESS.md` に新しいキューを登録してから行う。
 
 ## 日常の意思決定と行動最適化（独立Quarto教材）
-- `math_tower/everyday_decision_optimization/` は6部18章、第1〜6章初稿・原稿自己一次レビュー。ユーザー指定により原則3章執筆・3章レビュー。DESIGN/PROGRESS/REVIEWを正本とする。匿名設定・非公開研究リンクと個人情報なし。
-- 個別workflow everyday-decision-book.yml。原稿・数値・図・生成物検査、駐車実験672000戦略試行・保存全455集計の照合を追加。前回headのCI成功、今回headのCIは未完了。目視・公開未完了。Pagesは公開前検査後に登録。
+- `math_tower/everyday_decision_optimization/` は6部18章、第1〜9章初稿・原稿自己一次レビュー。ユーザー指定により原則3章執筆・3章レビュー。DESIGN/PROGRESS/REVIEWを正本とする。匿名設定・非公開研究リンクと個人情報なし。
+- 個別workflow everyday-decision-book.yml。原稿・数値・図・生成物検査、駐車実験672000戦略試行・保存全455集計照合、有限MDPの729政策列挙、情報価値とロバスト指標検算。第1〜6章CI成功・PR #164 main統合済み。第7〜9章の最新CIは未完了。目視・公開未完了。Pagesは公開前検査後に登録。
 - テーマ別 `work-<theme>` ブランチ。最新headのCI成功後にmainへ統合。
 
 ## 運用ルール

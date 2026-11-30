@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes, render_stopping, render_part2
+from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -97,4 +97,43 @@ for name,figs in [('04_stochastic_process',['04_departure','04_transition']),('0
 render_part2()
 for fig in ('04_departure','04_transition','05_floor','05_queue','06_mcse','06_compare'):
     ElementTree.parse(root/'figures'/f'{fig}.svg')
-print('第1〜6章の構造・数値・図形式検査成功')
+from decision_models import dp,information,robust,P,A,OTHER,STATES
+v,act=dp(3)
+expected=[(300,300),(290,232.5),(257.5,208.875),(233.875,200.60625)]
+for row,pair in zip(v,expected):
+    assert all(isclose(row[s],x) for s,x in zip(STATES,pair)),row
+assert act[1]['L']=='search' and act[2]['L']=='move'
+assert dp(2,60)[1][2]['L']=='search'
+# 独立列挙：残り3回、2状態の全決定論的Markov政策を列挙する（3^6）。
+def policy_cost(s,n,policy):
+    if not n: return 300
+    a=policy[(n-1)*2+STATES.index(s)]
+    if a=='fallback': return 300
+    if a=='move': return 25+policy_cost(OTHER[s],n-1,policy)
+    return 30+P[s]*A[s]+(1-P[s])*policy_cost(s,n-1,policy)
+for s in STATES:
+    assert isclose(v[3][s],min(policy_cost(s,3,p) for p in product(('fallback','search','move'),repeat=6)))
+assert all(isclose(a,b) for a,b in zip(information(.3),(300,279.6)))
+assert isclose(information(.3,fee=15)[1],294.6)
+assert isclose(information(.3,1,0)[1],243)
+assert isclose(information(.3,.5,.5)[1],300)
+for i in range(101):
+    before,after=information(i/100)
+    assert after<=before+1e-9
+assert isclose(1.159/1.434,.808228730822873,rel_tol=.00001)
+rr=robust()
+assert min(rr,key=lambda x:x['mean'])['policy']=="表示適応"
+assert min(rr,key=lambda x:x['worst'])['policy']=="空車高階・即"
+assert min(rr,key=lambda x:x['regret'])['policy']=="表示適応"
+assert not any(x['failure']<=10 for x in rr)
+assert [x['policy'] for x in rr if x['failure']<=25]==["空車高階・即"]
+for name,figs in [('07_dynamic_programming',['07_states','07_values']),('08_partial_observation',['08_belief','08_information']),('09_robust_optimization',['09_pareto','09_robust'])]:
+    ch=(root/'chapters'/f'{name}.qmd').read_text()
+    for marker in ('この章で学ぶ理由','演習と解答','到達目標と次章','適用限界'):
+        assert marker in ch,(name,marker)
+    for fig in figs:
+        assert f'../figures/{fig}.svg' in ch,(name,fig)
+render_part3()
+for fig in ('07_states','07_values','08_belief','08_information','09_pareto','09_robust'):
+    ElementTree.parse(root/'figures'/f'{fig}.svg')
+print('第1〜9章の構造・数値・全政策列挙・図形式検査成功')
