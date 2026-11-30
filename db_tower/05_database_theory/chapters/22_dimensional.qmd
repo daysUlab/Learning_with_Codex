@@ -1,0 +1,162 @@
+# OLTPとOLAP：ファクト・ディメンション・スター型 {#sec-dimensional}
+
+## この章で学ぶ理由 {.unnumbered}
+
+第21章で受注・工程・製造実績を整合性の高いスキーマにした。しかし月次集計や品質分析では多数の行とマスタを繰り返し結合する。分析用の粒度と指標を定義し、OLTPからOLAPへデータを変換しても意味が変わらないモデルを設計する。
+
+## OLTPとOLAPのアクセスパターン
+
+::: {.callout-tip}
+第15〜19章の性能と整合性を業務目的に結びつける。初読では短い更新と広い範囲の集計を区別する。
+:::
+
+OLTP（オンライントランザクション処理）は受注登録・在庫引当・実績登録など、少数の行を対象にする更新と検索を頻繁に実行する。OLAP（オンライン分析処理）は期間・工場・品目別の集計や比較など、多数の行をまとめて読むことが多い。両者は排他的な製品分類ではなくアクセスパターンの違いである。
+
+| 観点 | OLTPの典型 | OLAPの典型 |
+|---|---|---|
+| 粒度 | 業務事実・イベント | 宣言された測定イベントやスナップショット |
+| 処理 | 個別検索・短い更新 | 広い範囲の走査・集計 |
+| 設計 | 整合性と更新を重視 | 集約の意味・分析しやすさを重視 |
+| 費用 | ロック・索引・ログ | 読取量・結合・集約・計算資源 |
+
+同じデータを二つの環境に持つ場合、データ鮮度、二重取込、遅延、再処理、更新履歴を管理する必要がある。分析側を速くするために業務DBを直接非正規化することだけが選択肢ではない。
+
+## スター型と粒度の宣言
+
+::: {.callout-tip}
+第20章のイベントの粒度を分析用にも保持する。初読では中心に測定値、周囲に分類のための属性を置く理由を考える。
+:::
+
+ファクトは測定イベントや残高などの観測事実、ディメンションは日付、製品、工場、工程など分析の切り口である。本例の製造ファクトは一行が一回の工程完了イベントである。数量、良品数、不良数を同じ粒度にそろえる。注文数量は注文明細粒度なのでこのファクトへ繰り返し載せて合計しない。
+
+![製造実績ファクトを中心としたスター型（模式図）。](../figures/22_star.svg){#fig-star width=100%}
+
+日付、製品改訂、工場版、工程の各ディメンションは一つのキーが一行を決める。ファクトからディメンションへの多対一結合が保たれていれば、分類属性を追加してもファクトの行数は増えない。製品の分類名や工場の地域名をディメンションに保持する場合、更新の責任と履歴の扱いを明示する。
+
+ディメンションをさらに分類マスタ等へ分解するスノーフレーク型では冗長性は減り得るが、JOINが増える。どちらが高速かはデータ量・製品・ワークロードによる。スター型は単に正規形を低くすることではなく、測定事実を同じ粒度で集計する設計である。
+
+## 加法性：足してよい指標を区別する
+
+::: {.callout-tip}
+第20章の工程数量と在庫残高の違いを数式にする。初読では合計できる軸を意識する。
+:::
+
+同じ単位・定義の良品数は、重複しないイベント集合について加算できる。ただし異なる工程の処理数量を加算した値は工程処理量であって完成品数ではない。最終工程だけに絞って完成数量を求める。
+
+在庫残高は同一時点で異なる工場の同一品目を集計できるが、日付をまたいで加算しても時点残高にはならない。このような測定値は半加法的である。
+
+良品率のような比率は一般に加法的でない。各グループの良品数を $g_i$、不良数を $d_i$ とすると全体の良品率は
+
+$$
+Y=\frac{\sum_i g_i}{\sum_i(g_i+d_i)}
+$$
+
+であり、グループ別率の単純平均とは異なる。第21章の最終工程ではO1が9/10=90%、O2が4/5=80%である。単純平均85%に対し、全体は13/15≒86.67%となる。分母がゼロなら未定義として扱い、ゼロ率と区別する。
+
+![単純平均と数量で重み付けした良品率の違い（架空例）。](../figures/22_yield.svg){#fig-yield width=100%}
+
+## 履歴を保持するディメンション
+
+::: {.callout-tip}
+第14章の有効期間を分類情報に適用する。初読では過去の実績を当時の分類で見られるようにする理由を理解する。
+:::
+
+工場F01が日2から別の管理地域へ移管されたとする。現在の分類だけで過去実績を集計する設計（Type 1の上書き）と、変更ごとに別行を作る設計（Slowly Changing Dimension Type 2、SCD2）がある。
+
+Type 2では工場コードという業務キーに加えて版を識別する代理キーを付ける。有効期間を半開区間で管理し、ファクトの完了日時に該当する一つの版キーを設定する。工場コードだけでJOINするとF01の二版と一致してファクト行が増える。期間の重複と欠落を検出し、イベント時点に対して一致がちょうど一件であることを確認する。遅れて到着したイベントも取込日ではなく業務上の有効時点で対応づける。本例のType 2は当時の分類を保持するもので、後から過去の事実が訂正された時の記録時間履歴までは表さない。
+
+## SQLiteでスター型の集計を照合する
+
+::: {.callout-tip}
+第21章と同じ四イベントを用いて、分類の版と集約結果を確認する。初読では結合件数と比率の分母を検査する。
+:::
+
+```python
+import sqlite3
+db=sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys=ON")
+db.executescript("""
+CREATE TABLE date_dim(day INTEGER PRIMARY KEY,month TEXT NOT NULL);
+CREATE TABLE product_dim(product_key INTEGER PRIMARY KEY,
+ item TEXT NOT NULL, rev INTEGER NOT NULL, UNIQUE(item,rev));
+CREATE TABLE factory_dim(factory_key INTEGER PRIMARY KEY,
+ code TEXT NOT NULL,region TEXT NOT NULL,
+ s INTEGER NOT NULL,e INTEGER NOT NULL,CHECK(s<e),UNIQUE(code,s));
+CREATE TABLE step_dim(step_key INTEGER PRIMARY KEY,
+ step INTEGER UNIQUE NOT NULL, final INTEGER NOT NULL CHECK(final IN (0,1)));
+CREATE TABLE staging(event_id TEXT NOT NULL PRIMARY KEY,
+ day INTEGER,code TEXT,step INTEGER,good INTEGER,scrap INTEGER);
+CREATE TABLE fact(event_id TEXT NOT NULL PRIMARY KEY,
+ day INTEGER NOT NULL REFERENCES date_dim(day),
+ product_key INTEGER NOT NULL REFERENCES product_dim(product_key),
+ factory_key INTEGER NOT NULL REFERENCES factory_dim(factory_key),
+ step_key INTEGER NOT NULL REFERENCES step_dim(step_key),
+ good INTEGER NOT NULL CHECK(good>=0),
+ scrap INTEGER NOT NULL CHECK(scrap>=0));
+INSERT INTO date_dim VALUES (1,'11'),(2,'11'),(3,'11');
+INSERT INTO product_dim VALUES (1,'P01',1);
+INSERT INTO factory_dim VALUES (1,'F01','東',0,2),
+ (2,'F01','中央',2,99),(3,'F02','東',0,99);
+INSERT INTO step_dim VALUES (1,10,0),(2,20,1);
+INSERT INTO staging VALUES ('E1',1,'F01',10,10,0),
+ ('E2',2,'F01',20,9,1),('E3',2,'F02',10,5,0),
+ ('E4',3,'F02',20,4,1);
+""")
+bad=db.execute("""SELECT s.event_id FROM staging s
+ LEFT JOIN factory_dim d ON s.code=d.code AND d.s<=s.day AND s.day<d.e
+ GROUP BY s.event_id HAVING COUNT(d.factory_key)<>1""").fetchall()
+assert bad==[]
+db.execute("""INSERT INTO fact
+ SELECT s.event_id,s.day,1,d.factory_key,p.step_key,s.good,s.scrap
+ FROM staging s JOIN factory_dim d ON s.code=d.code
+ AND d.s<=s.day AND s.day<d.e JOIN step_dim p ON s.step=p.step""")
+assert db.execute("SELECT COUNT(*) FROM fact").fetchone()==(4,)
+assert db.execute("SELECT SUM(good),SUM(scrap) FROM fact").fetchone()==(28,2)
+final=db.execute("""SELECT SUM(f.good),SUM(f.scrap)
+ FROM fact f JOIN step_dim s ON f.step_key=s.step_key
+ WHERE s.final=1""").fetchone()
+assert final==(13,2)
+rate=final[0]/sum(final)
+assert abs(rate-13/15)<1e-12
+regional=dict(db.execute("""SELECT d.region,SUM(f.good)
+ FROM fact f JOIN factory_dim d ON f.factory_key=d.factory_key
+ GROUP BY d.region"""))
+assert regional=={'東':19,'中央':9}
+wrong=db.execute("""SELECT COUNT(*),SUM(s.good)
+ FROM staging s JOIN factory_dim d ON s.code=d.code""").fetchone()
+assert wrong==(6,47)
+```
+
+工程ディメンションはこの単一製品・改訂の事例に限定して工程番号を一意とした。複数製品・改訂の実装では工程の業務キーに製品・改訂を含める。製品キー1も本例の固定値であり、実際のロードでは受注明細から対応する製品改訂キーを解決する。
+
+版の有効期間を無視すると6行・良品合計47という誤った結果になる。正しいファクトは4行・工程良品合計28で、完成数量は13となる。ファクトの再取込はイベントIDを用いて重複を防止し、訂正・取消は規則を定めて更新する。実際のETLでは全ディメンションの一致件数、未対応行、バッチの原子性、件数と数量の差分を記録する。
+
+## 演習と解答 {.unnumbered}
+
+1. OLTPとOLAPの典型的なアクセスパターンを述べよ。
+2. 本例の製造実績ファクトの粒度を述べよ。
+3. 注文数量を各工程ファクトに保持して合計すると何が起こるか。
+4. 工程良品合計28と最終完成数量13の違いは何か。
+5. 90%と80%の単純平均が全体良品率にならない理由は何か。
+6. 在庫残高を日付方向に加算してよいか。
+7. SCD2で工場コードだけのJOINが危険な理由は何か。
+8. 分析側の取込品質を何で検査するか。
+
+### 解答 {.unnumbered}
+
+1. OLTPは少数行の更新・検索、OLAPは広範囲の走査・集計が典型。
+2. 一回の工程完了イベント。
+3. 工程数や再作業数だけ同じ注文数量を重複計上する。
+4. 28は全工程の処理良品数、13は最終工程の完成良品数。
+5. 分母が異なる。全体では13/15≒86.67%となる。
+6. 通常はできない。残高は時点の状態である。
+7. 複数版に一致して行数と集計値が増えるから。
+8. キー重複、版との一意な対応、未対応行、件数・数量の照合、取込再実行時の結果など。
+
+## 初読の到達目標 {.unnumbered}
+
+ファクトの粒度・ディメンション・加法性・履歴を設計し、OLTPから分析用のモデルへ変換する際に集計値の同一性を検査できる。
+
+## 次章へ {.unnumbered}
+
+次章では列指向、データスキップ、分散実行、レイクハウスの物理設計を学び、この分析モデルを大規模なデータ基盤へ拡張する。
