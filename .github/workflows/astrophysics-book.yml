@@ -61,6 +61,9 @@ jobs:
           test -s _book/chapters/47_relativistic_stellar_structure.html
           test -s _book/chapters/48_gravitational_waves.html
           test -s _book/chapters/49_flrw_geometry.html
+          test -s _book/chapters/50_friedmann_equations.html
+          test -s _book/chapters/51_thermal_history.html
+          test -s _book/chapters/52_structure_formation.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

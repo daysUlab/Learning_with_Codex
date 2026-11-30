@@ -472,3 +472,43 @@ for n,stem,count,sections in [(47,"relativistic_stellar_structure",5,7),(48,"gra
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第47〜49章：TOV解析・RK4照合・チャープ・FLRW・自作15図の検査成功")
+
+# 第50〜52章：膨張史・熱史・構造形成
+import cosmology_50_52 as cosmo
+assert isclose(cosmo.E(1),1)
+assert isclose(cosmo.Or/cosmo.Om,.0003)
+assert isclose(3*cosmo.H0**2/(8*pi*cosmo.G),9.20e-27,rel_tol=.005,abs_tol=0)
+for a in (.1,1/3,1):
+    assert isclose(cosmo.age(a,4000),cosmo.age(a,8000),rel_tol=2e-6)
+for z in (.1,1,3):
+    assert isclose(cosmo.distance(z,2000),cosmo.distance(z,4000),rel_tol=1e-8)
+
+assert isclose(cosmo.age(1),13.461411125879868,rel_tol=1e-6)
+assert isclose(cosmo.age(1/3),3.2224663837893353,rel_tol=1e-6)
+assert isclose(cosmo.distance(1),3303.509589056552,rel_tol=1e-8)
+assert isclose(cosmo.half_ionization(),3760.090043680115,rel_tol=1e-8)
+assert isclose(cosmo.growth()[0],0.7789817438062729,rel_tol=1e-8)
+
+assert isclose(cosmo.n_gamma(cosmo.T0)/1e6,411,rel_tol=.003)
+assert isclose(cosmo.radiation_time(1),.74,rel_tol=.01)
+assert isclose(cosmo.saha(cosmo.half_ionization()),.5,abs_tol=1e-12)
+assert cosmo.saha(3000)<cosmo.saha(4000)
+assert isclose(2*(1/7)/(1+1/7),.25)
+assert isclose(cosmo.growth(1)[0],1,rel_tol=1e-8)
+assert isclose(cosmo.growth(.3,1200)[0],cosmo.growth(.3,2400)[0],rel_tol=1e-8)
+source=json.loads((root/"scripts/figures_50_52.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(50,"friedmann_equations",5,8),(51,"thermal_history",5,7),(52,"structure_formation",5,8)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第50〜52章：膨張史・Saha平衡・RK4成長・自作15図の検査成功")
