@@ -67,7 +67,7 @@ def lineplot(name,xlabel,ylabel,xmax,ymax,curves,xticks,yticks):
     lines=''
     for i,(color,points,label) in enumerate(curves):
         pts=' '.join(f'{x(a):.2f},{y(b):.2f}' for a,b in points)
-        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="76" y="{15+i*14}" fill="{color}">{label}</text>'
+        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="{76 if len(curves)<=2 else 76+220*(i%2)}" y="{15+i*14 if len(curves)<=2 else 15+14*(i//2)}" fill="{color}">{label}</text>'
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330"><rect width="520" height="330" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{labels}<path d="M70 40 V278 H470" stroke="#263548" fill="none"/>{lines}<text x="270" y="321" text-anchor="middle">{xlabel}</text><text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">{ylabel}</text></g></svg>'
     p=Path(__file__).resolve().parents[1]/'figures'/name
     p.parent.mkdir(exist_ok=True)
