@@ -23,6 +23,11 @@ book:
         - chapters/05_keys.qmd
         - chapters/06_functional_dependencies.qmd
         - chapters/07_armstrong.qmd
+        - chapters/08_closure_cover.qmd
+    - part: "正規化理論"
+      chapters:
+        - chapters/09_normalization.qmd
+        - chapters/10_bcnf.qmd
     - references.qmd
 format:
   html:

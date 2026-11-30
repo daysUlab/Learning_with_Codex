@@ -302,3 +302,88 @@ for mask in range(256):
             n += 1
 assert n == 16384
 print('第7章：本文導出・有限モデル16384含意条件照合: 合格')
+
+# 第8〜10章：章構造、本文実験、正規形の検算
+def load_chapter(name):
+    chapter = root/'chapters'/name
+    text = chapter.read_text(encoding='utf-8')
+    for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+        assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+    for section in re.split(r'^## ', text, flags=re.M)[1:]:
+        heading, _, body = section.partition('\n')
+        if '{.unnumbered}' not in heading:
+            assert body.strip().startswith('::: {.callout-tip}'), heading
+    assert text.count('$$') % 2 == 0
+    for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+        ET.parse(chapter.parent/path)
+    ns = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        exec(re.search(r'```python\n(.*?)\n```',text,re.S).group(1), ns)
+    return ns
+
+n8 = load_chapter('08_closure_cover.qmd')
+closure, subsets, keys, cover = (n8[k] for k in
+    ('closure','subsets','candidate_keys','minimal_cover'))
+assert set(keys('isn',[('i','sn'),('sn','i')])) == {frozenset('i'),frozenset('sn')}
+pool = [('','a'),('a','b'),('b','c'),('c','a'),
+        ('ab','c'),('bc','a'),('ac','b'),('a','bc')]
+for mask in range(256):
+    F = [f for i,f in enumerate(pool) if mask&(1<<i)]
+    G = cover(F)
+    assert all(closure(x,F)==closure(x,G) for x in subsets('abc'))
+    for l,a in G:
+        assert all(a not in closure(l-{b},G) for b in l)
+        assert a not in closure(l,[f for f in G if f!=(l,a)])
+    brute = {x for x in subsets('abc') if closure(x,F)==set('abc')
+             and not any(closure(x-{b},F)==set('abc') for b in x)}
+    assert set(keys('abc',F)) == brute
+print('第8章：256 FD集合の最小被覆・候補キー検査: 合格')
+
+def normal_forms(A,F):
+    A=set(A)
+    K=keys(A,F)
+    prime=set().union(*K)
+    second=all(not ((closure(x,F)-prime)&A)
+               for k in K for x in subsets(k) if x<k)
+    third=bcnf=True
+    for x in subsets(A):
+        C=closure(x,F)
+        if C!=A:
+            bcnf &= not bool(C-x)
+            third &= not bool((C-x)-prime)
+    return second,third,bcnf
+
+def projected(A,F):
+    return [(x,b) for x in subsets(A)
+            for b in (closure(x,F)&set(A))-x]
+
+n9=load_chapter('09_normalization.qmd')
+F9=[('pc','q'),('c','n'),('p','f'),('f','a')]
+assert normal_forms('pcqnfa',F9)==(False,False,False)
+assert normal_forms('pfa',projected('pfa',F9))==(True,False,False)
+for A9 in ('cn','pcq','pf','fa'):
+    assert normal_forms(A9,projected(A9,F9))==(True,True,True)
+assert n9['raw_updates']==2 and n9['master_updates']==1
+print('第9章：2NF・3NF・SQL分解と更新件数検査: 合格')
+
+n10=load_chapter('10_bcnf.qmd')
+F10=[('pc','s'),('s','c')]
+assert set(keys('pcs',F10))=={frozenset('pc'),frozenset('ps')}
+assert normal_forms('pcs',F10)==(True,True,False)
+assert normal_forms('sc',projected('sc',F10))==(True,True,True)
+assert normal_forms('ps',projected('ps',F10))==(True,True,True)
+assert 's' not in closure('pc',projected('sc',F10)+projected('ps',F10))
+# 3属性2値の全256関係で合法なrの無損失性を確認
+tuples=list(itertools.product((0,1),repeat=3))
+legal=0
+for mask in range(256):
+    r={t for i,t in enumerate(tuples) if mask&(1<<i)}
+    if not all((t[:2]!=u[:2] or t[2]==u[2]) and
+               (t[2]!=u[2] or t[1]==u[1]) for t in r for u in r):
+        continue
+    legal+=1
+    S={(s,c) for p,c,s in r}
+    T={(p,s) for p,c,s in r}
+    assert {(p,c,s) for p,s in T for v,c in S if s==v}==r
+assert legal>0 and n10['violations']==[('P01','A01')]
+print(f'第10章：3NF/BCNF判定・合法{legal}関係の無損失性・制約非保存検査: 合格')

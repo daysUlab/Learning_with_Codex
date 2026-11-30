@@ -82,7 +82,9 @@ import sqlite3
 db = sqlite3.connect(":memory:")
 db.execute("PRAGMA foreign_keys=ON")
 db.executescript("""
-CREATE TABLE raw(p TEXT,c TEXT,q INTEGER,n TEXT,f TEXT,a TEXT);
+CREATE TABLE raw(p TEXT NOT NULL,c TEXT NOT NULL,
+ q INTEGER NOT NULL,n TEXT NOT NULL,f TEXT NOT NULL,
+ a TEXT NOT NULL,PRIMARY KEY(p,c));
 INSERT INTO raw VALUES
  ('P01','A01',2,'ボルト','F01','東京'),
  ('P01','A02',1,'ナット','F01','東京'),
