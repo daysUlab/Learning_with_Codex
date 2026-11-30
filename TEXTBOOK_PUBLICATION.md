@@ -173,3 +173,9 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 宇宙物理前編（cosmic）と後編（cosmic_physics）を別ビルド単位に分割。URLは不変。カタログは textbook_portal/catalog/ の教材別JSONに分離。公開共通PRは回帰試験のみ、mainでのみ組立・公開する。旧版保持の条件と公開manifestの照合は維持する。
 - fingerprint v2は各冊の入力ファイルと個別workflowを対象にし、直下の管理文書だけ除外する。旧版artifactは移行時のfallbackに利用できる。初回はworkflow・fingerprint変更のため再ビルドが発生し得る。成果物はActions artifact（期限あり）に保持し、公開manifestのrunを探索ヒントにする。新規Release・生成物の原稿ブランチ保存はしない。
 - 新規教材の登録は別PRで個別CI・公開BOOKS・カタログ・共通workflowを整合させる。既存の執筆PRは勝手に変更しない。
+
+## 第6冊：日常の意思決定と行動最適化の登録
+
+- 公開キー `decision`、入力 `math_tower/everyday_decision_optimization/`、個別 `everyday-decision-book.yml`、artifact `everyday-decision-book`、共通job `decision / build`。
+- `/decision/` と `/decision/everyday-decision.pdf`、カタログ `textbook_portal/catalog/06-decision.json`。QFT旧URL・他5冊のキー・入力ハッシュは変更しない。
+- この登録PRは教材本体PR #172の最新候補の手動CI・生成物品質検査成功を確認し、教材本体をmerge commitでmainへ統合した後にのみマージする。先に登録をマージすると未承認原稿のビルドが始まるため禁止。登録PRの回帰試験が成功しても教材の品質検査に代用しない。

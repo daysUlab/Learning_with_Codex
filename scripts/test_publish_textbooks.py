@@ -98,7 +98,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
@@ -169,6 +169,30 @@ class PublicationTests(unittest.TestCase):
                 return_value={b:[dict(run="7",sha="a"*40,key="key",origin="candidate")] for b in p.BOOKS}):
             plan=p.make_plan("a"*40)
         self.assertTrue(all(x["mode"]=="artifact" and x["fallback_artifact"] is None for x in plan.values()))
+
+    def test_decision_registration(self):
+        book="decision"
+        self.assertEqual(p.BOOKS[book], ("math_tower/everyday_decision_optimization",
+            "everyday-decision-book.yml", (("everyday-decision-book", "decision", "everyday-decision.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book],"decision / build")
+        self.assertIn("decision",p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="workflow_dispatch",
+                 head_branch="work-everyday-decision",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/everyday-decision-book.yml",head_sha=sha)
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True):
+            with patch.object(p,"fingerprint",return_value="key"), patch.object(p,"api",side_effect=[
+                {"jobs":[{"name":"build","conclusion":"success"}]},
+                {"artifacts":[{"name":"everyday-decision-book","expired":False}]}]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"decision").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
 
 if __name__=="__main__":
     unittest.main()

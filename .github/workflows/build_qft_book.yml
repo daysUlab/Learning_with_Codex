@@ -17,6 +17,8 @@ on:
       - '.github/workflows/cosmic-physics-book.yml'
       - 'physics_tower/neutrino_and_matter_origin/**'
       - '.github/workflows/neutrino-matter-book.yml'
+      - 'math_tower/everyday_decision_optimization/**'
+      - '.github/workflows/everyday-decision-book.yml'
   pull_request:
     paths:
       - '.github/workflows/astrophysics-book.yml'
@@ -24,6 +26,7 @@ on:
       - '.github/workflows/qft-book.yml'
       - '.github/workflows/build_logic_book.yml'
       - '.github/workflows/neutrino-matter-book.yml'
+      - '.github/workflows/everyday-decision-book.yml'
       - '.github/workflows/textbook-source-check.yml'
       - 'scripts/check_textbook_sources.py'
       - '.github/workflows/build_qft_book.yml'
@@ -52,6 +55,7 @@ jobs:
       cosmic: ${{ steps.plan.outputs.cosmic }}
       cosmic_physics: ${{ steps.plan.outputs.cosmic_physics }}
       neutrino: ${{ steps.plan.outputs.neutrino }}
+      decision: ${{ steps.plan.outputs.decision }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,8 +96,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.neutrino == 'build'
     uses: ./.github/workflows/neutrino-matter-book.yml
+  decision:
+    needs: plan
+    if: needs.plan.outputs.decision == 'build'
+    uses: ./.github/workflows/everyday-decision-book.yml
   assemble:
-    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino]
+    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision]
     if: always() && !cancelled() && needs.plan.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
@@ -109,7 +117,7 @@ jobs:
         with:
           name: publication-plan
       - id: assemble
-        name: 五冊の生成物を検証して統合（失敗した系統は旧版）
+        name: 六冊の生成物を検証して統合（失敗した系統は旧版）
         env:
           GH_TOKEN: ${{ github.token }}
           QFT_RESULT: ${{ needs.build.result }}
@@ -117,6 +125,7 @@ jobs:
           COSMIC_RESULT: ${{ needs.cosmic.result }}
           COSMIC_PHYSICS_RESULT: ${{ needs.cosmic_physics.result }}
           NEUTRINO_RESULT: ${{ needs.neutrino.result }}
+          DECISION_RESULT: ${{ needs.decision.result }}
         run: python3 scripts/publish_textbooks.py assemble
       - name: 教科書ポータルの生成とリンク検査
         run: python3 scripts/render_textbook_portal.py site
@@ -141,7 +150,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: 五冊の公開と版を確認
+      - name: 六冊の公開と版を確認
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -155,7 +164,7 @@ jobs:
           test "$version" = "$GITHUB_SHA"
           curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
           grep -q "教科書ライブラリ" portal.html
-          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf; do
+          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
   report:
