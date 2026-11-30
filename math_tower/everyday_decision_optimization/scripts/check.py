@@ -216,3 +216,12 @@ print('全18章の構造・数値・全列挙・図形式検査成功')
 # 巻末資料・全章の章順とcalloutを検査。
 import runpy
 runpy.run_path(str(root/'scripts'/'check_index.py'))
+
+# 既存の在宅資源実験を別実装で再現（Node.jsを使用）。
+import subprocess
+subprocess.run(['node',str(root/'research/disaster/verify_phase2.js')],check=True)
+# 同一の学習点を用いた指数モデルの比較。
+from math import log
+hfit=-(7*log(.6)+30*log(.4))/(7**2+30**2)
+assert isclose(hfit,0.03273393184677196)
+assert isclose(100*(abs(exp(-60*hfit)-.15)+abs(exp(-90*hfit)-.05))/2,0.6127789467884934)
