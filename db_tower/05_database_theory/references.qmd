@@ -17,3 +17,10 @@
 - Rensselaer Polytechnic Institute, CSCI 4380, [Normalization（2024年秋）](https://www.cs.rpi.edu/academics/courses/fall24/csci4380/fall2024/course_notes/normalization.html)。Decomposition Properties、Projecting functional dependencies、Dependency Preserving、Chase test、BCNF decompositionの記述を参照。証明・コード・製造業の例は本書の独自構成。
 - Ronald Fagin (1977), [Multivalued Dependencies and a New Normal Form for Relational Databases](https://research.ibm.com/publications/multivalued-dependencies-and-a-new-normal-form-for-relational-databases), ACM TODS 2(3), 262–278, DOI 10.1145/320557.320571。IBM Research掲載の要旨を確認（4NFと無損失分解）。原著全文未照合。
 - Ronald Fagin (1979), [Normal Forms and Relational Database Operators](https://research.ibm.com/publications/normal-forms-and-relational-database-operators), ACM SIGMOD, 153–160。IBM Research掲載の概要を確認（PJ/NFの位置づけ）。原著全文未照合。
+
+## 第14〜16章の参考資料（2026-11-30確認） {.unnumbered}
+
+- SQLite, [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)：SCAN/SEARCH、COVERING INDEX、一時B-tree、出力の版依存性を参照。
+- SQLite, [Query Planning](https://www.sqlite.org/queryplanner.html)：複合索引、カバリング、検索と整列の関係を参照。
+- SQLite, [Database File Format](https://www.sqlite.org/fileformat2.html)：ページとtable/index b-treeの区別を参照。本文のB+木とページ費用は理想化した独自モデル。
+- PostgreSQL 18, [Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)、[EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)：推定・実測行数、loops、BUFFERS、ANALYZEの実行と測定負荷を参照。PostgreSQL自体は今回未実行。

@@ -435,3 +435,26 @@ for mask in range(256):
     jd_count+=j==r
 assert mvd_count==100 and jd_count==166
 print(f'第13章：全256関係のMVD/JD検査（MVD成立{mvd_count}、JD成立{jd_count}）: 合格')
+
+# 第14〜16章：期間重複・SQL計測・索引のページモデル
+n14=load_chapter('14_model_limits.qmd')
+n15=load_chapter('15_query_plans.qmd')
+n16=load_chapter('16_indexes.qmd')
+intervals=list(itertools.combinations(range(8),2))
+for (a,b),(c,d) in itertools.product(intervals,repeat=2):
+    assert (a<d and c<b)==bool(set(range(a,b))&set(range(c,d)))
+assert len(intervals)**2==784
+assert set(n14['overlap']())=={('P01',0,5),('P01',5,10)}
+assert n15['before'][0]==n15['after'][0]==[(1000,8991)]
+assert len(n16['base'][0])==20
+assert all(n16[k][0]==n16['base'][0] for k in ('reverse','forward','cover'))
+assert (4096-96)//100==40 and 1_000_000//40==25000
+height=n16['height']
+for N in (1,100,101,20000,20001,1_000_000,4_000_000,4_000_001):
+    h=height(N,100,200)
+    assert N<=100*200**(h-1)
+    if h>1:
+        assert N>100*200**(h-2)
+for k,expected in ((1000,1012),(10000,10102),(50000,50502)):
+    assert 3+(k+99)//100-1+k==expected
+print('第14〜16章：期間784条件・SQLite検索結果・ページモデル検査: 合格')
