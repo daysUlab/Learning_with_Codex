@@ -67,6 +67,8 @@ jobs:
           test -s _book/chapters/53_dark_energy.html
           test -s _book/chapters/54_future_cosmology.html
           test -s _book/chapters/55_quantum_fields_curved_spacetime.html
+          test -s _book/chapters/56_black_hole_thermodynamics.html
+          test -s _book/chapters/57_limits_modern_physics.html
           pdfinfo _book/cosmic-physics.pdf
       - uses: actions/upload-artifact@v4
         with:

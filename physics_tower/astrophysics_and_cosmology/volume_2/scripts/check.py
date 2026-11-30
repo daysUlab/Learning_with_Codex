@@ -552,3 +552,44 @@ for n,stem,count,sections in [(53,"dark_energy",5,7),(54,"future_cosmology",5,7)
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第53〜55章：未来積分・Bogoliubov変換・Unruh温度・自作15図の検査成功")
+
+# 第56〜57章：黒体蒸発・量子情報・Planck尺度
+import black_holes_56_57 as bh
+assert isclose(bh.temperature(bh.M_sun),6.17e-8,rel_tol=.005,abs_tol=0)
+assert isclose(bh.entropy(bh.M_sun),1.05e77,rel_tol=.005)
+assert isclose(bh.power(1e12),3.56e8,rel_tol=.005)
+assert isclose(bh.lifetime(1e12)/bh.year,2.67e12,rel_tol=.005)
+assert isclose(bh.lifetime(bh.M_sun)/bh.year,2.10e67,rel_tol=.005)
+assert isclose(bh.temperature(1)/2.725,4.50e22,rel_tol=.005)
+for M in (1e12,bh.M_sun):
+    rs=2*bh.G*M/bh.c**2
+    A=4*pi*rs*rs
+    sigma_bh=pi**2*bh.kb**4/(60*bh.hbar**3*bh.c**2)
+    assert isclose(bh.power(M),A*sigma_bh*bh.temperature(M)**4,rel_tol=1e-12,abs_tol=0)
+    assert isclose(bh.entropy(M),A/(4*bh.lp**2),rel_tol=1e-12)
+    assert isclose(bh.lifetime(M)*bh.power(M),M*bh.c**2/3,rel_tol=1e-12)
+assert isclose(bh.mass_fraction(7/8),.5)
+assert isclose(bh.binary_entropy(.5),log(2))
+assert bh.binary_entropy(0)==bh.binary_entropy(1)==0
+assert isclose(bh.page_bound(9,12),3*log(2))
+assert isclose(bh.lp,1.616e-35,rel_tol=.001,abs_tol=0)
+assert isclose(bh.tp,5.39e-44,rel_tol=.001,abs_tol=0)
+assert isclose(bh.mp,2.18e-8,rel_tol=.005,abs_tol=0)
+m=bh.mp/sqrt(2)
+assert isclose(2*bh.G*m/bh.c**2,bh.hbar/(m*bh.c),rel_tol=1e-12,abs_tol=0)
+source=json.loads((root/"scripts/figures_56_57.json").read_text(encoding="utf-8"))
+for n,stem in [(56,"black_hole_thermodynamics"),(57,"limits_modern_physics")]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==len(set(figs))==5
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==7
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==10
+print("第56〜57章：黒体蒸発・量子情報・Planck尺度・自作10図の検査成功")

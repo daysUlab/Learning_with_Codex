@@ -42,6 +42,8 @@ book:
     - chapters/53_dark_energy.qmd
     - chapters/54_future_cosmology.qmd
     - chapters/55_quantum_fields_curved_spacetime.qmd
+    - chapters/56_black_hole_thermodynamics.qmd
+    - chapters/57_limits_modern_physics.qmd
 
 format:
   html:
