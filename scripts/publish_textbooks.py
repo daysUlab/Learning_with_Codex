@@ -47,7 +47,7 @@ def candidate_trigger_block(folder, workflow):
     )
 
 CANDIDATE_GUARD = "    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))\n"
-CANDIDATE_CHECKOUT = "      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}\n      - name: 公開候補の原稿コミット確認\n        if: github.event_name == 'pull_request'\n        env:\n          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}\n        run: test \"$(git rev-parse HEAD)\" = \"$CANDIDATE_SHA\"\n"
+CANDIDATE_CHECKOUT = "      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}\n      - name: 公開候補の原稿コミット確認\n        if: github.event_name == 'pull_request'\n        env:\n          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = \"$CANDIDATE_SHA\"\n          workflow=\"${GITHUB_WORKFLOW_REF#\"$GITHUB_REPOSITORY/\"}\"\n          workflow=\"${workflow%@*}\"\n          case \"$workflow\" in .github/workflows/*.yml) ;; *) exit 1;; esac\n          git fetch --no-tags --depth=1 origin \"$GITHUB_SHA\"\n          git diff --exit-code \"$CANDIDATE_SHA\" \"$GITHUB_SHA\" -- \"$workflow\"\n"
 CANDIDATE_STEP = "公開候補の原稿コミット確認"
 
 def canonical_workflow(content, folder, workflow):
@@ -65,7 +65,7 @@ def workflow_fingerprint_line(sha, path, folder, workflow, line):
     if normalized == content:
         return line
     data = normalized.encode("utf-8")
-    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
     # git ls-treeのモード・パスはそのまま保持する。
     return re.sub(r"(?<= blob )[0-9a-f]{40}(?=\t)", blob, line, count=1)
 

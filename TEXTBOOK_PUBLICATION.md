@@ -177,5 +177,5 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 ### PR状態による公開候補起動（2026-11-30追補）
 
 - Draftで通常push→軽量CI。公開承認後にReady for review→対象個別フルCI。追加修正は原則Draftに戻してpushし、改めてReadyにする。手動起動を必須にしない。一時起動workflowは不要。
-- PRイベントでは仮マージコミットでなくPR headを明示checkoutし、git rev-parseで一致を検査。APIのrun head・同一repo・main向けPR・成功jobのコミット確認ステップ・artifact有効期限・main祖先・入力一致を検証して本番採用。
+- PRイベントでは仮マージコミットでなくPR headを明示checkoutし、git rev-parseで一致を検査し、PR仮マージコミットとheadの個別workflowも完全一致させる。異なる場合は対象ブランチへmainの基盤変更を取り込んでから再検証する。APIのrun head・同一repo・main向けPR・成功jobのコミット確認ステップ・artifact有効期限・main祖先・入力一致を検証して本番採用。
 - 指定された起動・checkout・head照合ブロックのみをfingerprint上で正規化し、従来の手動候補と保存済み成果物のハッシュ互換性を維持する。その他のビルド手順変更は従来通りハッシュを変える。共通基盤専用work-publication-*では教材フルCIを起動しない。

@@ -198,7 +198,7 @@ class PublicationTests(unittest.TestCase):
         self.assertNotEqual(p.canonical_workflow(modified.replace("quarto render","quarto render --to html"),folder,workflow),original)
         self.assertEqual(p.canonical_workflow(modified.replace("CANDIDATE_SHA:", "OTHER_SHA:"),folder,workflow),modified.replace("CANDIDATE_SHA:", "OTHER_SHA:"))
         data=original.encode()
-        blob=p.hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()
+        blob=p.subprocess.run(["git","hash-object","--stdin"], input=data, stdout=p.subprocess.PIPE, check=True).stdout.decode().strip()
         path=".github/workflows/"+workflow
         line="100644 blob "+("a"*40)+"\t"+path+"\n"
         with patch.object(p,"command",return_value=modified):

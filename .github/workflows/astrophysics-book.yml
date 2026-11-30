@@ -23,7 +23,14 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
-        run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          workflow="${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}"
+          workflow="${workflow%@*}"
+          case "$workflow" in .github/workflows/*.yml) ;; *) exit 1;; esac
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- "$workflow"
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: 日本語PDF環境
         run: |
