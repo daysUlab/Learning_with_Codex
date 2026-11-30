@@ -166,6 +166,36 @@ def render_part4():
     ts=range(91)
     lineplot('12_validation.svg','Time (days)','Unrestored fraction',90,1,[(blue,[(t,recovery(t)[0]) for t in ts],'A: exponential'),(orange,[(t,recovery(t)[1]) for t in ts],'B: Weibull'),(gray,[(t,recovery(t)[2]) for t in ts],'C: piecewise'),('#18212b',OBS,'Synthetic points (joined)')],[0,15,30,45,60,75,90],[0,.25,.5,.75,1])
 
+def render_part5():
+    from disaster_models import communication,home_grid
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=240):
+        (out/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>',encoding='utf-8')
+    def blocks(labels):
+        body=''
+        for i,(label,detail,color) in enumerate(labels):
+            y=10+i*74
+            body+=f'<rect x="60" y="{y}" width="400" height="50" rx="7" fill="white" stroke="{color}" stroke-width="2"/><text x="260" y="{y+20}" text-anchor="middle" font-weight="bold">{label}</text><text x="260" y="{y+38}" text-anchor="middle">{detail}</text>'
+            if i<len(labels)-1: body+=f'<path d="M260 {y+50} v24 l-5 -8 m5 8 5 -8" fill="none" stroke="#64748b"/>'
+        return body
+    save('13_constraint.svg',blocks([('Public instructions and urgent needs','Protect life; stop model if assumptions fail',orange),('Allowed actions only','Safety, access, acceptance, ability',gray),('Compare conditional costs','No unsafe action in the optimization',blue)]),230)
+    save('13_facilities.svg',blocks([('Emergency refuge','Immediate protection from specific hazards',orange),('Temporary stay','Support for stranded people',gray),('Evacuation shelter','Living support when return is not possible',blue)]).replace('v24 l-5 -8 m5 8 5 -8','v0'),230)
+    qs=[i/100 for i in range(101)]
+    lineplot('14_communication.svg','Common outage probability','Contact success probability',1,1,[(blue,[(q,communication(q,.6,.5)[0]) for q in qs],'One channel'),(orange,[(q,communication(q,.6,.5)[1]) for q in qs],'Two channels')],[0,.25,.5,.75,1],[0,.25,.5,.75,1])
+    body='<text x="15" y="20">Waiting / verified conditions (gray), travel (blue)</text>'
+    for i,(label,g,d) in enumerate([('Distant',72,6),('Nearby',36,2),('Nearby, same gate',72,2)]):
+        y=40+i*57
+        body+=f'<text x="12" y="{y+15}" font-size="11">{label}</text><rect x="135" y="{y}" width="{g*4}" height="22" fill="{gray}"/><rect x="{135+g*4}" y="{y}" width="{d*4}" height="22" fill="{blue}"/><text x="{140+(g+d)*4}" y="{y+16}">{g+d} h</text>'
+    save('14_gates.svg',body,218)
+    ts=range(31)
+    lineplot('15_deficit.svg','Days','Unrestored probability',30,1,[(blue,[(t,exp(-t/10)) for t in ts],'Synthetic recovery survival'),(orange,[(t,exp(-t/10)) for t in range(7,15)],'Integrate from day 7 to 14')],[0,7,14,21,30],[0,.25,.5,.75,1])
+    body='<text x="12" y="17">Mean days: home shortage (orange), support stay (blue)</text>'
+    for i,z in enumerate(home_grid()):
+        y=35+i*34
+        body+=f'<text x="12" y="{y+12}" font-size="11">B={z["b"]}, k={z["k"]}</text><rect x="110" y="{y}" width="{z["l"]*32}" height="12" fill="{orange}"/><rect x="110" y="{y+13}" width="{z["stay"]*32}" height="12" fill="{blue}"/><text x="{115+z["l"]*32}" y="{y+10}" font-size="10">{z["l"]:.2f}</text><text x="{115+z["stay"]*32}" y="{y+23}" font-size="10">{z["stay"]:.2f}</text>'
+    save('15_sensitivity.svg',body,250)
+
 if __name__=='__main__':
     render()
     render_bayes()
@@ -173,3 +203,4 @@ if __name__=='__main__':
     render_part2()
     render_part3()
     render_part4()
+    render_part5()
