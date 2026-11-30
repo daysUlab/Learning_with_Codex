@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3
+from generate_figure import render, render_bayes, render_stopping, render_part2, render_part3, render_part4
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -136,4 +136,35 @@ for name,figs in [('07_dynamic_programming',['07_states','07_values']),('08_part
 render_part3()
 for fig in ('07_states','07_values','08_belief','08_information','09_pareto','09_robust'):
     ElementTree.parse(root/'figures'/f'{fig}.svg')
-print('第1〜9章の構造・数値・全政策列挙・図形式検査成功')
+from everyday_models import queue,orders,km,recovery,errors
+assert isclose(queue(18,24)['W'],10)
+assert isclose(queue(18,24)['Wq'],7.5)
+assert isclose(queue(22,24)['W'],30)
+try:
+    queue(24,24)
+except ValueError:
+    pass
+else:
+    raise AssertionError('unstable queue')
+assert isclose((5**2+15**2)/2/(2*10),6.25)
+oo=orders()
+assert len(oo)==6 and min(o['total'] for o in oo)==52
+assert [o['order'] for o in oo if o['feasible']]==['BAC']
+assert [o['total'] for o in oo if o['feasible']]==[60]
+assert not any(o['feasible'] for o in orders(25))
+assert {o['order']:o['b'] for o in oo}=={"ABC":38,"ACB":49,"BAC":28,"BCA":28,"CAB":52,"CBA":34}
+assert isclose(3/23,1/(23/3))
+assert all(isclose(a[1],b) for a,b in zip(km([(2,1),(4,1),(5,1),(6,0),(6,0)]),[1,.8,.6,.4,.4]))
+assert isclose(recovery(7)[0],.6) and isclose(recovery(7)[1],.6) and isclose(recovery(30)[1],.4)
+assert isclose(recovery(30)[2],.4)
+assert all(isclose(a,b) for a,b in zip(errors(),[9.30254812855608,16.939071758502173,8.730266460678795]))
+for name,figs in [('10_queues_and_routes',['10_queue','10_routes']),('11_scheduling',['11_network','11_orders']),('12_model_validation',['12_survival','12_validation'])]:
+    ch=(root/'chapters'/f'{name}.qmd').read_text()
+    for marker in ('この章で学ぶ理由','演習と解答','到達目標と次章','適用限界'):
+        assert marker in ch,(name,marker)
+    for fig in figs:
+        assert f'../figures/{fig}.svg' in ch,(name,fig)
+render_part4()
+for fig in ('10_queue','10_routes','11_network','11_orders','12_survival','12_validation'):
+    ElementTree.parse(root/'figures'/f'{fig}.svg')
+print('第1〜12章の構造・数値・全列挙・図形式検査成功')
