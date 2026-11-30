@@ -18,6 +18,21 @@ book:
     - chapters/29_differential_equations.qmd
     - chapters/30_newton_gravity.qmd
     - chapters/31_energy_angular_momentum.qmd
+    - chapters/32_waves_optics_spectroscopy.qmd
+    - chapters/33_thermodynamics_blackbody.qmd
+    - chapters/34_fluid_hydrostatic_equilibrium.qmd
+    - chapters/35_nuclear_fusion.qmd
+    - chapters/36_quantum_statistics.qmd
+    - chapters/37_planetary_energy_balance.qmd
+    - chapters/38_special_relativity.qmd
+    - chapters/39_minkowski_spacetime.qmd
+    - chapters/40_multivariable_tensors.qmd
+    - chapters/41_metric_geodesics.qmd
+    - chapters/42_riemann_curvature.qmd
+    - chapters/43_einstein_equations.qmd
+    - chapters/44_schwarzschild.qmd
+    - chapters/45_black_hole_orbits.qmd
+    - chapters/46_kerr_spacetime.qmd
 
 format:
   html:

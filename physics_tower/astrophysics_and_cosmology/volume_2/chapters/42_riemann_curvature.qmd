@@ -1,0 +1,201 @@
+# 第42章　曲率とリーマン幾何学 {#sec-42 .unnumbered}
+
+::: {.callout-note title="この章で学ぶ理由"}
+第41章で計量から測地線を求められるようになりました。しかし座標を変えるだけでも接続係数が変化します。ブラックホール近傍で物体が引き伸ばされる現象や重力波を理解するには、座標では消せない時空の曲率を定量化する必要があります。平面と球面の具体的計算を通して、その量を導きます。
+:::
+
+## 42.1　平面と球面を内部から区別する {.unnumbered}
+
+第40章の平面に続き、半径 $a$ の球面の二次元座標を考えます。極角 $\theta$ と方位角 $\varphi$ で三次元の位置を
+
+$$
+(x,y,z)=a(\sin\theta\cos\varphi,
+\sin\theta\sin\varphi,\cos\theta)
+$$
+
+と表します。三成分の全微分を二乗して足し合わせると
+
+$$
+ds^2=a^2d\theta^2+a^2\sin^2\theta\,d\varphi^2.
+$$
+
+北極から球面に沿った距離は $s=a\theta$ です。その距離にある緯線の周長は
+
+$$
+C=2\pi a\sin(s/a).
+$$
+
+平面なら $C=2\pi s$ です。$s/a$ が小さければほぼ一致しますが、赤道 $s=\pi a/2$ では比が $2/\pi\simeq0.637$ になります。
+
+![球面と平面の円周の比。横軸は球面半径で規格化した経路距離。理論計算。](../figures/42_circles.svg){#fig-42-circles width=85%}
+
+これは球面の外部に出なくても測定できます。内在的幾何学とは、内部で測れる長さや角度から決まる幾何学です。四次元時空の曲率も、高次元の外部空間を仮定せずに定義できます。
+
+## 42.2　閉じた経路に沿って矢印を移動する {.unnumbered}
+
+第41章で平行移動を導入しました。平坦な平面で閉じた経路を一周すると、平行移動した矢印は元の向きに戻ります。球面で北極から赤道、赤道を東へ90度、再び北極という大円上の三角形を考えます。各内角は90度で、内角和は270度です。矢印を平行移動すると一周後に90度の回転が残ります（回転の符号は周回方向による）。
+
+![北極 N と赤道上の A・B を結ぶ三角形。球面の8分の1を囲む。投影模式図。](../figures/42_transport.svg){#fig-42-transport width=85%}
+
+囲んだ面積は球全体の8分の1、$\pi a^2/2$ です。後で得るGauss曲率 $K=1/a^2$ と面積の積は $\pi/2$ になります。これは球面の角度超過と曲率の関係であり、一般のGauss–Bonnet定理の証明は扱いません。
+
+## 42.3　共変微分の順序から曲率を導く {.unnumbered}
+
+滑らかな関数の普通の偏微分は順序を交換できます。しかしベクトルの共変微分には接続が入ります。二方向の共変微分の差を
+
+$$
+(\nabla_\mu\nabla_\nu-\nabla_\nu\nabla_\mu)V^\rho
+=R^\rho{}_{\sigma\mu\nu}V^\sigma
+$$
+
+と書き、これを本書のRiemann曲率テンソルの符号規約とします。
+
+例えば一つ目の共変微分を展開すると
+
+$$
+\nabla_\nu V^\rho=\partial_\nu V^\rho+
+\Gamma^\rho_{\nu\sigma}V^\sigma.
+$$
+
+これを $\nabla_\mu$ で微分する際、上付き添字への補正と下付き添字への補正を両方加えます。
+
+$$
+\nabla_\mu(\nabla_\nu V^\rho)
+=\partial_\mu(\nabla_\nu V^\rho)
++\Gamma^\rho_{\mu\lambda}\nabla_\nu V^\lambda
+-\Gamma^\lambda_{\mu\nu}\nabla_\lambda V^\rho.
+$$
+
+順序を逆にした式との差を取ると、二階偏微分、$V$ の一階微分、下付き添字への補正が相殺します。最後の相殺には接続の下二添字の対称性を使いました。残りは
+
+$$
+\begin{aligned}
+R^\rho{}_{\sigma\mu\nu}
+&=\partial_\mu\Gamma^\rho_{\nu\sigma}
+-\partial_\nu\Gamma^\rho_{\mu\sigma}\\
+&\quad+\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}\\
+&\quad-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}.
+\end{aligned}
+$$
+
+個々の接続係数はテンソルではありませんが、この組み合わせはテンソルとして変換します。微小な閉経路の平行移動のずれは曲率と囲んだ面積に比例します。
+
+![異なる順序で同じ点へ移動した後の矢印の違い。概念図。](../figures/42_commutator.svg){#fig-42-commutator width=85%}
+
+## 42.4　極座標の平面で曲率0を計算する {.unnumbered}
+
+第41章で得た接続 $\Gamma^r_{\theta\theta}=-r$、$\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=1/r$ を代入します。
+
+$$
+\begin{aligned}
+R^r{}_{\theta r\theta}
+&=\partial_r\Gamma^r_{\theta\theta}
+-\partial_\theta\Gamma^r_{r\theta}\\
+&\quad+\Gamma^r_{r\lambda}\Gamma^\lambda_{\theta\theta}
+-\Gamma^r_{\theta\lambda}\Gamma^\lambda_{r\theta}\\
+&=-1-0+0-(-r)(1/r)=0.
+\end{aligned}
+$$
+
+二次元では曲率テンソルの対称性から独立な曲率成分は一つです（対称性は既知の数学的結果として借ります）。接続が非零でも平面の曲率は0です。座標の影響が曲率の式の中で相殺することを確認できました。
+
+## 42.5　球面で曲率が残ることを確かめる {.unnumbered}
+
+第42.1節の球面計量は $g_{\theta\theta}=a^2,\ g_{\varphi\varphi}=a^2\sin^2\theta$ です。極を避けた座標範囲で接続を求めます。
+
+$$
+\Gamma^\theta_{\varphi\varphi}=-\sin\theta\cos\theta,
+\qquad
+\Gamma^\varphi_{\theta\varphi}=\Gamma^\varphi_{\varphi\theta}=\cot\theta.
+$$
+
+先ほどと同じ曲率公式を使うと
+
+$$
+\begin{aligned}
+R^\theta{}_{\varphi\theta\varphi}
+&=\partial_\theta(-\sin\theta\cos\theta)\\
+&\quad-(-\sin\theta\cos\theta)\cot\theta\\
+&=\sin^2\theta-\cos^2\theta+\cos^2\theta\\
+&=\sin^2\theta.
+\end{aligned}
+$$
+
+第一添字を計量で下げれば $R_{\theta\varphi\theta\varphi}=a^2\sin^2\theta$ です。二次元のGauss曲率は
+
+$$
+K=\frac{R_{\theta\varphi\theta\varphi}}
+{g_{\theta\theta}g_{\varphi\varphi}-g_{\theta\varphi}^2}
+=\frac1{a^2}.
+$$
+
+球の半径を2倍にすれば曲率は4分の1です。位置によって成分は変化しますが、球面のどこでも同じ曲率を得ました。
+
+![球面の半径とGauss曲率の関係。平面の曲率0と比較。計算図。](../figures/42_curvature.svg){#fig-42-curvature width=85%}
+
+## 42.6　Ricciテンソルとスカラー曲率 {.unnumbered}
+
+第40章の縮約で、四つの添字の曲率から二つの添字の量を作ります。
+
+$$
+R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu},
+\qquad R=g^{\sigma\nu}R_{\sigma\nu}.
+$$
+
+前者はRicciテンソル、後者はスカラー曲率です。球面では $R_{\theta\theta}=1,\ R_{\varphi\varphi}=\sin^2\theta$ なので
+
+$$
+R=\frac1{a^2}+\frac{\sin^2\theta}{a^2\sin^2\theta}
+=\frac2{a^2}.
+$$
+
+四次元ではこれらの縮約だけではRiemannテンソルの全情報を保持できません。物質のない領域でRicciテンソルが0でも、潮汐力や重力波を表す曲率が残り得ます。
+
+## 42.7　潮汐力で曲率を測る {.unnumbered}
+
+第30章のNewton重力では半径方向加速度が $a_r=-GM/r^2$ です。二つの自由落下粒子が半径方向に微小間隔 $\xi$ を持つなら、Taylor展開より
+
+$$
+\Delta a_r\simeq\frac{2GM}{r^3}\xi.
+$$
+
+外側の粒子は内側より弱く引かれるので間隔が伸びます。横方向の相対加速度は $-GM\xi_\perp/r^3$ で、間隔が縮みます。
+
+![自由落下する粒子間の潮汐加速度。中心粒子に対する相対加速度の模式図。](../figures/42_tidal.svg){#fig-42-tidal width=85%}
+
+一般相対論で近接する自由落下世界線の間隔ベクトル $\xi^\mu$ は、本書の符号規約では
+
+$$
+\frac{D^2\xi^\mu}{d\tau^2}
+=-R^\mu{}_{\nu\rho\sigma}U^\nu\xi^\rho U^\sigma.
+$$
+
+これを測地線偏差方程式と呼びます。測地線の族に共変微分の交換式を適用した結果として借ります。局所自由落下系では一点の接続を0にできますが、近接する粒子の相対加速度まで一般には消せません。第48章で重力波の測定に使います。
+
+## 42.8　次章へ：曲率を何が決めるのか {.unnumbered}
+
+計量から接続と曲率を計算し、Ricciテンソルを作れるようになりました。しかしどの物質がどのような計量を作るかはまだ分かりません。次章では曲率と物質を結ぶEinstein方程式を導入します。
+
+## 演習と解答 {.unnumbered}
+
+1. 球面半径を3倍にするとGauss曲率は何倍か。
+2. 半径2 mの球面のスカラー曲率を求める。
+3. 極座標平面の $R^r{}_{\theta r\theta}$ の微分項と積の項を求める。
+4. 球面の赤道で $\Gamma^\theta_{\varphi\varphi}$ と $K$ を求める。
+5. 球面三角形の面積が $\pi a^2/4$ なら角度超過は何radか。
+6. 中心距離を2倍にしたときNewton潮汐加速度差は何倍か（粒子間隔一定）。
+7. Ricciテンソルが0なら四次元時空は平坦か。
+
+**解答**
+
+1. 9分の1。
+2. 0.5 m⁻²。
+3. $-1$ と $+1$、合計0。
+4. 0と $1/a^2$。
+5. $\pi/4$ rad。
+6. 8分の1。
+7. 断定できない。縮約で失われる曲率情報がある。
+
+## 参考資料・計算条件 {.unnumbered}
+
+David Tong, [Introducing Riemannian Geometry](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S3.html)、Sean Carroll, [Curvature](https://ned.ipac.caltech.edu/level5/March01/Carroll3/Carroll3.html) を参照（2026-11-30）。符号は共変微分の交換式で固定した。球面は二次元の数学モデルであり、四次元の重力時空そのものではない。
