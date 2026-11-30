@@ -387,3 +387,51 @@ for mask in range(256):
     assert {(p,c,s) for p,s in T for v,c in S if s==v}==r
 assert legal>0 and n10['violations']==[('P01','A01')]
 print(f'第10章：3NF/BCNF判定・合法{legal}関係の無損失性・制約非保存検査: 合格')
+
+# 第11〜13章：chase・合成・高次従属性の検算
+n11=load_chapter('11_lossless_chase.qmd')
+n12=load_chapter('12_synthesis_decomposition.qmd')
+n13=load_chapter('13_mvd_jd.qmd')
+chase=n11['chase']
+preserves=n11['preserves']
+synthesize=n12['synthesize']
+bcnf=n12['bcnf']
+join_projections=n13['join_projections']
+# 第7〜8章と同じ256 FD集合に対して全二分解の理論式とchaseを照合
+A=set('abc')
+proper=[x for x in subsets(A) if x and x!=A]
+n=0
+for mask in range(256):
+    F=[f for i,f in enumerate(pool) if mask&(1<<i)]
+    for L,R in itertools.combinations(proper,2):
+        if L|R!=A:
+            continue
+        C=closure(L&R,F)
+        expected=L<=C or R<=C
+        assert chase(A,[L,R],F)[0]==expected
+        n+=1
+    G=cover(F)
+    S=synthesize(A,G)
+    B=bcnf(A,F)
+    assert chase(A,S,F)[0] and preserves(S,F)
+    assert chase(A,B,F)[0]
+    assert all(normal_forms(p,projected(p,F))[1] for p in S)
+    assert all(normal_forms(p,projected(p,F))[2] for p in B)
+assert n==1536
+print(f'第11〜12章：二分解{n}条件・合成/分解各256集合検査: 合格')
+# 3属性2値の全関係でMVD交換条件と二表JOINを照合
+universe=list(itertools.product((0,1),repeat=3))
+mvd_count=jd_count=0
+for mask in range(256):
+    r={t for i,t in enumerate(universe) if mask&(1<<i)}
+    swap=all(t[0]!=u[0] or ((t[0],t[1],u[2]) in r
+                             and (t[0],u[1],t[2]) in r)
+             for t in r for u in r)
+    assert swap==(join_projections(r,[(0,1),(0,2)])==r)
+    mvd_count+=swap
+    P=[(0,1),(0,2),(1,2)]
+    j=join_projections(r,P)
+    assert r<=j and join_projections(j,P)==j
+    jd_count+=j==r
+assert mvd_count==100 and jd_count==166
+print(f'第13章：全256関係のMVD/JD検査（MVD成立{mvd_count}、JD成立{jd_count}）: 合格')

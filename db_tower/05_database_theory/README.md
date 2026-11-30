@@ -1,8 +1,8 @@
 # 集合論から学ぶデータベース理論
 
-関係モデル・正規化・SQL・データ基盤設計。全24章計画の第1〜10章初稿・第1〜9章原稿一次レビュー。
+関係モデル・正規化・SQL・データ基盤設計。全24章計画の第1〜13章初稿・第1〜12章原稿一次レビュー。
 
-[設計](DESIGN.md) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md) / [第1章](chapters/01_relations.qmd) / [第2章](chapters/02_functions_predicates.qmd) / [第3章](chapters/03_relational_algebra.qmd) / [第4章](chapters/04_relational_calculus_sql.qmd) / [第5章](chapters/05_keys.qmd) / [第6章](chapters/06_functional_dependencies.qmd) / [第7章](chapters/07_armstrong.qmd) / [第8章](chapters/08_closure_cover.qmd) / [第9章](chapters/09_normalization.qmd) / [第10章](chapters/10_bcnf.qmd)
+[設計](DESIGN.md) / [進捗](PROGRESS.md) / [レビュー](REVIEW.md) / [第1章](chapters/01_relations.qmd) / [第2章](chapters/02_functions_predicates.qmd) / [第3章](chapters/03_relational_algebra.qmd) / [第4章](chapters/04_relational_calculus_sql.qmd) / [第5章](chapters/05_keys.qmd) / [第6章](chapters/06_functional_dependencies.qmd) / [第7章](chapters/07_armstrong.qmd) / [第8章](chapters/08_closure_cover.qmd) / [第9章](chapters/09_normalization.qmd) / [第10章](chapters/10_bcnf.qmd) / [第11章](chapters/11_lossless_chase.qmd) / [第12章](chapters/12_synthesis_decomposition.qmd) / [第13章](chapters/13_mvd_jd.qmd)
 
 ## ローカルビルド
 Python 3.12、Quarto 1.7.34、日本語LuaLaTeX、Noto CJK、librsvg2-bin、poppler-utilsを用意する。

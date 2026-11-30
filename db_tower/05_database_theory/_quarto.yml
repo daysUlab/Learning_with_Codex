@@ -28,6 +28,9 @@ book:
       chapters:
         - chapters/09_normalization.qmd
         - chapters/10_bcnf.qmd
+        - chapters/11_lossless_chase.qmd
+        - chapters/12_synthesis_decomposition.qmd
+        - chapters/13_mvd_jd.qmd
     - references.qmd
 format:
   html:

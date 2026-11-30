@@ -11,3 +11,9 @@
 - SQLite [CREATE TABLE](https://www.sqlite.org/lang_createtable.html)：PRIMARY KEY、UNIQUE、NOT NULLとSQLiteの例外。
 - SQLite [Foreign Key Support](https://www.sqlite.org/foreignkeys.html)：接続単位の有効化、参照先・参照元のキー、索引、削除時の制約。
 - SQLite [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)：SCAN/SEARCH、索引利用の表示、出力形式が版により変わる注意事項。
+
+## 第11〜13章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Rensselaer Polytechnic Institute, CSCI 4380, [Normalization（2024年秋）](https://www.cs.rpi.edu/academics/courses/fall24/csci4380/fall2024/course_notes/normalization.html)。Decomposition Properties、Projecting functional dependencies、Dependency Preserving、Chase test、BCNF decompositionの記述を参照。証明・コード・製造業の例は本書の独自構成。
+- Ronald Fagin (1977), [Multivalued Dependencies and a New Normal Form for Relational Databases](https://research.ibm.com/publications/multivalued-dependencies-and-a-new-normal-form-for-relational-databases), ACM TODS 2(3), 262–278, DOI 10.1145/320557.320571。IBM Research掲載の要旨を確認（4NFと無損失分解）。原著全文未照合。
+- Ronald Fagin (1979), [Normal Forms and Relational Database Operators](https://research.ibm.com/publications/normal-forms-and-relational-database-operators), ACM SIGMOD, 153–160。IBM Research掲載の概要を確認（PJ/NFの位置づけ）。原著全文未照合。
