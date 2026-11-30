@@ -239,3 +239,7 @@
 
 - mainは公開承認済み原稿、通常の執筆・レビューは教材専用workブランチとdraft PR。通常pushは原稿・数値検査のみ、公開承認時に個別workflow_dispatchで全量検証し、merge commitで昇格する。
 - 公開単位を5冊に分離（宇宙前編cosmic・後編cosmic_physicsを独立）。カタログを教材別JSONに移行。fingerprint v2は各冊の入力と個別workflow、直下の管理文書を除外。最新公開manifestとmain履歴、同一repo・main祖先・成功済み手動候補の完全一致artifactを再利用。未公開候補をfallbackには使わない。公開済み候補はmanifestとrun・原稿・ハッシュ一致を確認して旧版保持に利用できる。公開は従来の単一Pages deploy。共通PRは軽量回帰試験のみ。詳細はTEXTBOOK_PUBLICATION.md。
+
+## 公開候補CIのPR状態起動（2026-11-30追補）
+- Draftは軽量CIのみ、公開承認後にReady for reviewに変更すると対象教材の個別フルCIを自動実行。Readyの追加pushも対象。workflow_dispatchは予備経路。一時起動専用workflowは作らない。
+- PR headを明示checkoutしてコミット確認ステップを必須化。同一repo、main向けPR、成功run/job、コミット確認、main祖先、入力ハッシュ一致、期限内artifactを確認して昇格。既存手動候補も再利用可。起動専用の既知の追加ブロックのみfingerprintから除外し、既存成果物のハッシュ互換性を維持する。
