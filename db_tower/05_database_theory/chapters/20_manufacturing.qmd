@@ -86,6 +86,8 @@ from collections import defaultdict, Counter
 bom=[("P01","S01",2),("P01","A01",1),
      ("S01","A01",3),("S01","A02",2)]
 def explode(root,demand,edges):
+    if demand<0:
+        raise ValueError("需要量は非負")
     children=defaultdict(list)
     for p,c,q in edges:
         if q<=0:

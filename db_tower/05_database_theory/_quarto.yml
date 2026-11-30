@@ -39,6 +39,11 @@ book:
         - chapters/17_join_optimization.qmd
         - chapters/18_transactions.qmd
         - chapters/19_recovery_mvcc.qmd
+    - part: "実践的データ基盤設計"
+      chapters:
+        - chapters/20_manufacturing.qmd
+        - chapters/21_schema_sql.qmd
+        - chapters/22_dimensional.qmd
     - references.qmd
 format:
   html:

@@ -495,3 +495,27 @@ assert n19['observed']==(10,10,7,'SQLITE_BUSY_SNAPSHOT')
 assert [n19['recover'](n19['base'],n19['log'][:i])
         for i in range(5)]==[{'A':10,'B':0}]*3+[{'A':7,'B':3}]*2
 print('第17〜19章：結合169条件・直列化90スケジュール・復旧5接頭辞・WAL実験: 合格')
+
+# 第20〜22章：製造業ケース・DDL・スター型
+n20=load_chapter('20_manufacturing.qmd')
+n21=load_chapter('21_schema_sql.qmd')
+n22=load_chapter('22_dimensional.qmd')
+for q in range(1,101):
+    assert n20['explode']('P01',q,n20['bom'])=={
+        'S01':2*q,'A01':7*q,'A02':4*q}
+assert n20['required']==n21['required']=={'A01':70,'A02':40,'S01':20}
+assert n21['completed']==13
+assert n22['final']==(13,2) and n22['regional']=={'東':19,'中央':9}
+assert n22['wrong']==(6,47)
+assert n22['db'].execute('SELECT COUNT(*),SUM(good) FROM fact').fetchone()==(4,28)
+# 期間の重複・欠落を検出する独立ケース
+dim=n22['db']
+match_sql="""SELECT s.event_id FROM staging s
+ LEFT JOIN factory_dim d ON s.code=d.code AND d.s<=s.day AND s.day<d.e
+ GROUP BY s.event_id HAVING COUNT(d.factory_key)<>1"""
+dim.execute("INSERT INTO factory_dim VALUES (4,'F01','西',1,3)")
+assert {x[0] for x in dim.execute(match_sql)}=={'E1','E2'}
+dim.execute("DELETE FROM factory_dim WHERE factory_key=4")
+dim.execute("INSERT INTO staging VALUES ('EX',99,'F01',20,1,0)")
+assert dim.execute(match_sql).fetchall()==[('EX',)]
+print('第20〜22章：BOM100条件・CSV復元・制約5件・SCD2集計/期間品質: 合格')

@@ -32,3 +32,9 @@
 - PostgreSQL 18, [Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html)：標準と実装の分離保証の違い、Serializableの再試行。
 - PostgreSQL 18, [Introduction to MVCC](https://www.postgresql.org/docs/18/mvcc-intro.html)、[Write-Ahead Logging](https://www.postgresql.org/docs/18/wal-intro.html)：MVCCの読み書き競合、WAL先行書込みとREDO。
 - SQLite, [Isolation](https://www.sqlite.org/isolation.html)、[Write-Ahead Logging](https://www.sqlite.org/wal.html)、[Result and Error Codes](https://sqlite.org/rescode.html)：WALスナップショット、SQLITE_BUSY_SNAPSHOT、2026年のWAL-reset修正情報。実験は一時DBの単一スレッド・二接続に限定。PostgreSQLの実機検証は未実施。
+
+## 第20〜22章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Ralph Kimball, [Fact Tables](https://www.kimballgroup.com/2008/11/fact-tables/) (2008-11)：粒度の宣言、イベント・定期・累積スナップショットの説明を確認。
+- Kimball Group, [Additive, Semi-Additive, and Non-Additive Facts](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/)：加法性、比率の分子・分母の集約を確認。
+- Microsoft Learn, [Understand star schema and the importance for Power BI](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)：スター型、代理キー、スノーフレーク型、Type 1/2 SCDの該当節を確認。Power BI固有の実装を一般のDBMSへ一般化しない。本書の製造業データ・図・SQLは独自の架空例。
