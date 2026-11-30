@@ -24,6 +24,9 @@ book:
     - chapters/10_queues_and_routes.qmd
     - chapters/11_scheduling.qmd
     - chapters/12_model_validation.qmd
+    - chapters/13_safety_constraints.qmd
+    - chapters/14_family_and_travel.qmd
+    - chapters/15_home_resources.qmd
     - references.qmd
 format:
   html:
