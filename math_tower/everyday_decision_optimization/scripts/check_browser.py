@@ -28,10 +28,15 @@ try:
                 page.on('requestfailed',callback)
                 page.goto(base+'/'+file.relative_to(book).as_posix(),wait_until='domcontentloaded',timeout=30000)
                 page.evaluate('Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})))')
-                row=page.evaluate("""()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),math:document.querySelectorAll('.math').length})""")
+                # MathJaxの非同期描画完了後に計測する。外部CDN失敗は隠さない。
+                if page.locator('.math').count():
+                    page.wait_for_function("window.MathJax && MathJax.startup && MathJax.startup.promise",timeout=30000)
+                    page.evaluate("Promise.race([MathJax.startup.promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('MathJax timeout')),30000))])")
+                page.evaluate("Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))])")
+                row=page.evaluate("""()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),math:document.querySelectorAll('.math').length,rendered_math:document.querySelectorAll('mjx-container').length,overflow_elements:Array.from(document.querySelectorAll('main.content *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1 && !e.closest('.math, mjx-container, table, pre')).slice(0,15).map(e=>({tag:e.tagName,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))})""")
                 row.update(width=width,file=file.relative_to(book).as_posix(),failed_requests=failed)
                 results.append(row)
-                if file.stem in ('index','06_monte_carlo','17_compound_disasters','formula_index'):
+                if file.stem in ('index','01_parking','03_optimal_stopping','06_monte_carlo','08_partial_observation','11_scheduling','17_compound_disasters','formula_index'):
                     page.screenshot(path=str(output/f'{width}_{file.stem}.png'),timeout=15000,animations='disabled')
                 page.remove_listener('requestfailed',callback)
         browser.close()
@@ -39,6 +44,6 @@ finally:
     server.shutdown()
 (output/'browser.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
 assert len(results)==69
-bad=[r for r in results if r['scroll']>r['viewport']+1 or r['broken'] or any(u.startswith(base) for u in r['failed_requests'])]
+bad=[r for r in results if r['scroll']>r['viewport']+1 or r['broken'] or (r['math']>0 and r['rendered_math']==0) or any(u.startswith(base) for u in r['failed_requests'])]
 print('表示診断:',len(results),'件、横はみ出し/画像/内部取得エラー候補:',len(bad),bad[:10])
 assert not bad

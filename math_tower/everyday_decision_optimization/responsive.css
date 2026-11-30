@@ -1,0 +1,36 @@
+/* 長い数式・表は局所スクロール。本文や画面全体をclipしない。 */
+@media (max-width: 767px) {
+  main.content, #quarto-document-content, main.content section {
+    min-width: 0;
+    max-width: 100%;
+  }
+  main.content .math.display, main.content mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: .15em;
+  }
+  main.content .math.inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+    padding-block: .12em;
+  }
+  main.content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main.content pre, main.content .cell-output-display {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main.content p, main.content li, main.content td, main.content th {
+    overflow-wrap: anywhere;
+  }
+  main.content img, main.content svg:not(mjx-container svg) {
+    max-width: 100%;
+  }
+}

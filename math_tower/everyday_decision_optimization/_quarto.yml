@@ -39,6 +39,7 @@ format:
     theme:
       light: cosmo
       dark: darkly
+    css: responsive.css
     html-math-method: mathjax
     toc: true
   pdf:

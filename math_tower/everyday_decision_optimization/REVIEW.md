@@ -85,3 +85,7 @@
 ## 2026-11-30 公開候補実物検査・修正
 - 旧候補run 46377972291のZIP（artifact 15357736221）を取得しSHA-256が一致。A5 PDF133ページを全ページ縮小一覧で確認。図キャプション33、HTML23ページ、内部ファイル・アンカー欠落0。ページ56の拡大画像で図9.1のラベルを確認。PDF文字座標はノンブル132件が下端を超えた（本文の用紙外候補0）。旧候補は公開不合格。
 - 宇宙物理前編と同じincludefoot,footskip=8mmへ変更。Poppler bboxと図番号・アンカーを必須検査化。ローカルChromiumのfile/localhost表示はERR_BLOCKED_BY_ADMINISTRATORのため未確認。個別CIにPlaywright 3幅×23ページの診断・代表画面artifactを追加。外部CDN、Safari実機、全ページ拡大目視は別検査。新候補は入力変更につき旧artifactの代用不可。Ready for reviewで再検証。main未統合。
+
+## 2026-11-30 公開候補CI再点検
+- run 46386270197：原稿・数値検査、HTML/PDF生成と座標・33図・アンカー検査成功。HTML実ブラウザ69件のうち390pxの8ページで文書横幅超過（14〜74px）。内部画像欠落なし。外部MathJaxフォント要求失敗も記録。診断artifact 15360339278を取得。公開用artifactは未保存。
+- HTML専用CSSで長い数式・表の局所スクロールを設定。画面全体をclipせず、横はみ出しの合格条件を変更しない。MathJax startup・font待機、描画数・超過要素の診断、代表画面追加。原因箇所の特定・修正効果は新候補CIで再確認する。PDF設定・本文・研究コード変更なし。Draftへ戻し修正しReadyで再起動、main未統合。
