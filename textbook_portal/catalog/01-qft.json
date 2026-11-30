@@ -1,0 +1,20 @@
+{
+  "id": "qft",
+  "group": "qft",
+  "category": "物理学",
+  "series": "理論物理",
+  "title": "高校数学から学ぶ場の量子論",
+  "subtitle": "運動・対称性・相関関数から物理予測へ",
+  "description": "古典力学と量子力学から出発し、対称性、自由場の量子化、散乱振幅、量子補正へ進む。",
+  "level": "高校数学から専門へ",
+  "status": "全章初稿あり",
+  "topics": [
+    "量子力学",
+    "対称性",
+    "場の量子論"
+  ],
+  "html": "qft/",
+  "pdf": "qft/qft.pdf",
+  "motif": "φ(x)",
+  "color": "indigo"
+}

@@ -17,7 +17,7 @@
 
 - In Plan mode, return a short actionable plan and expected next command(s).
 - In Act mode, execute end-to-end and report concrete results.
-- In Act mode, when implementation changes behavior or workflow, update `SPEC.md` in the repository root to reflect the latest state.
+- 共通基盤の仕様変更だけルート `SPEC.md` を更新する。教材固有仕様・執筆進捗・判断は教材内の DESIGN.md / SPEC.md / PROGRESS.md / REVIEW.md に記録する。
 - In every response, include a `Next Action（次アクション案）` section for the user.
 
 ### Git / PR Operation Policy
@@ -28,14 +28,14 @@
   - run `git pull --ff-only` on the current branch before new changes when possible
   - if `git pull --ff-only` fails due to no upstream, set tracking first (`git branch --set-upstream-to=origin/$theme_branch $theme_branch`) and retry
   - if fast-forward is not possible, run `git rebase origin/$theme_branch` first, then continue
-  - if needed, synchronize with `main` (e.g., `git pull --ff-only origin main` or rebase/merge as instructed)
+  - main同期は公開直前の競合解決または必要な共通基盤変更に限る。別教材のみの更新を理由とする毎回の同期は不要。
 - After making changes:
   - run relevant tests/checks
   - commit on the selected theme branch
   - push to the selected remote theme branch
-  - create a Pull Request
+  - create/update a draft Pull Request; mark ready only for approved publication
   - provide the PR URL to the user
-- For every interaction in Act mode, always run `git push origin "$theme_branch"` and create/update a Pull Request.
+- 作業ごとにテーマブランチへpushし、原則draft PRを作成・更新する。執筆・一次レビュー中はmainに統合しない。公開をユーザーが承認した段階で対象教材の公開候補CIを手動実行し、最新原稿・設定ハッシュに一致する成功成果物を確認してmerge commitでmainへ昇格する。別教材の更新だけでは作業ブランチを同期しない。共通基盤変更は `work-publication-infrastructure` に隔離する。
 - After sending a Pull Request, always include the PR URL in the user-facing report (if already included, no extra action is needed).
 - If push/PR fails, report exact error and fallback steps immediately.
 
