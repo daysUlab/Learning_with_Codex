@@ -591,3 +591,10 @@ for G in (G1,G2):
     assert all(closure(x,G)==set('abc') for x in 'abc')
     assert all(y not in closure(x,[g for g in G if g!=(x,y)]) for x,y in G)
 print(f'横断検査: 24章、演習{exercise_count}問、図{len(figures)}点、Python {python_blocks}ブロック、索引リンク: 合格')
+
+# KOMA-Scriptの現行文書クラスで未定義の旧式フォント命令を禁止。
+for rel in chapter_names+['index.qmd','study_guide.qmd','references.qmd']:
+    source=(root/rel).read_text(encoding='utf-8')
+    prose=re.sub(r'^```[^\n]*\n[\s\S]*?^```[ \t]*$', '', source, flags=re.M)
+    assert not re.search(r'\\(?:rm|bf|it|sf|tt|sl|sc|cal)\b',prose), rel
+print('旧式LaTeXフォント命令検査: 合格')

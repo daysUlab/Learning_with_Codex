@@ -120,7 +120,7 @@
 | 20 | $q_c=D\sum_\gamma\prod_{(u,v)\in\gamma}b_{uv}$ | 閉路なし、改訂固定、総所要量 |
 | 21 | $e\to\{o,l,s,f,t,g,d\}$ | 例のイベント粒度 |
 | 22 | $Y=\sum_i g_i/\sum_i(g_i+d_i)$ | 分母が正の良品率 |
-| 23 | $B_{\rm col}=N\sum_{j\in C}w_j$ | 固定幅・非圧縮・理想列読取り |
+| 23 | $B_{\mathrm{col}}=N\sum_{j\in C}w_j$ | 固定幅・非圧縮・理想列読取り |
 | 24 | $Q(r_A-r_B)>U(w_B-w_A)+M$ | 直列時間模型の節約条件 |
 
 ## チューニング手法の逆引き

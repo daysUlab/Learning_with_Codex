@@ -37,8 +37,8 @@ DBMSは概念的にSQLの解析、名前・型の解決、論理計画、物理�
 計算モデルの一例として、直列で重複しない処理を仮定し、
 
 $$
-T_{\rm model}=n_{\rm page}t_{\rm page}
-+n_{\rm row}t_{\rm row}+T_{\rm fixed}
+T_{\mathrm{model}}=n_{\mathrm{page}}t_{\mathrm{page}}
++n_{\mathrm{row}}t_{\mathrm{row}}+T_{\mathrm{fixed}}
 $$
 
 とする。ページ数はページ、行数は行、単価は秒/ページと秒/行である。これは実行時間を説明する単純モデルであり、実機計測の代替ではない。
