@@ -39,6 +39,9 @@ book:
     - chapters/50_friedmann_equations.qmd
     - chapters/51_thermal_history.qmd
     - chapters/52_structure_formation.qmd
+    - chapters/53_dark_energy.qmd
+    - chapters/54_future_cosmology.qmd
+    - chapters/55_quantum_fields_curved_spacetime.qmd
 
 format:
   html:

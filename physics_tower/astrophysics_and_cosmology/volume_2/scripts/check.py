@@ -512,3 +512,43 @@ for n,stem,count,sections in [(50,"friedmann_equations",5,8),(51,"thermal_histor
     assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
 assert len(source)==15
 print("第50〜52章：膨張史・Saha平衡・RK4成長・自作15図の検査成功")
+
+# 第53〜55章：暗黒エネルギー・未来宇宙・量子振動子
+import cosmology_53_55 as future
+assert isclose(.3/2-.7,-.55)
+atr=(.3/1.4)**(1/3)
+assert isclose(1/atr-1,.671,abs_tol=.002)
+for w in (-.8,-1,-1.2):
+    assert isclose(future.E(1,w),1)
+    assert isclose(future.elapsed(10,w,4000),future.elapsed(10,w,8000),rel_tol=1e-9)
+assert future.elapsed(10,-1.2)<future.elapsed(10,-1)<future.elapsed(10,-.8)
+
+assert isclose(future.rip(-1.2),54.858695744594975,rel_tol=1e-8)
+
+assert isclose(future.rip(-1.2,4000),future.rip(-1.2,8000),rel_tol=1e-9)
+assert future.rip(-1.2)<future.Htime/(.3*sqrt(.7))
+assert future.elapsed(1e8,-1.2)<future.rip(-1.2)
+for r in (.25,.5,1,2,4):
+    al,be=future.bogoliubov(r)
+    assert isclose(al*al-be*be,1)
+    assert isclose(be*be,(r+1/r-2)/4,abs_tol=1e-12)
+assert isclose(future.bogoliubov(2)[1]**2,1/8)
+assert isclose(future.bogoliubov(4)[1]**2,9/16)
+assert isclose(future.unruh(9.81),3.98e-20,rel_tol=.005,abs_tol=0)
+assert isclose(future.unruh(1e20),.405,rel_tol=.005)
+source=json.loads((root/"scripts/figures_53_55.json").read_text(encoding="utf-8"))
+for n,stem,count,sections in [(53,"dark_energy",5,7),(54,"future_cosmology",5,7),(55,"quantum_fields_curved_spacetime",5,7)]:
+    name=f"{n}_{stem}.qmd"
+    body=(root/"chapters"/name).read_text(encoding="utf-8")
+    assert body.startswith(f"# 第{n}章")
+    assert f"chapters/{name}" in (root/"_quarto.yml").read_text(encoding="utf-8")
+    figs=re.findall(r"\]\(\.\./figures/([^)]+\.svg)\)",body)
+    assert len(figs)==count and len(set(figs))==count,(n,len(figs))
+    for fig in figs:
+        ET.parse(root/"figures"/fig)
+        ET.fromstring(make(source[fig]))
+    assert len(re.findall(rf"(?m)^## {n}\.",body))==sections
+    assert "この章で学ぶ理由" in body
+    assert not re.search(r"\\(?:rm|bf|it|tt|sf|sl|sc)\b",body),name
+assert len(source)==15
+print("第53〜55章：未来積分・Bogoliubov変換・Unruh温度・自作15図の検査成功")
