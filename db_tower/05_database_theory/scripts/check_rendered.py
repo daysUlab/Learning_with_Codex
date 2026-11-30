@@ -17,7 +17,7 @@ class Links(HTMLParser):
 pages={}
 for page in root.rglob('*.html'):
     parser=Links(); parser.feed(page.read_text(encoding='utf-8')); pages[page.resolve()]=parser
-for chapter_id in ('sec-relations', 'sec-functions-predicates', 'sec-relational-algebra', 'sec-relational-calculus'):
+for chapter_id in ('sec-relations', 'sec-functions-predicates', 'sec-relational-algebra', 'sec-relational-calculus', 'sec-keys'):
     assert any(chapter_id in p.ids for p in pages.values()), chapter_id
 for page, parsed in pages.items():
     for link in parsed.links:

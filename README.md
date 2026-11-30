@@ -31,7 +31,7 @@
 - [共通仕様](SPEC.md)・[エージェント作業規則](AGENTS.md)：作業開始時に参照
 
 ## Quarto版教科書
-- [集合論から学ぶデータベース理論](db_tower/05_database_theory/README.md)（全24章計画・第1〜4章初稿）
+- [集合論から学ぶデータベース理論](db_tower/05_database_theory/README.md)（全24章計画・第1〜5章初稿）
 
 - [高校数学から学ぶ場の量子論](physics_tower/12_quantum_field_theory/README.md)（HTML・PDF生成対応、初稿版）
 

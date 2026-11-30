@@ -175,3 +175,34 @@ U = {('P01','A01'),('P01','A02'),('P02','A01')}
 for D in (P, P | {'X01','X02'}):
     assert {p for p in D if p in P and (p,'A01') not in U} == {'P03'}
 print('第4章：本文SQL、バッグ、三値論理21条件、候補範囲検査: 合格')
+
+# 第5章：キー・参照制約・索引前後の結果を検証
+chapter = root/'chapters/05_keys.qmd'
+text = chapter.read_text(encoding='utf-8')
+for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+for section in re.split(r'^## ', text, flags=re.M)[1:]:
+    heading, _, body = section.partition('\n')
+    if '{.unnumbered}' not in heading:
+        assert body.strip().startswith('::: {.callout-tip}'), heading
+assert text.count('$$') % 2 == 0
+for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+    ET.parse(chapter.parent/path)
+code = re.search(r'```python\n(.*?)\n```', text, re.S).group(1)
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(code, ns)
+assert ns['violations'] == [True]*4
+assert sorted(ns['before']) == sorted(ns['after']) == [('P01',2),('P02',3)]
+db = ns['db']
+assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+assert any(r[1]=='usage_by_c' for r in db.execute('PRAGMA index_list(usage)'))
+assert ns['plan_before'] and ns['plan_after']
+# 属性集合の包含極小性と最小性を区別する
+A = ('i','s','n')
+subsets = [frozenset(c) for k in range(4) for c in itertools.combinations(A,k)]
+superkeys = [k for k in subsets if 'i' in k or {'s','n'} <= k]
+candidate = {k for k in superkeys if not any(j < k for j in superkeys)}
+assert candidate == {frozenset({'i'}),frozenset({'s','n'})}
+assert len(superkeys) == 5
+print('第5章：候補キー列挙・制約違反4例・索引前後の結果照合: 合格')

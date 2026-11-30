@@ -18,6 +18,9 @@ book:
         - chapters/02_functions_predicates.qmd
         - chapters/03_relational_algebra.qmd
         - chapters/04_relational_calculus_sql.qmd
+    - part: "関数従属性とキー"
+      chapters:
+        - chapters/05_keys.qmd
     - references.qmd
 format:
   html:

@@ -5,3 +5,9 @@
 - E. F. Codd, “A Relational Model of Data for Large Shared Data Banks,” Communications of the ACM 13(6), 1970, 377–387. DOI: 10.1145/362384.362685.
 - Serge Abiteboul, Richard Hull, Victor Vianu, Foundations of Databases, Addison-Wesley, 1995.
 - SQLite Documentation、Python標準ライブラリ sqlite3（実験仕様の確認先）。
+
+## 第5章で確認した公式資料（2026-11-30） {.unnumbered}
+
+- SQLite [CREATE TABLE](https://www.sqlite.org/lang_createtable.html)：PRIMARY KEY、UNIQUE、NOT NULLとSQLiteの例外。
+- SQLite [Foreign Key Support](https://www.sqlite.org/foreignkeys.html)：接続単位の有効化、参照先・参照元のキー、索引、削除時の制約。
+- SQLite [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)：SCAN/SEARCH、索引利用の表示、出力形式が版により変わる注意事項。
