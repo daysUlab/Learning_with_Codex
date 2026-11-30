@@ -124,24 +124,47 @@ def candidate_artifact(run, book, sha, key):
         return None
     return dict(run=str(run["id"]), sha=source, key=key, origin="candidate")
 
-def published_run_ids():
+def published_records():
     """公開manifestは探索のヒント。信頼判定はGitHub APIとGitで別途行う。"""
     if os.environ.get("GITHUB_REPOSITORY") != "daysUlab/Learning_with_Codex":
-        return []
+        return {}
     try:
         with urlopen("https://daysulab.github.io/Learning_with_Codex/textbook-versions.json", timeout=10) as response:
             books = json.load(response)["books"]
-        return list(dict.fromkeys(str(v["artifact_run"]) for v in books.values()
-                                  if str(v.get("artifact_run", "")).isdigit()))
-    except (OSError, ValueError, KeyError, TypeError):
-        return []
+        return {b: v for b, v in books.items() if isinstance(v, dict)
+                and str(v.get("artifact_run", "")).isdigit()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+def published_candidate(run, book, sha, record):
+    """一度公開された候補は、公開済み版の保持に再利用できる。"""
+    if not record or record.get("status") not in ("current", "fallback"):
+        return None
+    if record.get("source_sha") != run.get("head_sha") or str(record.get("artifact_run")) != str(run.get("id")):
+        return None
+    if not trusted_candidate(run, book, sha):
+        return None
+    key = fingerprint(book, run["head_sha"])
+    if record.get("fingerprint") != key:
+        return None
+    selected = candidate_artifact(run, book, sha, key)
+    if selected:
+        selected["origin"] = "published_candidate"
+    return selected
 
 def verified_artifact_sources(sha, keys):
     runs=api("actions/workflows/build_qft_book.yml/runs?branch=main&status=completed&per_page=100")["workflow_runs"]
     # 最新公開manifestを優先し、履歴も探索。候補版はfallbackに使わない。
-    hints=[api("actions/runs/"+r,missing_ok=True) for r in published_run_ids()]
+    records=published_records()
+    hints=[api("actions/runs/"+r,missing_ok=True) for r in dict.fromkeys(str(v["artifact_run"]) for v in records.values())]
     seen=set()
     candidates={b:[] for b in BOOKS}
+    for run in hints:
+        if run:
+            for b in BOOKS:
+                selected=published_candidate(run,b,sha,records.get(b))
+                if selected:
+                    candidates[b].append(selected)
     for run in hints+runs+[api("actions/runs/"+r,missing_ok=True) for r in (RECOVERY_RUN,SEED_RUN)]:
         if not run or str(run["id"]) in seen:
             continue

@@ -57,7 +57,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: 公開ロジックの回帰試験
-        run: python3 scripts/test_publish_textbooks.py
+        run: |
+          python3 scripts/test_publish_textbooks.py
+          python3 physics_tower/astrophysics_and_cosmology/scripts/check_cross_volume.py
       - id: plan
         if: github.event_name != 'pull_request'
         name: 入力ハッシュと保存済み生成物を照合

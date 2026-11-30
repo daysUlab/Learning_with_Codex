@@ -52,7 +52,7 @@ class PublicationTests(unittest.TestCase):
                 return {"artifacts":[{"name":"neutrino-matter-book","expired":False},
                                      {"name":"logic-book","expired":False}]}
             return None
-        with patch.object(p,"published_run_ids",return_value=[]), patch.object(p,"api",side_effect=fake_api), patch.object(p,"trusted_run",return_value=True), patch.object(p,"fingerprint",return_value=key):
+        with patch.object(p,"published_records",return_value={}), patch.object(p,"api",side_effect=fake_api), patch.object(p,"trusted_run",return_value=True), patch.object(p,"fingerprint",return_value=key):
             plan=p.make_plan(sha)
         self.assertEqual(plan["neutrino"]["mode"],"artifact")
         self.assertEqual(plan["neutrino"]["artifact"]["run"],"123")
@@ -138,6 +138,31 @@ class PublicationTests(unittest.TestCase):
                 self.assertIsNone(p.candidate_artifact(run,"qft",sha,"key"))
             with patch.object(p,"ancestor",return_value=False):
                 self.assertFalse(p.trusted_candidate(run,"qft",sha))
+
+    def test_published_candidate_fallback(self):
+        run=dict(id=7,head_sha="a"*40)
+        record=dict(status="current",source_sha="a"*40,artifact_run="7",fingerprint="key")
+        with patch.object(p,"trusted_candidate",return_value=True), patch.object(p,"fingerprint",return_value="key"), patch.object(p,"candidate_artifact",return_value=dict(run="7",sha="a"*40,key="key",origin="candidate")):
+            selected=p.published_candidate(run,"qft","b"*40,record)
+            self.assertEqual(selected["origin"],"published_candidate")
+            self.assertIsNone(p.published_candidate(run,"qft","b"*40,dict(record,fingerprint="wrong")))
+            self.assertIsNone(p.published_candidate(run,"qft","b"*40,dict(record,source_sha="wrong")))
+        with patch.object(p,"fingerprint",return_value="new"), patch.object(p,"verified_artifact_sources",
+                return_value={b:[dict(run="7",sha="a"*40,key="key",origin="published_candidate")] for b in p.BOOKS}):
+            plan=p.make_plan("b"*40)
+        self.assertTrue(all(x["mode"]=="build" and x["fallback_artifact"]["run"]=="7" for x in plan.values()))
+
+    def test_fingerprint_ignores_only_management_files(self):
+        folder=p.BOOKS["cosmic"][0]
+        workflow=".github/workflows/"+p.BOOKS["cosmic"][1]
+        def fake_command(*args, capture=False):
+            if args[-1]==workflow:
+                return "100644 blob workflow\t"+workflow+"\n"
+            revision=args[3]
+            return "100644 blob "+("changed" if revision=="chapter" else "original")+"\t"+folder+"/chapters/01.qmd\n"+"100644 blob "+revision+"\t"+folder+"/PROGRESS.md\n"
+        with patch.object(p,"command",side_effect=fake_command):
+            self.assertEqual(p.fingerprint("cosmic","one"),p.fingerprint("cosmic","two"))
+            self.assertNotEqual(p.fingerprint("cosmic","one"),p.fingerprint("cosmic","chapter"))
 
     def test_candidate_not_fallback(self):
         with patch.object(p,"fingerprint",return_value="key"), patch.object(p,"verified_artifact_sources",

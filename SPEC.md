@@ -238,4 +238,4 @@
 ## 公開基盤の独立化（2026-11-30、現行運用に優先）
 
 - mainは公開承認済み原稿、通常の執筆・レビューは教材専用workブランチとdraft PR。通常pushは原稿・数値検査のみ、公開承認時に個別workflow_dispatchで全量検証し、merge commitで昇格する。
-- 公開単位を5冊に分離（宇宙前編cosmic・後編cosmic_physicsを独立）。カタログを教材別JSONに移行。fingerprint v2は各冊の入力と個別workflow、直下の管理文書を除外。最新公開manifestとmain履歴、同一repo・main祖先・成功済み手動候補の完全一致artifactを再利用。候補をfallbackには使わない。公開は従来の単一Pages deploy。共通PRは軽量回帰試験のみ。詳細はTEXTBOOK_PUBLICATION.md。
+- 公開単位を5冊に分離（宇宙前編cosmic・後編cosmic_physicsを独立）。カタログを教材別JSONに移行。fingerprint v2は各冊の入力と個別workflow、直下の管理文書を除外。最新公開manifestとmain履歴、同一repo・main祖先・成功済み手動候補の完全一致artifactを再利用。未公開候補をfallbackには使わない。公開済み候補はmanifestとrun・原稿・ハッシュ一致を確認して旧版保持に利用できる。公開は従来の単一Pages deploy。共通PRは軽量回帰試験のみ。詳細はTEXTBOOK_PUBLICATION.md。
