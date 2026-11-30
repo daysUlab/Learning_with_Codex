@@ -70,3 +70,21 @@ if parts and not parts[-1].strip():parts.pop()
 report=dict(html_pages=len(parsed),registered_pages=len(expected),figures=len(figids),pdf_pages=pages,unresolved_fragment_candidates=unresolved,sparse_pdf_pages=[i+1 for i,p in enumerate(parts) if len(p.strip())<40])
 print(json.dumps(report,ensure_ascii=False,indent=2))
 # この診断は全ページの目視やブラウザの表示試験の代替ではない。
+
+
+# Popplerの文字座標でノンブルを含む用紙外候補を検査する。
+from xml.etree import ElementTree as ET
+bbox=ET.fromstring(subprocess.check_output(['pdftotext','-bbox',str(pdf),'-']))
+bad=[]
+for i,p in enumerate(bbox.iter('{http://www.w3.org/1999/xhtml}page'),1):
+    w,h=float(p.get('width')),float(p.get('height'))
+    for t in p.iter('{http://www.w3.org/1999/xhtml}word'):
+        x0,y0,x1,y1=(float(t.get(k)) for k in ('xMin','yMin','xMax','yMax'))
+        if x0<-.5 or y0<-.5 or x1>w+.5 or y1>h+.5:
+            bad.append((i,t.text,(x0,y0,x1,y1)))
+assert len(list(bbox.iter('{http://www.w3.org/1999/xhtml}page')))==pages
+print('用紙外文字座標候補:',len(bad),bad[:20])
+assert not bad, 'PDFの用紙外文字座標候補'
+assert not unresolved, 'HTMLの未解決アンカー'
+captions=re.findall(r'(?m)^\s*図\s*(\d+\.\d+)\s*[:：]',text)
+assert len(captions)==len(set(captions))==len(figids),(len(captions),len(figids))
