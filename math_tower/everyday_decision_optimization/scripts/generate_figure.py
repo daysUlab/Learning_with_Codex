@@ -101,8 +101,46 @@ def render_part2():
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="310" viewBox="0 0 520 310"><rect width="520" height="310" fill="white"/><g font-family="sans-serif" font-size="12" fill="#263548"><text x="60" y="20">Mean score (min)</text><text x="60" y="36" fill="{blue}">Low first</text><text x="180" y="36" fill="{orange}">High first</text><text x="300" y="36" fill="{gray}">70 m rule</text><path d="M60 45 V265 H510" fill="none" stroke="#263548"/>{ticks}{bars}</g></svg>'
     (Path(__file__).resolve().parents[1]/'figures'/'06_compare.svg').write_text(svg,encoding='utf-8')
 
+def render_part3():
+    from decision_models import dp,information,robust
+    import json
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=220):
+        svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>'
+        (out/name).write_text(svg,encoding='utf-8')
+    save('07_states.svg', '<rect x="50" y="35" width="155" height="55" rx="6" fill="#e5eff8" stroke="#246b94"/><rect x="315" y="35" width="155" height="55" rx="6" fill="#f9ede5" stroke="#a64a22"/><text x="127" y="66" text-anchor="middle">L: lower floor</text><text x="392" y="66" text-anchor="middle">H: higher floor</text><path d="M205 53 H315 l-8 -4 m8 4 -8 4 M315 75 H205 l8 -4 m-8 4 8 4" fill="none" stroke="#263548"/><text x="260" y="43" text-anchor="middle">move</text><path d="M127 90 V150 H260 M392 90 V150 H260 M260 150 V172 l-4 -8 m4 8 4 -8" fill="none" stroke="#263548"/><text x="95" y="119">search success</text><text x="330" y="119">search success</text><rect x="185" y="172" width="150" height="35" rx="5" fill="#eef1f4" stroke="#64748b"/><text x="260" y="194" text-anchor="middle">terminal state</text><text x="16" y="22" font-size="11">Search failure: stay on current floor. Fallback: terminal.</text>')
+    vs,_=dp(6)
+    lineplot('07_values.svg','Remaining actions','Optimal expected cost (s)',6,320,[(blue,[(i,x['L']) for i,x in enumerate(vs)],'Lower floor'),(orange,[(i,x['H']) for i,x in enumerate(vs)],'Higher floor')],list(range(7)),[0,80,160,240,320])
+    save('08_belief.svg','<rect x="15" y="20" width="145" height="55" rx="6" fill="#e5eff8" stroke="#246b94"/><text x="87" y="42" text-anchor="middle">Prior belief</text><text x="87" y="60" text-anchor="middle">b(x)</text><rect x="187" y="20" width="145" height="55" rx="6" fill="#eef1f4" stroke="#64748b"/><text x="259" y="42" text-anchor="middle">Prediction</text><text x="259" y="60" text-anchor="middle">P(x next | x, a)</text><rect x="359" y="20" width="145" height="55" rx="6" fill="#f9ede5" stroke="#a64a22"/><text x="431" y="42" text-anchor="middle">Observation</text><text x="431" y="60" text-anchor="middle">O(o | x next, a)</text><path d="M160 47 H187 l-7 -4 m7 4 -7 4 M332 47 H359 l-7 -4 m7 4 -7 4 M431 75 V121 H332 l7 -4 m-7 4 7 4" fill="none" stroke="#263548"/><rect x="187" y="95" width="145" height="55" rx="6" fill="#e5eff8" stroke="#246b94"/><text x="259" y="117" text-anchor="middle">Posterior belief</text><text x="259" y="135" text-anchor="middle">Bayes update</text><path d="M187 122 H160 l7 -4 m-7 4 7 4" fill="none" stroke="#263548"/><rect x="15" y="95" width="145" height="55" rx="6" fill="#eef1f4" stroke="#64748b"/><text x="87" y="128" text-anchor="middle">Select action</text><path d="M87 150 V183 H259 V150" fill="none" stroke="#64748b" stroke-dasharray="5 4"/><text x="175" y="201" text-anchor="middle">Repeat at next decision time</text>')
+    bs=[i/100 for i in range(101)]
+    lineplot('08_information.svg','Prior probability','Expected cost (s)',1,320,[(blue,[(b,information(b)[0]) for b in bs],'Without observation'),(orange,[(b,information(b)[1]) for b in bs],'With free observation')],[0,.25,.5,.75,1],[0,80,160,240,320])
+    d=json.loads((out.parent/'research/parking/simulation_v2.json').read_text())
+    rr=robust()
+    def scatter(name,xlabel,ylabel,pts,xmin,xmax,ymin,ymax,xticks,yticks):
+        x=lambda v: 72+400*(v-xmin)/(xmax-xmin)
+        y=lambda v: 270-230*(v-ymin)/(ymax-ymin)
+        body='<path d="M72 40 V270 H472" fill="none" stroke="#263548"/>'
+        for v in xticks: body+=f'<text x="{x(v)}" y="290" text-anchor="middle">{v:g}</text>'
+        for v in yticks: body+=f'<path d="M72 {y(v)} H472" stroke="#dce3ea"/><text x="62" y="{y(v)+4}" text-anchor="end">{v:g}</text>'
+        # Near-overlapping points use numbered labels with leader lines and collision-aware placement.
+        used=[]
+        for i,(a,b) in enumerate(pts,1):
+            px,py=x(a),y(b)
+            body+=f'<circle cx="{px}" cy="{py}" r="4" fill="{blue}"/>'
+            candidates=[(dx,dy) for dy in (-12,12,-25,25,-38,38) for dx in (12,-12,24,-24)]
+            lx,ly=next(((px+dx,py+dy) for dx,dy in candidates if 77<px+dx<486 and 25<py+dy<282 and all(abs(px+dx-u)>14 or abs(py+dy-v)>14 for u,v in used)),(px+8,py-8))
+            used.append((lx,ly))
+            body+=f'<path d="M{px} {py} L{lx} {ly-4}" stroke="#64748b" fill="none"/><text x="{lx}" y="{ly}" font-size="11" text-anchor="middle">{i}</text>'
+        body+=f'<text x="270" y="318" text-anchor="middle">{xlabel}</text><text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">{ylabel}</text>'
+        save(name,body,330)
+    normal=[d['通常|'+z['policy']] for z in rr]
+    scatter('09_pareto.svg','Mean score (min)','P95 score (min)',[(z['mean'],z['p95']) for z in normal],3.5,7.1,5,7.3,[4,5,6,7],[5,5.5,6,6.5,7])
+    scatter('09_robust.svg','Worst mean (min)','Maximum regret (min)',[(z['worst'],z['regret']) for z in rr],9,12.2,0,3.2,[9,10,11,12],[0,1,2,3])
+
 if __name__=='__main__':
     render()
     render_bayes()
     render_stopping()
     render_part2()
+    render_part3()
