@@ -39,4 +39,4 @@
 
 - [なぜ宇宙には物質が存在するのか：ニュートリノの発見から逆向きに学ぶ現代物理学](physics_tower/neutrino_and_matter_origin/README.md)（独立教材、全12章初稿・用語集・数式索引）
 
-- [集合論から学ぶデータベース理論](db_tower/05_database_theory/README.md)（全24章計画・第1〜2章初稿）
+- [集合論から学ぶデータベース理論](db_tower/05_database_theory/README.md)（全24章計画・第1〜3章初稿）
