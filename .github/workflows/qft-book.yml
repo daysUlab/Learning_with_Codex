@@ -2,13 +2,27 @@ name: 場の量子論 教科書ビルド
 on:
   workflow_call:
   workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+    paths:
+      - 'physics_tower/12_quantum_field_theory/**'
+      - '.github/workflows/qft-book.yml'
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: 公開候補の原稿コミット確認
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

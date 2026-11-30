@@ -35,7 +35,7 @@
   - push to the selected remote theme branch
   - create/update a draft Pull Request; mark ready only for approved publication
   - provide the PR URL to the user
-- 作業ごとにテーマブランチへpushし、原則draft PRを作成・更新する。執筆・一次レビュー中はmainに統合しない。公開をユーザーが承認した段階で対象教材の公開候補CIを手動実行し、最新原稿・設定ハッシュに一致する成功成果物を確認してmerge commitでmainへ昇格する。別教材の更新だけでは作業ブランチを同期しない。共通基盤変更は `work-publication-infrastructure` に隔離する。
+- 作業ごとにテーマブランチへpushし、原則draft PRを作成・更新する。執筆・一次レビュー中はmainに統合しない。公開をユーザーが承認した段階でDraft PRをReady for reviewに変更し、対象教材の公開候補CIを起動する（workflow_dispatchは任意の予備経路）。一時的な起動専用workflowを作成しない。最新原稿・設定ハッシュに一致する成功成果物を確認してmerge commitでmainへ昇格する。別教材の更新だけでは作業ブランチを同期しない。共通基盤変更は `work-publication-infrastructure` に隔離する。
 - After sending a Pull Request, always include the PR URL in the user-facing report (if already included, no extra action is needed).
 - If push/PR fails, report exact error and fallback steps immediately.
 
