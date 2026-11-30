@@ -179,3 +179,9 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - Draftで通常push→軽量CI。公開承認後にReady for review→対象個別フルCI。追加修正は原則Draftに戻してpushし、改めてReadyにする。手動起動を必須にしない。一時起動workflowは不要。
 - PRイベントでは仮マージコミットでなくPR headを明示checkoutし、git rev-parseで一致を検査し、PR仮マージコミットとheadの個別workflowも完全一致させる。異なる場合は対象ブランチへmainの基盤変更を取り込んでから再検証する。APIのrun head・同一repo・main向けPR・成功jobのコミット確認ステップ・artifact有効期限・main祖先・入力一致を検証して本番採用。
 - 指定された起動・checkout・head照合ブロックのみをfingerprint上で正規化し、従来の手動候補と保存済み成果物のハッシュ互換性を維持する。その他のビルド手順変更は従来通りハッシュを変える。共通基盤専用work-publication-*では教材フルCIを起動しない。
+
+## 第6冊：日常の意思決定と行動最適化の登録
+
+- 公開キー `decision`、入力 `math_tower/everyday_decision_optimization/`、個別 `everyday-decision-book.yml`、artifact `everyday-decision-book`、共通job `decision / build`。
+- `/decision/` と `/decision/everyday-decision.pdf`、カタログ `textbook_portal/catalog/06-decision.json`。QFT旧URL・他5冊のキー・入力ハッシュは変更しない。
+- この登録PRは教材本体PR #172の最新候補のReady for reviewまたは互換性が確認された手動CI・生成物品質検査成功を確認し、教材本体をmerge commitでmainへ統合した後にのみマージする。先に登録をマージすると未承認原稿のビルドが始まるため禁止。登録PRの回帰試験が成功しても教材の品質検査に代用しない。
