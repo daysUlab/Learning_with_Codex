@@ -1,0 +1,42 @@
+# Temporary dispatch bridge. Remove from the registration PR before merge.
+name: 日常の意思決定 公開候補CI起動（一時）
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/temporary-decision-candidate-dispatch.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch:
+    if: github.event.pull_request.number == 174 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'work-publication-infrastructure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      EXPECTED: '2287c4b5a390d3d02db964753f4eb4e56f6979b7'
+    steps:
+      - name: 承認済み候補のhead確認と個別workflow起動
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=work-everyday-decision
+          workflow=everyday-decision-book.yml
+          actual=$(gh api "repos/$REPO/git/ref/heads/$branch" --jq .object.sha)
+          test "$actual" = "$EXPECTED"
+          # A workflow_dispatch event is allowed to start another workflow with GITHUB_TOKEN.
+          gh workflow run "$workflow" --repo "$REPO" --ref "$branch"
+          for i in $(seq 1 12); do
+            id=$(gh run list --repo "$REPO" --workflow "$workflow" --branch "$branch" --event workflow_dispatch --commit "$EXPECTED" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$id" ]; then
+              echo "CANDIDATE_RUN_ID=$id"
+              echo "https://github.com/$REPO/actions/runs/$id"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Dispatch sent; run ID not visible yet. Inspect Actions before retrying."
+          exit 1
