@@ -17,6 +17,7 @@ book:
         - chapters/01_relations.qmd
         - chapters/02_functions_predicates.qmd
         - chapters/03_relational_algebra.qmd
+        - chapters/04_relational_calculus_sql.qmd
     - references.qmd
 format:
   html:

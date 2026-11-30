@@ -122,3 +122,56 @@ for mask in range(64):
         db.executemany('INSERT INTO b VALUES (?)', [(c,) for c in B])
         assert {p for p, in db.execute(ns['queries']['division'])} == quantified
 print('第3章：8演算の具体例と関係除算512通りの集合・SQL照合: 合格')
+
+# 第4章：関係計算、バッグと三値論理の本文実験
+chapter = root/'chapters/04_relational_calculus_sql.qmd'
+text = chapter.read_text(encoding='utf-8')
+for heading in ['この章で学ぶ理由','演習と解答','解答','初読の到達目標','次章へ']:
+    assert re.search(r'^#{2,3} '+heading+r'\b', text, re.M), heading
+for section in re.split(r'^## ', text, flags=re.M)[1:]:
+    heading, _, body = section.partition('\n')
+    if '{.unnumbered}' not in heading:
+        assert body.strip().startswith('::: {.callout-tip}'), heading
+assert text.count('$$') % 2 == 0
+for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
+    ET.parse(chapter.parent/path)
+code = re.search(r'```python\n(.*?)\n```', text, re.S).group(1)
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(code, ns)
+assert ns['calc'] == {('P01',),('P02',)}
+assert ns['no_a01'] == {('P03',)}
+assert ns['bag'] == {('P01',):2,('P02',):1}
+assert ns['distinct'] == {('P01',),('P02',)}
+assert ns['equal'] == [('P01',)]
+assert ns['unequal'] == [('P02',)]
+assert ns['unknown'] == [('P03',)]
+assert ns['not_in'] == []
+assert ns['not_exists'] == {('P02',),('P03',)}
+assert ns['counts'] == [(3,2)]
+db = ns['db']
+# SQLと独立に定めた三値論理の全9組×2演算＋NOT3組
+values = (1,0,None)
+AND = ((1,0,None),(0,0,0),(None,0,None))
+OR = ((1,1,1),(1,0,None),(1,None,None))
+for i,x in enumerate(values):
+    assert db.execute('SELECT NOT ?', (x,)).fetchone()[0] == (0,1,None)[i]
+    for j,y in enumerate(values):
+        assert db.execute('SELECT ? AND ?', (x,y)).fetchone()[0] == AND[i][j]
+        assert db.execute('SELECT ? OR ?', (x,y)).fetchone()[0] == OR[i][j]
+assert db.execute("SELECT count(*) FROM (SELECT 1 UNION ALL SELECT 1)").fetchone() == (2,)
+assert db.execute("SELECT count(*) FROM (SELECT 1 UNION SELECT 1)").fetchone() == (1,)
+assert db.execute("SELECT DISTINCT NULL UNION SELECT NULL").fetchall() == [(None,)]
+assert db.execute("SELECT NULL = NULL").fetchone() == (None,)
+assert db.execute("""SELECT p FROM assignment a WHERE a.factory IS NOT NULL
+ AND NOT EXISTS (SELECT 1 FROM excluded e WHERE a.factory=e.factory)""").fetchall() == [('P02',)]
+# 重複度2×3の結合
+assert db.execute("""WITH r(x) AS (SELECT 1 UNION ALL SELECT 1),
+ s(x) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1)
+ SELECT COUNT(*) FROM r JOIN s ON r.x=s.x""").fetchone() == (6,)
+# ドメインを広げてもPで制限した結果は不変
+P = {'P01','P02','P03'}
+U = {('P01','A01'),('P01','A02'),('P02','A01')}
+for D in (P, P | {'X01','X02'}):
+    assert {p for p in D if p in P and (p,'A01') not in U} == {'P03'}
+print('第4章：本文SQL、バッグ、三値論理21条件、候補範囲検査: 合格')

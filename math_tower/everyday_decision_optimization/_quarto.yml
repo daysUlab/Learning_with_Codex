@@ -18,6 +18,9 @@ book:
     - chapters/04_stochastic_process.qmd
     - chapters/05_multilevel_search.qmd
     - chapters/06_monte_carlo.qmd
+    - chapters/07_dynamic_programming.qmd
+    - chapters/08_partial_observation.qmd
+    - chapters/09_robust_optimization.qmd
     - references.qmd
 format:
   html:
