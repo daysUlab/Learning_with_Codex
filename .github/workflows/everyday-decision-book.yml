@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.7.34'
@@ -26,7 +29,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
       - name: 原稿と数値検査
         working-directory: math_tower/everyday_decision_optimization
-        run: python3 scripts/check.py
+        run: |
+          python3 scripts/check.py
+          python3 scripts/check_parking.py
       - name: HTMLとPDFの生成・検査
         working-directory: math_tower/everyday_decision_optimization
         run: |

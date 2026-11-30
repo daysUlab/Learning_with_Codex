@@ -1,7 +1,7 @@
 from pathlib import Path
 from math import isclose
 import re
-from generate_figure import render, render_bayes, render_stopping
+from generate_figure import render, render_bayes, render_stopping, render_part2
 from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parents[1]
@@ -75,4 +75,26 @@ for path in sorted((root/'chapters').glob('*.qmd')):
         assert all(x in bridge for x in ('既習との違い','具体','初読')),(path,title)
 render_stopping()
 ElementTree.parse(root/'figures/stopping_threshold.svg')
-print('第1〜3章の構造・代表例・全列挙・図形式の検査成功')
+from math import exp,sqrt
+assert isclose(1-exp(-30/120),.22119921692859512)
+assert isclose(7200/60,120)
+assert isclose(7200*.05/.95,378.94736842105266)
+assert isclose(.05+.95*exp(-30/360),.9240421938978571)
+assert isclose(.05/(.05+3*.95),1/58)
+assert isclose(1-.99**60,.4528433576092388)
+assert isclose(1-.95**60,.953930201013048)
+assert isclose(1-(1-.05*(1-exp(-30/360)))**60,.21364544855534695)
+assert isclose(410-250*.2,360)
+assert isclose(410-250*.4,310)
+assert isclose(250*sqrt(.24/12000),1.118033988749895)
+assert isclose((5.074-3.915)*60,69.54)
+for name,figs in [('04_stochastic_process',['04_departure','04_transition']),('05_multilevel_search',['05_floor','05_queue']),('06_monte_carlo',['06_mcse','06_compare'])]:
+    ch=(root/'chapters'/f'{name}.qmd').read_text()
+    for marker in ('この章で学ぶ理由','演習と解答','到達目標と次章','適用限界'):
+        assert marker in ch,(name,marker)
+    for fig in figs:
+        assert f'../figures/{fig}.svg' in ch,(name,fig)
+render_part2()
+for fig in ('04_departure','04_transition','05_floor','05_queue','06_mcse','06_compare'):
+    ElementTree.parse(root/'figures'/f'{fig}.svg')
+print('第1〜6章の構造・数値・図形式検査成功')

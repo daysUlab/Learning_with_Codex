@@ -57,7 +57,52 @@ def render_stopping():
     p.parent.mkdir(exist_ok=True)
     p.write_text(svg,encoding='utf-8')
 
+from math import exp,sqrt
+
+def lineplot(name,xlabel,ylabel,xmax,ymax,curves,xticks,yticks):
+    x=lambda v: 70+400*v/xmax
+    y=lambda v: 278-238*v/ymax
+    labels=''.join(f'<text x="{x(v)}" y="297" text-anchor="middle">{v:g}</text>' for v in xticks)
+    labels+=''.join(f'<text x="62" y="{y(v)+4}" text-anchor="end">{v:g}</text><path d="M70 {y(v)} H470" stroke="#dce3ea"/>' for v in yticks)
+    lines=''
+    for i,(color,points,label) in enumerate(curves):
+        pts=' '.join(f'{x(a):.2f},{y(b):.2f}' for a,b in points)
+        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="76" y="{15+i*14}" fill="{color}">{label}</text>'
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330"><rect width="520" height="330" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{labels}<path d="M70 40 V278 H470" stroke="#263548" fill="none"/>{lines}<text x="270" y="321" text-anchor="middle">{xlabel}</text><text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">{ylabel}</text></g></svg>'
+    p=Path(__file__).resolve().parents[1]/'figures'/name
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(svg,encoding='utf-8')
+
+def render_part2():
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    t=range(0,601,5)
+    lineplot('04_departure.svg','Time (s)','Survival probability',600,1,[(blue,[(i,exp(-i/7200)) for i in t],'1 occupied slot'),(orange,[(i,exp(-i/120)) for i in t],'60 occupied slots')],[0,120,240,360,480,600],[0,.25,.5,.75,1])
+    t=range(0,1801,15)
+    lineplot('04_transition.svg','Time (s)','Vacancy probability',1800,1,[(blue,[(i,.05+.95*exp(-i/360)) for i in t],'Initially vacant'),(orange,[(i,.05-.05*exp(-i/360)) for i in t],'Initially occupied')],[0,450,900,1350,1800],[0,.25,.5,.75,1])
+    ps=[i/1000 for i in range(101)]
+    lineplot('05_floor.svg','Slot vacancy probability','Floor vacancy probability',.1,1,[(blue,[(p,1-(1-p)**60) for p in ps],'60 independent slots')],[0,.025,.05,.075,.1],[0,.25,.5,.75,1])
+    lineplot('05_queue.svg','Time (h)','Cumulative vehicles',2,80,[(blue,[(0,0),(2,80)],'Arrivals: 40/h'),(orange,[(0,0),(2,60)],'Service: 30/h')],[0,.5,1,1.5,2],[0,20,40,60,80])
+    ns=range(100,12100,100)
+    lineplot('06_mcse.svg','Independent trials','Standard error (s)',12000,13,[(blue,[(n,250*sqrt(.24/n)) for n in ns],'MC standard error')],[0,3000,6000,9000,12000],[0,3,6,9,12])
+    import json
+    d=json.loads((Path(__file__).resolve().parents[1]/'research/parking/simulation_v2.json').read_text())
+    labels=['Normal','Very busy','Competition']
+    keys=['通常','非常に混雑','非常に混雑・競争強い']
+    policies=['空車低階・即','空車高階・即','空車低階・70m']
+    bars=''
+    for i,k in enumerate(keys):
+        for j,(policy,color) in enumerate(zip(policies,(blue,orange,gray))):
+            value=d[k+'|'+policy]['mean']
+            x=78+i*145+j*33
+            h=value*18
+            bars+=f'<rect x="{x}" y="{265-h}" width="29" height="{h}" fill="{color}"/><text x="{x+14.5}" y="{260-h}" text-anchor="middle" font-size="10">{value:.2f}</text>'
+        bars+=f'<text x="{125+i*145}" y="285" text-anchor="middle">{labels[i]}</text>'
+    ticks=''.join(f'<text x="52" y="{269-v*18}" text-anchor="end">{v}</text>' for v in (0,3,6,9,12))
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="310" viewBox="0 0 520 310"><rect width="520" height="310" fill="white"/><g font-family="sans-serif" font-size="12" fill="#263548"><text x="60" y="20">Mean score (min)</text><text x="60" y="36" fill="{blue}">Low first</text><text x="180" y="36" fill="{orange}">High first</text><text x="300" y="36" fill="{gray}">70 m rule</text><path d="M60 45 V265 H510" fill="none" stroke="#263548"/>{ticks}{bars}</g></svg>'
+    (Path(__file__).resolve().parents[1]/'figures'/'06_compare.svg').write_text(svg,encoding='utf-8')
+
 if __name__=='__main__':
     render()
     render_bayes()
     render_stopping()
+    render_part2()

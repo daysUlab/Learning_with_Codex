@@ -15,6 +15,9 @@ book:
     - chapters/01_parking.qmd
     - chapters/02_probability.qmd
     - chapters/03_optimal_stopping.qmd
+    - chapters/04_stochastic_process.qmd
+    - chapters/05_multilevel_search.qmd
+    - chapters/06_monte_carlo.qmd
     - references.qmd
 format:
   html:

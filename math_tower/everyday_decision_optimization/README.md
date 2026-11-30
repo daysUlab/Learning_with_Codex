@@ -1,6 +1,6 @@
 # 日常の意思決定と行動最適化
 
-駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（第1〜3章初稿・自己一次レビュー済み）。
+駐車場の探索から災害時の避難まで、確率・数理モデル・シミュレーションで考える。高校数学から学ぶ独立Quarto教科書（第1〜6章初稿・自己一次レビュー済み）。
 
 - [設計・全18章目次](DESIGN.md)
 - [進捗](PROGRESS.md)
@@ -9,12 +9,17 @@
 - [第1章](chapters/01_parking.qmd)
 - [第2章](chapters/02_probability.qmd)
 - [第3章](chapters/03_optimal_stopping.qmd)
+- [第4章](chapters/04_stochastic_process.qmd)
+- [第5章](chapters/05_multilevel_search.qmd)
+- [第6章](chapters/06_monte_carlo.qmd)
+- [駐車研究再現コード](research/parking/README.md)
 - [研究横断監査](research/RESEARCH_REVIEW.md)
 
 ## 再現
-Python 3.12、Quarto 1.7.34、LuaLaTeX、日本語TeX、Noto CJK、librsvg2-bin、poppler-utils が必要。
+Python 3.12、Node.js 18以上、Quarto 1.7.34、LuaLaTeX、日本語TeX、Noto CJK、librsvg2-bin、poppler-utils が必要。
 ```sh
 python3 scripts/check.py
+python3 scripts/check_parking.py
 quarto render
 python3 scripts/check_rendered.py
 ```
