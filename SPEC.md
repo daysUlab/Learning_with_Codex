@@ -243,3 +243,7 @@
 ## 公開候補CIのPR状態起動（2026-11-30追補）
 - Draftは軽量CIのみ、公開承認後にReady for reviewに変更すると対象教材の個別フルCIを自動実行。Readyの追加pushも対象。workflow_dispatchは予備経路。一時起動専用workflowは作らない。
 - PR headを明示checkoutしてコミット確認ステップを必須化。同一repo、main向けPR、成功run/job、コミット確認、main祖先、入力ハッシュ一致、期限内artifactを確認して昇格。既存手動候補も再利用可。起動専用の既知の追加ブロックのみfingerprintから除外し、既存成果物のハッシュ互換性を維持する。
+
+
+## データベース理論教科書の公開登録
+- 第7冊 `database` を `db_tower/05_database_theory/` から `/database-theory/` に公開する。個別workflow・BOOKS/JOB_NAMES・カタログ・共通軽量CIの登録を整合させる。既存6冊の公開パスと入力ハッシュは維持。教材本体PR #163の検査・統合より前に登録PRをマージしない。

@@ -1,0 +1,80 @@
+name: データベース理論 教科書ビルド
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+    paths:
+      - 'db_tower/05_database_theory/**'
+      - '.github/workflows/database-theory-book.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: 公開候補の原稿コミット確認
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          workflow="${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}"
+          workflow="${workflow%@*}"
+          case "$workflow" in .github/workflows/*.yml) ;; *) exit 1;; esac
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- "$workflow"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.7.34'
+      - name: 日本語TeX環境
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
+      - name: 原稿とSQL・数学の検査
+        working-directory: db_tower/05_database_theory
+        run: |
+          python3 scripts/generate_figures.py
+          python3 scripts/check.py
+          git diff --exit-code -- figures/
+      - name: HTML・PDF生成と検査
+        working-directory: db_tower/05_database_theory
+        run: |
+          quarto render
+          python3 scripts/check_rendered.py
+          pdfinfo _book/database-theory.pdf
+      - name: HTML表示診断環境
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+      - name: HTML表示診断
+        working-directory: db_tower/05_database_theory
+        run: python3 scripts/check_browser.py
+      - name: PDF縮小画像保存
+        working-directory: db_tower/05_database_theory
+        run: |
+          mkdir -p quality
+          pdfinfo _book/database-theory.pdf > quality/pdfinfo.txt
+          pdftoppm -scale-to 480 -png _book/database-theory.pdf quality/page
+          python3 scripts/check_pdf_layout.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-theory-book
+          path: db_tower/05_database_theory/_book
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: database-theory-quality
+          path: db_tower/05_database_theory/quality
+          if-no-files-found: warn

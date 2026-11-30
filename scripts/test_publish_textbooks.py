@@ -98,7 +98,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
@@ -231,6 +231,33 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site=self.fixture(Path(tmp),"qft")
             (site/"decision").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
+
+    def test_database_registration(self):
+        book="database"
+        self.assertEqual(p.BOOKS[book], ("db_tower/05_database_theory",
+            "database-theory-book.yml", (("database-theory-book", "database-theory", "database-theory.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book],"database / build")
+        self.assertIn("database-theory",p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="pull_request",
+                 head_branch="work-db-textbook",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/database-theory-book.yml",head_sha=sha,
+                 pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-db-textbook"}}])
+        job={"name":"build","conclusion":"success","steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        artifacts={"artifacts":[{"name":"database-theory-book","expired":False}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[])]}):
+                self.assertIsNone(p.candidate_artifact(run,book,sha,"key"))
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"database-theory").mkdir()
             with self.assertRaises(ValueError):
                 p.validate_site("qft",site)
 
