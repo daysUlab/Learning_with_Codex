@@ -67,7 +67,7 @@ def lineplot(name,xlabel,ylabel,xmax,ymax,curves,xticks,yticks):
     lines=''
     for i,(color,points,label) in enumerate(curves):
         pts=' '.join(f'{x(a):.2f},{y(b):.2f}' for a,b in points)
-        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="76" y="{15+i*14}" fill="{color}">{label}</text>'
+        lines+=f'<polyline points="{pts}" stroke="{color}" stroke-width="3" fill="none"/><text x="{76 if len(curves)<=2 else 76+220*(i%2)}" y="{15+i*14 if len(curves)<=2 else 15+14*(i//2)}" fill="{color}">{label}</text>'
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330"><rect width="520" height="330" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{labels}<path d="M70 40 V278 H470" stroke="#263548" fill="none"/>{lines}<text x="270" y="321" text-anchor="middle">{xlabel}</text><text x="16" y="160" transform="rotate(-90 16 160)" text-anchor="middle">{ylabel}</text></g></svg>'
     p=Path(__file__).resolve().parents[1]/'figures'/name
     p.parent.mkdir(exist_ok=True)
@@ -138,9 +138,38 @@ def render_part3():
     scatter('09_pareto.svg','Mean score (min)','P95 score (min)',[(z['mean'],z['p95']) for z in normal],3.5,7.1,5,7.3,[4,5,6,7],[5,5.5,6,6.5,7])
     scatter('09_robust.svg','Worst mean (min)','Maximum regret (min)',[(z['worst'],z['regret']) for z in rr],9,12.2,0,3.2,[9,10,11,12],[0,1,2,3])
 
+def render_part4():
+    from everyday_models import queue,orders,km,recovery,OBS
+    blue,orange,gray='#246b94','#a64a22','#64748b'
+    out=Path(__file__).resolve().parents[1]/'figures'
+    def save(name,body,h=250):
+        (out/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{h}" viewBox="0 0 520 {h}"><rect width="520" height="{h}" fill="white"/><g font-family="sans-serif" font-size="13" fill="#263548">{body}</g></svg>',encoding='utf-8')
+    rhos=[i/100 for i in range(1,97)]
+    lineplot('10_queue.svg','Utilization','Mean total time (min)',1,65,[(blue,[(p,queue(p*24,24)['W']) for p in rhos],'M/M/1: service 24/h')],[0,.25,.5,.75,1],[0,15,30,45,60])
+    ts=range(0,41)
+    lineplot('10_routes.svg','Trip time (min)','Cumulative probability',40,1,[(blue,[(t,max(0,min(1,(t-25)/10))) for t in ts],'Route A'),(orange,[(t,max(0,min(1,(t-20)/20))) for t in ts],'Route B')],[0,10,20,30,40],[0,.25,.5,.75,1])
+    pos={'S':(70,125),'A':(230,45),'B':(450,125),'C':(230,205)}
+    body=''
+    for a,b,d in [('S','A',4),('S','B',8),('S','C',6),('A','B',4),('A','C',7),('B','C',3)]:
+        x,y=pos[a]; u,v=pos[b]; dx,dy=(14,-12) if (a,b)==('A','C') else (0,-8)
+        body+=f'<path d="M{x} {y} L{u} {v}" stroke="#94a3b8" fill="none"/><text x="{(x+u)/2+dx}" y="{(y+v)/2+dy}" text-anchor="middle">{d} min</text>'
+    for a,(x,y) in pos.items():
+        body+=f'<circle cx="{x}" cy="{y}" r="21" fill="#e5eff8" stroke="{blue}"/><text x="{x}" y="{y+5}" text-anchor="middle">{a}</text>'
+    save('11_network.svg',body)
+    body='<text x="16" y="17">Total time (min); blue = feasible</text>'
+    for i,o in enumerate(orders()):
+        y=28+i*33; width=o['total']*5.6; color=blue if o['feasible'] else gray
+        body+=f'<text x="20" y="{y+16}">{o["order"]}</text><rect x="80" y="{y}" width="{width}" height="21" fill="{color}"/><text x="{85+width}" y="{y+16}">{o["total"]}</text>'
+    save('11_orders.svg',body,242)
+    points=[(0,1),(2,1),(2,.8),(4,.8),(4,.6),(5,.6),(5,.4),(6,.4)]
+    lineplot('12_survival.svg','Observed time (days)','Survival probability',6,1,[(blue,points,'Kaplan-Meier'),(orange,[(i/20,exp(-3/23*i/20)) for i in range(121)],'Exponential fit')],[0,1,2,3,4,5,6],[0,.2,.4,.6,.8,1])
+    ts=range(91)
+    lineplot('12_validation.svg','Time (days)','Unrestored fraction',90,1,[(blue,[(t,recovery(t)[0]) for t in ts],'A: exponential'),(orange,[(t,recovery(t)[1]) for t in ts],'B: Weibull'),(gray,[(t,recovery(t)[2]) for t in ts],'C: piecewise'),('#18212b',OBS,'Synthetic points (joined)')],[0,15,30,45,60,75,90],[0,.25,.5,.75,1])
+
 if __name__=='__main__':
     render()
     render_bayes()
     render_stopping()
     render_part2()
     render_part3()
+    render_part4()
