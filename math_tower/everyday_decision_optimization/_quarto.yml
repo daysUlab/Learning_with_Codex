@@ -30,6 +30,9 @@ book:
     - chapters/16_flood_deadlines.qmd
     - chapters/17_compound_disasters.qmd
     - chapters/18_synthesis.qmd
+    - roadmap.qmd
+    - glossary.qmd
+    - formula_index.qmd
     - references.qmd
 format:
   html:

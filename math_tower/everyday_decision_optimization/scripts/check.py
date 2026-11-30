@@ -212,3 +212,7 @@ render_part6()
 for fig in ('16_deadline','16_outcomes','17_states','17_capacity','18_workflow','18_sensitivity'):
     ElementTree.parse(root/'figures'/f'{fig}.svg')
 print('全18章の構造・数値・全列挙・図形式検査成功')
+
+# 巻末資料・全章の章順とcalloutを検査。
+import runpy
+runpy.run_path(str(root/'scripts'/'check_index.py'))

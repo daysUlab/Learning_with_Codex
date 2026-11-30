@@ -24,6 +24,9 @@
 - [第16章](chapters/16_flood_deadlines.qmd)
 - [第17章](chapters/17_compound_disasters.qmd)
 - [第18章](chapters/18_synthesis.qmd)
+- [学習ロードマップ](roadmap.qmd)
+- [用語集](glossary.qmd)
+- [数式索引](formula_index.qmd)
 - [駐車研究再現コード](research/parking/README.md)
 - [研究横断監査](research/RESEARCH_REVIEW.md)
 

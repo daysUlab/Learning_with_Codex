@@ -51,3 +51,8 @@
 - PR #173のmain bf788f2とテーマheadの共通祖先486cda4を確認。main側に教材本文の変更なし。新mainのツリーを基に教材固有差分13ファイルを保持してmerge commitを作成。旧root README/SPEC差分を採用せず、新基盤・他教材変更を保持。今後は毎回main同期しない。
 - mainの個別everyday-decision-book.ymlはworkflow_dispatch/workflow_callのみ。共通textbook-source-check.ymlはwork-* pushで原稿・数値検査、対象教材のcheck.py/check_parking.pyを登録済み。公開BOOKS/JOB_NAMES・教材別catalogは未登録。新規登録は公開時の別PR。公開承認まではmainへ統合しない。
 - 最新headの軽量CIは別判定。移行pushは共通基盤の差分を含むため一度限り他教材の軽量検査も起動し得る。本文・図生成・再現コードは変更なし。
+
+## 2026-11-30 横断レビュー第一段・索引
+- 現行headの全18章を取得し節見出し、callout、図参照数（33図）を確認。章順とリンクを検査するcheck_index.pyを軽量CIのcheck.pyから呼ぶ。用語52項目、代表式27組、全18章ロードマップと関心別経路を追加。
+- 第2章演習2/3の事前確率を本文の0.3と明記、第3章の一般停止理論の範囲を修正。第1/6章に旧CIの直接再現成功を反映、第17章の依存関係の橋渡し、第18章の全列挙と標本抽出誤差の表現を修正。全面的な独立内容レビューではない。
+- 新基盤への移行後の変更は教材内のみ。公開承認まではDraft PRを保持。全数式・演習・図の詳細横断点検、出典照合・独立研究再現、HTML/PDF実物検査は未了。最新軽量CIは別判定。

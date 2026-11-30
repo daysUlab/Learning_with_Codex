@@ -1,0 +1,47 @@
+# 学習ロードマップ {.unnumbered}
+
+高校数学の基本から出発する。微積分・確率過程は本文で導入する。プログラムは数値検算用であり、最初は手計算と図から読む。専門用語は[用語集](glossary.qmd)、式は[数式索引](formula_index.qmd)へ戻れる。
+
+## 六つの段階
+
+| 部 | 章 | 何を学ぶか | 必要な道具 |
+|---|---|---|---|
+| I 意思決定の基礎 | 1–3 | 目的・期待値・ベイズ・停止 | 時間・確率の単位、条件付き確率 |
+| II 時間と競争 | 4–6 | 指数分布・CTMC・階探索・MC | 独立性、微分の意味、標本平均 |
+| III 一般化 | 7–9 | Bellman・信念・情報価値・頑健性 | 状態、条件付き期待値、制約 |
+| IV 日常応用 | 10–11 | 待ち行列・乗換・巡回・並行作業 | 等比級数、順列、部分集合 |
+| V モデル検証 | 12 | 打切り・推定・外部検証 | 指数、対数、尤度と誤差 |
+| VI 災害 | 13–18 | 安全、通信、資源、期限、容量、感度 | 前章の基礎と公的安全条件 |
+
+## 関心別の読み方
+
+**駐車場と逐次意思決定**：[第1章](chapters/01_parking.qmd) → [第2章](chapters/02_probability.qmd) → [第3章](chapters/03_optimal_stopping.qmd) → [第4章](chapters/04_stochastic_process.qmd) → [第5章](chapters/05_multilevel_search.qmd) → [第6章](chapters/06_monte_carlo.qmd) → [第7章](chapters/07_dynamic_programming.qmd) → [第8章](chapters/08_partial_observation.qmd) → [第9章](chapters/09_robust_optimization.qmd)。
+
+**日常の待ち・順序**：[第1章](chapters/01_parking.qmd) → [第2章](chapters/02_probability.qmd) → [第4章](chapters/04_stochastic_process.qmd) → [第5章](chapters/05_multilevel_search.qmd) → [第9章](chapters/09_robust_optimization.qmd) → [第10章](chapters/10_queues_and_routes.qmd) → [第11章](chapters/11_scheduling.qmd)。
+
+**災害研究の数学**：[第1章](chapters/01_parking.qmd) → [第2章](chapters/02_probability.qmd) → [第4章](chapters/04_stochastic_process.qmd) → [第6章](chapters/06_monte_carlo.qmd) → [第8章](chapters/08_partial_observation.qmd) → [第9章](chapters/09_robust_optimization.qmd) → [第12章](chapters/12_model_validation.qmd) → [第13章](chapters/13_safety_constraints.qmd) → [第14章](chapters/14_family_and_travel.qmd) → [第15章](chapters/15_home_resources.qmd) → [第16章](chapters/16_flood_deadlines.qmd) → [第17章](chapters/17_compound_disasters.qmd) → [第18章](chapters/18_synthesis.qmd)。
+
+災害編は第13章の安全制約を必ず先に読む。実際の緊急時は本書の計算を避難判断に用いない。経路は関心別の短縮例であり、省略した章の全内容を習得できるという意味ではない。
+
+## 章別の確認
+
+| 章 | 自力で確認すること |
+|---|---|
+| [第1章](chapters/01_parking.qmd) | 時間を統一し二重計上しない |
+| [第2章](chapters/02_probability.qmd) | 条件付き確率と確保確率を区別 |
+| [第3章](chapters/03_optimal_stopping.qmd) | 有限回の停止閾値を計算 |
+| [第4章](chapters/04_stochastic_process.qmd) | 指数分布と二状態遷移を導く |
+| [第5章](chapters/05_multilevel_search.qmd) | 表示と現在状態の差を説明 |
+| [第6章](chapters/06_monte_carlo.qmd) | 平均・P95・失敗ペナルティを区別 |
+| [第7章](chapters/07_dynamic_programming.qmd) | Bellman式を後ろ向きに計算 |
+| [第8章](chapters/08_partial_observation.qmd) | 予測と更新、情報価値を区別 |
+| [第9章](chapters/09_robust_optimization.qmd) | Pareto・最悪値・最大後悔を比較 |
+| [第10章](chapters/10_queues_and_routes.qmd) | 利用率と平均待ちを計算 |
+| [第11章](chapters/11_scheduling.qmd) | 制約付き順序を全列挙 |
+| [第12章](chapters/12_model_validation.qmd) | 打切りと未使用データ検証を説明 |
+| [第13章](chapters/13_safety_constraints.qmd) | 許容行動と危険回避を先に扱う |
+| [第14章](chapters/14_family_and_travel.qmd) | 通信共通障害と確認時刻を区別 |
+| [第15章](chapters/15_home_resources.qmd) | 不足区間の和集合を求める |
+| [第16章](chapters/16_flood_deadlines.qmd) | 予報期限と実期限を区別 |
+| [第17章](chapters/17_compound_disasters.qmd) | 施設容量と世界単位誤差を説明 |
+| [第18章](chapters/18_synthesis.qmd) | モデルの仮定・感度・限界を報告 |
