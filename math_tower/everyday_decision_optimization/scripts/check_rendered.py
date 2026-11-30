@@ -88,3 +88,9 @@ assert not bad, 'PDFの用紙外文字座標候補'
 assert not unresolved, 'HTMLの未解決アンカー'
 captions=re.findall(r'(?m)^\s*図\s*(\d+\.\d+)\s*[:：]',text)
 assert len(captions)==len(set(captions))==len(figids),(len(captions),len(figids))
+
+# 番号なし巻頭比較図もHTMLに埋め込まれていることを確認。
+index_html=(root/'index.html').read_text(encoding='utf-8')
+overview_names=re.findall(r'\]\((figures/overview_[a-z_]+\.svg)\)',(source/'index.qmd').read_text())
+assert len(overview_names)==7
+assert all(name in index_html for name in overview_names),overview_names

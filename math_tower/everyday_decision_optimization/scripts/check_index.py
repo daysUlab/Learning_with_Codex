@@ -61,16 +61,16 @@ assert exercises==95 and sections==76,(exercises,sections)
 assert len(all_qmd)==23
 print(f'最終原稿検査：{len(chapters)}章、{sections}節、{exercises}演習、{len(figures)}図、巻末資料の相対参照')
 
-# 巻頭は番号付き本文33図と独立した比較図6枚。
+# 巻頭は番号付き本文33図と独立した比較図7枚。
 overview=re.findall(r'\]\((figures/overview_[a-z_]+\.svg)\)',(root/'index.qmd').read_text())
-assert len(overview)==len(set(overview))==6
+assert len(overview)==len(set(overview))==7
 for f in overview:
     assert ET.parse(root/f).getroot().tag.endswith('}svg')
 for p in chapters:
     intro=p.read_text().split('\n## ',1)[0]
-    for marker in ('**この章で答えたい問い**','**先に結論**','**なぜこの数学が必要か**','**読み進め方**'):
+    for marker in ('**この章で答えたい問い**','**先に結論**','**この章で学ぶ理由**'):
         assert marker in intro,(p,marker)
-print('巻頭6図・全18章の具体的な学習動機を検査')
+print('巻頭7図・全18章の具体的な学習動機を検査')
 
 
 # 節の具体的な動機と章末の判断への接続を検査する。
@@ -79,7 +79,7 @@ for p in all_qmd:
     s=p.read_text(encoding='utf-8')
     assert '既習' not in s and '初読の範囲' not in s and '初読の理解範囲' not in s,p
     if p.parent != root/'chapters': continue
-    notes=re.findall(r'(?m)^::: \{\.callout-note\}\n\*\*この節で解決すること\*\*：([^\n]+)\n:::',s)
+    notes=re.findall(r'(?m)^::: \{\.callout-note\}\n([^\n]+)\n:::',s)
     expected=[x for x in re.findall(r'^## (.+)$',s,re.M) if x not in ('演習と解答','到達目標と次章')]
     assert len(notes)==len(expected) and all(len(x)>=35 for x in notes),p
     assert s.count('**判断に戻る**：')==1,p
@@ -87,3 +87,15 @@ for p in all_qmd:
     motives.extend(notes)
 assert len(motives)==len(set(motives))==76
 print('全76節の課題導入・18章末の判断への接続・他教材前提の旧ラベル除去を検査')
+
+
+# 図の直後に具体的な読み取り方を置く。全33図を確認。
+reading_guides=[]
+for p in chapters:
+    s=p.read_text(encoding='utf-8')
+    matches=re.findall(r'(?m)^!\[[^\n]+\]\(\.\./figures/[^\n]+\)\{#fig-[^}]+\}\n\n([^\n]+)',s)
+    assert len(matches)==len(re.findall(r'\{#fig-[^}]+\}',s)),p
+    assert all(len(x)>=20 and not x.startswith(('#','!',':::','$$')) for x in matches),p
+    reading_guides.extend(matches)
+assert len(reading_guides)==len(set(reading_guides))==33
+print('全33本文図の具体的な読み取り説明を確認')
