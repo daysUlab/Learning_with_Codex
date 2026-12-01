@@ -42,7 +42,7 @@ python3 scripts/final_models.py
 quarto render
 python3 scripts/check_rendered.py
 ```
-生成先は _book/index.html と _book/everyday-decision.pdf。通常pushは軽量CIで原稿・数値検査のみ。個別フルビルドは公開承認時に手動実行する。Pages未登録・公開未確認。登録は別PR、公開承認まではDraft PRで制作を続ける。
+生成先は _book/index.html と _book/everyday-decision.pdf。通常pushは軽量CIで原稿・数値検査のみ。個別フルビルドは公開承認後のReady for reviewで起動する。公開登録はPR #174でmain統合済み。改訂版は新Draft PRで制作し、公開承認まで統合しない。
 
 在宅資源研究の独立再現：`node research/disaster/verify_phase2.js`（架空条件・570数値照合）。詳細は [再現手順](research/disaster/README.md)。
 
@@ -53,3 +53,9 @@ python3 scripts/check_rendered.py
 ## 公開候補前の確認
 
 原稿段階の最終点検：18章、76本文節、95演習・解答、33図、52用語、27代表式。最新の全体検査とHTML/PDF表示の合格は別判定。公開承認後に個別フルCIの成果物を取得し、全PDFページの縮小画像と問題箇所拡大、HTMLの390/820/1280px幅・数式・図表・章移動・索引を確認する。PDFの縮小画像は取得済み成果物を別ディレクトリに置き `pdftoppm -r 35 -png everyday-decision.pdf page` で生成できる。生成物・診断画像は原稿ブランチにコミットしない。共通公開登録は別PR。実災害数値の公開本文への採用は保留。
+
+実読改訂：巻頭の[条件別の研究結果](index.qmd)を先に読み、関心のある章へ進む。7枚の比較図は本文の表から `python3 scripts/generate_overview.py` で再生成する。
+
+各節は解決したい具体的な問いから始める。他の教材の履修を前提とせず、章末で得られた計算結果を判断に結び直す。
+
+本文33図は日本語ラベルと読み取り説明を持つ。巻頭の比較図はこれと別に7図。公開候補では巻頭の全ページスクリーンショットも確認する。

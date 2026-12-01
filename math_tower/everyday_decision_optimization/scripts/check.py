@@ -72,7 +72,7 @@ for path in sorted((root/'chapters').glob('*.qmd')):
         if title in ('演習と解答','到達目標と次章'): continue
         assert body.lstrip().startswith('::: {.callout-note}'),(path,title)
         bridge=body.split(':::',2)[1]
-        assert all(x in bridge for x in ('既習との違い','具体','初読')),(path,title)
+        assert len(bridge.split('\n',1)[1].strip())>=35,(path,title)
 render_stopping()
 ElementTree.parse(root/'figures/stopping_threshold.svg')
 from math import exp,sqrt
@@ -215,6 +215,8 @@ print('全18章の構造・数値・全列挙・図形式検査成功')
 
 # 巻末資料・全章の章順とcalloutを検査。
 import runpy
+from generate_overview import render_overview
+render_overview()
 runpy.run_path(str(root/'scripts'/'check_index.py'))
 
 # 既存の在宅資源実験を別実装で再現（Node.jsを使用）。
