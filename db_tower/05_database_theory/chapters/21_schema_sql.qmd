@@ -1,0 +1,192 @@
+# 非正規化データからER図・DDL・SQLへ {#sec-manufacturing-schema}
+
+## この章で学ぶ理由 {.unnumbered}
+
+第20章では製造業の事実を粒度ごとに整理した。だが現場では複数のマスタと実績を含む一枚のCSVを受け取ることもある。本章では関数従属性とキーに基づき表を分け、DDLと移行検査に落とし込む。最後に受注からBOM、工程実績への問い合わせを実装する。
+
+## 元データから制約を読み取る
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：実績CSVから品目・工場・受注明細の決定関係を整理し、正規化の根拠となる業務制約を抽出できる。
+
+第6章では観測されたFDと業務上のFDを区別した。初読ではCSVの重複や空欄から勝手に業務規則を決めないことを意識する。
+:::
+
+製造実績のCSVが以下の列を持つとする。eは実績ID、oは受注ID、lは明細、pは製品、rは改訂、nは注文数量、sは工程番号、opは工程名、fは工場、fnは工場名、tは完了日、gとdは良品・不良品数である。
+
+| e | o | l | p | r | n | s | op | f | fn | t | g | d |
+|---|---|---:|---|---:|---:|---:|---|---|---|---|---:|---:|
+| E1 | O1 | 1 | P01 | 1 | 10 | 10 | 組立 | F01 | 東京 | 11/01 | 10 | 0 |
+| E2 | O1 | 1 | P01 | 1 | 10 | 20 | 検査 | F01 | 東京 | 11/02 | 9 | 1 |
+| E3 | O2 | 1 | P01 | 1 | 5 | 10 | 組立 | F02 | 千葉 | 11/02 | 5 | 0 |
+| E4 | O2 | 1 | P01 | 1 | 5 | 20 | 検査 | F02 | 千葉 | 11/03 | 4 | 1 |
+
+本例では注文明細が製品・改訂・数量を決め、改訂内の工程番号が工程名を決め、工場コードが工場名を決めると仮定する。eはイベント全体を決定する。最小被覆に対応するFDをまとめて書くと、
+
+$$
+\begin{aligned}
+e\to\{o,l,s,f,t,g,d\},&\quad \{o,l\}\to\{p,r,n\},\\
+\{p,r,s\}\to\{\mathrm{op}\},&\quad f\to\{\mathrm{fn}\}.
+\end{aligned}
+$$
+
+となる。ここでopやfnは一つの属性名である。複数文字の属性名があるため集合の波括弧を明示した。eの閉包は全属性に達する。eが右辺に現れないので唯一の候補キーはeである。しかしol、prs、fはスーパーキーでなく非素属性を決定するため、元の表は3NFではない。
+
+実データでは工場名が履歴を持つ、受注変更の履歴がある、工程名が言語によって異なる場合もある。そのときはFDの前提を見直す。ここでは第20章の簡略化した業務だけを対象とする。
+
+## 合成法から物理スキーマへ
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：正規形と実装可能な複合外部キーを比較し、意図した冗長性の理由を記録できる。
+
+第12章の3NF合成を適用する。初読では論理的に必要な属性と、SQLで参照整合性を実現するための属性を区別する。
+:::
+
+FDの左辺ごとに関係を作ると、Event(e,o,l,s,f,t,g,d)、OrderLine(o,l,p,r,n)、Routing(p,r,s,op)、Factory(f,fn)を得る。分解は最小被覆を基にしており無損失・従属性保存である。本例の各射影FDでは各関係の決定項がキーとなりBCNFも満たす。
+
+ただしEventには製品・改訂が直接ないため、工程番号が当該注文の改訂に存在することを通常の外部キー一本で保証できない。論理モデルのまま追加検査を設けるか、p,rをEventへ冗長に持たせて複合外部キーで検査する方法がある。本章は後者を採用する。Eventにol→prが残るため、これは厳密にはBCNF/3NFを満たさない物理スキーマである。複合参照整合性のための意図的な冗長性と記録する。
+
+![製造業の主要テーブルと参照関係（模式図）。](../figures/21_schema.svg){#fig-manufacturing-schema width=100%}
+
+品目・改訂マスタも設ける。BOMは親品目の改訂と子品目の改訂を明示する。本例では構成の改訂を固定するので、部品展開時に現在の最新改訂を混ぜない。簡単のため同じ子品目は一つの親改訂につき一つの子改訂で使用する。第20章の数量計算は各品目の改訂が一つに固定された場合に対応する。一般のBOMでは品目・改訂の組を頂点として閉路と所要量を検査する。
+
+## 移行とデータ品質
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：移行時の矛盾・欠落・重複を隔離し、件数だけでなく元データの復元可能性を検査できる。
+
+第9章の更新異常を逆方向に扱う。初読ではDISTINCTによって矛盾したデータが正しくなるわけではないことを理解する。
+:::
+
+例えば同じ受注明細に数量10と12が記録されていれば、SELECT DISTINCTで両方が残り、主キー制約で拒否される。MAXや最新日時で一方を選ぶなら、その選択が業務規則に合う根拠が必要である。
+
+移行前にキーの欠落・重複、FD違反、参照先欠落、数量範囲を検査する。違反行を隔離し、元データの識別子・取得日時・修正理由を記録する。移行後は元の有効行を復元できるか、件数・合計・バッグの重複度を照合する。CSVに現れなかった品目や未着手の注文は、別のマスタや受注データから取得する必要がある。
+
+## SQLiteで制約付きスキーマを実装する
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：DDLで登録違反を拒否し、再帰CTEでBOMを展開しながら元の実績を再現できる。
+
+ここまでのキー・外部キー・CHECKをDDLにする。初読では制約がどの誤りを防ぐかを実験する。
+:::
+
+```python
+import sqlite3
+from collections import Counter
+db=sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys=ON")
+db.executescript("""
+CREATE TABLE revision(
+ item TEXT NOT NULL, rev INTEGER NOT NULL,
+ PRIMARY KEY(item,rev));
+CREATE TABLE factory(
+ f TEXT NOT NULL PRIMARY KEY, fn TEXT NOT NULL);
+CREATE TABLE orders(
+ o TEXT NOT NULL, l INTEGER NOT NULL, p TEXT NOT NULL,
+ r INTEGER NOT NULL, n INTEGER NOT NULL CHECK(n>0),
+ PRIMARY KEY(o,l), UNIQUE(o,l,p,r),
+ FOREIGN KEY(p,r) REFERENCES revision(item,rev));
+CREATE TABLE routing(
+ p TEXT NOT NULL, r INTEGER NOT NULL, s INTEGER NOT NULL,
+ op TEXT NOT NULL, PRIMARY KEY(p,r,s),
+ FOREIGN KEY(p,r) REFERENCES revision(item,rev));
+CREATE TABLE bom(
+ p TEXT NOT NULL, r INTEGER NOT NULL,
+ c TEXT NOT NULL, cr INTEGER NOT NULL,
+ q INTEGER NOT NULL CHECK(q>0),
+ PRIMARY KEY(p,r,c),
+ FOREIGN KEY(p,r) REFERENCES revision(item,rev),
+ FOREIGN KEY(c,cr) REFERENCES revision(item,rev));
+CREATE TABLE event(
+ e TEXT NOT NULL PRIMARY KEY, o TEXT NOT NULL, l INTEGER NOT NULL,
+ p TEXT NOT NULL, r INTEGER NOT NULL, s INTEGER NOT NULL,
+ f TEXT NOT NULL REFERENCES factory(f),
+ t INTEGER NOT NULL, g INTEGER NOT NULL CHECK(g>=0),
+ d INTEGER NOT NULL CHECK(d>=0),
+ FOREIGN KEY(o,l,p,r) REFERENCES orders(o,l,p,r),
+ FOREIGN KEY(p,r,s) REFERENCES routing(p,r,s));
+CREATE TABLE raw(
+ e TEXT,o TEXT,l INTEGER,p TEXT,r INTEGER,n INTEGER,
+ s INTEGER,op TEXT,f TEXT,fn TEXT,t INTEGER,g INTEGER,d INTEGER);
+INSERT INTO revision VALUES ('P01',1),('P01',2),('S01',1),
+ ('A01',1),('A02',1);
+INSERT INTO bom VALUES ('P01',1,'S01',1,2),('P01',1,'A01',1,1),
+ ('S01',1,'A01',1,3),('S01',1,'A02',1,2);
+INSERT INTO raw VALUES
+ ('E1','O1',1,'P01',1,10,10,'組立','F01','東京',1,10,0),
+ ('E2','O1',1,'P01',1,10,20,'検査','F01','東京',2,9,1),
+ ('E3','O2',1,'P01',1,5,10,'組立','F02','千葉',2,5,0),
+ ('E4','O2',1,'P01',1,5,20,'検査','F02','千葉',3,4,1);
+INSERT INTO factory SELECT DISTINCT f,fn FROM raw;
+INSERT INTO orders SELECT DISTINCT o,l,p,r,n FROM raw;
+INSERT INTO routing SELECT DISTINCT p,r,s,op FROM raw;
+INSERT INTO event SELECT e,o,l,p,r,s,f,t,g,d FROM raw;
+""")
+rebuilt="""SELECT e.e,e.o,e.l,e.p,e.r,o.n,e.s,r.op,e.f,f.fn,e.t,e.g,e.d
+ FROM event e JOIN orders o ON (e.o,e.l)=(o.o,o.l)
+ JOIN routing r ON (e.p,e.r,e.s)=(r.p,r.r,r.s)
+ JOIN factory f ON e.f=f.f"""
+assert Counter(db.execute(rebuilt))==Counter(db.execute("SELECT * FROM raw"))
+bad=[
+ "INSERT INTO event SELECT * FROM event WHERE e='E1'",
+ "UPDATE event SET s=99 WHERE e='E1'",
+ "UPDATE event SET r=2 WHERE e='E1'",
+ "UPDATE event SET g=-1 WHERE e='E1'",
+ "UPDATE event SET f='F99' WHERE e='E1'"]
+for sql in bad:
+    try:
+        db.execute(sql)
+    except sqlite3.IntegrityError:
+        pass
+    else:
+        raise AssertionError(sql)
+assert db.execute("PRAGMA foreign_key_check").fetchall()==[]
+# 第20章と同じ改訂固定BOMの展開。閉路なしを事前検査した場合。
+required=dict(db.execute("""
+WITH RECURSIVE needs(item,rev,n) AS (
+ SELECT p,r,n FROM orders WHERE o='O1' AND l=1
+ UNION ALL
+ SELECT b.c,b.cr,needs.n*b.q FROM needs
+ JOIN bom b ON b.p=needs.item AND b.r=needs.rev
+)
+SELECT item,SUM(n) FROM needs
+WHERE item<>'P01' GROUP BY item
+"""))
+assert required=={'A01':70,'A02':40,'S01':20}
+completed=db.execute("SELECT SUM(g) FROM event WHERE s=20").fetchone()[0]
+assert completed==13
+```
+
+外部キーとCHECKはBOMの間接的な閉路を防がない。再帰CTEを実行する前に構成の非巡回性を検査することが必要である。UNION ALLは経路ごとの寄与を残す。UNIONに変えると同じ数量・同じ品目へ至る別経路を消してしまう場合がある。本例の最終工程番号20は固定の業務規則であり、一般には工程定義に完成イベントの識別を持たせる。
+
+本章のSQLiteのINTEGER宣言は厳密な整数型保証とは異なる。実運用ではSTRICTテーブルや入力型検査を検討し、外部キーを各接続で有効にする。時点の単位や数量単位、改訂の不変性、在庫移動のトランザクションも別途定義する。
+
+## 演習と解答 {.unnumbered}
+
+1. 元のCSVの候補キーは何か。
+2. ol→nはなぜ3NF違反を生むか。
+3. Eventにp,rを持たせた理由は何か。
+4. 冗長属性を追加しても3NFのままか。
+5. DISTINCTでFD違反は必ず解消するか。
+6. BOM展開のUNION ALLをUNIONにすると何が問題か。
+7. 二注文の最終完成数量はいくつか。
+8. 外部キーはBOMの間接閉路を防ぐか。
+
+### 解答 {.unnumbered}
+
+1. e。
+2. olがスーパーキーでなくnが非素属性だから。
+3. 注文の品目・改訂と、実績の工程の対応を複合外部キーで検査するため。
+4. いいえ。本例ではol→prがEventに残る。意図した冗長性である。
+5. いいえ。異なる値の行は残る。
+6. 異なる経路の同一結果を消して総所要量を過小計算する場合がある。
+7. 9+4=13個。
+8. 防がない。グラフ全体の検査が必要である。
+
+## 初読の到達目標 {.unnumbered}
+
+CSVからFD・キーを抽出し、論理設計と物理的制約の違いを説明し、移行後の復元・BOM・制約検査をSQLで実行できる。
+
+## 次章へ {.unnumbered}
+
+次章では同じ実績を分析向けのファクト・ディメンションへ変換し、正しい集約と履歴の扱いを学ぶ。

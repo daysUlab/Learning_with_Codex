@@ -1,0 +1,66 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/generate_figures.py
+lang: ja
+book:
+  title: "集合論から学ぶデータベース理論"
+  subtitle: "関係モデル・正規化・SQL・データ基盤設計"
+  author: "Learning with Codex"
+  output-file: database-theory
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "数学的基礎"
+      chapters:
+        - chapters/01_relations.qmd
+        - chapters/02_functions_predicates.qmd
+        - chapters/03_relational_algebra.qmd
+        - chapters/04_relational_calculus_sql.qmd
+    - part: "関数従属性とキー"
+      chapters:
+        - chapters/05_keys.qmd
+        - chapters/06_functional_dependencies.qmd
+        - chapters/07_armstrong.qmd
+        - chapters/08_closure_cover.qmd
+    - part: "正規化理論"
+      chapters:
+        - chapters/09_normalization.qmd
+        - chapters/10_bcnf.qmd
+        - chapters/11_lossless_chase.qmd
+        - chapters/12_synthesis_decomposition.qmd
+        - chapters/13_mvd_jd.qmd
+        - chapters/14_model_limits.qmd
+    - part: "DBMSとチューニング"
+      chapters:
+        - chapters/15_query_plans.qmd
+        - chapters/16_indexes.qmd
+        - chapters/17_join_optimization.qmd
+        - chapters/18_transactions.qmd
+        - chapters/19_recovery_mvcc.qmd
+    - part: "実践的データ基盤設計"
+      chapters:
+        - chapters/20_manufacturing.qmd
+        - chapters/21_schema_sql.qmd
+        - chapters/22_dimensional.qmd
+        - chapters/23_lakehouse.qmd
+        - chapters/24_capstone.qmd
+    - study_guide.qmd
+    - references.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    css: styles.css
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: [margin=17mm, includefoot, footskip=10mm]
+    toc: true
+    include-in-header: japanese.tex

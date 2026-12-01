@@ -1,0 +1,8 @@
+\usepackage{luatexja-fontspec}
+\setmainjfont{Noto Serif CJK JP}
+\setsansjfont{Noto Sans CJK JP}
+
+% A5の本文幅を超えるコード行は表示上のみ折り返す。
+% PandocのHighlighting（FancyVerb）にも適用し、原稿の行は変更しない。
+\usepackage{fvextra}
+\AtBeginDocument{\fvset{breaklines=true,breakanywhere=true,breakautoindent=false,breakindent=1em}}

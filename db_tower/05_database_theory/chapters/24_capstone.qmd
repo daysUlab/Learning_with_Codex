@@ -1,0 +1,239 @@
+# 総合設計演習：性能・整合性・費用・品質 {#sec-capstone}
+
+## この章で学ぶ理由 {.unnumbered}
+
+第1〜23章ではデータの意味、分解、索引、並行制御、分析基盤の原理を順に学んだ。現場では一つの指標だけを改善しても全体として良い設計になるとは限らない。製造実績を題材に、要件から基準測定、仮説、実験、採否までを一つの手順として実行する。
+
+## 要件と比較対象を定める
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：高速化の対象と守るべき業務制約を明示し、全走査・索引・集約表を比較する要件を定義できる。
+
+第20〜22章の工程実績を拡張する。初読では何を速くするのか、何を変えてはいけないのかを先に決める。
+:::
+
+工場・日別の最終工程良品数、不良数、良品率を集計する。教育用に一回の最終工程完了イベントを一行とし、日付は整数日、工場は整数コード、数量は非負整数とする。全工場で同じ数量単位を使う。製品混在、SCD2、取消の履歴は第21〜22章で扱った要件に従い、ここでは単純化する。
+
+比較対象はA（イベント表の全走査）、B（工場・日付・数量のカバリング索引を追加）、C（日別・工場別の集約表を追加）である。AとBは元イベントの粒度を同じに保つ。Cは集約だけではイベント明細へ戻れないので、元イベント表も保持する。Cの集計は元イベントの挿入と同一トランザクションで更新し、鮮度を変えずに比較する。実務の非同期マテリアライズを比較する場合は許容遅延を別に定める。
+
+![改善実験の手順：要件、基準、変更、検証、判断（模式図）。](../figures/24_cycle.svg){#fig-capstone-cycle width=100%}
+
+## 比較実験の設計
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：データ量・偏り・検索範囲などの条件を固定・変更して、性能比較の妥当性を判断できる。
+
+第15章の計測プロトコルに従う。初読では再現可能な実験条件と採否の指標を確認する。
+:::
+
+データはN行、100工場、100日。日付を循環させ、均一に近い分布と工場0へ集中する分布を用意する。検索条件は工場0、日付[7,10)または[0,100)。行数と偏り、範囲を変えると索引の費用が変化する。全設計で同じ入力・同じ検索条件を使い、結果が一致することを先に確認する。
+
+検索の中央値、最大値、更新バッチ時間、表・索引を含むページ数、実行計画を記録する。測定はインメモリ・単一接続のウォーム条件に限定する。ページ数は論理的な割当サイズの指標であり、ファイルの実際の物理I/Oやクラウド費用ではない。索引・集約表の初期構築時間を別途記録する。
+
+並行負荷の試験では読取り接続数1、4、16などを変え、各接続の応答時間、全体スループット、待機、再試行数を測定する必要がある。本章の標準ライブラリ実験では並行性能は実測せず、後述する追加試験計画に留める。
+
+## SQLiteで比較する
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：検索結果と更新後の整合性を照合し、事前集約の高速化と書込み負担を同じ実験で測れる。
+
+第16章の索引と第18章の原子性、第22章の加法性を一つの実験にまとめる。初読では三設計の検索結果と更新後の整合性を比較する。
+:::
+
+```python
+import sqlite3, time, statistics
+from collections import Counter
+
+def rows(n,skew=False,start=0):
+    for i in range(start,start+n):
+        day=(i//100)%100
+        f=i%100
+        if skew and i%10<7:
+            f=0
+        yield (i,f,day,i%17+1,i%5==0)
+
+sql="""SELECT COALESCE(SUM(good),0),COALESCE(SUM(scrap),0)
+       FROM event WHERE factory=? AND day>=? AND day<?"""
+agg_sql=sql.replace("FROM event","FROM daily")
+
+def expected(data,params):
+    f,a,b=params
+    good=sum(r[3] for r in data if r[1]==f and a<=r[2]<b)
+    scrap=sum(r[4] for r in data if r[1]==f and a<=r[2]<b)
+    return good,scrap
+
+def setup(data,design):
+    db=sqlite3.connect(":memory:")
+    db.execute("""CREATE TABLE event(id INTEGER PRIMARY KEY,
+        factory INTEGER NOT NULL,day INTEGER NOT NULL,
+        good INTEGER NOT NULL CHECK(good>=0),
+        scrap INTEGER NOT NULL CHECK(scrap>=0))""")
+    db.executemany("INSERT INTO event VALUES (?,?,?,?,?)",data)
+    db.commit()
+    t=time.perf_counter_ns()
+    if design=="B":
+        db.execute("CREATE INDEX ix ON event(factory,day,good,scrap)")
+    elif design=="C":
+        db.execute("""CREATE TABLE daily(factory INTEGER NOT NULL,
+            day INTEGER NOT NULL,good INTEGER NOT NULL,
+            scrap INTEGER NOT NULL,PRIMARY KEY(factory,day))""")
+        db.execute("""INSERT INTO daily
+          SELECT factory,day,SUM(good),SUM(scrap) FROM event
+          GROUP BY factory,day""")
+        db.execute("""CREATE TRIGGER maintain AFTER INSERT ON event
+          BEGIN INSERT INTO daily VALUES
+            (NEW.factory,NEW.day,NEW.good,NEW.scrap)
+          ON CONFLICT(factory,day) DO UPDATE SET
+            good=good+excluded.good,scrap=scrap+excluded.scrap;
+          END""")
+    db.execute("ANALYZE")
+    db.commit()
+    build=(time.perf_counter_ns()-t)/1e6
+    return db,build
+
+def measure(db,stmt,params):
+    result=db.execute(stmt,params).fetchone()
+    samples=[]
+    for _ in range(5):
+        t=time.perf_counter_ns()
+        assert db.execute(stmt,params).fetchone()==result
+        samples.append((time.perf_counter_ns()-t)/1e6)
+    return result,statistics.median(samples),max(samples)
+
+def trial(n,skew):
+    data=list(rows(n,skew))
+    extra=list(rows(100,skew,n))
+    report=[]
+    for design in "ABC":
+        db,build=setup(data,design)
+        stmt=agg_sql if design=="C" else sql
+        try:
+            page_size=db.execute("PRAGMA page_size").fetchone()[0]
+            pages=db.execute("PRAGMA page_count").fetchone()[0]
+            for p in [(0,7,10),(0,0,100),(999,0,100)]:
+                result,median,maximum=measure(db,stmt,p)
+                assert result==expected(data,p)
+                plan=db.execute("EXPLAIN QUERY PLAN "+stmt,p).fetchall()
+                report.append((design,p,median,maximum,pages*page_size,build,plan))
+            t=time.perf_counter_ns()
+            with db:
+                db.executemany("INSERT INTO event VALUES (?,?,?,?,?)",extra)
+            write_ms=(time.perf_counter_ns()-t)/1e6
+            # 重複IDを含むバッチは全体を取り消す。
+            try:
+                with db:
+                    db.execute("INSERT INTO event VALUES (?,?,?,?,?)",
+                               (n+100,0,7,999,0))
+                    db.execute("INSERT INTO event VALUES (?,?,?,?,?)",data[0])
+            except sqlite3.IntegrityError:
+                pass
+            else:
+                raise AssertionError("重複を拒否しない")
+            assert db.execute("SELECT COUNT(*) FROM event").fetchone()[0]==n+100
+            assert db.execute("PRAGMA integrity_check").fetchone()==("ok",)
+            for p in [(0,7,10),(0,0,100),(999,0,100)]:
+                assert db.execute(stmt,p).fetchone()==expected(data+extra,p)
+            if design=="C":
+                assert set(db.execute("SELECT * FROM daily"))==set(db.execute(
+                    """SELECT factory,day,SUM(good),SUM(scrap) FROM event
+                       GROUP BY factory,day"""))
+            report.append((design,"write100_ms",write_ms))
+        finally:
+            db.close()
+    return report
+
+reports={(n,skew):trial(n,skew)
+         for n in (10_000,100_000) for skew in (False,True)}
+assert len(reports)==4
+print("SQLite",sqlite3.sqlite_version)
+for case,report in reports.items():
+    print(case,report)
+```
+
+独立再現の例を示す（2026-11-30、SQLite 3.46.1、インメモリ、5回中央値、単一接続）。以下は本文と同じ入力・DDL・条件を別スクリプトで再現した1回の測定であり、実際の秒数や速度倍率は実行環境で変わる。更新100件の計測も一回のバッチであり、ばらつきや並行負荷は別試験が必要である。
+
+| 10万行の分布 | 設計 | 日付3日検索(ms) | 全100日検索(ms) | 追記100件(ms) | 割当サイズ(MB) |
+|---|---|---:|---:|---:|---:|
+| 均一 | A | 3.2054 | 3.4809 | 0.3273 | 1.491 |
+| 均一 | B | 0.0055 | 0.0869 | 1.8078 | 2.961 |
+| 均一 | C | 0.0032 | 0.0153 | 0.5483 | 1.761 |
+| 偏り | A | 5.7205 | 9.5998 | 0.1484 | 1.425 |
+| 偏り | B | 0.1883 | 6.4269 | 1.1082 | 2.830 |
+| 偏り | C | 0.0032 | 0.0154 | 0.4422 | 1.511 |
+
+この測定ではBの費用は一致行の増加で大きくなった。Cは集約粒度で結果を得られるため広範囲でも小さいが、元イベントを保持し、更新の整合性を保証する必要がある。Aの割当サイズが小さいことも採否に関係する。上の数値だけで一般的な順位は決めない。
+
+比較対象Cのトリガーは追記専用であり、UPDATEやDELETEには対応しない。コードはそれらのSQLを禁止する制約を設けていないため、実験用の書込み経路を追記に限定している。運用で採用するなら、権限・書込みAPI・禁止トリガーなどで追記専用を強制するか、更新・削除対応を実装しなければならない。更新・削除を許す場合には旧値との差分を反映するトリガー、訂正イベント、または集約表の再構築を設計する。実験の全設計で重複IDを拒否し、バッチの途中までの変更が残らないことを確認する。Cでは元イベントから全日・全工場の集計を作り直し一致を確認する。実行時間はCIの合否に用いない。
+
+## 読取りと書込みを費用に換算する
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：検索頻度と更新・保守費用から、最適化が利益を生む損益分岐を計算できる。
+
+第15章と第19章の費用モデルを統合する。初読では検索が速くても更新が多いと採用判断が変わることを計算する。
+:::
+
+ある観測期間に検索Q回、更新バッチU回があり、設計A,Bの検索時間を $r_A,r_B$、更新時間を $w_A,w_B$ とする。各要求を直列実行する単純モデルの総処理時間は
+
+$$
+T_A=Qr_A+Uw_A,\qquad
+T_B=Qr_B+Uw_B
+$$
+
+となる。Bの構築・保守費用を同じ時間単位のMとすると、Bを採用するための時間節約条件は
+
+$$
+Q(r_A-r_B)>U(w_B-w_A)+M
+$$
+
+である。r_A>r_Bなら必要検索回数は右辺を検索1回の節約時間で割って求められる。例えば検索10ms→2ms、更新1ms→3ms、構築・保守80ms、更新100回なら検索35回で等しく、整数回数では36回以上で節約になる。これは架空の費用模型で、実測結果やクラウド料金ではない。
+
+![更新回数により変わる検索回数の損益分岐点（仮想費用モデル）。](../figures/24_tradeoff.svg){#fig-tradeoff width=100%}
+
+クラウドの費用は計算資源の稼働量・単価、ストレージ、データ転送、再配置・集約更新の保守費用などを足して評価する。例えば時間当たり価格pの資源をt時間稼働すれば単純な計算費用はptとなる。ただし最低課金単位、起動停止、共有負荷、並行クエリ、サーバーレス等の料金体系はサービスごとに異なる。実際の単価は利用環境で確認する。
+
+第23章の領域スキップについては、同じ列・行集合で読み取った領域数とバイト数を比較する。ファイル再配置・クラスタリングにより読取りが減っても、保守の費用を含めて判断する。
+
+## 実務の合格条件と追加試験
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：正しさ・鮮度・応答時間・費用を合格条件にして、設計の採否を再現可能な根拠とともに説明できる。
+
+性能が良いという印象を採用可能な判定に変える。初読では整合性を性能より先に検証する手順を確認する。
+:::
+
+まず受注・工程・工場の参照整合性、粒度、重複取込、NULLの意味、SCD2の時点一致、数量保存を検査する。集計は件数だけでなく、値・重複度・NULL・分母も比較する。正しさに失敗した設計は速度で採用しない。
+
+次にワークロードの割合、データ量、分布、キャッシュ状態、並行数を変える。例えば分析側で工場0だけを読む場合と全工場集計での費用、更新100件と大規模バッチの費用、長い読取りと更新の競合を別々に測る。ファイルDBではWAL設定、同期書込み条件、ページ数、チェックポイントを記録する。クラウドなら同じ論理データで計算資源を固定し、キャッシュの扱い、スキャン量、spill、shuffle、キュー待ちと課金量を比較する。
+
+採用基準は業務ごとに設定する。例えば整合性・鮮度の条件を必須とし、p95応答時間と処理件数を満たす候補の中で月間費用と運用負荷が低い設計を選ぶ。測定値、設定、データ生成式、変更差分、失敗した仮説も残す。これにより次のデータ増加や仕様変更に対して再評価できる。
+
+## 演習と解答 {.unnumbered}
+
+1. AとBで変えてはいけないものは何か。
+2. Cの集約表だけで元イベントの明細を復元できるか。
+3. CのトリガーがUPDATE/DELETEに対応していないことは何を意味するか。
+4. 読取り10ms→2ms、更新1ms→3ms、更新100回、保守80msの損益分岐点は何回か。
+5. 速度が速いが良品率の分母を変えるSQLを採用してよいか。
+6. インメモリの測定でディスクI/Oや並行性能は保証できるか。
+7. データ配置の費用を評価する指標を挙げよ。
+8. 実験結果を後から再評価するために何を記録するか。
+
+### 解答 {.unnumbered}
+
+1. 元イベントの粒度、業務制約、検索結果、比較条件。
+2. できない。元イベントを保持する。
+3. 追記専用という前提を守るか、訂正・削除の整合性を別途実装する必要がある。
+4. 35回で同じ、36回以上で節約となる。
+5. いけない。意味の同一性が必須条件である。
+6. できない。別の環境と負荷試験が必要。
+7. スキャンバイト、領域数、計算稼働時間、再配置・保守費用、鮮度、並行性能など。
+8. データ・分布・版・環境・設定・SQL・計画・計測条件・品質・費用・採否理由。
+
+## 初読の到達目標 {.unnumbered}
+
+業務上の粒度と制約を出発点とし、候補設計を作り、結果同一性・性能・更新負担・費用を比較して判断理由を説明できる。
+
+## おわりに {.unnumbered}
+
+集合として何を表し、制約として何を守り、実行系が何を処理するのか。この三つを混同しなければ、新しいDBMSやデータ基盤でも設計の判断軸を移植できる。本書の各アルゴリズムや実験を出発点に、実際の業務制約と計測条件を明示して検証してほしい。

@@ -1,0 +1,188 @@
+# 関係代数：関係から関係を計算する {#sec-relational-algebra}
+
+## この章で学ぶ理由 {.unnumbered}
+
+関係と述語だけでは検索結果を組み立てる方法が明確でないため、関係代数を導入し、検索・結合・全称条件を集合演算として記述しSQLで検証できるようにする。
+
+第1章と同じ使用関係Uと、新しい部品マスタMを考える。ここではNULLなし、重複なし、順序なしの集合意味論を採用する。
+
+| U：製品 | 部品 |
+|---|---|
+| P01 | A01 |
+| P01 | A02 |
+| P02 | A01 |
+
+| M：部品 | 名称 |
+|---|---|
+| A01 | ボルト |
+| A02 | ナット |
+| A03 | ワッシャー |
+
+## 選択と射影
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：特定工場の行だけを選び、必要な列だけを取り出す処理を設計できる。
+
+集合の条件による絞り込みを表の行へ、座標の射影を属性へ適用する。初読では行と属性の違いを押さえる。
+:::
+
+関係代数は関係を入力として関係を返す演算体系である。結果も関係になる閉包性により演算を組み合わせられる。タプル $t$ が条件 $\theta$ を満たすものを残す選択は
+
+$$
+\sigma_\theta(R)=\{t\in R\mid\theta(t)\}
+$$
+
+である。製品属性を $p$、部品属性を $c$ とすると $\sigma_{p=\mathrm{P01}}(U)$ は(P01,A01)、(P01,A02)の2組を返す。
+
+属性集合 $X$ への制限を $t|_X$ と書く。射影を
+
+$$
+\pi_X(R)=\{t|_X\mid t\in R\}
+$$
+
+と定義する。$\pi_c(U)=\{\mathrm{A01},\mathrm{A02}\}$（一属性タプルを値で略記）であり、A01の重複は消える。射影で行数は増えず、一般には元の関係を復元できない。SQLでは選択にWHERE、集合としての射影にSELECT DISTINCTを使う。
+
+次の図では、選択と射影がともに2件でも属性数と意味が異なる点を見る。
+
+![選択と射影（架空データの模式図）。](../figures/03_select_project.svg){#fig-select-project width=100%}
+
+## 和・差・共通部分
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：移行前後の欠落・追加・共通行を比較し、差分の原因を調べられる。
+
+既習の集合演算を同じスキーマの表に適用する。初読では比較対象の属性名とドメインを揃える理由を理解する。
+:::
+
+同じスキーマの関係R,Sについて、
+
+$$
+\begin{aligned}
+R\cup S&=\{t\mid t\in R\lor t\in S\},\\
+R-S&=\{t\in R\mid t\notin S\},\\
+R\cap S&=\{t\in R\mid t\in S\}.
+\end{aligned}
+$$
+
+来月の使用予定Vを(P01,A01)、(P02,A02)の2組とする。和は4組、U-Vは2組、V-Uは1組、共通部分は1組になる。共通部分は $R-(R-S)$ としても表せる。Rに属するがSに属さないものを取り除くからである。SQLのUNION、EXCEPT、INTERSECTが対応する。UNION ALLは重複を残すため集合の和ではない。
+
+## 直積・属性名変更・結合
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：品目マスタと使用実績を対応づけ、どの結合条件が不要な組合せを除くか説明できる。
+
+第1章の直積で候補を作り、第2章の条件で絞る。初読では結合を組合せの選別として理解する。
+:::
+
+属性名が衝突する場合は属性名変更 $\rho$ で区別する。Mの部品属性をd、名称をnに変更する。直積は3×3=9組であり、等値条件を指定した結合は
+
+$$
+J=\sigma_{c=d}(U\times M')
+$$
+
+と表せる。ここでM'は属性名変更後の関係である。dを射影で除けば元のUとMの自然結合に一致する。自然結合は全共通属性の等値を要求し、共通属性がなければ直積となる。
+
+| 製品 | 部品 | 名称 |
+|---|---|---|
+| P01 | A01 | ボルト |
+| P01 | A02 | ナット |
+| P02 | A01 | ボルト |
+
+一般の条件を使うものをシータ結合、等号を使うものを等値結合という。SQLのJOIN ONで条件を指定する。外部結合は一致しない行をNULLで補うので本節の内部結合とは異なる。マスタにA01の別名称を加えれば、2行それぞれの一致が増え、結合結果は5組になる。結合による行数の増加が単なる重複とは限らない。第5章のキーがこれを整理する。
+
+## 関係除算：すべての条件を満たす対象
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：必要部品をすべて扱う工場など、全条件を満たす対象をSQLで検索できる。
+
+前章の全称量化を集合演算に翻訳する。初読では「どれか」と「すべて」の検索を区別する。
+:::
+
+必須部品集合BをA01,A02とする。標準的な関係除算はUに現れる製品のうちBの全要素と対応するものを返す。
+
+$$
+U\div B=\{p\in\pi_p(U)\mid\forall c\in B:(p,c)\in U\}.
+$$
+
+P01は両方を使うがP02はA02を使わない。答えはP01のみである。全称条件の否定から次の式を得る。
+
+$$
+U\div B=\pi_p(U)-\pi_p((\pi_p(U)\times B)-U).
+$$
+
+候補製品と必須部品の直積からUを引くと不足する組が残る。これを製品へ射影し候補から引けば、不足が一つもない製品だけが得られる。
+
+Bが空なら結果は $\pi_p(U)$ である。製品マスタP全体を候補にする業務検索なら、右辺の候補集合をPに置き換える。この場合Bが空なら使用関係に現れない製品も返る。候補の違いを明示する。
+
+## SQLiteで再現する
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：数学的に定義した問い合わせとSQLの結果を小さなデータで照合できる。
+
+集合演算を実行可能なSQLに変換する。初読ではNULLなし・一致条件が同じという前提のもとで結果を照合する。
+:::
+
+SQLの結果をPythonの集合にして順序を無視する。二重のNOT EXISTSは不足が存在しないという条件である。
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE u(p TEXT NOT NULL,c TEXT NOT NULL);
+CREATE TABLE m(c TEXT NOT NULL,n TEXT NOT NULL);
+CREATE TABLE v(p TEXT NOT NULL,c TEXT NOT NULL);
+CREATE TABLE b(c TEXT NOT NULL);
+INSERT INTO u VALUES ('P01','A01'),('P01','A02'),
+ ('P02','A01');
+INSERT INTO m VALUES ('A01','ボルト'),('A02','ナット'),
+ ('A03','ワッシャー');
+INSERT INTO v VALUES ('P01','A01'),('P02','A02');
+INSERT INTO b VALUES ('A01'),('A02');
+""")
+queries = {
+ "selection": "SELECT DISTINCT p,c FROM u WHERE p='P01'",
+ "projection": "SELECT DISTINCT c FROM u",
+ "union": "SELECT p,c FROM u UNION SELECT p,c FROM v",
+ "difference": "SELECT p,c FROM u EXCEPT SELECT p,c FROM v",
+ "intersection": "SELECT p,c FROM u INTERSECT SELECT p,c FROM v",
+ "product": "SELECT DISTINCT u.p,u.c,m.c,m.n FROM u CROSS JOIN m",
+ "join": """SELECT DISTINCT u.p,u.c,m.n
+            FROM u JOIN m ON u.c=m.c""",
+ "division": """SELECT DISTINCT x.p FROM u x
+ WHERE NOT EXISTS (SELECT 1 FROM b WHERE NOT EXISTS
+ (SELECT 1 FROM u y WHERE y.p=x.p AND y.c=b.c))"""
+}
+results = {k:set(db.execute(q).fetchall())
+           for k,q in queries.items()}
+print({k:len(v) for k,v in results.items()})
+```
+
+件数は順に2、2、4、2、1、9、3、1。これは具体例の検算であってSQL全体の意味論の証明ではない。
+
+## 演習と解答 {.unnumbered}
+
+1. A01を使う製品を選択・射影で求めよ。
+2. 製品と部品への射影の直積はUと等しいか。
+3. V-Uを求めよ。
+4. MにA01の異なる名称を1行追加すると結合は何組か。
+5. 必須部品がA01のみなら除算は何を返すか。
+6. BがA03のみの場合と空の場合を比較せよ。
+7. 二回の選択が条件の論理積による一回の選択に等しい理由を説明せよ。
+
+### 解答 {.unnumbered}
+
+1. $\pi_p(\sigma_{c=\mathrm{A01}}(U))$。P01、P02。
+2. 4組となり(P02,A02)が余計に生じる。等しくない。
+3. (P02,A02)。
+4. 5組。A01を使う2行それぞれに一致が1組増える。
+5. P01、P02。
+6. A03を使う製品はないので空集合。Bが空ならP01、P02。
+7. Rに属し両条件が真であるタプルだけが残るため。
+
+## 初読の到達目標 {.unnumbered}
+
+選択・射影・結合・集合演算・除算を計算し、全称条件を不足の不存在に変換できる。
+
+## 次章へ {.unnumbered}
+
+第4章では関係計算による宣言的な記述と、SQLのバッグ・NULLを扱う。
