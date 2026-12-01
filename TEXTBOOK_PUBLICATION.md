@@ -185,3 +185,12 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 公開キー `decision`、入力 `math_tower/everyday_decision_optimization/`、個別 `everyday-decision-book.yml`、artifact `everyday-decision-book`、共通job `decision / build`。
 - `/decision/` と `/decision/everyday-decision.pdf`、カタログ `textbook_portal/catalog/06-decision.json`。QFT旧URL・他5冊のキー・入力ハッシュは変更しない。
 - この登録PRは教材本体PR #172の最新候補のReady for reviewまたは互換性が確認された手動CI・生成物品質検査成功を確認し、教材本体をmerge commitでmainへ統合した後にのみマージする。先に登録をマージすると未承認原稿のビルドが始まるため禁止。登録PRの回帰試験が成功しても教材の品質検査に代用しない。
+
+
+## 第7冊：集合論から学ぶデータベース理論の登録
+
+- 公開キー `database`、入力 `db_tower/05_database_theory/`、個別 `database-theory-book.yml`、artifact `database-theory-book`、共通job `database / build`。
+- 公開先 `/database-theory/` と `/database-theory/database-theory.pdf`、カタログ `textbook_portal/catalog/07-database.json`。既存6冊のキー・入力・URLを変更しない。
+- 書籍本体PR #163の最新候補CI・生成物品質を確認し、merge commitで本体をmainへ統合した後のみ本登録PRをマージする。登録の先行マージは禁止。登録PRは共通回帰試験のみ。個別workflowは本体と完全一致させる。軽量原稿検査を共通レジストリに登録し、書籍本体統合後に暫定専用source workflowを撤去する。
+
+- 本体PR #163は2026-12-01、最終候補CI 46586155687（head 92c28e0ccb42acb5f7a311bf4ba60748f5874120）全項目成功・生成物確認後にmerge commit cb9e29dde7a21d539e6163f01e58f05c79d9f9efで統合。HTML27、PDF239ページ、81画面条件、用紙外文字0、全122節。前版との全ページ描画比較はp12のみ変更、修正ページを目視確認。書籍artifact 15457377073。登録の最新回帰試験と本番manifestを確認する。

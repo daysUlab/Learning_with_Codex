@@ -1,0 +1,21 @@
+{
+  "id": "database",
+  "group": "database",
+  "category": "情報科学・データ基盤",
+  "series": "集合論から実務へ",
+  "title": "集合論から学ぶデータベース理論",
+  "subtitle": "関係モデル・正規化・SQL・データ基盤設計",
+  "description": "集合・関係代数から関数従属性、正規化、SQLの実行計画、トランザクション、製造業のデータモデルとレイクハウスへ。全24章の演習とPython/SQLiteの再現実験。",
+  "level": "高校数学からデータエンジニアリングへ",
+  "status": "第1版",
+  "topics": [
+    "関係代数・関数従属性",
+    "正規化・論理設計",
+    "SQL性能・並行制御",
+    "分析基盤・レイクハウス"
+  ],
+  "html": "database-theory/",
+  "pdf": "database-theory/database-theory.pdf",
+  "motif": "X⁺ = A",
+  "color": "navy"
+}

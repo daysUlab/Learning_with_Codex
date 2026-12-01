@@ -24,11 +24,13 @@ BOOKS = {
                   (("neutrino-matter-book", "neutrino", "neutrino-matter.pdf"),)),
     "decision": ("math_tower/everyday_decision_optimization", "everyday-decision-book.yml",
                  (("everyday-decision-book", "decision", "everyday-decision.pdf"),)),
+    "database": ("db_tower/05_database_theory", "database-theory-book.yml",
+                 (("database-theory-book", "database-theory", "database-theory.pdf"),)),
 }
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
 SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
-RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision",
+RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory",
             "textbook-version.txt", "textbook-versions.json")
 
 SCHEMA = 2
@@ -108,7 +110,7 @@ def choose(key, candidate, force=False):
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
              "cosmic":"cosmic / render", "cosmic_physics":"cosmic_physics / render", "neutrino":"neutrino / build",
-             "decision":"decision / build"}
+             "decision":"decision / build", "database":"database / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")
