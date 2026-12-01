@@ -118,7 +118,7 @@ def wal_demo():
                 busy=getattr(e,"sqlite_errorname","")
                 assert busy=="SQLITE_BUSY_SNAPSHOT", busy
             else:
-                raise AssertionError("古いsnapshotから更新できてしまった")
+                raise AssertionError("旧版からの更新を検出")
             b.execute("ROLLBACK")
             new=b.execute("SELECT n FROM stock").fetchone()[0]
             assert (old,still_old,new)==(10,10,7)

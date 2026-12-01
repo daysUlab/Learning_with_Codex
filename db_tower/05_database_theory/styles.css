@@ -1,6 +1,16 @@
 /* 長い数式・表は本文の幅内でスクロールさせ、内容を隠さない。 */
 @media (max-width: 767px) {
-  main.content { min-width: 0; }
+  main.content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  main.content p, main.content li, main.content td, main.content th {
+    overflow-wrap: anywhere;
+  }
+  main.content .sourceCode, main.content pre {
+    min-width: 0;
+    box-sizing: border-box;
+  }
   main.content table {
     display: block;
     max-width: 100%;
