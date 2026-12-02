@@ -39,6 +39,12 @@
 - After sending a Pull Request, always include the PR URL in the user-facing report (if already included, no extra action is needed).
 - If push/PR fails, report exact error and fallback steps immediately.
 
+### 教科書の文章品質
+
+- 新規教材の設計・執筆・本文レビューでは `TEXTBOOK_WORKFLOW.md` と `TEXTBOOK_WRITING_GUIDE.md` を確認し、読者の理解過程、概念の動機、前提、数式の目的と意味、自然な日本語を重視する。
+- 教材ごとの設計・規約を保持し、文章ガイドへの形式的な準拠だけを目的に既存完成教材を一括改稿しない。
+- 共通の執筆スキルは `.agents/skills/textbook-writing/SKILL.md`。文章例とレビュー基準の詳細は執筆ガイドを正本とする。
+
 ### Language / Communication Policy
 
 - All deliverables must be in Japanese, including:
