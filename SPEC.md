@@ -247,3 +247,6 @@
 
 ## データベース理論教科書の公開登録
 - 第7冊 `database` を `db_tower/05_database_theory/` から `/database-theory/` に公開する。個別workflow・BOOKS/JOB_NAMES・カタログ・共通軽量CIの登録を整合させる。既存6冊の公開パスと入力ハッシュは維持。教材本体PR #163の検査・統合より前に登録PRをマージしない。
+
+## 文化的教養と美意識の公開登録
+- 第8冊 `culture` を `humanities_tower/cultural_literacy_and_aesthetics/` から `/culture/` に公開する。個別workflow、BOOKS/JOB_NAMES、カタログ、共通軽量検査を整合。既存7冊の公開先と入力ハッシュを維持。本体PR #179の検査・統合より前に登録PRをマージしない。
