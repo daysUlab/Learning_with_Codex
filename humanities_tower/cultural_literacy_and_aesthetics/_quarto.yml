@@ -54,6 +54,12 @@ book:
         - chapters/26_framing_layout.qmd
         - chapters/27_collecting_preserving.qmd
         - chapters/28_seasonal_exhibition.qmd
+    - part: "第VIII部 家庭文化をつくる"
+      chapters:
+        - chapters/29_rental_home.qmd
+        - chapters/30_family_children.qmd
+        - chapters/31_annual_exhibition.qmd
+        - chapters/32_lifelong_culture.qmd
     - references.qmd
 format:
   html:

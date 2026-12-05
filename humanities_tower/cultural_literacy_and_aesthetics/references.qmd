@@ -132,3 +132,14 @@
 - [冨嶽三十六景 凱風快晴](https://commons.wikimedia.org/wiki/File:Fine_Wind%2C_Clear_Morning_by_Hokusai_%28Shimane_Art_Museum%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
 - [名所江戸百景 亀戸梅屋舗](https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_%28Kameido_umeyashiki%29_%28CBL_J_2693%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
 - [近江八景 石山秋月](https://commons.wikimedia.org/wiki/File:Hiroshige_Full_moon_over_a_mountain_landscape.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+
+## 第VIII部の資料
+
+- 国土交通省 [原状回復をめぐるトラブルとガイドライン](https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html)、[Q&A](https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html)：通常損耗・契約条件・費用負担の一般的整理。
+- UR都市機構 [賃貸物件のDIY](https://www.ur-net.go.jp/chintai/sp/college/202202/000833.html)、[模様替えと原状回復](https://www.ur-net.go.jp/chintai/sp/college/202001/000457.html)：模様替えの承諾・相談。個別契約や住戸条件は未確認。
+- 消費者庁 [家具やテレビの転倒に気を付けましょう](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_010/)：家庭の転倒事故防止。
+- National Gallery of Art [Art Starters: Mary Cassatt](https://www.nga.gov/educational-resources/art-tales-pre-k/art-starters-mary-cassatt)、[Visiting with Kids](https://www.nga.gov/visit/visiting-kids)：親子鑑賞の活動例。本文の活動案は独自作成。
+- [The Met, Sudden Shower over Shin-Ōhashi Bridge and Atake（JP2522）](https://www.metmuseum.org/art/collection/search/55433)：作品情報（Commons画像由来）。
+- [桜越しに見る富士（Commonsの英語題名による仮訳）](https://commons.wikimedia.org/wiki/File:Mount_Fuji_seen_throught_cherry_blossom.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 大はしあたけの夕立](https://commons.wikimedia.org/wiki/File:%C5%8Chashi_Atake_no_y%C5%ABdachi-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E5%A4%A7%E3%81%AF%E3%81%97%E3%81%82%E3%81%9F%E3%81%91%E3%81%AE%E5%A4%95%E7%AB%8B-Sudden_Shower_over_Shin-%C5%8Chashi_Bridge_and_Atake_%28%C5%8Chashi_Atake_no_y%C5%ABdachi%29%2C_from_the_series_One_Hundred_Famous_Views_of_Edo_%28Meisho_Edo_hyakkei%29_MET_DP130156.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 真間の紅葉 手古那の社 継はし](https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_The_maple_leaves_of_Mama%2C_Tekona_shrine_and_Tsugi_bridge_-_Google_Art_Project.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
