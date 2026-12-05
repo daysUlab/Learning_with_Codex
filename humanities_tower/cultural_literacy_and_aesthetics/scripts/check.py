@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 chapters = sorted((ROOT/"chapters").glob("*.qmd"))
 cfg = (ROOT/"_quarto.yml").read_text()
-assert len(chapters) == 4
-assert len(re.findall(r"chapters/\d{2}_[\w]+\.qmd", cfg)) == len(chapters)
+assert 0 < len(chapters) <= 32 and len(chapters) % 4 == 0
+assert re.findall(r"chapters/\d{2}_[\w]+\.qmd", cfg) == [f"chapters/{c.name}" for c in chapters]
 assets = json.loads((ROOT/"research/figures.json").read_text())
 assert len({a["id"] for a in assets}) == len(assets)
 assert len({a["image_path"] for a in assets}) == len(assets)

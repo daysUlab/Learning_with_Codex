@@ -12,3 +12,19 @@
 - The Metropolitan Museum of Art, [The Harvesters](https://www.metmuseum.org/art/collection/search/435809)（作品ID 435809、Public Domain、確認日2026-12-05）。
 
 上記は初稿の参照範囲。各図の画像取得・クレジット照合は取得台帳とレビューで管理する。外部解説の文章を転載せず独自の説明とする。
+
+## 第II部の資料
+
+- [和歌集データベース・百人一首第2首](https://www.waka-chokusen.org/hyaku/shousai.php?num=2)、[NDLレファレンス](https://crd.ndl.go.jp/reference/entry/reference/show?id=1000164414)：持統天皇歌の本文異同。
+- [出雲崎町「良寛の生い立ち」](https://www.town.izumozaki.niigata.jp/kanko/spot/oitachi.html)（2015-03-01）：略歴。
+- [良寛全集 NDL書誌](https://ndlsearch.ndl.go.jp/books/R100000002-I000000781642)、[良寛歌集 校註 NDL書誌](https://ndlsearch.ndl.go.jp/books/R100000002-I000000781931)：書誌・目次のみ。該当歌は未同定。
+- [Wordsworth, I Wandered Lonely as a Cloud](https://www.poetryfoundation.org/poems/45521/i-wandered-lonely-as-a-cloud)：作品情報、原文全文の再照合は未完了。
+- 孟浩然「春暁」：伝世の五言絶句。本文は通行字体、書き下し・試訳は本書。校本との照合はレビュー時に行う。
+- The Metropolitan Museum of Art, [Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms](https://www.metmuseum.org/art/collection/search/54779)（ID 54779、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Waka Poem from Collection of Poems Ancient and Modern with a Design of Moss Ferns](https://www.metmuseum.org/art/collection/search/845139)（ID 845139、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Hokku poem “On a withered branch”](https://www.metmuseum.org/art/collection/search/845147)（ID 845147、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Two-Line Calligraphy (from a poem by General Zhang Xun)](https://www.metmuseum.org/art/collection/search/897142)（ID 897142、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Sudden Rain](https://www.metmuseum.org/art/collection/search/897128)（ID 897128、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [One Hundred Flowers of Spring](https://www.metmuseum.org/art/collection/search/902225)（ID 902225、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Running-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36124)（ID 36124、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Regular-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36122)（ID 36122、公式作品ページのPublic Domain表示確認、2026-12-05）。

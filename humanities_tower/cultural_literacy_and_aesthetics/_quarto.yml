@@ -18,6 +18,12 @@ book:
         - chapters/02_beauty.qmd
         - chapters/03_looking.qmd
         - chapters/04_aesthetics.qmd
+    - part: "第II部 言葉の美"
+      chapters:
+        - chapters/05_waka.qmd
+        - chapters/06_poetry.qmd
+        - chapters/07_ryokan.qmd
+        - chapters/08_calligraphy.qmd
     - references.qmd
 format:
   html:

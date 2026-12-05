@@ -26,6 +26,9 @@ def main():
         meta = json.loads(get(item["api"]))
         if meta.get("objectID") != item["id"] or meta.get("isPublicDomain") is not True:
             raise ValueError(f"ID or rights mismatch: {item['id']}")
+        expected = item.get("expected_title")
+        if expected and expected.casefold() not in meta.get("title","").casefold():
+            raise ValueError(f"Title mismatch: {item['id']}: {meta.get('title')}")
         url = meta.get("primaryImage") or meta.get("primaryImageSmall")
         if not url or not url.startswith("https://"):
             raise ValueError(f"No image: {item['id']}")
