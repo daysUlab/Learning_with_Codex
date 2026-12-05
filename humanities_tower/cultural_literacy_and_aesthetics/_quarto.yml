@@ -72,6 +72,7 @@ book:
     - appendices/h_index.qmd
 format:
   html:
+    css: styles.css
     theme:
       light: cosmo
       dark: darkly

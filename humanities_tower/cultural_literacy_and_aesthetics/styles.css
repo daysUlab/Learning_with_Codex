@@ -1,0 +1,20 @@
+/* Keep wide catalogue tables inside a local horizontal scrolling region.
+   This affects HTML only; PDF table layout remains unchanged. */
+main.content, main.content section {
+  min-width: 0;
+}
+.catalog-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.catalog-scroll table {
+  margin-bottom: 0.5rem;
+}
+.catalog-scroll td, .catalog-scroll th {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

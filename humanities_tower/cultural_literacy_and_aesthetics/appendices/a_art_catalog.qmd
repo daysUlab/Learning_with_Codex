@@ -4,6 +4,8 @@
 
 ## 本文図版63件
 
+::: {.catalog-scroll}
+
 | ID | 作品・資料／作者 | 年代 | 主題 | 出典・主な参照章 |
 | --- | --- | --- | --- | --- |
 | A001 | Landscape with Waterfall（観瀑山水図）／中林竹洞 | 江戸時代 | 山水・文人 | [画像1](https://commons.wikimedia.org/wiki/File:%E8%A6%B3%E7%80%91%E5%B1%B1%E6%B0%B4%E5%9B%B3-Landscape_with_Waterfall_MET_DP221066.jpg)／[1章](../chapters/01_literacy.qmd) |
@@ -70,8 +72,12 @@
 | A062 | 名所江戸百景 大はしあたけの夕立／歌川広重 | 1857年 | 雨・橋 | [画像1](https://commons.wikimedia.org/wiki/File:%C5%8Chashi_Atake_no_y%C5%ABdachi-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E5%A4%A7%E3%81%AF%E3%81%97%E3%81%82%E3%81%9F%E3%81%91%E3%81%AE%E5%A4%95%E7%AB%8B-Sudden_Shower_over_Shin-%C5%8Chashi_Bridge_and_Atake_%28%C5%8Chashi_Atake_no_y%C5%ABdachi%29%2C_from_the_series_One_Hundred_Famous_Views_of_Edo_%28Meisho_Edo_hyakkei%29_MET_DP130156.jpg)／[30章](../chapters/30_family_children.qmd) |
 | A063 | 名所江戸百景 真間の紅葉 手古那の社 継はし／歌川広重 | 1857年 | 紅葉・地理 | [画像1](https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_The_maple_leaves_of_Mama%2C_Tekona_shrine_and_Tsugi_bridge_-_Google_Art_Project.jpg)／[31章](../chapters/31_annual_exhibition.qmd) |
 
+:::
+
 
 ## 増補候補37件（画像未収録）
+
+::: {.catalog-scroll}
 
 | ID | 作品／作者 | 時代の目安 | 鑑賞の入口 |
 | --- | --- | --- | --- |
@@ -112,6 +118,8 @@
 | A098 | 睡蓮の池に架かる橋／モネ | 1899年 | 庭・光・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Monet%20Bridge%20over%20a%20Pond%20of%20Water%20Lilies%201899&title=Special%3AMediaSearch&type=image) |
 | A099 | 星月夜／ゴッホ | 1889年 | 夜・筆触・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Van%20Gogh%20Starry%20Night&title=Special%3AMediaSearch&type=image) |
 | A100 | ひまわり（ロンドンのナショナル・ギャラリー所蔵作）／ゴッホ | 1888年 | 花・色彩・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Van%20Gogh%20Sunflowers%20National%20Gallery%20London&title=Special%3AMediaSearch&type=image) |
+
+:::
 
 
 まず画像を眺め、作者・年代・所蔵・制作目的を調べ、他作品と比較します。最後に展示するなら何を学びたいかを書きます。印刷前には第27章の手順で元画像の権利と解像度を確認してください。
