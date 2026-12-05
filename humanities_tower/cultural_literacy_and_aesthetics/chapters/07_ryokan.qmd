@@ -6,11 +6,11 @@
 
 良寛を理解するには、簡素な生活を美化するだけでなく、托鉢、修行、自然、人との関わりが詩や書にどう現れるかを作品から考える必要があります。
 
-![良寛の漢詩を書いた掛幅「驟雨」。良寛《Sudden Rain》、1816年以後。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/897128)、Open Access（CC0）。](../figures/external/ryokan-rain.jpg){width=64% fig-alt="Sudden Rain"}
+![良寛の漢詩「余家有竹林」の掛幅。良寛《五言詩「余家有竹林」》、19世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/816217)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Chinese_Poem-_%E2%80%9CThere_is_a_bamboo_grove_around_my_house%E2%80%9D_MET_LC-2018_853_29_002.jpg)。縮小・JPEG変換。](../figures/external/ryokan-rain.jpg){width=65% fig-alt="五言詩「余家有竹林」"}
 
-この漢詩では、托鉢の途中で急な雨に遭い、古い祠に避難する経験が詠まれています。袋と鉢を持つ生活を振り返る部分から、持ち物の少なさと自由との関係を考えることができます。これは作品の主題についての読みであって、現代の生活費や貧困一般についての主張ではありません。
+「余家有竹林」は住まいの竹林を題材とした漢詩です。自然と生活を同時に詩の題材にできることを示しています。良寛の別の漢詩「驟雨」には、托鉢の途中で急な雨に遭い、古い祠に避難した経験が詠まれています（[驟雨の作品情報](https://www.metmuseum.org/art/collection/search/897128)、画像は掲載しない）。こちらは袋と鉢を持つ生活を振り返る詩で、持ち物の少なさと自由との関係を考える手掛かりにもなります。現代の貧困一般についての主張ではありません。
 
-書の鑑賞では、行の軸、文字の大きさ、線の曲がり方を見ます。整然と均一に並べた活字とは違い、読む速度や視線の動きに変化が生まれます。所蔵館の解説は中央の行の文字の大きさにも注目しています。
+書の鑑賞では、行の軸、文字の大きさ、線の曲がり方を見ます。整然と均一に並べた活字とは違い、読む速度や視線の動きに変化が生まれます。所蔵館は「余家有竹林」の草書の形や、良寛独自の筆遣いにも注目しています。
 
 ## 客間の掛け軸にあった歌
 
@@ -34,9 +34,9 @@
 
 ## 禅の言葉を鑑賞する
 
-![良寛筆「百花春」。良寛《One Hundred Flowers of Spring》、19世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/902225)、Open Access（CC0）。](../figures/external/ryokan-flowers.jpg){width=64% fig-alt="One Hundred Flowers of Spring"}
+![良寛の漢詩屏風。鵬齋逸才子の詩を含む面。良寛《漢詩六曲屏風一双（鵬齋逸才子のある面）》、19世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/897129)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Ry%C5%8Dkan_Taigu_%E8%89%AF%E5%AF%9B_-_Calligraphy_%E3%80%8C%E9%B5%AC%E9%BD%8B%E9%80%B8%E6%89%8D%E5%AD%90%E3%80%8D_%E6%9B%B8_-_2023.583.23.1%2C_.2_-_Metropolitan_Museum_of_Art.jpg)。縮小・JPEG変換。](../figures/external/ryokan-flowers.jpg){width=95% fig-alt="漢詩六曲屏風一双（鵬齋逸才子のある面）"}
 
-所蔵館によれば「百花春」は、春の訪れに花は誰のために咲くのかと問う禅の公案に関わります。三文字を理解して終わるのではなく、花が咲くことに人間の目的を当てはめる必要があるのかという問いを考えることができます。公案の歴史的な解釈や禅宗の実践は第17章で扱います。
+この屏風の詩には文人の亀田鵬斎との思いがけない出会いを詠んだものがあります。所蔵館は、別の面の詩には書くことと仏道との関係も表れていると解説しています。良寛の三文字の書「百花春」（[作品情報](https://www.metmuseum.org/art/collection/search/902225)、画像は掲載しない）は、春の訪れに花は誰のために咲くのかという禅の公案に関わる別作品です。花が咲くことに人間の目的を当てはめる必要があるのかという問いを考える手掛かりになります。公案の歴史的な解釈や禅宗の実践は第17章で扱います。
 
 ## 西行・長明・兼好と比べる
 

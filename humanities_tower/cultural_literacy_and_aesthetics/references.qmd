@@ -58,3 +58,13 @@
 ## Wikimedia Commonsへの図版移行
 
 画像の利用条件はファイル単位で確認する。[再利用ガイド](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)、[MediaWiki imageinfo API](https://www.mediawiki.org/wiki/API:Imageinfo)。各図のキャプションと図版台帳に固定したCommonsファイルへのリンクを明記した。PD/CC0のみCIで許容する。所蔵館の作品情報は本文の出典として維持する。画像実体・個別メタデータの取得結果はCIの取得台帳を参照する。
+
+### 第2段階の代替図版・所蔵館情報
+
+旧図版の作品情報リンクは参考資料として保持し、実際の掲載画像は章キャプション・図版台帳を正本とする。
+
+- 中林竹洞：[観瀑山水図](https://www.metmuseum.org/art/collection/search/49024)
+- [宋代建窯茶碗（Cleveland 1956.704）](https://www.clevelandart.org/art/1956.704)
+- 光悦・宗達：[古今和歌集の歌（Detroit 78.69）](https://dia.org/collection/poem-kokin-wakashu-collection-japanese-poems-ancient-and-modern-times/48279)
+- 売茶翁：[寒山「秋月」](https://www.metmuseum.org/art/collection/search/816212)
+- 良寛：[余家有竹林](https://www.metmuseum.org/art/collection/search/816217)、[漢詩六曲屏風](https://www.metmuseum.org/art/collection/search/897129)

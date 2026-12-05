@@ -1,4 +1,4 @@
-"""Commons優先・明示した旧Met例外のみ。権利不明や取得不可は停止。"""
+"""Commonsのみ。権利不明や取得不可は停止。"""
 import hashlib
 import html
 import io
@@ -56,31 +56,15 @@ def commons(item):
                 "commons_sha1":info.get("sha1"),"image_timestamp":info.get("timestamp"),
                 "attribution_required":val("AttributionRequired")}
 
-def met_legacy(item):
-    if item.get("source")!="met_legacy" or not item.get("migration"):
-        raise ValueError("Unapproved legacy source")
-    meta=json.loads(get(item["api"]))
-    if meta.get("objectID")!=item["id"] or meta.get("isPublicDomain") is not True:
-        raise ValueError("ID or rights mismatch")
-    expected=item.get("expected_title")
-    if expected and expected.casefold() not in meta.get("title","").casefold():
-        raise ValueError("Title mismatch")
-    url=meta.get("primaryImage") or meta.get("primaryImageSmall")
-    if not url or not url.startswith("https://"):
-        raise ValueError("No image")
-    return url,{"license_name":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/",
-                "official_title":meta.get("title"),"official_artist":meta.get("artistDisplayName"),
-                "credit_line":meta.get("creditLine"),"object_number":meta.get("accessionNumber")}
-
 def main():
     items=json.loads((ROOT/"research/figures.json").read_text())
     log,errors=[],[]
     for item in items:
         try:
             source=item["source"]
-            if source not in {"commons","met_legacy"}:
+            if source != "commons":
                 raise ValueError("Unknown source")
-            url,metadata=commons(item) if source=="commons" else met_legacy(item)
+            url,metadata=commons(item)
             raw=get(url)
             image=Image.open(io.BytesIO(raw))
             image.load()

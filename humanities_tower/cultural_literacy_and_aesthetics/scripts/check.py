@@ -10,9 +10,7 @@ assert re.findall(r"chapters/\d{2}_[\w]+\.qmd", cfg) == [f"chapters/{c.name}" fo
 assets = json.loads((ROOT/"research/figures.json").read_text())
 assert len({a["id"] for a in assets}) == len(assets)
 assert len({a["image_path"] for a in assets}) == len(assets)
-legacy_allowed = {"chikuto","tea-bowl","koetsu","soejima","ryokan-rain","ryokan-flowers"}
-assert {a["slug"] for a in assets if a["source"]=="met_legacy"} <= legacy_allowed
-assert all(a["source"] in {"commons","met_legacy"} for a in assets)
+assert all(a["source"] == "commons" for a in assets)
 used = set()
 for number, chapter in enumerate(chapters,1):
     assert chapter.name.startswith(f"{number:02d}_")
@@ -23,11 +21,9 @@ for number, chapter in enumerate(chapters,1):
     for ref in re.findall(r"\]\(\.\./(figures/external/[^)]+)\)",text):
         a = next(x for x in assets if x["image_path"] == ref)
         assert a["page"] in text
-        if a["source"] == "commons":
-            assert a["license"] == "PD_OR_CC0" and a["commons_page"] in text
-            assert a["commons_file"].startswith("File:") and a["commons_page"].startswith("https://commons.wikimedia.org/wiki/File:")
-        else:
-            assert a["source"] == "met_legacy" and a["license"] == "CC0" and a.get("migration")
+        assert a["source"] == "commons" and a["license"] == "PD_OR_CC0"
+        assert a["commons_page"] in text and a["commons_file"].startswith("File:")
+        assert a["commons_page"].startswith("https://commons.wikimedia.org/wiki/File:")
         used.add(ref)
 assert used == {a["image_path"] for a in assets}
 print(f"{len(chapters)} chapters and {len(used)} figure references passed")

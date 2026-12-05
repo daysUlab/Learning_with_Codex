@@ -35,9 +35,9 @@
 
 本歌取りは、先行する歌の語句や情景を踏まえて新たな歌を作る方法です。元の歌を知る読者には二つの情景が重なります。引用と創作の関係を考える手掛かりにもなります。
 
-![古今和歌集の歌を装飾紙に記した本阿弥光悦の書。本阿弥光悦（書）《Waka Poem from Collection of Poems Ancient and Modern with a Design of Moss Ferns》、17世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/845139)、Open Access（CC0）。](../figures/external/koetsu.jpg){width=74% fig-alt="Waka Poem from Collection of Poems Ancient and Modern with a Design of Moss Ferns"}
+![光悦と宗達による古今和歌集の書と下絵。本阿弥光悦・俵屋宗達《古今和歌集の歌》、17世紀初期。Detroit Institute of Arts、[作品情報](https://dia.org/collection/poem-kokin-wakashu-collection-japanese-poems-ancient-and-modern-times/48279)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Hon'ami_Koetsu_-_Poem_from_the_Kokin_Wakashu_(%22Collection_of_Japanese_Poems_of_Ancient_and_Modern_Times%22)_-_78.69_-_Detroit_Institute_of_Arts.jpg)。縮小・JPEG変換。](../figures/external/koetsu.jpg){width=74% fig-alt="古今和歌集の歌"}
 
-この作品はもと巻子の一部で、現在は掛幅になっています。同じ歌でも、連続して広げて読む巻物と、一面を掲げる掛幅では鑑賞の時間が異なります。
+デトロイト美術館の記録では、本阿弥光悦と俵屋宗達による作品で、本紙は約17.6×16.5cm、全体は約114.3×54.3cmです。秋の野に咲く花をきっかけに心の内を明かすかどうかを詠む歌と、装飾された紙の組み合わせを鑑賞します。光悦の別作品には巻子から掛幅に改装されたものもあります（[Waka Poem from Collection of Poems Ancient and Modern with a Design of Moss Ferns](https://www.metmuseum.org/art/collection/search/845139)、作品情報のみ）。連続して広げる巻物と一面を掲げる掛幅では鑑賞の時間が異なります。
 
 ## 一首を暮らしに置く
 
