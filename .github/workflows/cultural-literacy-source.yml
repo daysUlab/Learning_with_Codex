@@ -25,9 +25,11 @@ jobs:
       - run: python scripts/check.py
       - run: python scripts/fetch_images.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: culture-figures
           path: |
             humanities_tower/cultural_literacy_and_aesthetics/figures/external/
             humanities_tower/cultural_literacy_and_aesthetics/research/retrieved.json
+            humanities_tower/cultural_literacy_and_aesthetics/research/retrieval_errors.json
           if-no-files-found: error

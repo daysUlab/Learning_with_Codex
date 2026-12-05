@@ -8,7 +8,7 @@
 
 平安時代の宮廷では、日本の風景や物語を描く絵が発達しました。やまと絵という名称は唐絵との対比などに関わりますが、時代によって範囲が変わり、日本の絵すべてを意味するわけではありません。絵巻は横に広げるにつれて物語が進む形式です。書と絵を交互に読む場合には、文章で知った情景を目で確かめることができます。
 
-![『源氏物語』澪標に関わる絵巻の公式代表画像（巻物全体とは限らない）。作者不詳《Channel Markers》、南北朝〜室町時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/45366)、Open Access（CC0）。](../figures/external/genji.jpg){width=90% fig-alt="Channel Markers"}
+![『源氏物語』澪標に関わる絵巻の公式代表画像（巻物全体とは限らない）。作者不詳《Channel Markers》、南北朝〜室町時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/45366)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MET_DP237171.jpg)。縮小・JPEG変換。](../figures/external/genji.jpg){width=90% fig-alt="Channel Markers"}
 
 『源氏物語』は平安時代の文学ですが、この図の絵巻は後世の制作です。物語の成立と絵画の制作を分けると、古典が時代を越えて読み直されたことが分かります。人物の周りの建物や衣服は、物語をどう視覚化したかを考える手掛かりです。描かれたものを平安時代の実景写真のように扱うことはできません。
 
@@ -20,13 +20,13 @@
 
 狩野派は室町時代から江戸時代にかけて長く活動した画派です。武家や寺院などの注文に応じて障壁画を制作した一方、小さな絵も描きました。一人の画家の個性だけでなく、工房で技術が伝わったことが重要です。
 
-![狩野派の装飾的な様式を示す四季花鳥図。作者不詳（狩野派様式）《Birds and Flowers of the Four Seasons》、桃山時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/44523)、Open Access（CC0）。](../figures/external/kano-season.jpg){width=90% fig-alt="Birds and Flowers of the Four Seasons"}
+![狩野派の装飾的な様式を示す四季花鳥図。作者不詳（狩野派様式）《Birds and Flowers of the Four Seasons》、桃山時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/44523)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%AD%A3%E8%8A%B1%E9%B3%A5%E5%9B%B3%E5%B1%8F%E9%A2%A8-Birds_and_Flowers_of_the_Four_Seasons_MET_DT1626_CRD.jpg)。縮小・JPEG変換。](../figures/external/kano-season.jpg){width=90% fig-alt="Birds and Flowers of the Four Seasons"}
 
 金地の背景は光の変化を受け、暗めの室内でも存在感を持つことがあります。花や鳥を季節の流れに沿って配置することで、一面の絵に時間を含めることもできます。鶴などの吉祥的な意味は制作当時の文化に関係します。鶴が描かれているという観察と、長寿を願う意味の解釈は分けておきます。
 
 ## 琳派と古典文学
 
-![尾形光琳の八橋図屏風。杜若と橋の幾何学的な形を見比べる。尾形光琳《Irises at Yatsuhashi (Eight Bridges)》、江戸時代・18世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/39664)、Open Access（CC0）。](../figures/external/korin-irises.jpg){width=90% fig-alt="Irises at Yatsuhashi (Eight Bridges)"}
+![尾形光琳の八橋図屏風。杜若と橋の幾何学的な形を見比べる。尾形光琳《Irises at Yatsuhashi (Eight Bridges)》、江戸時代・18世紀初期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/39664)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%A9%8B%E5%9B%B3%E5%B1%8F%E9%A2%A8_-Irises_at_Yatsuhashi_(Eight_Bridges)_MET_DT230.jpg)。縮小・JPEG変換。](../figures/external/korin-irises.jpg){width=90% fig-alt="Irises at Yatsuhashi (Eight Bridges)"}
 
 この作品を植物画として眺めることもできますが、『伊勢物語』を知ると別の読み方が生まれます。主人公が八橋で杜若を見て、都に残した人を思い、五句の冒頭に「かきつばた」の各音を置く歌を詠みます。
 
@@ -36,7 +36,7 @@
 
 ## 江戸の多様な絵画と浮世絵
 
-![若冲の葡萄と雌雄の鶏。伊藤若冲《Hen and Rooster with Grapevine》、江戸時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/40459)、Open Access（CC0）。](../figures/external/jakuchu.jpg){width=90% fig-alt="Hen and Rooster with Grapevine"}
+![若冲の葡萄と雌雄の鶏。伊藤若冲《Hen and Rooster with Grapevine》、江戸時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/40459)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%97%A4%E8%8B%A5%E6%B2%96%E7%AD%86_%E8%91%A1%E8%90%84%E5%8F%8C%E9%B6%8F%E5%9B%B3-Hen_and_Rooster_with_Grapevine_MET_DT10494.jpg)。縮小・JPEG変換。](../figures/external/jakuchu.jpg){width=90% fig-alt="Hen and Rooster with Grapevine"}
 
 伊藤若冲の鶏を見て、羽や尾の形、目、脚の姿勢を観察します。生物の特徴を詳しく見ることと、画面のために形や色を選ぶことは両立します。実物の鶏の体の構造を正確に記録する博物図譜とは目的が異なり得ます。
 

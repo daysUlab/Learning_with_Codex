@@ -16,4 +16,4 @@ python3 scripts/fetch_images.py
 quarto render
 ```
 
-画像取得にはThe Met公式API・画像配布サーバーへの接続が必要。出力は _book/。初稿段階では公開用生成物をコミットしない。
+画像取得にはWikimedia Commons API・画像配布サーバーへの接続が必要。既存の同一作品が未同定の6点だけMet APIを暫定利用する。新規画像はCommonsに限定。出力は _book/。初稿段階では公開用生成物をコミットしない。

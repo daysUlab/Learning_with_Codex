@@ -54,3 +54,7 @@
 - The Metropolitan Museum of Art, [Red Raku Tea Bowl (Chawan)](https://www.metmuseum.org/art/collection/search/63180)（ID 63180、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [Vase in Meiping Shape with Phoenix](https://www.metmuseum.org/art/collection/search/42190)（ID 42190、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)](https://www.metmuseum.org/art/collection/search/44916)（ID 44916、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+
+## Wikimedia Commonsへの図版移行
+
+画像の利用条件はファイル単位で確認する。[再利用ガイド](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)、[MediaWiki imageinfo API](https://www.mediawiki.org/wiki/API:Imageinfo)。各図のキャプションと図版台帳に固定したCommonsファイルへのリンクを明記した。PD/CC0のみCIで許容する。所蔵館の作品情報は本文の出典として維持する。画像実体・個別メタデータの取得結果はCIの取得台帳を参照する。

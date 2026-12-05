@@ -4,7 +4,7 @@
 
 作品の前で何をしたらよいか分からないときは、説明板を読む前に一分間眺めてみましょう。次に、見えたものと、それについて考えたことを別々に記録します。人物が木の下にいることと、その人物が幸福そうに見えることは違う種類の記述です。
 
-![農作業と休息を描いた風景画。Pieter Bruegel the Elder《The Harvesters》、1565。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/435809)、Open Access（CC0）。](../figures/external/harvesters.jpg){width=85% fig-alt="The Harvesters"}
+![農作業と休息を描いた風景画。Pieter Bruegel the Elder《The Harvesters》、1565。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/435809)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:The_Harvesters.jpg)。縮小・JPEG変換。](../figures/external/harvesters.jpg){width=85% fig-alt="The Harvesters"}
 
 ブリューゲルの作品から人物、木、畑、遠方の風景を探してください。複数の活動が一つの画面に収まっています。近くの人物の姿勢や遠方の人々の大きさを比べると、どのように距離を感じさせているか考えられます。
 

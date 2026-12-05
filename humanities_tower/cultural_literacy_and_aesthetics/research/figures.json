@@ -13,7 +13,9 @@
     "checked": "2026-12-05",
     "image_path": "figures/external/chikuto.jpg",
     "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/670900"
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/670900",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 36491,
@@ -24,12 +26,16 @@
     "medium": "木版画",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/36491",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/wave.jpg",
-    "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/36491"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/36491",
+    "source": "commons",
+    "commons_file": "File:冨嶽三十六景 神奈川沖浪裏-Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) MET DP141063.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura)%2C_also_known_as_The_Great_Wave%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141063.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 48100,
@@ -45,7 +51,9 @@
     "checked": "2026-12-05",
     "image_path": "figures/external/tea-bowl.jpg",
     "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/48100"
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/48100",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 55324,
@@ -56,12 +64,16 @@
     "medium": "掛幅・紙本墨画",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/55324",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/twilight.jpg",
-    "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/55324"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/55324",
+    "source": "commons",
+    "commons_file": "File:MET 36 100 31 108849.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MET_36_100_31_108849.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 10497,
@@ -72,12 +84,16 @@
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/10497",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/oxbow.jpg",
-    "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10497"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10497",
+    "source": "commons",
+    "commons_file": "File:Thomas Cole, The Oxbow.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Oxbow.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 435809,
@@ -88,12 +104,16 @@
     "medium": "油彩・板",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/435809",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/harvesters.jpg",
-    "modification": "画像全体をJPEGへ変換する場合あり・切抜きなし",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435809"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435809",
+    "source": "commons",
+    "commons_file": "File:The Harvesters.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Harvesters.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 54779,
@@ -104,13 +124,17 @@
     "medium": "色紙を掛幅に表装",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/54779",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/soken.jpg",
-    "modification": "全体を縮小・JPEG変換、切抜きなし",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/54779",
-    "expected_title": "Poem by Ki no Tsurayuki"
+    "expected_title": "Poem by Ki no Tsurayuki",
+    "source": "commons",
+    "commons_file": "File:桜下絵和歌色紙 紀 貫之-Poem by Ki no Tsurayuki (ca. 872–945) on Decorated Paper with Cherry Blossoms MET DP-12232-299.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E4%B8%8B%E7%B5%B5%E5%92%8C%E6%AD%8C%E8%89%B2%E7%B4%99_%E7%B4%80_%E8%B2%AB%E4%B9%8B-Poem_by_Ki_no_Tsurayuki_(ca._872%E2%80%93945)_on_Decorated_Paper_with_Cherry_Blossoms_MET_DP-12232-299.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 845139,
@@ -127,7 +151,9 @@
     "image_path": "figures/external/koetsu.jpg",
     "modification": "全体を縮小・JPEG変換、切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/845139",
-    "expected_title": "Waka Poem from Collection"
+    "expected_title": "Waka Poem from Collection",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 845147,
@@ -138,13 +164,17 @@
     "medium": "短冊を掛幅に表装",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/845147",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/basho.jpg",
-    "modification": "全体を縮小・JPEG変換、切抜きなし",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/845147",
-    "expected_title": "On a withered branch"
+    "expected_title": "On a withered branch",
+    "source": "commons",
+    "commons_file": "File:Hokku poem “On a withered branch” MET LC-TR 123 24 2020 sr1-009.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Hokku_poem_%E2%80%9COn_a_withered_branch%E2%80%9D_MET_LC-TR_123_24_2020_sr1-009.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 897142,
@@ -161,7 +191,9 @@
     "image_path": "figures/external/soejima.jpg",
     "modification": "全体を縮小・JPEG変換、切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/897142",
-    "expected_title": "Two-Line Calligraphy"
+    "expected_title": "Two-Line Calligraphy",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 897128,
@@ -178,7 +210,9 @@
     "image_path": "figures/external/ryokan-rain.jpg",
     "modification": "全体を縮小・JPEG変換、切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/897128",
-    "expected_title": "Sudden Rain"
+    "expected_title": "Sudden Rain",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 902225,
@@ -195,7 +229,9 @@
     "image_path": "figures/external/ryokan-flowers.jpg",
     "modification": "全体を縮小・JPEG変換、切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/902225",
-    "expected_title": "One Hundred Flowers of Spring"
+    "expected_title": "One Hundred Flowers of Spring",
+    "source": "met_legacy",
+    "migration": "同一Commons画像未同定、検証済み旧取得元を暫定維持"
   },
   {
     "id": 36124,
@@ -206,13 +242,17 @@
     "medium": "対聯・紙本墨書",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/36124",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/liang.jpg",
-    "modification": "全体を縮小・JPEG変換、切抜きなし",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/36124",
-    "expected_title": "Running-script Calligraphic Couplet"
+    "expected_title": "Running-script Calligraphic Couplet",
+    "source": "commons",
+    "commons_file": "File:MET 1978 23ab mtg.jpeg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MET_1978_23ab_mtg.jpeg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 36122,
@@ -223,13 +263,17 @@
     "medium": "対聯・紅色紙本墨書",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/36122",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/weng.jpg",
-    "modification": "全体を縮小・JPEG変換、切抜きなし",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/36122",
-    "expected_title": "Regular-script Calligraphic Couplet"
+    "expected_title": "Regular-script Calligraphic Couplet",
+    "source": "commons",
+    "commons_file": "File:清 翁同龢 對軸-Regular-script Calligraphic Couplet MET 1976 384 2ab mtg.jpeg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%BF%81%E5%90%8C%E9%BE%A2_%E5%B0%8D%E8%BB%B8-Regular-script_Calligraphic_Couplet_MET_1976_384_2ab_mtg.jpeg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 45366,
@@ -240,13 +284,17 @@
     "medium": "紙本着色・巻子",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/45366",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/genji.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45366",
-    "expected_title": "Channel Markers"
+    "expected_title": "Channel Markers",
+    "source": "commons",
+    "commons_file": "File:MET DP237171.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MET_DP237171.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 44523,
@@ -257,13 +305,17 @@
     "medium": "屏風",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/44523",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/kano-season.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/44523",
-    "expected_title": "Birds and Flowers of the Four Seasons"
+    "expected_title": "Birds and Flowers of the Four Seasons",
+    "source": "commons",
+    "commons_file": "File:四季花鳥図屏風-Birds and Flowers of the Four Seasons MET DT1626 CRD.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%AD%A3%E8%8A%B1%E9%B3%A5%E5%9B%B3%E5%B1%8F%E9%A2%A8-Birds_and_Flowers_of_the_Four_Seasons_MET_DT1626_CRD.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 39664,
@@ -274,13 +326,17 @@
     "medium": "屏風・金地着色",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/39664",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/korin-irises.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39664",
-    "expected_title": "Irises at Yatsuhashi (Eight Bridges)"
+    "expected_title": "Irises at Yatsuhashi (Eight Bridges)",
+    "source": "commons",
+    "commons_file": "File:八橋図屏風 -Irises at Yatsuhashi (Eight Bridges) MET DT230.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%A9%8B%E5%9B%B3%E5%B1%8F%E9%A2%A8_-Irises_at_Yatsuhashi_(Eight_Bridges)_MET_DT230.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 40459,
@@ -291,13 +347,17 @@
     "medium": "掛幅",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/40459",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/jakuchu.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40459",
-    "expected_title": "Hen and Rooster with Grapevine"
+    "expected_title": "Hen and Rooster with Grapevine",
+    "source": "commons",
+    "commons_file": "File:伊藤若沖筆 葡萄双鶏図-Hen and Rooster with Grapevine MET DT10494.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%97%A4%E8%8B%A5%E6%B2%96%E7%AD%86_%E8%91%A1%E8%90%84%E5%8F%8C%E9%B6%8F%E5%9B%B3-Hen_and_Rooster_with_Grapevine_MET_DT10494.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 39668,
@@ -308,13 +368,17 @@
     "medium": "絹本墨画着色・巻子",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/39668",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/guo-xi.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39668",
-    "expected_title": "Old Trees, Level Distance"
+    "expected_title": "Old Trees, Level Distance",
+    "source": "commons",
+    "commons_file": "File:北宋 郭熙 樹色平遠圖 卷 -Old Trees, Level Distance MET DP167811.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B_%E9%83%AD%E7%86%99_%E6%A8%B9%E8%89%B2%E5%B9%B3%E9%81%A0%E5%9C%96_%E5%8D%B7_-Old_Trees%2C_Level_Distance_MET_DP167811.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 40508,
@@ -325,13 +389,17 @@
     "medium": "紙本墨画・巻子",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/40508",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/zhao-pines.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40508",
-    "expected_title": "Twin Pines, Level Distance"
+    "expected_title": "Twin Pines, Level Distance",
+    "source": "commons",
+    "commons_file": "File:Twin Pines, Level Distance (IA mma twin pines level distance 40508).jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Twin_Pines%2C_Level_Distance_(IA_mma_twin_pines_level_distance_40508).jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 49175,
@@ -342,13 +410,17 @@
     "medium": "金砂子紙本墨画着色・扇面を画帖に装丁",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/49175",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/shitao.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/49175",
-    "expected_title": "Landscape"
+    "expected_title": "Landscape",
+    "source": "commons",
+    "commons_file": "File:清 石濤 (朱若極) 山水圖 扇頁-Landscape MET DP153893.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%9F%B3%E6%BF%A4_(%E6%9C%B1%E8%8B%A5%E6%A5%B5)_%E5%B1%B1%E6%B0%B4%E5%9C%96_%E6%89%87%E9%A0%81-Landscape_MET_DP153893.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 438754,
@@ -359,13 +431,17 @@
     "medium": "板にテンペラ・金",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/438754",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/duccio.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438754",
-    "expected_title": "Madonna and Child"
+    "expected_title": "Madonna and Child",
+    "source": "commons",
+    "commons_file": "File:Ducciomadonna.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ducciomadonna.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 437372,
@@ -376,13 +452,17 @@
     "medium": "板に油彩・金",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/437372",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/raphael.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437372",
-    "expected_title": "Madonna and Child Enthroned with Saints"
+    "expected_title": "Madonna and Child Enthroned with Saints",
+    "source": "commons",
+    "commons_file": "File:Madonna and Child Enthroned with Saints.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Madonna_and_Child_Enthroned_with_Saints.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 435844,
@@ -393,13 +473,17 @@
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/435844",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/caravaggio.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435844",
-    "expected_title": "The Musicians"
+    "expected_title": "The Musicians",
+    "source": "commons",
+    "commons_file": "File:MusiciansCaravaggio.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MusiciansCaravaggio.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 437394,
@@ -410,13 +494,17 @@
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/437394",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/rembrandt.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437394",
-    "expected_title": "Aristotle with a Bust of Homer"
+    "expected_title": "Aristotle with a Bust of Homer",
+    "source": "commons",
+    "commons_file": "File:Aristotle with a Bust of Homer MET DP319026.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Aristotle_with_a_Bust_of_Homer_MET_DP319026.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 437310,
@@ -427,13 +515,17 @@
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/437310",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/pissarro-boulevard.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437310",
-    "expected_title": "The Boulevard Montmartre on a Winter Morning"
+    "expected_title": "The Boulevard Montmartre on a Winter Morning",
+    "source": "commons",
+    "commons_file": "File:The Boulevard Montmartre on a Winter Morning MET DT1906.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning_MET_DT1906.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 435877,
@@ -444,13 +536,17 @@
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/435877",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/cezanne.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435877",
-    "expected_title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley"
+    "expected_title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+    "source": "commons",
+    "commons_file": "File:Mont Sainte-Victoire and the Viaduct of the Arc River Valley MET DT889.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Mont_Sainte-Victoire_and_the_Viaduct_of_the_Arc_River_Valley_MET_DT889.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 253370,
@@ -461,13 +557,17 @@
     "medium": "大理石",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/253370",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/kouros.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/253370",
-    "expected_title": "Marble statue of a kouros (youth)"
+    "expected_title": "Marble statue of a kouros (youth)",
+    "source": "commons",
+    "commons_file": "File:Marble statue of a kouros (youth) MET DT356.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_kouros_(youth)_MET_DT356.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 191811,
@@ -478,13 +578,17 @@
     "medium": "ブロンズ",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/191811",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/rodin.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/191811",
-    "expected_title": "The Thinker"
+    "expected_title": "The Thinker",
+    "source": "commons",
+    "commons_file": "File:The Thinker MET 131255.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Thinker_MET_131255.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 63180,
@@ -495,13 +599,17 @@
     "medium": "楽焼・金漆修理",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/63180",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/raku.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/63180",
-    "expected_title": "Red Raku Tea Bowl (Chawan)"
+    "expected_title": "Red Raku Tea Bowl (Chawan)",
+    "source": "commons",
+    "commons_file": "File:MET DP258078.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MET_DP258078.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 42190,
@@ -512,13 +620,17 @@
     "medium": "景徳鎮磁器・染付",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/42190",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/ming-vase.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/42190",
-    "expected_title": "Vase in Meiping Shape with Phoenix"
+    "expected_title": "Vase in Meiping Shape with Phoenix",
+    "source": "commons",
+    "commons_file": "File:MET DP271799.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MET_DP271799.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   },
   {
     "id": 44916,
@@ -529,12 +641,16 @@
     "medium": "漆・金蒔絵・銀象嵌",
     "repository": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/44916",
-    "license": "CC0",
-    "rights": "Public Domain",
+    "license": "PD_OR_CC0",
+    "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/suzuribako.jpg",
-    "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
     "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/44916",
-    "expected_title": "Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)"
+    "expected_title": "Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)",
+    "source": "commons",
+    "commons_file": "File:中山胡民作 伊勢物語硯箱-Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari) MET 14 40 879a-n O6 sf.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E8%83%A1%E6%B0%91%E4%BD%9C_%E4%BC%8A%E5%8B%A2%E7%89%A9%E8%AA%9E%E7%A1%AF%E7%AE%B1-Writing_Box_(Suzuribako)_with_Episodes_from_the_Tales_of_Ise_(Ise_monogatari)_MET_14_40_879a-n_O6_sf.jpg",
+    "migration": "同一作品候補。取得・目視未確認"
   }
 ]

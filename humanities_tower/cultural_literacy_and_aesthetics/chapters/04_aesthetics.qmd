@@ -4,7 +4,7 @@
 
 余白のある墨画と、画面全体を描き込んだ油彩画を比べたとき、違いはどこにあるのでしょう。地域だけで説明するのは簡単ですが、素材、制作目的、展示の場所、時代も違います。比較を始める前に、具体的な作品に注意を向けましょう。
 
-![一休宗純様式とされる室町時代の墨画。一休宗純様式（本人作と断定しない）《Twilight Landscape》、室町時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/55324)、Open Access（CC0）。](../figures/external/twilight.jpg){width=85% fig-alt="Twilight Landscape"}
+![一休宗純様式とされる室町時代の墨画。一休宗純様式（本人作と断定しない）《Twilight Landscape》、室町時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/55324)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MET_36_100_31_108849.jpg)。縮小・JPEG変換。](../figures/external/twilight.jpg){width=85% fig-alt="Twilight Landscape"}
 
 この作品について、所蔵館の表記は一休宗純本人の確定作ではなく、その様式の作品です。墨の濃淡や描かれていない部分を眺め、画面のどこに視線が向くか確かめます。
 
@@ -18,7 +18,7 @@
 
 ## 西洋の風景画と崇高
 
-![トマス・コールによる嵐の後の風景。Thomas Cole《The Oxbow》、1836。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/10497)、Open Access（CC0）。](../figures/external/oxbow.jpg){width=85% fig-alt="The Oxbow"}
+![トマス・コールによる嵐の後の風景。Thomas Cole《The Oxbow》、1836。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/10497)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Oxbow.jpg)。縮小・JPEG変換。](../figures/external/oxbow.jpg){width=85% fig-alt="The Oxbow"}
 
 トマス・コールの画面では、険しい地形や雲のある側と、河川や人が利用する土地の側を比較できます。画面を左右に眺めることで、自然の力と人の営みの関係について考えられます。崇高という概念は、圧倒的な自然を前にした経験を考える手掛かりです。ただしこの作品の歴史的解釈を一語で確定するものではありません。
 

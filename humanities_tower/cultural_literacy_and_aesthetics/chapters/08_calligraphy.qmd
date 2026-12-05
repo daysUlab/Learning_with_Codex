@@ -10,9 +10,9 @@
 
 漢字の代表的な書体には篆書、隷書、楷書、行書、草書があります。篆書や隷書は古い文字文化を考える手掛かり、楷書は点画を比較しやすい書体、行書・草書は連続性や省略の仕方を考える手掛かりです。日本の仮名の書にも独自の歴史と多様な形があります。現在も各書体が用いられるため、単純な進歩の序列にしません。
 
-![翁同龢の楷書対聯の公式代表画像。翁同龢《Regular-script Calligraphic Couplet》、清代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/36122)、Open Access（CC0）。](../figures/external/weng.jpg){width=54% fig-alt="Regular-script Calligraphic Couplet"}
+![翁同龢の楷書対聯の公式代表画像。翁同龢《Regular-script Calligraphic Couplet》、清代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/36122)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%BF%81%E5%90%8C%E9%BE%A2_%E5%B0%8D%E8%BB%B8-Regular-script_Calligraphic_Couplet_MET_1976_384_2ab_mtg.jpeg)。縮小・JPEG変換。](../figures/external/weng.jpg){width=54% fig-alt="Regular-script Calligraphic Couplet"}
 
-![梁同書の行書対聯の公式代表画像。梁同書《Running-script Calligraphic Couplet》、18世紀。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/36124)、Open Access（CC0）。](../figures/external/liang.jpg){width=54% fig-alt="Running-script Calligraphic Couplet"}
+![梁同書の行書対聯の公式代表画像。梁同書《Running-script Calligraphic Couplet》、18世紀。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/36124)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MET_1978_23ab_mtg.jpeg)。縮小・JPEG変換。](../figures/external/liang.jpg){width=54% fig-alt="Running-script Calligraphic Couplet"}
 
 二作品の文字の形や点画のつながりを比べます。対聯は対応する二つの句を左右に掲げる形式です。公式画像が全体または片側・部分画像である場合があるので、作品ページの複数画像も参照してください。いずれの作者にも個性があり、二作品の差全てを書体の違いに帰すことはできません。
 

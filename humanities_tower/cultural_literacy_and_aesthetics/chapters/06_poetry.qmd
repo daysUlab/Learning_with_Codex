@@ -6,7 +6,7 @@
 
 ## 俳諧の発句から俳句へ
 
-![芭蕉の自筆発句短冊「枯枝に」。松尾芭蕉《Hokku poem “On a withered branch”》、1680年代と推定。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/845147)、Open Access（CC0）。](../figures/external/basho.jpg){width=45% fig-alt="Hokku poem “On a withered branch”"}
+![芭蕉の自筆発句短冊「枯枝に」。松尾芭蕉《Hokku poem “On a withered branch”》、1680年代と推定。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/845147)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Hokku_poem_%E2%80%9COn_a_withered_branch%E2%80%9D_MET_LC-TR_123_24_2020_sr1-009.jpg)。縮小・JPEG変換。](../figures/external/basho.jpg){width=45% fig-alt="Hokku poem “On a withered branch”"}
 
 > 枯枝に からすとまりたるや 秋の暮
 

@@ -25,7 +25,7 @@
 
 これらの特徴は入口であって、各歌集の全作品を単一の作風に還元するものではありません。歌の部立（季節や恋などによる分類）にも注意すると、単独で読んだときには見えなかった前後の関係が分かります。
 
-![紀貫之の歌を後世の書家が桜の下絵のある色紙に写した作品。尾形宗謙《Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms》、17世紀中〜後期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/54779)、Open Access（CC0）。](../figures/external/soken.jpg){width=64% fig-alt="Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms"}
+![紀貫之の歌を後世の書家が桜の下絵のある色紙に写した作品。尾形宗謙《Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms》、17世紀中〜後期。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/54779)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E4%B8%8B%E7%B5%B5%E5%92%8C%E6%AD%8C%E8%89%B2%E7%B4%99_%E7%B4%80_%E8%B2%AB%E4%B9%8B-Poem_by_Ki_no_Tsurayuki_(ca._872%E2%80%93945)_on_Decorated_Paper_with_Cherry_Blossoms_MET_DP-12232-299.jpg)。縮小・JPEG変換。](../figures/external/soken.jpg){width=64% fig-alt="Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms"}
 
 この色紙では、歌の作者は紀貫之、筆者は尾形宗謙です。花の香りが衣に移るという言葉と、桜を描いた紙が組み合わされています。歌が成立した時代と書が制作された時代を分けて考えれば、後世の人が古典をどう受け継いだかも読み取れます。所蔵館の寸法によれば、色紙は約21×20cmですが表装全体は高さ約105cmです。言葉の小さな世界が、縦長の空間に拡張されています。
 
