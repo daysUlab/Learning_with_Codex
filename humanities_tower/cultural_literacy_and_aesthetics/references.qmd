@@ -120,3 +120,15 @@
 - [トリニティ・カレッジ図書館（ダブリン）のロングルーム](https://commons.wikimedia.org/wiki/File:James_Malton_Trinity_College_Library_Dublin.jpg)：図版ファイルの出典。
 - [音楽の稽古](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg)：図版ファイルの出典。
 - [香炉（koro）](https://commons.wikimedia.org/wiki/File:Incense_burner_%28koro%29_MET_DP349121.jpg)：図版ファイルの出典。
+
+## 第VII部の資料
+
+- [e国宝・松林図屏風](https://emuseum.nich.go.jp/detail?content_base_id=100151)：東京国立博物館所蔵品の作者・時代・形式・解説。
+- Canadian Conservation Institute: [Basic care – Works of art on paper](https://www.canada.ca/en/conservation-institute/services/care-objects/paper-books/basic-care-art-paper.html)、[Matting Works on Paper](https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/matting-works-paper.html)、[Caring for paper objects](https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/paper-objects.html)：額装と保存の基本。
+- [文化庁・文化芸術活動に関する法的問題FAQ](https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html?s=09)：私的使用・引用の区別。
+- [Wikimedia Commons: Reusing content outside Wikimedia](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)：ファイル単位での権利確認。
+- [松林図屏風（右隻）](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_right_hand_screen.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [松林図屏風（左隻）](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_left_hand_screen.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [冨嶽三十六景 凱風快晴](https://commons.wikimedia.org/wiki/File:Fine_Wind%2C_Clear_Morning_by_Hokusai_%28Shimane_Art_Museum%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 亀戸梅屋舗](https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_%28Kameido_umeyashiki%29_%28CBL_J_2693%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [近江八景 石山秋月](https://commons.wikimedia.org/wiki/File:Hiroshige_Full_moon_over_a_mountain_landscape.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。

@@ -48,6 +48,12 @@ book:
         - chapters/22_gardens.qmd
         - chapters/23_intellectual_spaces.qmd
         - chapters/24_sound_light_scent.qmd
+    - part: "第VII部 知的な装飾と展示の技術"
+      chapters:
+        - chapters/25_choosing_art.qmd
+        - chapters/26_framing_layout.qmd
+        - chapters/27_collecting_preserving.qmd
+        - chapters/28_seasonal_exhibition.qmd
     - references.qmd
 format:
   html:
