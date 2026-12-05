@@ -1,0 +1,1002 @@
+[
+  {
+    "genre": "和歌",
+    "author": "天智天皇",
+    "title": "秋の田の",
+    "theme": "秋・稲",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 1番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B001"
+  },
+  {
+    "genre": "和歌",
+    "author": "持統天皇",
+    "title": "春過ぎて",
+    "theme": "初夏・衣",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 2番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B002"
+  },
+  {
+    "genre": "和歌",
+    "author": "柿本人麿",
+    "title": "あしひきの",
+    "theme": "山鳥・夜",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 3番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B003"
+  },
+  {
+    "genre": "和歌",
+    "author": "山部赤人",
+    "title": "田子の浦に",
+    "theme": "富士・雪",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 4番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B004"
+  },
+  {
+    "genre": "和歌",
+    "author": "猿丸太夫",
+    "title": "奥山に",
+    "theme": "紅葉・鹿",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 5番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B005"
+  },
+  {
+    "genre": "和歌",
+    "author": "中納言家持",
+    "title": "かささぎの",
+    "theme": "霜・夜",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 6番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B006"
+  },
+  {
+    "genre": "和歌",
+    "author": "阿倍仲麻呂",
+    "title": "天の原",
+    "theme": "月・故郷",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 7番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B007"
+  },
+  {
+    "genre": "和歌",
+    "author": "喜撰法師",
+    "title": "わが庵は",
+    "theme": "住まい・世",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 8番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B008"
+  },
+  {
+    "genre": "和歌",
+    "author": "小野小町",
+    "title": "花の色は",
+    "theme": "花・時間",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 9番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B009"
+  },
+  {
+    "genre": "和歌",
+    "author": "蝉丸",
+    "title": "これやこの",
+    "theme": "旅・別れ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 10番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B010"
+  },
+  {
+    "genre": "和歌",
+    "author": "参議篁",
+    "title": "わたの原",
+    "theme": "海・旅",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 11番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B011"
+  },
+  {
+    "genre": "和歌",
+    "author": "僧正遍昭",
+    "title": "天つ風",
+    "theme": "空・舞",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 12番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B012"
+  },
+  {
+    "genre": "和歌",
+    "author": "陽成院",
+    "title": "筑波嶺の",
+    "theme": "山・恋",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 13番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B013"
+  },
+  {
+    "genre": "和歌",
+    "author": "光孝天皇",
+    "title": "君がため",
+    "theme": "若菜・春",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 15番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B014"
+  },
+  {
+    "genre": "和歌",
+    "author": "中納言行平",
+    "title": "立ち別れ",
+    "theme": "松・別れ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 16番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B015"
+  },
+  {
+    "genre": "和歌",
+    "author": "在原業平朝臣",
+    "title": "ちはやぶる",
+    "theme": "紅葉・川",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 17番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B016"
+  },
+  {
+    "genre": "和歌",
+    "author": "藤原敏行朝臣",
+    "title": "住の江の",
+    "theme": "波・夢",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 18番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B017"
+  },
+  {
+    "genre": "和歌",
+    "author": "素性法師",
+    "title": "今来むと",
+    "theme": "月・待つ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 21番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B018"
+  },
+  {
+    "genre": "和歌",
+    "author": "文屋康秀",
+    "title": "吹くからに",
+    "theme": "秋風・言葉",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 22番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B019"
+  },
+  {
+    "genre": "和歌",
+    "author": "大江千里",
+    "title": "月見れば",
+    "theme": "月・秋",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 23番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B020"
+  },
+  {
+    "genre": "和歌",
+    "author": "菅家",
+    "title": "このたびは",
+    "theme": "紅葉・旅",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 24番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B021"
+  },
+  {
+    "genre": "和歌",
+    "author": "三条右大臣",
+    "title": "名にし負はば",
+    "theme": "逢坂・恋",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 25番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B022"
+  },
+  {
+    "genre": "和歌",
+    "author": "貞信公",
+    "title": "小倉山",
+    "theme": "紅葉・待つ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 26番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B023"
+  },
+  {
+    "genre": "和歌",
+    "author": "源宗于朝臣",
+    "title": "山里は",
+    "theme": "冬・孤独",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 28番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B024"
+  },
+  {
+    "genre": "和歌",
+    "author": "凡河内躬恒",
+    "title": "心あてに",
+    "theme": "菊・霜",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 29番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B025"
+  },
+  {
+    "genre": "和歌",
+    "author": "壬生忠岑",
+    "title": "有明の",
+    "theme": "月・別れ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 30番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B026"
+  },
+  {
+    "genre": "和歌",
+    "author": "坂上是則",
+    "title": "朝ぼらけ",
+    "theme": "雪・月",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 31番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B027"
+  },
+  {
+    "genre": "和歌",
+    "author": "春道列樹",
+    "title": "山川に",
+    "theme": "紅葉・流れ",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 32番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B028"
+  },
+  {
+    "genre": "和歌",
+    "author": "紀友則",
+    "title": "ひさかたの",
+    "theme": "桜・春",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 33番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B029"
+  },
+  {
+    "genre": "和歌",
+    "author": "藤原興風",
+    "title": "誰をかも",
+    "theme": "松・老い",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 34番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B030"
+  },
+  {
+    "genre": "和歌",
+    "author": "紀貫之",
+    "title": "人はいさ",
+    "theme": "梅・記憶",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 35番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B031"
+  },
+  {
+    "genre": "和歌",
+    "author": "清原深養父",
+    "title": "夏の夜は",
+    "theme": "短夜・月",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 36番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B032"
+  },
+  {
+    "genre": "和歌",
+    "author": "文屋朝康",
+    "title": "白露に",
+    "theme": "露・風",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 37番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B033"
+  },
+  {
+    "genre": "和歌",
+    "author": "恵慶法師",
+    "title": "八重葎",
+    "theme": "秋・住まい",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 47番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B034"
+  },
+  {
+    "genre": "和歌",
+    "author": "源重之",
+    "title": "風をいたみ",
+    "theme": "波・恋",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 48番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B035"
+  },
+  {
+    "genre": "和歌",
+    "author": "大納言公任",
+    "title": "滝の音は",
+    "theme": "名声・時間",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 55番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B036"
+  },
+  {
+    "genre": "和歌",
+    "author": "紫式部",
+    "title": "めぐり逢ひて",
+    "theme": "月・再会",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 57番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B037"
+  },
+  {
+    "genre": "和歌",
+    "author": "小式部内侍",
+    "title": "大江山",
+    "theme": "旅・言葉",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 60番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B038"
+  },
+  {
+    "genre": "和歌",
+    "author": "伊勢大輔",
+    "title": "いにしへの",
+    "theme": "桜・歴史",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 61番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B039"
+  },
+  {
+    "genre": "和歌",
+    "author": "前大僧正行尊",
+    "title": "もろともに",
+    "theme": "山桜・孤独",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 66番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B040"
+  },
+  {
+    "genre": "和歌",
+    "author": "良暹法師",
+    "title": "さびしさに",
+    "theme": "秋・夕暮",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 70番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B041"
+  },
+  {
+    "genre": "和歌",
+    "author": "大納言経信",
+    "title": "夕されば",
+    "theme": "稲葉・秋風",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 71番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B042"
+  },
+  {
+    "genre": "和歌",
+    "author": "権中納言匡房",
+    "title": "高砂の",
+    "theme": "桜・山",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 73番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B043"
+  },
+  {
+    "genre": "和歌",
+    "author": "源俊頼朝臣",
+    "title": "憂かりける",
+    "theme": "山・祈り",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 74番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B044"
+  },
+  {
+    "genre": "和歌",
+    "author": "法性寺入道前関白太政大臣",
+    "title": "わたの原",
+    "theme": "海・雲",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 76番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B045"
+  },
+  {
+    "genre": "和歌",
+    "author": "左京大夫顕輔",
+    "title": "秋風に",
+    "theme": "月・雲",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 79番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B046"
+  },
+  {
+    "genre": "和歌",
+    "author": "後徳大寺左大臣",
+    "title": "ほととぎす",
+    "theme": "鳥・月",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 81番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B047"
+  },
+  {
+    "genre": "和歌",
+    "author": "寂蓮法師",
+    "title": "村雨の",
+    "theme": "霧・秋",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 87番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B048"
+  },
+  {
+    "genre": "和歌",
+    "author": "後京極摂政前太政大臣",
+    "title": "きりぎりす",
+    "theme": "虫・夜",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 91番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B049"
+  },
+  {
+    "genre": "和歌",
+    "author": "鎌倉右大臣",
+    "title": "世の中は",
+    "theme": "海・無常",
+    "source": "https://ja.wikisource.org/wiki/小倉百人一首",
+    "locator": "小倉百人一首 93番",
+    "status": "歌番号で参照・校本照合前",
+    "id": "B050"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "草の戸も",
+    "theme": "住まい・雛",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B051"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "行く春や鳥啼き",
+    "theme": "春・別れ",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B052"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "あらたふと",
+    "theme": "青葉・光",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B053"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "暫時は滝に",
+    "theme": "滝・修行",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B054"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "木啄も",
+    "theme": "夏木立・鳥",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B055"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "田一枚植ゑて",
+    "theme": "田植え・柳",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B056"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "風流の初や",
+    "theme": "田植歌・旅",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B057"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "夏草や",
+    "theme": "歴史・夏草",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B058"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "五月雨の降り残してや",
+    "theme": "雨・光堂",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B059"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "閑さや",
+    "theme": "岩・蝉",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B060"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "五月雨を集めて",
+    "theme": "川・流れ",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B061"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "涼しさやほの三日月",
+    "theme": "山・月",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B062"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "雲の峰幾つ",
+    "theme": "雲・山",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B063"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "荒海や",
+    "theme": "海・天の川",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B064"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "松尾芭蕉",
+    "title": "石山の石より",
+    "theme": "石・秋風",
+    "source": "https://www.basho-bp.jp/?page_id=28",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B065"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "与謝蕪村",
+    "title": "行く春や重たき琵琶",
+    "theme": "春・音楽",
+    "source": "https://www.haikudiary.jp/haijin/person/buson.html",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B066"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "与謝蕪村",
+    "title": "遅き日の",
+    "theme": "春・時間",
+    "source": "https://www.haikudiary.jp/haijin/person/buson.html",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B067"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "与謝蕪村",
+    "title": "山寺や",
+    "theme": "鐘・霞",
+    "source": "https://www.haikudiary.jp/haijin/person/buson.html",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B068"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "与謝蕪村",
+    "title": "春の海",
+    "theme": "波・春",
+    "source": "https://www.haikudiary.jp/haijin/person/buson.html",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B069"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "与謝蕪村",
+    "title": "夏河を",
+    "theme": "川・旅",
+    "source": "https://www.haikudiary.jp/haijin/person/buson.html",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B070"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "小林一茶",
+    "title": "梅が香や",
+    "theme": "梅・茶碗",
+    "source": "https://bonjin-ultra.com/issa.htm",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B071"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "小林一茶",
+    "title": "春雨や食はれ残りの",
+    "theme": "雨・鴨",
+    "source": "https://bonjin-ultra.com/issa.htm",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B072"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "小林一茶",
+    "title": "悠然として",
+    "theme": "山・蛙",
+    "source": "https://bonjin-ultra.com/issa.htm",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B073"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "小林一茶",
+    "title": "われと来て",
+    "theme": "雀・共感",
+    "source": "https://bonjin-ultra.com/issa.htm",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B074"
+  },
+  {
+    "genre": "発句・俳句",
+    "author": "小林一茶",
+    "title": "やせ蛙",
+    "theme": "蛙・応援",
+    "source": "https://bonjin-ultra.com/issa.htm",
+    "locator": "掲載句一覧・冒頭語",
+    "status": "冒頭語のみ・校本照合前",
+    "id": "B075"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王之渙",
+    "title": "登鸛雀樓",
+    "theme": "遠景・視野",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B076"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王維",
+    "title": "相思",
+    "theme": "植物・思い",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B077"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王維",
+    "title": "鹿柴",
+    "theme": "山・光",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B078"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王維",
+    "title": "竹里館",
+    "theme": "竹・音楽",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B079"
+  },
+  {
+    "genre": "漢詩",
+    "author": "白居易",
+    "title": "問劉十九",
+    "theme": "雪・友",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B080"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李白",
+    "title": "靜夜思",
+    "theme": "月・故郷",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B081"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李商隱",
+    "title": "登樂游原",
+    "theme": "夕日・時間",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B082"
+  },
+  {
+    "genre": "漢詩",
+    "author": "杜甫",
+    "title": "八陣圖",
+    "theme": "歴史・川",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B083"
+  },
+  {
+    "genre": "漢詩",
+    "author": "孟浩然",
+    "title": "宿建德江",
+    "theme": "旅・月",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B084"
+  },
+  {
+    "genre": "漢詩",
+    "author": "孟浩然",
+    "title": "春曉",
+    "theme": "春・鳥",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B085"
+  },
+  {
+    "genre": "漢詩",
+    "author": "柳宗元",
+    "title": "江雪",
+    "theme": "雪・孤独",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B086"
+  },
+  {
+    "genre": "漢詩",
+    "author": "韋應物",
+    "title": "秋夜寄丘員外",
+    "theme": "秋・友",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B087"
+  },
+  {
+    "genre": "漢詩",
+    "author": "祖詠",
+    "title": "終南望餘雪",
+    "theme": "山・雪",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B088"
+  },
+  {
+    "genre": "漢詩",
+    "author": "賈島",
+    "title": "尋隱者不遇",
+    "theme": "山・雲",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B089"
+  },
+  {
+    "genre": "漢詩",
+    "author": "劉長卿",
+    "title": "彈琴",
+    "theme": "琴・音",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B090"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王昌齡",
+    "title": "芙蓉樓送辛漸",
+    "theme": "雨・別れ",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B091"
+  },
+  {
+    "genre": "漢詩",
+    "author": "王維",
+    "title": "九月九日憶山東兄弟",
+    "theme": "秋・家族",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B092"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李白",
+    "title": "送孟浩然之廣陵",
+    "theme": "川・別れ",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B093"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李白",
+    "title": "下江陵",
+    "theme": "川・旅",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B094"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李商隱",
+    "title": "夜雨寄北",
+    "theme": "雨・思い",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B095"
+  },
+  {
+    "genre": "漢詩",
+    "author": "杜甫",
+    "title": "江南逢李龜年",
+    "theme": "再会・音楽",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B096"
+  },
+  {
+    "genre": "漢詩",
+    "author": "杜牧",
+    "title": "秋夕",
+    "theme": "夜・星",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B097"
+  },
+  {
+    "genre": "漢詩",
+    "author": "杜牧",
+    "title": "赤壁",
+    "theme": "歴史・遺物",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B098"
+  },
+  {
+    "genre": "漢詩",
+    "author": "李白",
+    "title": "月下獨酌（花間一壺酒）",
+    "theme": "月・孤独",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B099"
+  },
+  {
+    "genre": "漢詩",
+    "author": "杜甫",
+    "title": "望嶽",
+    "theme": "山・遠景",
+    "source": "https://zh.wikisource.org/wiki/唐詩三百首",
+    "locator": "唐詩三百首・作者と題名",
+    "status": "題名索引・校本照合前",
+    "id": "B100"
+  }
+]

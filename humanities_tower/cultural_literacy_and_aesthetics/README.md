@@ -1,11 +1,13 @@
 # 文化的教養と美意識
 
-芸術・文学・思想から暮らしの空間を考える。全8部32章予定。現在は第I〜VIII部32章の初稿。
+芸術・文学・思想から暮らしの空間を考える。全8部32章・付録A〜Hの初稿。本文と図版の増補・精査・組版は未完了。
 
 - [設計・全体目次](DESIGN.md)
 - [進捗](PROGRESS.md)
 - [レビュー](REVIEW.md)
 - [図版台帳](research/figures.json)
+- [鑑賞候補100件](research/art_catalog.json)
+- [詩歌100件索引](research/poetry_catalog.json)
 
 Quarto・Python 3・日本語LuaLaTeX（Noto CJK）を用意し、教材ディレクトリで実行する。
 

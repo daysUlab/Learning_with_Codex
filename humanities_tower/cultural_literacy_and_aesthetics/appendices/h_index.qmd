@@ -1,0 +1,202 @@
+# 作者・作品・用語索引
+
+HTMLとPDFではページ番号が異なるので章番号・章リンクを使います。本文の全出現箇所ではなく、主な参照章を示す初稿索引です。図版台帳と章構成をもとに整理し、各リンクの実出力と掲載箇所は増補時に再照合します。
+
+## 用語
+
+| 用語 | 参照章 |
+| --- | --- |
+| 文化資本 | [1章](../chapters/01_literacy.qmd) |
+| 美的判断 | [2章](../chapters/02_beauty.qmd)・[19章](../chapters/19_western_philosophy.qmd) |
+| 崇高 | [2章](../chapters/02_beauty.qmd)・[4章](../chapters/04_aesthetics.qmd)・[19章](../chapters/19_western_philosophy.qmd) |
+| 構図 | [3章](../chapters/03_looking.qmd)・[9章](../chapters/09_japanese_painting.qmd)・[11章](../chapters/11_western_painting.qmd)・[26章](../chapters/26_framing_layout.qmd) |
+| 余白 | [3章](../chapters/03_looking.qmd)・[4章](../chapters/04_aesthetics.qmd)・[10章](../chapters/10_chinese_painting.qmd)・[21章](../chapters/21_japanese_architecture.qmd)・[26章](../chapters/26_framing_layout.qmd) |
+| もののあはれ | [4章](../chapters/04_aesthetics.qmd) |
+| 幽玄 | [4章](../chapters/04_aesthetics.qmd) |
+| 侘び寂び | [4章](../chapters/04_aesthetics.qmd) |
+| 和歌 | [5章](../chapters/05_waka.qmd)・[7章](../chapters/07_ryokan.qmd) |
+| 掛詞 | [5章](../chapters/05_waka.qmd) |
+| 枕詞 | [5章](../chapters/05_waka.qmd)・[7章](../chapters/07_ryokan.qmd) |
+| 本歌取り | [5章](../chapters/05_waka.qmd) |
+| 発句 | [6章](../chapters/06_poetry.qmd) |
+| 漢詩 | [6章](../chapters/06_poetry.qmd)・[7章](../chapters/07_ryokan.qmd) |
+| 落款 | [8章](../chapters/08_calligraphy.qmd)・[27章](../chapters/27_collecting_preserving.qmd) |
+| 表装 | [8章](../chapters/08_calligraphy.qmd)・[26章](../chapters/26_framing_layout.qmd) |
+| 絵巻 | [9章](../chapters/09_japanese_painting.qmd) |
+| 琳派 | [9章](../chapters/09_japanese_painting.qmd) |
+| 浮世絵 | [9章](../chapters/09_japanese_painting.qmd)・[28章](../chapters/28_seasonal_exhibition.qmd) |
+| 山水画 | [10章](../chapters/10_chinese_painting.qmd) |
+| 文人画 | [10章](../chapters/10_chinese_painting.qmd) |
+| 遠近法 | [10章](../chapters/10_chinese_painting.qmd)・[11章](../chapters/11_western_painting.qmd) |
+| 印象派 | [11章](../chapters/11_western_painting.qmd) |
+| 陶磁器 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| 民藝 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| 二十四節気 | [13章](../chapters/13_seasons.qmd) |
+| 七十二候 | [13章](../chapters/13_seasons.qmd) |
+| 博物学 | [14章](../chapters/14_natural_history.qmd)・[23章](../chapters/23_intellectual_spaces.qmd) |
+| 投影法 | [15章](../chapters/15_maps_instruments.qmd) |
+| アストロラーベ | [15章](../chapters/15_maps_instruments.qmd) |
+| 対称性 | [16章](../chapters/16_math_physics.qmd) |
+| 黄金比 | [16章](../chapters/16_math_physics.qmd) |
+| 四諦 | [17章](../chapters/17_buddhism_zen.qmd) |
+| 無常 | [17章](../chapters/17_buddhism_zen.qmd)・[20章](../chapters/20_life_mortality.qmd) |
+| 縁起 | [17章](../chapters/17_buddhism_zen.qmd) |
+| 仁 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 礼 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 無為 | [18章](../chapters/18_confucian_daoist.qmd) |
+| ミメーシス | [19章](../chapters/19_western_philosophy.qmd) |
+| ヴァニタス | [20章](../chapters/20_life_mortality.qmd) |
+| 床の間 | [21章](../chapters/21_japanese_architecture.qmd) |
+| 書院造 | [21章](../chapters/21_japanese_architecture.qmd) |
+| 数寄屋造 | [21章](../chapters/21_japanese_architecture.qmd) |
+| 枯山水 | [22章](../chapters/22_gardens.qmd) |
+| 借景 | [22章](../chapters/22_gardens.qmd) |
+| Studiolo | [23章](../chapters/23_intellectual_spaces.qmd) |
+| Wunderkammer | [23章](../chapters/23_intellectual_spaces.qmd) |
+| 陰翳 | [24章](../chapters/24_sound_light_scent.qmd) |
+| 香道 | [24章](../chapters/24_sound_light_scent.qmd) |
+| 五軸評価 | [25章](../chapters/25_choosing_art.qmd) |
+| マット | [26章](../chapters/26_framing_layout.qmd) |
+| 視角 | [26章](../chapters/26_framing_layout.qmd) |
+| Public Domain | [27章](../chapters/27_collecting_preserving.qmd) |
+| CC0 | [27章](../chapters/27_collecting_preserving.qmd) |
+| PPI | [27章](../chapters/27_collecting_preserving.qmd) |
+| 累積曝露 | [27章](../chapters/27_collecting_preserving.qmd) |
+| 原状回復 | [29章](../chapters/29_rental_home.qmd) |
+| 親子鑑賞 | [30章](../chapters/30_family_children.qmd) |
+| 展示カレンダー | [31章](../chapters/31_annual_exhibition.qmd) |
+| 作品カード | [25章](../chapters/25_choosing_art.qmd)・[31章](../chapters/31_annual_exhibition.qmd)・[32章](../chapters/32_lifelong_culture.qmd) |
+
+
+## 人名・帰属表記
+
+| 人名 | 参照章 |
+| --- | --- |
+| Fg2（撮影） | [22章](../chapters/22_gardens.qmd) |
+| Pieter Bruegel the Elder | [3章](../chapters/03_looking.qmd) |
+| Thomas Cole | [4章](../chapters/04_aesthetics.qmd) |
+| アリストテレス | [19章](../chapters/19_western_philosophy.qmd) |
+| アンドレアス・セラリウス | [15章](../chapters/15_maps_instruments.qmd) |
+| ヴィジャカ（台座の銘文による） | [17章](../chapters/17_buddhism_zen.qmd) |
+| ウィルソン・ベントレー | [16章](../chapters/16_math_physics.qmd) |
+| ウマル・イブン・ユースフ | [15章](../chapters/15_maps_instruments.qmd) |
+| エドワード・S・モース | [21章](../chapters/21_japanese_architecture.qmd) |
+| エピクテトス | [20章](../chapters/20_life_mortality.qmd) |
+| エルンスト・ヘッケル | [14章](../chapters/14_natural_history.qmd) |
+| オーギュスト・ロダン | [12章](../chapters/12_sculpture_crafts.qmd) |
+| カミーユ・ピサロ | [11章](../chapters/11_western_painting.qmd) |
+| カラヴァッジョ | [11章](../chapters/11_western_painting.qmd) |
+| カント | [2章](../chapters/02_beauty.qmd)・[19章](../chapters/19_western_philosophy.qmd) |
+| ジェームズ・マルトン | [23章](../chapters/23_intellectual_spaces.qmd) |
+| ジャック＝ルイ・ダヴィッド | [19章](../chapters/19_western_philosophy.qmd) |
+| ジョン・ジェームズ・オーデュボン | [14章](../chapters/14_natural_history.qmd) |
+| ドゥッチョ | [11章](../chapters/11_western_painting.qmd) |
+| ドッソ・ドッシ | [20章](../chapters/20_life_mortality.qmd) |
+| ピーテル・クラーエス | [20章](../chapters/20_life_mortality.qmd) |
+| プラトン | [19章](../chapters/19_western_philosophy.qmd) |
+| ポール・セザンヌ | [11章](../chapters/11_western_painting.qmd) |
+| ヨハネス・フェルメール | [23章](../chapters/23_intellectual_spaces.qmd)・[24章](../chapters/24_sound_light_scent.qmd) |
+| ラファエロ | [11章](../chapters/11_western_painting.qmd)・[19章](../chapters/19_western_philosophy.qmd) |
+| レオナルド・ダ・ヴィンチ | [16章](../chapters/16_math_physics.qmd) |
+| レンブラント | [11章](../chapters/11_western_painting.qmd) |
+| 伊藤若冲 | [9章](../chapters/09_japanese_painting.qmd) |
+| 伊能測量に基づく後世の地図（作者詳細未確認） | [15章](../chapters/15_maps_instruments.qmd) |
+| 一休宗純様式（本人作と断定しない） | [4章](../chapters/04_aesthetics.qmd) |
+| 翁同龢 | [8章](../chapters/08_calligraphy.qmd) |
+| 歌川広重 | [13章](../chapters/13_seasons.qmd)・[28章](../chapters/28_seasonal_exhibition.qmd)・[30章](../chapters/30_family_children.qmd)・[31章](../chapters/31_annual_exhibition.qmd) |
+| 郭熙 | [10章](../chapters/10_chinese_painting.qmd) |
+| 葛飾北斎 | [2章](../chapters/02_beauty.qmd)・[26章](../chapters/26_framing_layout.qmd)・[31章](../chapters/31_annual_exhibition.qmd) |
+| 鴨長明 | [7章](../chapters/07_ryokan.qmd)・[20章](../chapters/20_life_mortality.qmd) |
+| 紀貫之 | [5章](../chapters/05_waka.qmd) |
+| 吉田兼好 | [7章](../chapters/07_ryokan.qmd) |
+| 孔子 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 作者詳細未確認 | [22章](../chapters/22_gardens.qmd) |
+| 松尾芭蕉 | [6章](../chapters/06_poetry.qmd) |
+| 西行 | [7章](../chapters/07_ryokan.qmd) |
+| 石濤 | [10章](../chapters/10_chinese_painting.qmd) |
+| 荘子 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 谷崎潤一郎 | [24章](../chapters/24_sound_light_scent.qmd) |
+| 中山胡民 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| 中林竹洞 | [1章](../chapters/01_literacy.qmd) |
+| 張路 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 長谷川等伯 | [25章](../chapters/25_choosing_art.qmd) |
+| 売茶翁 | [6章](../chapters/06_poetry.qmd) |
+| 白隠慧鶴 | [17章](../chapters/17_buddhism_zen.qmd) |
+| 尾形光琳 | [9章](../chapters/09_japanese_painting.qmd) |
+| 尾形宗謙 | [5章](../chapters/05_waka.qmd) |
+| 本阿弥光悦・俵屋宗達 | [5章](../chapters/05_waka.qmd) |
+| 孟浩然 | [6章](../chapters/06_poetry.qmd) |
+| 梁同書 | [8章](../chapters/08_calligraphy.qmd) |
+| 良寛 | [7章](../chapters/07_ryokan.qmd) |
+| 老子 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 趙孟頫 | [10章](../chapters/10_chinese_painting.qmd) |
+
+
+## 作品・資料
+
+| 作品・資料 | A ID | 主な参照章 |
+| --- | --- | --- |
+| Landscape with Waterfall（観瀑山水図） | A001 | [1章](../chapters/01_literacy.qmd) |
+| 神奈川沖浪裏 | A002 | [2章](../chapters/02_beauty.qmd) |
+| Tea Bowl（建窯茶碗） | A003 | [4章](../chapters/04_aesthetics.qmd) |
+| Twilight Landscape | A004 | [4章](../chapters/04_aesthetics.qmd) |
+| The Oxbow | A005 | [4章](../chapters/04_aesthetics.qmd) |
+| The Harvesters | A006 | [3章](../chapters/03_looking.qmd) |
+| Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms | A007 | [5章](../chapters/05_waka.qmd) |
+| 古今和歌集の歌 | A008 | [5章](../chapters/05_waka.qmd) |
+| Hokku poem “On a withered branch” | A009 | [6章](../chapters/06_poetry.qmd) |
+| 寒山五言絶句「秋月」 | A010 | [6章](../chapters/06_poetry.qmd) |
+| 五言詩「余家有竹林」 | A011 | [7章](../chapters/07_ryokan.qmd) |
+| 漢詩六曲屏風一双（鵬齋逸才子のある面） | A012 | [7章](../chapters/07_ryokan.qmd) |
+| Running-script Calligraphic Couplet | A013 | [8章](../chapters/08_calligraphy.qmd) |
+| Regular-script Calligraphic Couplet | A014 | [8章](../chapters/08_calligraphy.qmd) |
+| Channel Markers | A015 | [9章](../chapters/09_japanese_painting.qmd) |
+| Birds and Flowers of the Four Seasons | A016 | [9章](../chapters/09_japanese_painting.qmd) |
+| Irises at Yatsuhashi (Eight Bridges) | A017 | [9章](../chapters/09_japanese_painting.qmd) |
+| Hen and Rooster with Grapevine | A018 | [9章](../chapters/09_japanese_painting.qmd) |
+| Old Trees, Level Distance | A019 | [10章](../chapters/10_chinese_painting.qmd) |
+| Twin Pines, Level Distance | A020 | [10章](../chapters/10_chinese_painting.qmd) |
+| Landscape | A021 | [10章](../chapters/10_chinese_painting.qmd) |
+| Madonna and Child | A022 | [11章](../chapters/11_western_painting.qmd) |
+| Madonna and Child Enthroned with Saints | A023 | [11章](../chapters/11_western_painting.qmd) |
+| The Musicians | A024 | [11章](../chapters/11_western_painting.qmd) |
+| Aristotle with a Bust of Homer | A025 | [11章](../chapters/11_western_painting.qmd) |
+| The Boulevard Montmartre on a Winter Morning | A026 | [11章](../chapters/11_western_painting.qmd) |
+| Mont Sainte-Victoire and the Viaduct of the Arc River Valley | A027 | [11章](../chapters/11_western_painting.qmd) |
+| Marble statue of a kouros (youth) | A028 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| The Thinker | A029 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| Red Raku Tea Bowl (Chawan) | A030 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| Vase in Meiping Shape with Phoenix | A031 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari) | A032 | [12章](../chapters/12_sculpture_crafts.qmd) |
+| 蒲原 夜の雪 | A033 | [13章](../chapters/13_seasons.qmd) |
+| Kunstformen der Natur 第11図 Discoidea | A034 | [14章](../chapters/14_natural_history.qmd) |
+| American Flamingo | A035 | [14章](../chapters/14_natural_history.qmd) |
+| 日本地図（明治11年） | A036 | [15章](../chapters/15_maps_instruments.qmd) |
+| Planisphaerium Ptolemaicum | A037 | [15章](../chapters/15_maps_instruments.qmd) |
+| アストロラーベ | A038 | [15章](../chapters/15_maps_instruments.qmd) |
+| ウィトルウィウス的人体図 | A039 | [16章](../chapters/16_math_physics.qmd) |
+| 雪の結晶写真の図版 | A040 | [16章](../chapters/16_math_physics.qmd) |
+| Buddha Preaching the First Sermon at Sarnath | A041 | [17章](../chapters/17_buddhism_zen.qmd) |
+| Portrait of Daruma（達磨図） | A042 | [17章](../chapters/17_buddhism_zen.qmd) |
+| 至聖先賢半身像・孔子 | A043 | [18章](../chapters/18_confucian_daoist.qmd) |
+| 老子騎牛図 | A044 | [18章](../chapters/18_confucian_daoist.qmd) |
+| アテナイの学堂 | A045 | [19章](../chapters/19_western_philosophy.qmd) |
+| ソクラテスの死 | A046 | [19章](../chapters/19_western_philosophy.qmd) |
+| Vanitas Still Life | A047 | [20章](../chapters/20_life_mortality.qmd) |
+| The Three Ages of Man（人生の三世代） | A048 | [20章](../chapters/20_life_mortality.qmd) |
+| 広い床の間を持つ客間（図123） | A049 | [21章](../chapters/21_japanese_architecture.qmd) |
+| 龍安寺石庭 | A050 | [22章](../chapters/22_gardens.qmd) |
+| ヴェルサイユ庭園図 | A051 | [22章](../chapters/22_gardens.qmd) |
+| インペラートの博物収集室 | A052 | [23章](../chapters/23_intellectual_spaces.qmd) |
+| 天文学者 | A053 | [23章](../chapters/23_intellectual_spaces.qmd) |
+| トリニティ・カレッジ図書館（ダブリン）のロングルーム | A054 | [23章](../chapters/23_intellectual_spaces.qmd) |
+| 音楽の稽古 | A055 | [24章](../chapters/24_sound_light_scent.qmd) |
+| 香炉（koro） | A056 | [24章](../chapters/24_sound_light_scent.qmd) |
+| 松林図屏風（左右隻） | A057 | [25章](../chapters/25_choosing_art.qmd) |
+| 冨嶽三十六景 凱風快晴 | A058 | [26章](../chapters/26_framing_layout.qmd) |
+| 名所江戸百景 亀戸梅屋舗 | A059 | [28章](../chapters/28_seasonal_exhibition.qmd) |
+| 近江八景 石山秋月 | A060 | [28章](../chapters/28_seasonal_exhibition.qmd) |
+| 桜越しに見る富士（Commonsの英語題名による仮訳） | A061 | [31章](../chapters/31_annual_exhibition.qmd) |
+| 名所江戸百景 大はしあたけの夕立 | A062 | [30章](../chapters/30_family_children.qmd) |
+| 名所江戸百景 真間の紅葉 手古那の社 継はし | A063 | [31章](../chapters/31_annual_exhibition.qmd) |
+

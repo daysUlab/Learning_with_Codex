@@ -61,6 +61,15 @@ book:
         - chapters/31_annual_exhibition.qmd
         - chapters/32_lifelong_culture.qmd
     - references.qmd
+  appendices:
+    - appendices/a_art_catalog.qmd
+    - appendices/b_poetry_catalog.qmd
+    - appendices/c_archives.qmd
+    - appendices/d_timeline.qmd
+    - appendices/e_exhibition_catalog.qmd
+    - appendices/f_rental_guide.qmd
+    - appendices/g_reading.qmd
+    - appendices/h_index.qmd
 format:
   html:
     theme:
