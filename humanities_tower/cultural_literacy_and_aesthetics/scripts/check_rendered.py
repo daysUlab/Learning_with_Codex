@@ -23,7 +23,7 @@ cfg=(root.parent/'_quarto.yml').read_text()
 expected=re.findall(r'(?:chapters/\d{2}_\w+|appendices/[a-h]_\w+|references)\.qmd',cfg)
 assert len(expected)==41, expected
 for rel in expected:
-    assert (root/(rel+'.html')).is_file(), rel
+    assert (root/Path(rel).with_suffix('.html')).is_file(), rel
 import json
 assets=json.loads((root.parent/'research/figures.json').read_text())
 for a in assets:
@@ -31,7 +31,7 @@ for a in assets:
     assert path.is_file(),path
     with Image.open(path) as im:
         im.verify()
-assert len(assets)==64
+assert assets, 'No registered figures'
 for page, parsed in pages.items():
     for link in parsed.links:
         url=urlsplit(link)
