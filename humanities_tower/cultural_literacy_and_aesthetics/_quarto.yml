@@ -1,0 +1,35 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/fetch_images.py
+lang: ja
+book:
+  title: "文化的教養と美意識"
+  subtitle: "芸術・文学・思想から暮らしの空間を考える"
+  author: "Learning with Codex"
+  output-file: cultural-literacy
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部 教養と美意識とは何か"
+      chapters:
+        - chapters/01_literacy.qmd
+        - chapters/02_beauty.qmd
+        - chapters/03_looking.qmd
+        - chapters/04_aesthetics.qmd
+    - references.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex

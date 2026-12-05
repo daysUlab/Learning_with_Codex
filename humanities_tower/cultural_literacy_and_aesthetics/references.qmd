@@ -1,0 +1,14 @@
+# 参考文献・資料 {.unnumbered}
+
+- Bourdieu, Pierre (1986), “The Forms of Capital,” in J. Richardson (ed.), *Handbook of Theory and Research for the Sociology of Education*, pp. 241–258. 文化資本の三分類を参照（[Routledgeの公開抜粋](https://www.routledgesoc.com/interactive-reading/bourdieus-forms-of-capital)）。全文精読は未実施。
+- Stanford Encyclopedia of Philosophy, [Japanese Aesthetics](https://plato.stanford.edu/entries/japanese-aesthetics/). 美的概念の概説。
+- Stanford Encyclopedia of Philosophy, [Kant's Aesthetics and Teleology](https://plato.stanford.edu/entries/kant-aesthetics/). 快、美、崇高の区別。
+- The Metropolitan Museum of Art, [Open Access](https://www.metmuseum.org/hubs/open-access). 作品画像の利用条件。
+- The Metropolitan Museum of Art, [Sampling Tea beneath the Wu Trees](https://www.metmuseum.org/art/collection/search/670900)（作品ID 670900、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [神奈川沖浪裏](https://www.metmuseum.org/art/collection/search/36491)（作品ID 36491、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [Tea bowl](https://www.metmuseum.org/art/collection/search/48100)（作品ID 48100、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [Twilight Landscape](https://www.metmuseum.org/art/collection/search/55324)（作品ID 55324、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [The Oxbow](https://www.metmuseum.org/art/collection/search/10497)（作品ID 10497、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [The Harvesters](https://www.metmuseum.org/art/collection/search/435809)（作品ID 435809、Public Domain、確認日2026-12-05）。
+
+上記は初稿の参照範囲。各図の画像取得・クレジット照合は取得台帳とレビューで管理する。外部解説の文章を転載せず独自の説明とする。

@@ -1,0 +1,33 @@
+name: 文化的教養 原稿・図版取得検査
+on:
+  push:
+    branches: ['work-cultural-literacy']
+    paths:
+      - 'humanities_tower/cultural_literacy_and_aesthetics/**'
+      - '.github/workflows/cultural-literacy-source.yml'
+permissions:
+  contents: read
+concurrency:
+  group: culture-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: humanities_tower/cultural_literacy_and_aesthetics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/check.py
+      - run: python scripts/fetch_images.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: culture-figures
+          path: |
+            humanities_tower/cultural_literacy_and_aesthetics/figures/external/
+            humanities_tower/cultural_literacy_and_aesthetics/research/retrieved.json
+          if-no-files-found: error
