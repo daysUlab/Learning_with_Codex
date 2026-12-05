@@ -419,21 +419,21 @@
     "expected_title": "Aristotle with a Bust of Homer"
   },
   {
-    "id": 437127,
-    "slug": "monet",
-    "artist": "クロード・モネ",
-    "title": "Bridge over a Pond of Water Lilies",
-    "date": "1899年",
+    "id": 437310,
+    "slug": "pissarro-boulevard",
+    "artist": "カミーユ・ピサロ",
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "date": "1897年",
     "medium": "油彩・カンヴァス",
     "repository": "The Metropolitan Museum of Art",
-    "page": "https://www.metmuseum.org/art/collection/search/437127",
+    "page": "https://www.metmuseum.org/art/collection/search/437310",
     "license": "CC0",
     "rights": "Public Domain",
     "checked": "2026-12-05",
-    "image_path": "figures/external/monet.jpg",
+    "image_path": "figures/external/pissarro-boulevard.jpg",
     "modification": "公式代表画像を全体縮小・JPEG変換、追加切抜きなし。元画像が部分図の場合あり",
-    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437127",
-    "expected_title": "Bridge over a Pond of Water Lilies"
+    "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437310",
+    "expected_title": "The Boulevard Montmartre on a Winter Morning"
   },
   {
     "id": 435877,

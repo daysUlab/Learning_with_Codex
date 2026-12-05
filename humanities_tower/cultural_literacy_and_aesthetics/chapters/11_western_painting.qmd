@@ -34,9 +34,9 @@
 
 ## 印象派と光、その後の絵画
 
-![モネの睡蓮の池と橋。水面の反射と絵具の配置を見る。クロード・モネ《Bridge over a Pond of Water Lilies》、1899年。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/437127)、Open Access（CC0）。](../figures/external/monet.jpg){width=90% fig-alt="Bridge over a Pond of Water Lilies"}
+![ピサロの冬の朝のモンマルトル大通り。カミーユ・ピサロ《The Boulevard Montmartre on a Winter Morning》、1897年。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/437310)、Open Access（CC0）。](../figures/external/pissarro-boulevard.jpg){width=90% fig-alt="The Boulevard Montmartre on a Winter Morning"}
 
-モネは自身の庭の池を繰り返し描きました。橋と花、水面に映る光や樹木を区別して観察してみましょう。水面は奥行きを感じさせる一方で、色の筆触が並ぶ画面でもあります。写真と絵の差を、情報量の差ではなく、何を選んで表現するかの違いとして考えます。
+ピサロは1897年、パリの宿の窓から見た大通りを繰り返し描きました。馬車や人々、並木、建物の形を見比べてください。街の動きや大気の色を、個々の輪郭を精密に再現するだけではない方法で表現しています。同じ場所を異なる条件で描くことは、光や天候、時間の変化を考える手掛かりになります。モネも自身の庭の池などを繰り返し描きました（[睡蓮の池に架かる橋の作品情報](https://www.metmuseum.org/art/collection/search/437127)、参照リンクのみ。公式APIの画像利用フラグがfalseのため画像は収録しません）。写真と絵の違いを、何を選んで表現するかという問いから考えてみましょう。
 
 ![セザンヌのサント＝ヴィクトワール山とアルク川の高架橋。ポール・セザンヌ《Mont Sainte-Victoire and the Viaduct of the Arc River Valley》、1880年代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/435877)、Open Access（CC0）。](../figures/external/cezanne.jpg){width=90% fig-alt="Mont Sainte-Victoire and the Viaduct of the Arc River Valley"}
 

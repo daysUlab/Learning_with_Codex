@@ -46,7 +46,8 @@
 - The Metropolitan Museum of Art, [Madonna and Child Enthroned with Saints](https://www.metmuseum.org/art/collection/search/437372)（ID 437372、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [The Musicians](https://www.metmuseum.org/art/collection/search/435844)（ID 435844、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [Aristotle with a Bust of Homer](https://www.metmuseum.org/art/collection/search/437394)（ID 437394、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
-- The Metropolitan Museum of Art, [Bridge over a Pond of Water Lilies](https://www.metmuseum.org/art/collection/search/437127)（ID 437127、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Boulevard Montmartre on a Winter Morning](https://www.metmuseum.org/art/collection/search/437310)（ID 437310、Public Domain表示確認、2026-12-05）。
+- [Bridge over a Pond of Water Lilies](https://www.metmuseum.org/art/collection/search/437127)：作品情報のみ。公式APIでisPublicDomain=false、画像は収録しない。
 - The Metropolitan Museum of Art, [Mont Sainte-Victoire and the Viaduct of the Arc River Valley](https://www.metmuseum.org/art/collection/search/435877)（ID 435877、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [Marble statue of a kouros (youth)](https://www.metmuseum.org/art/collection/search/253370)（ID 253370、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
 - The Metropolitan Museum of Art, [The Thinker](https://www.metmuseum.org/art/collection/search/191811)（ID 191811、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
