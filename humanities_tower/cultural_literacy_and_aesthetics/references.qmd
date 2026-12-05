@@ -98,3 +98,7 @@
 - [ソクラテスの死](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg)：図版のファイル出典。
 - [Vanitas Still Life](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)：図版のファイル出典。
 - [The Three Ages of Man（人生の三世代）](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)：図版のファイル出典。
+
+- [The Met, Buddha Preaching the First Sermon at Sarnath (20.43)](https://www.metmuseum.org/art/collection/search/38123)：11世紀・銘文による彫刻家名。
+- [The Met, The Three Ages of Man (26.83)](https://www.metmuseum.org/art/collection/search/436208)：作品情報。
+- [Mauritshuis, Vanitas Still Life (943)](https://www.mauritshuis.nl/en/our-collection/artworks/943-vanitas-still-life)：現行制作年1630年（Commonsと相違）。

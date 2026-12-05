@@ -4,7 +4,7 @@
 
 本を一冊読むことと、そこから学んだ内容を日々の振る舞いに生かすことには違いがあります。中国の古典思想には、人が他者と生きる方法や、過剰な作為に頼らず生きる方法についての豊かな議論があります。ここでは儒教と道家思想を代表的な文献から読みます。
 
-![後世に描かれた孔子像。学者・教師としての図像表現。作者不詳《至聖先賢半身像・孔子》、後世の肖像（制作時期は作品記録参照）。国立故宮博物院。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg)。縮小・JPEG変換。](../figures/external/confucius-portrait.jpg){width=62% fig-alt="至聖先賢半身像・孔子"}
+![後世に描かれた孔子像。学者・教師としての図像表現。作者不詳《至聖先賢半身像・孔子》、元代（1330年以降とされる）。国立故宮博物院。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg)。縮小・JPEG変換。](../figures/external/confucius-portrait.jpg){width=62% fig-alt="至聖先賢半身像・孔子"}
 
 孔子は春秋時代の思想家として伝えられます。『論語』は孔子と弟子たちの言行に関わる伝承を集めた文献で、孔子本人が一度に執筆した本とは考えません。肖像の年代と本人の生きた年代も区別します。
 

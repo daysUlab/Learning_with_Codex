@@ -784,10 +784,10 @@
   {
     "id": "commons-buddha-sermon",
     "slug": "buddha-sermon",
-    "artist": "作者不詳",
+    "artist": "ヴィジャカ（台座の銘文による）",
     "title": "Buddha Preaching the First Sermon at Sarnath",
-    "date": "古代インド（制作年詳細は作品記録参照）",
-    "medium": "石彫",
+    "date": "11世紀・パーラ朝期",
+    "medium": "黒色石材",
     "repository": "The Metropolitan Museum of Art（20.43）",
     "page": "https://commons.wikimedia.org/wiki/File:MET_DP314866.jpg",
     "source": "commons",
@@ -797,7 +797,8 @@
     "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/buddha-sermon.jpg",
-    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "object_source": "https://www.metmuseum.org/art/collection/search/38123"
   },
   {
     "id": "commons-hakuin-daruma",
@@ -822,8 +823,8 @@
     "slug": "confucius-portrait",
     "artist": "作者不詳",
     "title": "至聖先賢半身像・孔子",
-    "date": "後世の肖像（制作時期は作品記録参照）",
-    "medium": "画冊",
+    "date": "元代（1330年以降とされる）",
+    "medium": "紙本着色・画冊",
     "repository": "国立故宮博物院",
     "page": "https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg",
     "source": "commons",
@@ -869,7 +870,7 @@
     "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/athens-school.jpg",
-    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし"
+    "modification": "元画像は部分的な切抜きあり。教材側は追加切抜きなし・縮小JPEG変換"
   },
   {
     "id": "commons-socrates-death",
@@ -894,7 +895,7 @@
     "slug": "vanitas",
     "artist": "ピーテル・クラーエス",
     "title": "Vanitas Still Life",
-    "date": "1630年",
+    "date": "1630年（所蔵館の現行記録。Commonsでは1632年）",
     "medium": "油彩",
     "repository": "マウリッツハイス美術館（943）",
     "page": "https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg",
@@ -905,7 +906,8 @@
     "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/vanitas.jpg",
-    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし"
+    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし",
+    "object_source": "https://www.mauritshuis.nl/en/our-collection/artworks/943-vanitas-still-life"
   },
   {
     "id": "commons-three-ages",
@@ -923,6 +925,7 @@
     "rights": "Commonsファイル別権利検査必須",
     "checked": "2026-12-05",
     "image_path": "figures/external/three-ages.jpg",
-    "modification": "掲載元画像を縮小・JPEG変換、追加切抜きなし"
+    "modification": "元画像は明度調整・額部分切除済み。教材側は追加切抜きなし・縮小JPEG変換",
+    "object_source": "https://www.metmuseum.org/art/collection/search/436208"
   }
 ]

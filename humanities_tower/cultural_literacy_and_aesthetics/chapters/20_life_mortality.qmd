@@ -4,7 +4,7 @@
 
 季節が繰り返すのに対し、一人の人間の人生には戻らない時間があります。幼少期から成人期、老年期へ移る過程を芸術はどのように表してきたのでしょうか。老いを損失だけで考えず、記憶、関係、学び、支援という観点から考えます。
 
-![ドッソ・ドッシの人生の三世代。画面内の異なる年齢の人物に注目する。ドッソ・ドッシ《The Three Ages of Man（人生の三世代）》、16世紀。The Metropolitan Museum of Art。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)。縮小・JPEG変換。](../figures/external/three-ages.jpg){width=85% fig-alt="The Three Ages of Man（人生の三世代）"}
+![ドッソ・ドッシの人生の三世代。画面内の異なる年齢の人物に注目する。ドッソ・ドッシ《The Three Ages of Man（人生の三世代）》、16世紀。The Metropolitan Museum of Art。掲載元は明度調整・額部分切除済み。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)。縮小・JPEG変換。](../figures/external/three-ages.jpg){width=85% fig-alt="The Three Ages of Man（人生の三世代）"}
 
 異なる年齢の人物を配置する作品は、時間を一つの画面で表す方法の一つです。年齢に応じた役割についての歴史的価値観も反映され得ます。特定の図像がすべての人の生き方や老い方を代表すると考えてはいけません。
 
@@ -18,9 +18,9 @@
 
 ## ヴァニタスと有限性
 
-![クラーエスのヴァニタス静物画。頭蓋骨、時計、器物を見て時間と価値を考える。ピーテル・クラーエス《Vanitas Still Life》、1630年。マウリッツハイス美術館（943）。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)。縮小・JPEG変換。](../figures/external/vanitas.jpg){width=85% fig-alt="Vanitas Still Life"}
+![クラーエスのヴァニタス静物画。頭蓋骨、時計、器物を見て時間と価値を考える。ピーテル・クラーエス《Vanitas Still Life》、1630年（所蔵館の現行記録。Commonsでは1632年）。マウリッツハイス美術館（943）。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)。縮小・JPEG変換。](../figures/external/vanitas.jpg){width=85% fig-alt="Vanitas Still Life"}
 
-17世紀オランダのヴァニタス静物画には、頭蓋骨、時計、消えた灯火などが描かれ、現世の富や生命の有限性について考える契機となります。すべての静物画が同じ意味を持つわけではなく、物の配置、作品名、当時の宗教文化、所蔵館の説明を確認する必要があります。
+17世紀オランダのヴァニタス静物画には、頭蓋骨、時計、消えた灯火などが描かれ、現世の富や生命の有限性について考える契機となります。すべての静物画が同じ意味を持つわけではなく、物の配置、作品名、当時の宗教文化、所蔵館の説明を確認する必要があります。掲載作品については[所蔵館の現行記録](https://www.mauritshuis.nl/en/our-collection/artworks/943-vanitas-still-life)の1630年を採用し、Commonsの1632年表記との相違を記載しました。
 
 死を思い出すことを表すメメント・モリの伝統と関係づけて読むことができますが、現代の鑑賞者に死を意識することを強制するものではありません。家族や来客がいる部屋では、展示の題材が与える印象にも配慮します。
 

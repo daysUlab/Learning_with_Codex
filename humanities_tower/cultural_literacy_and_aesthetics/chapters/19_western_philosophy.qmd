@@ -4,7 +4,7 @@
 
 絵を見て美しいと思ったとき、その感想はどこまで自分だけのものなのでしょうか。芸術は現実を写すものなのでしょうか、それとも現実とは異なる経験を作るものなのでしょうか。哲学は、こうした問いを区別し、主張の根拠を検討する方法を与えてくれます。
 
-![ラファエロのアテナイの学堂。中央の二人と周囲の対話・学習の場面を見る。ラファエロ《アテナイの学堂》、1509–1511年頃。ヴァチカン宮殿。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg)。縮小・JPEG変換。](../figures/external/athens-school.jpg){width=85% fig-alt="アテナイの学堂"}
+![ラファエロのアテナイの学堂。中央の二人と周囲の対話・学習の場面を見る。ラファエロ《アテナイの学堂》、1509–1511年頃。ヴァチカン宮殿。掲載元は一部切抜き済みの画像。画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg)。縮小・JPEG変換。](../figures/external/athens-school.jpg){width=85% fig-alt="アテナイの学堂"}
 
 ルネサンス期の画家ラファエロは古代の哲学者たちを一つの建築空間に集めました。中心のプラトンとアリストテレスは通常そのように同定されています。実際の同時代の集会を記録した絵ではなく、後世が古代の知をどう表現したかを考える作品です。
 
