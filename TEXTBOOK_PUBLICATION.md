@@ -194,3 +194,9 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 書籍本体PR #163の最新候補CI・生成物品質を確認し、merge commitで本体をmainへ統合した後のみ本登録PRをマージする。登録の先行マージは禁止。登録PRは共通回帰試験のみ。個別workflowは本体と完全一致させる。軽量原稿検査を共通レジストリに登録し、書籍本体統合後に暫定専用source workflowを撤去する。
 
 - 本体PR #163は2026-12-01、最終候補CI 46586155687（head 92c28e0ccb42acb5f7a311bf4ba60748f5874120）全項目成功・生成物確認後にmerge commit cb9e29dde7a21d539e6163f01e58f05c79d9f9efで統合。HTML27、PDF239ページ、81画面条件、用紙外文字0、全122節。前版との全ページ描画比較はp12のみ変更、修正ページを目視確認。書籍artifact 15457377073。登録の最新回帰試験と本番manifestを確認する。
+
+## 第8冊：文化的教養と美意識の登録
+
+- 公開キー `culture`、入力 `humanities_tower/cultural_literacy_and_aesthetics/`、個別 `cultural-literacy-book.yml`、artifact `cultural-literacy-book`、共通job `culture / build`。
+- 公開先 `/culture/` と `/culture/cultural-literacy.pdf`、カタログ `textbook_portal/catalog/08-culture.json`。既存7冊のキー・パス・入力ハッシュを維持する。
+- 本体PR #179の最新headの公開候補CI・生成物検査を確認し、merge commitで本体をmainに統合した後にのみ本登録PRをマージする。登録側の個別workflowは本体と完全一致を要求する。共通軽量検査に登録し、暫定専用source workflowは本体統合後に撤去する。

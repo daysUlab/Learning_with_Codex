@@ -12,6 +12,7 @@ BOOKS={
     "physics_tower/neutrino_and_matter_origin": ["scripts/leptogenesis.py --output figures", "scripts/check.py"],
     "math_tower/everyday_decision_optimization": ["scripts/check.py", "scripts/check_parking.py"],
     "db_tower/05_database_theory": ["scripts/generate_figures.py", "scripts/check.py"],
+    "humanities_tower/cultural_literacy_and_aesthetics": ["scripts/check.py"],
 }
 def run(*args,cwd=ROOT):
     subprocess.run(args,cwd=cwd,check=True)

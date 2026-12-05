@@ -98,7 +98,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
@@ -258,6 +258,33 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site=self.fixture(Path(tmp),"qft")
             (site/"database-theory").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
+
+    def test_culture_registration(self):
+        book="culture"
+        self.assertEqual(p.BOOKS[book], ("humanities_tower/cultural_literacy_and_aesthetics",
+            "cultural-literacy-book.yml", (("cultural-literacy-book", "culture", "cultural-literacy.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book],"culture / build")
+        self.assertIn("culture",p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="pull_request",
+                 head_branch="work-cultural-literacy",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/cultural-literacy-book.yml",head_sha=sha,
+                 pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-cultural-literacy"}}])
+        job={"name":"build","conclusion":"success","steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        artifacts={"artifacts":[{"name":"cultural-literacy-book","expired":False}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[])]}):
+                self.assertIsNone(p.candidate_artifact(run,book,sha,"key"))
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"culture").mkdir()
             with self.assertRaises(ValueError):
                 p.validate_site("qft",site)
 
