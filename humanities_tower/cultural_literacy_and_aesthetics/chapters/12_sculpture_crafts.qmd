@@ -1,0 +1,64 @@
+# 彫刻・陶磁器・工芸
+
+## 形のある物をどう見るか
+
+絵画には画面の枠がありますが、彫刻や器は三次元の空間に存在します。正面だけでなく側面や背面、光の方向によっても見え方が変わります。また器には食べる、飲む、花を生けるといった用途があります。造形と生活がどのように関わるかを、実物の寸法や素材から考えます。
+
+## 彫刻と身体
+
+![古代ギリシャのクーロス像。正面の姿勢と身体の左右を観察する。作者不詳《Marble statue of a kouros (youth)》、紀元前590–580年頃。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/253370)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_kouros_(youth)_MET_DT356.jpg)。縮小・JPEG変換。](../figures/external/kouros.jpg){width=58% fig-alt="Marble statue of a kouros (youth)"}
+
+紀元前6世紀頃のクーロス像は若い男性を表す大理石彫刻です。立つ姿勢、左右の配置、脚の位置に着目します。この種の像は墓碑や奉納などにも使われました。現在の美術館の台座だけを見ても、当初の設置場所や用途は分かりません。
+
+![ロダンの考える人。身体を曲げる姿勢と支持点を観察する。オーギュスト・ロダン《The Thinker》、19世紀末の原型・20世紀初期の鋳造。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/191811)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:The_Thinker_MET_131255.jpg)。縮小・JPEG変換。](../figures/external/rodin.jpg){width=70% fig-alt="The Thinker"}
+
+ロダンの『考える人』では、身体全体が思索を表すように見えます。もとは『地獄の門』の構想と関わり、後に独立した像としても制作されました。ブロンズ彫刻には原型、鋳造時期、鋳造所、複数の鋳造個体の区別があります。どの像も同じ年に作者自身が鋳造した一個の原物と考えてはいけません。
+
+二つの作品に対して、身体の重さがどこで支えられるか、見たときにどう感じるかを考えます。ただし姿勢から作者の性格を推測する必要はありません。
+
+## 陶器と磁器
+
+陶磁器は粘土などを成形し焼成した器物の総称です。一般に磁器はガラス質化が進んだ緻密な素地を持ち、陶器には多孔質なものもありますが、分類は素材や焼成技術、地域の呼称によって異なります。釉薬は焼成によって器表面に形成される層で、色、質感、液体への耐性に関わります。
+
+![本阿弥光悦様式の赤楽茶碗。修理された箇所も含めて観察する。作者不詳（本阿弥光悦様式）《Red Raku Tea Bowl (Chawan)》、18世紀。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/63180)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MET_DP258078.jpg)。縮小・JPEG変換。](../figures/external/raku.jpg){width=75% fig-alt="Red Raku Tea Bowl (Chawan)"}
+
+この茶碗は本阿弥光悦様式とされる18世紀の作者不詳の作品で、光悦本人の作と断定しません。所蔵館は金漆による修理を記録しています。器の縁の形や釉薬の色、修理の跡を眺めると、製作時だけでなく使用と保存の歴史も感じ取れます。ただし破損や修理があれば常に美術的価値が上がるという意味ではありません。
+
+![明代の鳳凰文梅瓶。器形と青い文様の関係。作者不詳《Vase in Meiping Shape with Phoenix》、明・万暦年間（1573–1620）。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/42190)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MET_DP271799.jpg)。縮小・JPEG変換。](../figures/external/ming-vase.jpg){width=62% fig-alt="Vase in Meiping Shape with Phoenix"}
+
+梅瓶は器形の呼び名であり、名称から実際の用途を決めつけることはできません。磁器の白い地にコバルト顔料による青い文様を配置しています。器の丸い面は回り込むため、一枚の正面写真で全ての文様を把握することは難しく、複数方向からの画像や実物が役立ちます。
+
+## 漆工芸と文学
+
+![中山胡民による伊勢物語を題材にした硯箱。中山胡民《Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)》、江戸時代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/44916)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E8%83%A1%E6%B0%91%E4%BD%9C_%E4%BC%8A%E5%8B%A2%E7%89%A9%E8%AA%9E%E7%A1%AF%E7%AE%B1-Writing_Box_(Suzuribako)_with_Episodes_from_the_Tales_of_Ise_(Ise_monogatari)_MET_14_40_879a-n_O6_sf.jpg)。縮小・JPEG変換。](../figures/external/suzuribako.jpg){width=90% fig-alt="Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)"}
+
+硯箱は硯や筆などの道具を収めるための物です。蒔絵は漆で描いた文様に金銀粉などを蒔いて表現する技法で、技法の種類によって仕上げも異なります。中山胡民のこの硯箱は、『伊勢物語』に関わる情景を工芸に取り入れた例です。第9章の光琳の屏風と同じように、文学を知ることによって器物の意匠の意味を読み取れる可能性があります。
+
+## 工芸における用と美
+
+実用品には持ちやすさ、洗いやすさ、丈夫さなどの条件があります。一方、見た目や素材の触感、使う時間の体験にも価値があります。近代日本の民藝運動は、日常の生活道具に美的価値を見いだす考え方の一つです。ただし手作りであれば必ず使いやすいとは限らず、機械生産の道具にも優れた設計があります。
+
+鑑賞用の古い器は食品用として安全とは限りません。修理材、釉薬、劣化や来歴などを確認し、使用を目的とするなら現代の食品用器具との違いを考えます。美術品を使うことと保存することが衝突する場合もあります。
+
+| 観点 | 彫刻 | 器 | 硯箱などの工芸 |
+|---|---|---|---|
+| 形 | 姿勢、量感 | 口縁、胴、底 | 外形、内部構造 |
+| 素材 | 石、金属など | 素地、釉薬 | 木、漆、金属など |
+| 用途 | 奉納、記念、鑑賞など | 飲食、貯蔵、展示など | 収納、使用、贈答など |
+| 鑑賞 | 周囲を歩く | 回転させる、質感を見る | 開閉や内部も確認する |
+
+## 住まいに置く物を選ぶ
+
+造形の面白さを知ったからといって、多くの品を並べる必要はありません。日常で使う一つの器、あるいは意味を理解した複製彫刻一つから始められます。小さな子どもがいる家では重い像、割れ物、小さな部品の配置に特に注意し、落下・転倒・誤飲のリスクを優先します。
+
+## 鑑賞演習と解説
+
+**問1**　赤楽茶碗の金色の修理部分から、何が言えて何が言えませんか。
+
+**解説例**　所蔵館の記録とともに修理があることは言えます。いつ誰がどのような思いで修理したか、食品使用に安全かどうかは画像だけでは判断できません。
+
+**問2**　光琳の屏風と胡民の硯箱にはどんな共通点がありますか。
+
+**解説例**　古典文学を造形に取り入れ、作品の視覚的な印象に物語を重ねている点です。形式、素材、用途は異なります。
+
+第III部では、絵画や工芸が自然・文学・思想・生活の間をつなぐことを学びました。次の部では、季節の変化や科学的な自然の観察そのものを題材にします。

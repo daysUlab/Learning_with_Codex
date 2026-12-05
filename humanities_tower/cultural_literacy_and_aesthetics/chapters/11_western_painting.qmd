@@ -1,0 +1,66 @@
+# 西洋絵画の歴史
+
+## 一枚の絵を誰が見るのか
+
+現在は美術館で絵を鑑賞することが多くても、かつての絵には祈り、宮廷や都市の権威、個人の記憶、物語の伝達などさまざまな役割がありました。西洋絵画史を、写実が進歩し抽象へ至る一本道としてではなく、絵の目的と見方が変化してきた歴史として学びます。ここではイタリア、オランダ、フランスを中心とした例を扱います。
+
+## 中世の宗教画
+
+![ドゥッチョの聖母子。小さな板絵と人物の仕草に注目する。ドゥッチョ《Madonna and Child》、1290–1300年頃。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/438754)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Ducciomadonna.jpg)。縮小・JPEG変換。](../figures/external/duccio.jpg){width=70% fig-alt="Madonna and Child"}
+
+金地と聖母子の組み合わせには宗教的な意味があります。小さな画面で幼子が母の衣に手を伸ばす仕草は、人間的な親密さも感じさせます。額を含め約28×21cmという大きさは、近くで祈りを捧げる個人的な用途を考える手掛かりです。美術館は額のろうそくによる痕跡も紹介しています。中世の絵を遠近法が未発達な絵とだけ考えるのではなく、誰がどのように接したかを考えます。
+
+## ルネサンスと空間・人体
+
+ルネサンス期には古代の文化への関心、人間の身体や自然の観察、空間を構成する技法が発展しました。線遠近法では平行な直線が画面内の消失点へ向かうように描くことができます。透視図法は一つの視点を前提とするため、全ての絵画の基準ではありません。
+
+![ラファエロの祭壇画。中央の聖母子と左右の聖人の配置を比較する。ラファエロ《Madonna and Child Enthroned with Saints》、1504年頃。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/437372)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Madonna_and_Child_Enthroned_with_Saints.jpg)。縮小・JPEG変換。](../figures/external/raphael.jpg){width=85% fig-alt="Madonna and Child Enthroned with Saints"}
+
+この祭壇画は修道院のための注文制作でした。人物の重み、中央と左右の配置、宗教的な象徴を同時に観察できます。ルネサンスだから宗教的な目的がなくなったわけではありません。ドゥッチョの小型画と比べると、対象が似ていても寸法と見る場所が違います。
+
+## バロックと光・身体・感情
+
+![カラヴァッジョの楽師たち。カラヴァッジョ《The Musicians》、1590年代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/435844)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:MusiciansCaravaggio.jpg)。縮小・JPEG変換。](../figures/external/caravaggio.jpg){width=90% fig-alt="The Musicians"}
+
+人物が手前に迫る配置、肌や衣服の質感、楽器の形を観察します。画面の明暗や身体の向きによって、観察者との距離を近く感じることがあります。カラヴァッジョの絵には神話的・寓意的な意味を持つものもあり、この絵を当時の演奏会の記録写真のように扱うべきではありません。
+
+![レンブラントのホメロスの胸像に手を置くアリストテレス。レンブラント《Aristotle with a Bust of Homer》、1653年。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/437394)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Aristotle_with_a_Bust_of_Homer_MET_DP319026.jpg)。縮小・JPEG変換。](../figures/external/rembrandt.jpg){width=90% fig-alt="Aristotle with a Bust of Homer"}
+
+哲学者アリストテレスが詩人ホメロスの胸像に触れています。暗い背景と照らされた顔、手、衣服の金色の部分を見てください。メトロポリタン美術館は名声や時間をめぐる思索としてこの絵を読む可能性を示しています。自宅に飾るなら学問と名声、世代を越える作品の価値について考えるきっかけにもなります。ただし、作者の心理や意図の全てが確定しているわけではありません。
+
+## 18〜19世紀：歴史、自然、生活
+
+18世紀以降、新古典主義、ロマン主義、写実主義などの多様な動きが生じました。古代の物語や規範を重視する表現と、自然の力や個人の感情を表す作品は対照的に見えますが、単純に時代ごとに交代したのではありません。第4章のトマス・コールの風景画も、自然と人間の関係を考える19世紀アメリカの例です。
+
+## 印象派と光、その後の絵画
+
+![ピサロの冬の朝のモンマルトル大通り。カミーユ・ピサロ《The Boulevard Montmartre on a Winter Morning》、1897年。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/437310)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning_MET_DT1906.jpg)。縮小・JPEG変換。](../figures/external/pissarro-boulevard.jpg){width=90% fig-alt="The Boulevard Montmartre on a Winter Morning"}
+
+ピサロは1897年、パリの宿の窓から見た大通りを繰り返し描きました。馬車や人々、並木、建物の形を見比べてください。街の動きや大気の色を、個々の輪郭を精密に再現するだけではない方法で表現しています。同じ場所を異なる条件で描くことは、光や天候、時間の変化を考える手掛かりになります。モネも自身の庭の池などを繰り返し描きました（[睡蓮の池に架かる橋の作品情報](https://www.metmuseum.org/art/collection/search/437127)、参照リンクのみ。公式APIの画像利用フラグがfalseのため画像は収録しません）。写真と絵の違いを、何を選んで表現するかという問いから考えてみましょう。
+
+![セザンヌのサント＝ヴィクトワール山とアルク川の高架橋。ポール・セザンヌ《Mont Sainte-Victoire and the Viaduct of the Arc River Valley》、1880年代。The Metropolitan Museum of Art、[作品情報](https://www.metmuseum.org/art/collection/search/435877)、画像：[Wikimedia Commons（利用条件）](https://commons.wikimedia.org/wiki/File:Mont_Sainte-Victoire_and_the_Viaduct_of_the_Arc_River_Valley_MET_DT889.jpg)。縮小・JPEG変換。](../figures/external/cezanne.jpg){width=90% fig-alt="Mont Sainte-Victoire and the Viaduct of the Arc River Valley"}
+
+セザンヌの風景では山、樹木、建物などの形が色面によって関係づけられます。印象派が扱った光や色の問題を引き継ぎながら、画面の形の構成を考える手掛かりとなります。その後、20世紀にはキュビスム、抽象絵画、さらに絵画という形式そのものを問い直す動きも生じました。本章はその入口であり、現代美術全体を網羅しません。
+
+## 美術史を比較するための年表
+
+| 代表的な時期 | 本章の問い |
+|---|---|
+| 中世末 | 宗教的な像が生活や祈りとどう関わるか |
+| ルネサンス | 身体・構図・空間と注文がどう関わるか |
+| 17世紀 | 光・質感・物語がどう見る人を引き込むか |
+| 18〜19世紀 | 古典、自然、社会、個人をどう描くか |
+| 19世紀後半 | 光や筆触を画面にどう表すか |
+| 20世紀以降 | 絵画とは何かという問いをどう扱うか |
+
+## 鑑賞演習と解説
+
+**問1**　ドゥッチョとラファエロの聖母子を比較し、題材が共通でも異なる点を述べてください。
+
+**解説例**　寸法、配置、人物の数、用途が異なります。時代の違いだけでなく、個人の祈りと修道院の祭壇画という用途も考える必要があります。
+
+**問2**　レンブラントのアリストテレスを飾る意味を、絵画の知名度以外で説明してください。
+
+**解説例**　古代の学問や文学と近世の芸術のつながりを思い出す、あるいは名声と学問の価値について考える契機にする、という説明ができます。
+
+次章では、平面を離れて、手に取る器や周囲を歩いて見る彫刻へ進みます。

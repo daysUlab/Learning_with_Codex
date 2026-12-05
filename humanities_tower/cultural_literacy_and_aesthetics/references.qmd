@@ -1,0 +1,145 @@
+# 参考文献・資料 {.unnumbered}
+
+- Bourdieu, Pierre (1986), “The Forms of Capital,” in J. Richardson (ed.), *Handbook of Theory and Research for the Sociology of Education*, pp. 241–258. 文化資本の三分類を参照（[Routledgeの公開抜粋](https://www.routledgesoc.com/interactive-reading/bourdieus-forms-of-capital)）。全文精読は未実施。
+- Stanford Encyclopedia of Philosophy, [Japanese Aesthetics](https://plato.stanford.edu/entries/japanese-aesthetics/). 美的概念の概説。
+- Stanford Encyclopedia of Philosophy, [Kant's Aesthetics and Teleology](https://plato.stanford.edu/entries/kant-aesthetics/). 快、美、崇高の区別。
+- The Metropolitan Museum of Art, [Open Access](https://www.metmuseum.org/hubs/open-access). 作品画像の利用条件。
+- The Metropolitan Museum of Art, [Sampling Tea beneath the Wu Trees](https://www.metmuseum.org/art/collection/search/670900)（作品ID 670900、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [神奈川沖浪裏](https://www.metmuseum.org/art/collection/search/36491)（作品ID 36491、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [Tea bowl](https://www.metmuseum.org/art/collection/search/48100)（作品ID 48100、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [Twilight Landscape](https://www.metmuseum.org/art/collection/search/55324)（作品ID 55324、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [The Oxbow](https://www.metmuseum.org/art/collection/search/10497)（作品ID 10497、Public Domain、確認日2026-12-05）。
+- The Metropolitan Museum of Art, [The Harvesters](https://www.metmuseum.org/art/collection/search/435809)（作品ID 435809、Public Domain、確認日2026-12-05）。
+
+上記は初稿の参照範囲。各図の画像取得・クレジット照合は取得台帳とレビューで管理する。外部解説の文章を転載せず独自の説明とする。
+
+## 第II部の資料
+
+- [和歌集データベース・百人一首第2首](https://www.waka-chokusen.org/hyaku/shousai.php?num=2)、[NDLレファレンス](https://crd.ndl.go.jp/reference/entry/reference/show?id=1000164414)：持統天皇歌の本文異同。
+- [出雲崎町「良寛の生い立ち」](https://www.town.izumozaki.niigata.jp/kanko/spot/oitachi.html)（2015-03-01）：略歴。
+- [良寛全集 NDL書誌](https://ndlsearch.ndl.go.jp/books/R100000002-I000000781642)、[良寛歌集 校註 NDL書誌](https://ndlsearch.ndl.go.jp/books/R100000002-I000000781931)：書誌・目次のみ。該当歌は未同定。
+- [Wordsworth, I Wandered Lonely as a Cloud](https://www.poetryfoundation.org/poems/45521/i-wandered-lonely-as-a-cloud)：作品情報、原文全文の再照合は未完了。
+- 孟浩然「春暁」：伝世の五言絶句。本文は通行字体、書き下し・試訳は本書。校本との照合はレビュー時に行う。
+- The Metropolitan Museum of Art, [Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms](https://www.metmuseum.org/art/collection/search/54779)（ID 54779、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Waka Poem from Collection of Poems Ancient and Modern with a Design of Moss Ferns](https://www.metmuseum.org/art/collection/search/845139)（ID 845139、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Hokku poem “On a withered branch”](https://www.metmuseum.org/art/collection/search/845147)（ID 845147、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Two-Line Calligraphy (from a poem by General Zhang Xun)](https://www.metmuseum.org/art/collection/search/897142)（ID 897142、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Sudden Rain](https://www.metmuseum.org/art/collection/search/897128)（ID 897128、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [One Hundred Flowers of Spring](https://www.metmuseum.org/art/collection/search/902225)（ID 902225、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Running-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36124)（ID 36124、公式作品ページのPublic Domain表示確認、2026-12-05）。
+- The Metropolitan Museum of Art, [Regular-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36122)（ID 36122、公式作品ページのPublic Domain表示確認、2026-12-05）。
+
+## 第III部の資料
+
+- The Metropolitan Museum of Art, [Yamato-e Painting](https://www.metmuseum.org/ja/essays/yamato-e-painting)：やまと絵と絵巻の概説。
+- The Metropolitan Museum of Art, [Chinese Painting](https://www.metmuseum.org/ja/essays/chinese-painting)：文人画の筆法・書画・題跋の関係。
+- The Metropolitan Museum of Art, [Japanese Writing Boxes](https://www.metmuseum.org/essays/japanese-writing-boxes)：硯箱と蒔絵・文学意匠。
+- 『伊勢物語』第九段（東下り・八橋）：引用した古典の通行本文。校本との異同照合は後続レビューで実施。
+- The Metropolitan Museum of Art, [Channel Markers](https://www.metmuseum.org/art/collection/search/45366)（ID 45366、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Birds and Flowers of the Four Seasons](https://www.metmuseum.org/art/collection/search/44523)（ID 44523、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Irises at Yatsuhashi (Eight Bridges)](https://www.metmuseum.org/art/collection/search/39664)（ID 39664、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Hen and Rooster with Grapevine](https://www.metmuseum.org/art/collection/search/40459)（ID 40459、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Old Trees, Level Distance](https://www.metmuseum.org/art/collection/search/39668)（ID 39668、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Twin Pines, Level Distance](https://www.metmuseum.org/art/collection/search/40508)（ID 40508、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Landscape](https://www.metmuseum.org/art/collection/search/49175)（ID 49175、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Madonna and Child](https://www.metmuseum.org/art/collection/search/438754)（ID 438754、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Madonna and Child Enthroned with Saints](https://www.metmuseum.org/art/collection/search/437372)（ID 437372、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Musicians](https://www.metmuseum.org/art/collection/search/435844)（ID 435844、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Aristotle with a Bust of Homer](https://www.metmuseum.org/art/collection/search/437394)（ID 437394、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Boulevard Montmartre on a Winter Morning](https://www.metmuseum.org/art/collection/search/437310)（ID 437310、Public Domain表示確認、2026-12-05）。
+- [Bridge over a Pond of Water Lilies](https://www.metmuseum.org/art/collection/search/437127)：作品情報のみ。公式APIでisPublicDomain=false、画像は収録しない。
+- The Metropolitan Museum of Art, [Mont Sainte-Victoire and the Viaduct of the Arc River Valley](https://www.metmuseum.org/art/collection/search/435877)（ID 435877、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Marble statue of a kouros (youth)](https://www.metmuseum.org/art/collection/search/253370)（ID 253370、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Thinker](https://www.metmuseum.org/art/collection/search/191811)（ID 191811、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Red Raku Tea Bowl (Chawan)](https://www.metmuseum.org/art/collection/search/63180)（ID 63180、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Vase in Meiping Shape with Phoenix](https://www.metmuseum.org/art/collection/search/42190)（ID 42190、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)](https://www.metmuseum.org/art/collection/search/44916)（ID 44916、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+
+## Wikimedia Commonsへの図版移行
+
+画像の利用条件はファイル単位で確認する。[再利用ガイド](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)、[MediaWiki imageinfo API](https://www.mediawiki.org/wiki/API:Imageinfo)。各図のキャプションと図版台帳に固定したCommonsファイルへのリンクを明記した。PD/CC0のみCIで許容する。所蔵館の作品情報は本文の出典として維持する。画像実体・個別メタデータの取得結果はCIの取得台帳を参照する。
+
+### 第2段階の代替図版・所蔵館情報
+
+旧図版の作品情報リンクは参考資料として保持し、実際の掲載画像は章キャプション・図版台帳を正本とする。
+
+- 中林竹洞：[観瀑山水図](https://www.metmuseum.org/art/collection/search/49024)
+- [宋代建窯茶碗（Cleveland 1956.704）](https://www.clevelandart.org/art/1956.704)
+- 光悦・宗達：[古今和歌集の歌（Detroit 78.69）](https://dia.org/collection/poem-kokin-wakashu-collection-japanese-poems-ancient-and-modern-times/48279)
+- 売茶翁：[寒山「秋月」](https://www.metmuseum.org/art/collection/search/816212)
+- 良寛：[余家有竹林](https://www.metmuseum.org/art/collection/search/816217)、[漢詩六曲屏風](https://www.metmuseum.org/art/collection/search/897129)
+
+## 第IV部の資料
+
+- [国立天文台「二十四節気」](https://eco.mtk.nao.ac.jp/koyomi/faq/24sekki.html)、[二十四節気の定め方](https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FC6F3BDBDBBCDC0E1B5A4A4CEC4EAA4E1CAFD.html)：節気の定義。
+- [国立国会図書館「伊能図」](https://ndlsearch.ndl.go.jp/rnavi/maps/post_601018)、[大日本沿海輿地全図](https://www.ndl.go.jp/exhibit/50/washo_3.html)：上呈年・正本と写しの区別。
+- [National Audubon Society, American Flamingo](https://www.audubon.org/art/birds-of-america/american-flamingo)：鳥類図譜。
+- [The Metropolitan Museum of Art, Astrolabe](https://www.metmuseum.org/art/collection/search/444408)：器具の制作年代と帰属。
+- [蒲原 夜の雪](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-A_Snowy_Evening_at_Kambara_Station_MET_DP122189.jpg)：画像ファイルの出典。
+- [Kunstformen der Natur 第11図 Discoidea](https://commons.wikimedia.org/wiki/File:Haeckel_Discoidea.jpg)：画像ファイルの出典。
+- [American Flamingo](https://commons.wikimedia.org/wiki/File:Audubon-Flamingo.jpg)：画像ファイルの出典。
+- [日本地図（明治11年）](https://commons.wikimedia.org/wiki/File:1878_Meiji_11_Ino_Tadataka_Japanese_Military_Map_of_Japan_-_Geographicus_-_Japan-ino-1878.jpg)：画像ファイルの出典。
+- [Planisphaerium Ptolemaicum](https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg)：画像ファイルの出典。
+- [アストロラーベ](https://commons.wikimedia.org/wiki/File:Astrolabe_of_%E2%80%98Umar_ibn_Yusuf_ibn_%E2%80%98Umar_ibn_%E2%80%98Ali_ibn_Rasul_al-Muzaffari_MET_DP170386.jpg)：画像ファイルの出典。
+- [ウィトルウィウス的人体図](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci-_Vitruvian_Man.JPG)：画像ファイルの出典。
+- [雪の結晶写真の図版](https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg)：画像ファイルの出典。
+
+## 第V部の資料
+
+- [SuttaCentral, SN 56.11](https://suttacentral.net/sn56.11/en/sujato)：四諦と八正道。現代英訳を参照し本文は独自要約。
+- Stanford Encyclopedia of Philosophy: [Buddha](https://plato.stanford.edu/entries/buddha/)、[Japanese Zen Buddhist Philosophy](https://plato.stanford.edu/entries/japanese-zen/)、[Confucius](https://plato.stanford.edu/entries/confucius/)、[Laozi](https://plato.stanford.edu/entries/laozi/)、[Japanese Confucian Philosophy](https://plato.stanford.edu/entries/japanese-confucian/)、[Japanese Philosophy](https://plato.stanford.edu/entries/japanese-philosophy/)、[Plato's Aesthetics](https://plato.stanford.edu/entries/plato-aesthetics/)、[Kant's Aesthetics and Teleology](https://plato.stanford.edu/entries/kant-aesthetics/)、[Stoicism](https://plato.stanford.edu/entries/stoicism/)：概念と歴史の参照先。
+- [中國哲學書電子化計劃『論語』学而](https://ctext.org/analects/xue-er/zh)：冒頭の原文。訳は本書。
+- 鴨長明『方丈記』冒頭：通行本文、校本照合は今後実施。エピクテトス『提要』第1節、アリストテレス『詩学』、プラトン『国家』『饗宴』『パイドン』は原典の章節と訳の精査を後続レビューに残す。
+- [Buddha Preaching the First Sermon at Sarnath](https://commons.wikimedia.org/wiki/File:MET_DP314866.jpg)：図版のファイル出典。
+- [Portrait of Daruma（達磨図）](https://commons.wikimedia.org/wiki/File:Hakuin_Ekaku_-_Portrait_of_Daruma_-_2015.500.9.3_-_Metropolitan_Museum_of_Art.jpg)：図版のファイル出典。
+- [至聖先賢半身像・孔子](https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg)：図版のファイル出典。
+- [老子騎牛図](https://commons.wikimedia.org/wiki/File:Zhang_Lu-Laozi_Riding_an_Ox.jpg)：図版のファイル出典。
+- [アテナイの学堂](https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg)：図版のファイル出典。
+- [ソクラテスの死](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg)：図版のファイル出典。
+- [Vanitas Still Life](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)：図版のファイル出典。
+- [The Three Ages of Man（人生の三世代）](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)：図版のファイル出典。
+
+- [The Met, Buddha Preaching the First Sermon at Sarnath (20.43)](https://www.metmuseum.org/art/collection/search/38123)：11世紀・銘文による彫刻家名。
+- [The Met, The Three Ages of Man (26.83)](https://www.metmuseum.org/art/collection/search/436208)：作品情報。
+- [Mauritshuis, Vanitas Still Life (943)](https://www.mauritshuis.nl/en/our-collection/artworks/943-vanitas-still-life)：現行制作年1630年（Commonsと相違）。
+
+## 第VI部の資料
+
+- Edward S. Morse, *Japanese Homes and Their Surroundings*, [Chapter 3](https://en.wikisource.org/wiki/Japanese_Homes_and_Their_Surroundings/Chapter_3)（図123、原著1880年代）：床の間の史料。
+- [宮内庁・桂離宮](https://kyoto-gosho.kunaicho.go.jp/katsura-rikyu)：書院群と庭園建築、文学との関係。
+- [京都市公式観光情報・龍安寺](https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=482)：石庭の構成。
+- [The Met, Studiolo from the Ducal Palace in Gubbio](https://www.metmuseum.org/art/collection/search/198556)：書斎と寄木細工。
+- [UNESCO, Gagaku](https://ich.unesco.org/en/RL/gagaku-00265)：雅楽の伝承。
+- [Canadian Conservation Institute, Light, ultraviolet and infrared](https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html)：光による劣化。
+- 谷崎潤一郎『陰翳礼讃』（1933〜1934年発表）：作品主題の紹介、本文転載なし。詳細文献照合は後続レビュー。
+- [広い床の間を持つ客間（図123）](https://commons.wikimedia.org/wiki/File:JapanHomes123_GUEST-ROOM%2C_WITH_WIDE_TOKONOMA.jpg)：図版ファイルの出典。
+- [龍安寺石庭](https://commons.wikimedia.org/wiki/File:Ryoanji3361.jpg)：図版ファイルの出典。
+- [ヴェルサイユ庭園図](https://commons.wikimedia.org/wiki/File:Print%2C_Plan_of_Gardens_at_Versailles%2C_1746_%28CH_18425235%29.jpg)：図版ファイルの出典。
+- [インペラートの博物収集室](https://commons.wikimedia.org/wiki/File:RitrattoMuseoFerranteImperato.jpg)：図版ファイルの出典。
+- [天文学者](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg)：図版ファイルの出典。
+- [トリニティ・カレッジ図書館（ダブリン）のロングルーム](https://commons.wikimedia.org/wiki/File:James_Malton_Trinity_College_Library_Dublin.jpg)：図版ファイルの出典。
+- [音楽の稽古](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg)：図版ファイルの出典。
+- [香炉（koro）](https://commons.wikimedia.org/wiki/File:Incense_burner_%28koro%29_MET_DP349121.jpg)：図版ファイルの出典。
+
+## 第VII部の資料
+
+- [e国宝・松林図屏風](https://emuseum.nich.go.jp/detail?content_base_id=100151)：東京国立博物館所蔵品の作者・時代・形式・解説。
+- Canadian Conservation Institute: [Basic care – Works of art on paper](https://www.canada.ca/en/conservation-institute/services/care-objects/paper-books/basic-care-art-paper.html)、[Matting Works on Paper](https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/matting-works-paper.html)、[Caring for paper objects](https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/paper-objects.html)：額装と保存の基本。
+- [文化庁・文化芸術活動に関する法的問題FAQ](https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html?s=09)：私的使用・引用の区別。
+- [Wikimedia Commons: Reusing content outside Wikimedia](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)：ファイル単位での権利確認。
+- [松林図屏風（右隻）](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_right_hand_screen.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [松林図屏風（左隻）](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_left_hand_screen.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [冨嶽三十六景 凱風快晴](https://commons.wikimedia.org/wiki/File:Fine_Wind%2C_Clear_Morning_by_Hokusai_%28Shimane_Art_Museum%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 亀戸梅屋舗](https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_%28Kameido_umeyashiki%29_%28CBL_J_2693%29.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [近江八景 石山秋月](https://commons.wikimedia.org/wiki/File:Hiroshige_Full_moon_over_a_mountain_landscape.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+
+## 第VIII部の資料
+
+- 国土交通省 [原状回復をめぐるトラブルとガイドライン](https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html)、[Q&A](https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html)：通常損耗・契約条件・費用負担の一般的整理。
+- UR都市機構 [賃貸物件のDIY](https://www.ur-net.go.jp/chintai/sp/college/202202/000833.html)、[模様替えと原状回復](https://www.ur-net.go.jp/chintai/sp/college/202001/000457.html)：模様替えの承諾・相談。個別契約や住戸条件は未確認。
+- 消費者庁 [家具やテレビの転倒に気を付けましょう](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_010/)：家庭の転倒事故防止。
+- National Gallery of Art [Art Starters: Mary Cassatt](https://www.nga.gov/educational-resources/art-tales-pre-k/art-starters-mary-cassatt)、[Visiting with Kids](https://www.nga.gov/visit/visiting-kids)：親子鑑賞の活動例。本文の活動案は独自作成。
+- [The Met, Sudden Shower over Shin-Ōhashi Bridge and Atake（JP2522）](https://www.metmuseum.org/art/collection/search/55433)：作品情報（Commons画像由来）。
+- [桜越しに見る富士（Commonsの英語題名による仮訳）](https://commons.wikimedia.org/wiki/File:Mount_Fuji_seen_throught_cherry_blossom.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 大はしあたけの夕立](https://commons.wikimedia.org/wiki/File:%C5%8Chashi_Atake_no_y%C5%ABdachi-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E5%A4%A7%E3%81%AF%E3%81%97%E3%81%82%E3%81%9F%E3%81%91%E3%81%AE%E5%A4%95%E7%AB%8B-Sudden_Shower_over_Shin-%C5%8Chashi_Bridge_and_Atake_%28%C5%8Chashi_Atake_no_y%C5%ABdachi%29%2C_from_the_series_One_Hundred_Famous_Views_of_Edo_%28Meisho_Edo_hyakkei%29_MET_DP130156.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。
+- [名所江戸百景 真間の紅葉 手古那の社 継はし](https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_The_maple_leaves_of_Mama%2C_Tekona_shrine_and_Tsugi_bridge_-_Google_Art_Project.jpg)：図版ファイルの出典（2026-12-05確認、取得時再検査）。

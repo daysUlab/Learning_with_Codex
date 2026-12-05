@@ -1,0 +1,87 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/fetch_images.py
+lang: ja
+book:
+  title: "文化的教養と美意識"
+  subtitle: "芸術・文学・思想から暮らしの空間を考える"
+  author: "Learning with Codex"
+  output-file: cultural-literacy
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部 教養と美意識とは何か"
+      chapters:
+        - chapters/01_literacy.qmd
+        - chapters/02_beauty.qmd
+        - chapters/03_looking.qmd
+        - chapters/04_aesthetics.qmd
+    - part: "第II部 言葉の美"
+      chapters:
+        - chapters/05_waka.qmd
+        - chapters/06_poetry.qmd
+        - chapters/07_ryokan.qmd
+        - chapters/08_calligraphy.qmd
+    - part: "第III部 造形の美"
+      chapters:
+        - chapters/09_japanese_painting.qmd
+        - chapters/10_chinese_painting.qmd
+        - chapters/11_western_painting.qmd
+        - chapters/12_sculpture_crafts.qmd
+    - part: "第IV部 自然と科学の美"
+      chapters:
+        - chapters/13_seasons.qmd
+        - chapters/14_natural_history.qmd
+        - chapters/15_maps_instruments.qmd
+        - chapters/16_math_physics.qmd
+    - part: "第V部 思想と生き方"
+      chapters:
+        - chapters/17_buddhism_zen.qmd
+        - chapters/18_confucian_daoist.qmd
+        - chapters/19_western_philosophy.qmd
+        - chapters/20_life_mortality.qmd
+    - part: "第VI部 空間の美"
+      chapters:
+        - chapters/21_japanese_architecture.qmd
+        - chapters/22_gardens.qmd
+        - chapters/23_intellectual_spaces.qmd
+        - chapters/24_sound_light_scent.qmd
+    - part: "第VII部 知的な装飾と展示の技術"
+      chapters:
+        - chapters/25_choosing_art.qmd
+        - chapters/26_framing_layout.qmd
+        - chapters/27_collecting_preserving.qmd
+        - chapters/28_seasonal_exhibition.qmd
+    - part: "第VIII部 家庭文化をつくる"
+      chapters:
+        - chapters/29_rental_home.qmd
+        - chapters/30_family_children.qmd
+        - chapters/31_annual_exhibition.qmd
+        - chapters/32_lifelong_culture.qmd
+    - references.qmd
+  appendices:
+    - appendices/a_art_catalog.qmd
+    - appendices/b_poetry_catalog.qmd
+    - appendices/c_archives.qmd
+    - appendices/d_timeline.qmd
+    - appendices/e_exhibition_catalog.qmd
+    - appendices/f_rental_guide.qmd
+    - appendices/g_reading.qmd
+    - appendices/h_index.qmd
+format:
+  html:
+    css: styles.css
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex
