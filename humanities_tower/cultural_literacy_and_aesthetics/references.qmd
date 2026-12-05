@@ -102,3 +102,21 @@
 - [The Met, Buddha Preaching the First Sermon at Sarnath (20.43)](https://www.metmuseum.org/art/collection/search/38123)：11世紀・銘文による彫刻家名。
 - [The Met, The Three Ages of Man (26.83)](https://www.metmuseum.org/art/collection/search/436208)：作品情報。
 - [Mauritshuis, Vanitas Still Life (943)](https://www.mauritshuis.nl/en/our-collection/artworks/943-vanitas-still-life)：現行制作年1630年（Commonsと相違）。
+
+## 第VI部の資料
+
+- Edward S. Morse, *Japanese Homes and Their Surroundings*, [Chapter 3](https://en.wikisource.org/wiki/Japanese_Homes_and_Their_Surroundings/Chapter_3)（図123、原著1880年代）：床の間の史料。
+- [宮内庁・桂離宮](https://kyoto-gosho.kunaicho.go.jp/katsura-rikyu)：書院群と庭園建築、文学との関係。
+- [京都市公式観光情報・龍安寺](https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=482)：石庭の構成。
+- [The Met, Studiolo from the Ducal Palace in Gubbio](https://www.metmuseum.org/art/collection/search/198556)：書斎と寄木細工。
+- [UNESCO, Gagaku](https://ich.unesco.org/en/RL/gagaku-00265)：雅楽の伝承。
+- [Canadian Conservation Institute, Light, ultraviolet and infrared](https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html)：光による劣化。
+- 谷崎潤一郎『陰翳礼讃』（1933〜1934年発表）：作品主題の紹介、本文転載なし。詳細文献照合は後続レビュー。
+- [広い床の間を持つ客間（図123）](https://commons.wikimedia.org/wiki/File:JapanHomes123_GUEST-ROOM%2C_WITH_WIDE_TOKONOMA.jpg)：図版ファイルの出典。
+- [龍安寺石庭](https://commons.wikimedia.org/wiki/File:Ryoanji3361.jpg)：図版ファイルの出典。
+- [ヴェルサイユ庭園図](https://commons.wikimedia.org/wiki/File:Print%2C_Plan_of_Gardens_at_Versailles%2C_1746_%28CH_18425235%29.jpg)：図版ファイルの出典。
+- [インペラートの博物収集室](https://commons.wikimedia.org/wiki/File:RitrattoMuseoFerranteImperato.jpg)：図版ファイルの出典。
+- [天文学者](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg)：図版ファイルの出典。
+- [トリニティ・カレッジ図書館（ダブリン）のロングルーム](https://commons.wikimedia.org/wiki/File:James_Malton_Trinity_College_Library_Dublin.jpg)：図版ファイルの出典。
+- [音楽の稽古](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg)：図版ファイルの出典。
+- [香炉（koro）](https://commons.wikimedia.org/wiki/File:Incense_burner_%28koro%29_MET_DP349121.jpg)：図版ファイルの出典。

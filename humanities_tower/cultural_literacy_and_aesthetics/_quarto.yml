@@ -42,6 +42,12 @@ book:
         - chapters/18_confucian_daoist.qmd
         - chapters/19_western_philosophy.qmd
         - chapters/20_life_mortality.qmd
+    - part: "第VI部 空間の美"
+      chapters:
+        - chapters/21_japanese_architecture.qmd
+        - chapters/22_gardens.qmd
+        - chapters/23_intellectual_spaces.qmd
+        - chapters/24_sound_light_scent.qmd
     - references.qmd
 format:
   html:
