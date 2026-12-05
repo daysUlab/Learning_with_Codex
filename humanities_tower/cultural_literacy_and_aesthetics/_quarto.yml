@@ -36,6 +36,12 @@ book:
         - chapters/14_natural_history.qmd
         - chapters/15_maps_instruments.qmd
         - chapters/16_math_physics.qmd
+    - part: "第V部 思想と生き方"
+      chapters:
+        - chapters/17_buddhism_zen.qmd
+        - chapters/18_confucian_daoist.qmd
+        - chapters/19_western_philosophy.qmd
+        - chapters/20_life_mortality.qmd
     - references.qmd
 format:
   html:

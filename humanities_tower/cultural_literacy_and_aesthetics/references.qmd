@@ -83,3 +83,18 @@
 - [アストロラーベ](https://commons.wikimedia.org/wiki/File:Astrolabe_of_%E2%80%98Umar_ibn_Yusuf_ibn_%E2%80%98Umar_ibn_%E2%80%98Ali_ibn_Rasul_al-Muzaffari_MET_DP170386.jpg)：画像ファイルの出典。
 - [ウィトルウィウス的人体図](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci-_Vitruvian_Man.JPG)：画像ファイルの出典。
 - [雪の結晶写真の図版](https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg)：画像ファイルの出典。
+
+## 第V部の資料
+
+- [SuttaCentral, SN 56.11](https://suttacentral.net/sn56.11/en/sujato)：四諦と八正道。現代英訳を参照し本文は独自要約。
+- Stanford Encyclopedia of Philosophy: [Buddha](https://plato.stanford.edu/entries/buddha/)、[Japanese Zen Buddhist Philosophy](https://plato.stanford.edu/entries/japanese-zen/)、[Confucius](https://plato.stanford.edu/entries/confucius/)、[Laozi](https://plato.stanford.edu/entries/laozi/)、[Japanese Confucian Philosophy](https://plato.stanford.edu/entries/japanese-confucian/)、[Japanese Philosophy](https://plato.stanford.edu/entries/japanese-philosophy/)、[Plato's Aesthetics](https://plato.stanford.edu/entries/plato-aesthetics/)、[Kant's Aesthetics and Teleology](https://plato.stanford.edu/entries/kant-aesthetics/)、[Stoicism](https://plato.stanford.edu/entries/stoicism/)：概念と歴史の参照先。
+- [中國哲學書電子化計劃『論語』学而](https://ctext.org/analects/xue-er/zh)：冒頭の原文。訳は本書。
+- 鴨長明『方丈記』冒頭：通行本文、校本照合は今後実施。エピクテトス『提要』第1節、アリストテレス『詩学』、プラトン『国家』『饗宴』『パイドン』は原典の章節と訳の精査を後続レビューに残す。
+- [Buddha Preaching the First Sermon at Sarnath](https://commons.wikimedia.org/wiki/File:MET_DP314866.jpg)：図版のファイル出典。
+- [Portrait of Daruma（達磨図）](https://commons.wikimedia.org/wiki/File:Hakuin_Ekaku_-_Portrait_of_Daruma_-_2015.500.9.3_-_Metropolitan_Museum_of_Art.jpg)：図版のファイル出典。
+- [至聖先賢半身像・孔子](https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg)：図版のファイル出典。
+- [老子騎牛図](https://commons.wikimedia.org/wiki/File:Zhang_Lu-Laozi_Riding_an_Ox.jpg)：図版のファイル出典。
+- [アテナイの学堂](https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg)：図版のファイル出典。
+- [ソクラテスの死](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg)：図版のファイル出典。
+- [Vanitas Still Life](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)：図版のファイル出典。
+- [The Three Ages of Man（人生の三世代）](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)：図版のファイル出典。
