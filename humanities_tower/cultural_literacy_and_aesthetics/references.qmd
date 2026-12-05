@@ -68,3 +68,18 @@
 - 光悦・宗達：[古今和歌集の歌（Detroit 78.69）](https://dia.org/collection/poem-kokin-wakashu-collection-japanese-poems-ancient-and-modern-times/48279)
 - 売茶翁：[寒山「秋月」](https://www.metmuseum.org/art/collection/search/816212)
 - 良寛：[余家有竹林](https://www.metmuseum.org/art/collection/search/816217)、[漢詩六曲屏風](https://www.metmuseum.org/art/collection/search/897129)
+
+## 第IV部の資料
+
+- [国立天文台「二十四節気」](https://eco.mtk.nao.ac.jp/koyomi/faq/24sekki.html)、[二十四節気の定め方](https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FC6F3BDBDBBCDC0E1B5A4A4CEC4EAA4E1CAFD.html)：節気の定義。
+- [国立国会図書館「伊能図」](https://ndlsearch.ndl.go.jp/rnavi/maps/post_601018)、[大日本沿海輿地全図](https://www.ndl.go.jp/exhibit/50/washo_3.html)：上呈年・正本と写しの区別。
+- [National Audubon Society, American Flamingo](https://www.audubon.org/art/birds-of-america/american-flamingo)：鳥類図譜。
+- [The Metropolitan Museum of Art, Astrolabe](https://www.metmuseum.org/art/collection/search/444408)：器具の制作年代と帰属。
+- [蒲原 夜の雪](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-A_Snowy_Evening_at_Kambara_Station_MET_DP122189.jpg)：画像ファイルの出典。
+- [Kunstformen der Natur 第11図 Discoidea](https://commons.wikimedia.org/wiki/File:Haeckel_Discoidea.jpg)：画像ファイルの出典。
+- [American Flamingo](https://commons.wikimedia.org/wiki/File:Audubon-Flamingo.jpg)：画像ファイルの出典。
+- [日本地図（明治11年）](https://commons.wikimedia.org/wiki/File:1878_Meiji_11_Ino_Tadataka_Japanese_Military_Map_of_Japan_-_Geographicus_-_Japan-ino-1878.jpg)：画像ファイルの出典。
+- [Planisphaerium Ptolemaicum](https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg)：画像ファイルの出典。
+- [アストロラーベ](https://commons.wikimedia.org/wiki/File:Astrolabe_of_%E2%80%98Umar_ibn_Yusuf_ibn_%E2%80%98Umar_ibn_%E2%80%98Ali_ibn_Rasul_al-Muzaffari_MET_DP170386.jpg)：画像ファイルの出典。
+- [ウィトルウィウス的人体図](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci-_Vitruvian_Man.JPG)：画像ファイルの出典。
+- [雪の結晶写真の図版](https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg)：画像ファイルの出典。

@@ -30,6 +30,12 @@ book:
         - chapters/10_chinese_painting.qmd
         - chapters/11_western_painting.qmd
         - chapters/12_sculpture_crafts.qmd
+    - part: "第IV部 自然と科学の美"
+      chapters:
+        - chapters/13_seasons.qmd
+        - chapters/14_natural_history.qmd
+        - chapters/15_maps_instruments.qmd
+        - chapters/16_math_physics.qmd
     - references.qmd
 format:
   html:
