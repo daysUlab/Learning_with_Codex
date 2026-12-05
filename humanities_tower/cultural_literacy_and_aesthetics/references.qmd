@@ -28,3 +28,28 @@
 - The Metropolitan Museum of Art, [One Hundred Flowers of Spring](https://www.metmuseum.org/art/collection/search/902225)（ID 902225、公式作品ページのPublic Domain表示確認、2026-12-05）。
 - The Metropolitan Museum of Art, [Running-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36124)（ID 36124、公式作品ページのPublic Domain表示確認、2026-12-05）。
 - The Metropolitan Museum of Art, [Regular-script Calligraphic Couplet](https://www.metmuseum.org/art/collection/search/36122)（ID 36122、公式作品ページのPublic Domain表示確認、2026-12-05）。
+
+## 第III部の資料
+
+- The Metropolitan Museum of Art, [Yamato-e Painting](https://www.metmuseum.org/ja/essays/yamato-e-painting)：やまと絵と絵巻の概説。
+- The Metropolitan Museum of Art, [Chinese Painting](https://www.metmuseum.org/ja/essays/chinese-painting)：文人画の筆法・書画・題跋の関係。
+- The Metropolitan Museum of Art, [Japanese Writing Boxes](https://www.metmuseum.org/essays/japanese-writing-boxes)：硯箱と蒔絵・文学意匠。
+- 『伊勢物語』第九段（東下り・八橋）：引用した古典の通行本文。校本との異同照合は後続レビューで実施。
+- The Metropolitan Museum of Art, [Channel Markers](https://www.metmuseum.org/art/collection/search/45366)（ID 45366、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Birds and Flowers of the Four Seasons](https://www.metmuseum.org/art/collection/search/44523)（ID 44523、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Irises at Yatsuhashi (Eight Bridges)](https://www.metmuseum.org/art/collection/search/39664)（ID 39664、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Hen and Rooster with Grapevine](https://www.metmuseum.org/art/collection/search/40459)（ID 40459、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Old Trees, Level Distance](https://www.metmuseum.org/art/collection/search/39668)（ID 39668、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Twin Pines, Level Distance](https://www.metmuseum.org/art/collection/search/40508)（ID 40508、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Landscape](https://www.metmuseum.org/art/collection/search/49175)（ID 49175、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Madonna and Child](https://www.metmuseum.org/art/collection/search/438754)（ID 438754、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Madonna and Child Enthroned with Saints](https://www.metmuseum.org/art/collection/search/437372)（ID 437372、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Musicians](https://www.metmuseum.org/art/collection/search/435844)（ID 435844、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Aristotle with a Bust of Homer](https://www.metmuseum.org/art/collection/search/437394)（ID 437394、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Bridge over a Pond of Water Lilies](https://www.metmuseum.org/art/collection/search/437127)（ID 437127、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Mont Sainte-Victoire and the Viaduct of the Arc River Valley](https://www.metmuseum.org/art/collection/search/435877)（ID 435877、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Marble statue of a kouros (youth)](https://www.metmuseum.org/art/collection/search/253370)（ID 253370、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [The Thinker](https://www.metmuseum.org/art/collection/search/191811)（ID 191811、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Red Raku Tea Bowl (Chawan)](https://www.metmuseum.org/art/collection/search/63180)（ID 63180、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Vase in Meiping Shape with Phoenix](https://www.metmuseum.org/art/collection/search/42190)（ID 42190、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。
+- The Metropolitan Museum of Art, [Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)](https://www.metmuseum.org/art/collection/search/44916)（ID 44916、作品情報・代表画像の参照先、2026-12-05確認。APIで権利・題名を再照合）。

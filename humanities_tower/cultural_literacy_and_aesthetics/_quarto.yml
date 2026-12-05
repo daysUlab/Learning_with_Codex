@@ -24,6 +24,12 @@ book:
         - chapters/06_poetry.qmd
         - chapters/07_ryokan.qmd
         - chapters/08_calligraphy.qmd
+    - part: "第III部 造形の美"
+      chapters:
+        - chapters/09_japanese_painting.qmd
+        - chapters/10_chinese_painting.qmd
+        - chapters/11_western_painting.qmd
+        - chapters/12_sculpture_crafts.qmd
     - references.qmd
 format:
   html:
