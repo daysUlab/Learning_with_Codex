@@ -55,3 +55,11 @@
 - R34: 松井愛奈（2001）幼児の仲間への働きかけと遊び場面との関連. [J-STAGE](https://www.jstage.jst.go.jp/article/jjep1953/49/3/49_285/_article/-char/ja/)。
 - F04・F05: 瀬野由衣（2022）2〜3歳児は遊びの中でどのように他児と「一緒に」を求め，相互作用しているのか―目標共有の仕方に着目した縦断的観察―. 保育学研究60(1), 33–44. [J-STAGE](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_article/-char/ja/)。
 - N06・F01〜F03の書誌・確認範囲は[実例台帳](research/cases.md)参照。
+
+## 第VIII部追加
+
+- R35: Koudenburg, N., Postmes, T., & Gordijn, E. H. (2011). Disrupting the flow: How brief silences in group conversations affect social needs. *Journal of Experimental Social Psychology*, 47, 512–515. [DOI](https://doi.org/10.1016/j.jesp.2010.12.006)。
+- R36: Koudenburg, N., Gordijn, E. H., & Postmes, T. (2014). More than words: Social validation in close relationships. [DOI](https://doi.org/10.1177/0146167214549945)。
+- R37: Dingemanse, M., Roberts, S. G., Baranova, J., et al. (2015). Universal principles in the repair of communication problems. *PLOS ONE*, 10(9), e0136100. [DOI](https://doi.org/10.1371/journal.pone.0136100)。
+- R38: Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. [DOI](https://doi.org/10.1016/S0065-2601(06)38002-1)。[NCIの著者解説](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions)。
+- R39: Harkin, B., Webb, T. L., Chang, B. P. I., et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. [DOI](https://doi.org/10.1037/bul0000025)。

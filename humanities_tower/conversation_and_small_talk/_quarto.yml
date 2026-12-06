@@ -52,6 +52,12 @@ book:
         - chapters/26_household.qmd
         - chapters/27_infant.qmd
         - chapters/28_peer_play.qmd
+    - part: "第VIII部 難しい場面と練習"
+      chapters:
+        - chapters/29_silence.qmd
+        - chapters/30_conflict.qmd
+        - chapters/31_cases.qmd
+        - chapters/32_practice.qmd
     - references.qmd
 format:
   html:

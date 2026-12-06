@@ -7,5 +7,7 @@
 - [レビュー](REVIEW.md)
 - [根拠台帳](research/evidence.md)
 - [実例台帳](research/cases.md)
+- [練習記録テンプレート](research/practice_log.md)
+- [公開前レビュー計画](research/final_review_plan.md)
 
-第I〜VII部（第1〜28章）の初稿・一次自己レビュー。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render`。生成物はコミットしない。公開・ビルド・CI登録は未実施。
+第I〜VIII部（全32章）の初稿・一次自己レビュー完了。公開前の横断レビュー・ビルドは未完。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render`。生成物はコミットしない。公開・ビルド・CI登録は未実施。

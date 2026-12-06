@@ -27,6 +27,10 @@ for p in chapters:
         assert target.is_file(), target
         ET.parse(target)
 cases = (root / "research/cases.md").read_text(encoding="utf-8")
-ids = re.findall(r"^\| (V\d{2}|N\d{2}|W\d{2}|F\d{2}) \|", cases, re.M)
+ids = re.findall(r"^\| (V\d{2}|N\d{2}|W\d{2}|F\d{2}|D\d{2}) \|", cases, re.M)
 assert len(ids) == len(set(ids)), ids
 print(f"{len(ids)}件の実例台帳ID・図の参照確認")
+
+assert len(chapters) == 32
+assert (root / "research/practice_log.md").is_file()
+assert (root / "research/final_review_plan.md").is_file()
