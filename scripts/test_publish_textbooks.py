@@ -98,7 +98,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
@@ -285,6 +285,33 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site=self.fixture(Path(tmp),"qft")
             (site/"culture").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
+
+    def test_conversation_registration(self):
+        book="conversation"
+        self.assertEqual(p.BOOKS[book], ("humanities_tower/conversation_and_small_talk",
+            "conversation-book.yml", (("conversation-book", "conversation", "conversation-and-small-talk.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book],"conversation / build")
+        self.assertIn("conversation",p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="pull_request",
+                 head_branch="work-conversation-restored-20261206",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/conversation-book.yml",head_sha=sha,
+                 pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-conversation-restored-20261206"}}])
+        job={"name":"build","conclusion":"success","steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        artifacts={"artifacts":[{"name":"conversation-book","expired":False}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[])]}):
+                self.assertIsNone(p.candidate_artifact(run,book,sha,"key"))
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"conversation").mkdir()
             with self.assertRaises(ValueError):
                 p.validate_site("qft",site)
 

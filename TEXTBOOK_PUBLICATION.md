@@ -200,3 +200,9 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 公開キー `culture`、入力 `humanities_tower/cultural_literacy_and_aesthetics/`、個別 `cultural-literacy-book.yml`、artifact `cultural-literacy-book`、共通job `culture / build`。
 - 公開先 `/culture/` と `/culture/cultural-literacy.pdf`、カタログ `textbook_portal/catalog/08-culture.json`。既存7冊のキー・パス・入力ハッシュを維持する。
 - 本体PR #179の最新headの公開候補CI・生成物検査を確認し、merge commitで本体をmainに統合した後にのみ本登録PRをマージする。登録側の個別workflowは本体と完全一致を要求する。共通軽量検査に登録し、暫定専用source workflowは本体統合後に撤去する。
+
+## 第9冊：会話と雑談の科学・実践の登録（準備）
+
+- 公開キー `conversation`、入力 `humanities_tower/conversation_and_small_talk/`、個別 `conversation-book.yml`、artifact `conversation-book`、共通job `conversation / build`。
+- 公開先 `/conversation/`、`/conversation/conversation-and-small-talk.pdf`、カタログ `textbook_portal/catalog/09-conversation.json`。既存8冊のキー・パス・入力ハッシュは維持。
+- 本体PR #182はDraft。利用者の公開承認後にReady化し、最新headの原稿検査、Quarto生成、HTML内部リンク・PDF・表示診断と実際の成果物を確認してmerge commitで統合する。本登録PRはその後にのみマージする。登録PRのCI成功は本体の品質検査に代用しない。個別workflowは本体PRと同一内容を維持する。本体統合後、共通軽量検査登録の反映と暫定専用source workflowの整理を確認する。
