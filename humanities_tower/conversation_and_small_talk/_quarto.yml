@@ -13,6 +13,9 @@ book:
     - part: "第I部 会話を理解する"
       chapters:
         - chapters/01_conversation.qmd
+        - chapters/02_relationships.qmd
+        - chapters/03_modes.qmd
+        - chapters/04_turn_taking.qmd
     - references.qmd
 format:
   html:

@@ -7,3 +7,8 @@
 - Kluger & Malloy (2019). Question Asking as a Dyadic Behavior. <https://pmc.ncbi.nlm.nih.gov/articles/PMC6857721/>
 - Huang et al. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. <https://pubmed.ncbi.nlm.nih.gov/31714109/>
 - Correction to Huang et al. (2025). <https://pubmed.ncbi.nlm.nih.gov/40111841/>
+
+- R02: Brown, P. & Levinson, S. C. (1987). *Politeness: Some Universals in Language Usage*. Cambridge University Press. 枠組みの日本語への適用について [Politeness and honorifics II](https://www.cambridge.org/core/books/abs/japanese/politeness-and-honorifics-ii/6D5B9B6D19B1FFF1F2966D2DD4D906D8) の概要を確認。
+- R03: Clark, H. H. & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on socially shared cognition*, 127–149. <https://doi.org/10.1037/10096-006>。補助解説：[Common Ground](https://oecs.mit.edu/pub/i3s7fym4/release/1/)。
+- R04: Stivers, T. et al. (2009). Universals and cultural variation in turn-taking in conversation. *PNAS*, 106, 10587–10592. <https://pubmed.ncbi.nlm.nih.gov/19553212/>（要旨確認）。
+- 国立国語研究所の公開資料 N01〜N05、動画 V01〜V04 は[実例台帳](research/cases.md)を参照。各章に公開URLと確認範囲を記載。

@@ -13,3 +13,8 @@ for i, p in enumerate(chapters, 1):
 for file in ("index.qmd", "references.qmd", "DESIGN.md", "PROGRESS.md", "REVIEW.md", "research/evidence.md"):
     assert (root / file).is_file(), file
 print(f"{len(chapters)}章の原稿構造確認")
+
+# 第I部の時間差と図の一致
+import runpy
+runpy.run_path(str(root / "scripts/check_timing.py"))
+assert (root / "research/cases.md").is_file()
