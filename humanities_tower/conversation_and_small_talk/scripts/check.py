@@ -1,0 +1,15 @@
+"""軽量な構造検査。研究・本文・表示品質を保証しない。"""
+import re
+from pathlib import Path
+root = Path(__file__).resolve().parents[1]
+cfg = (root / "_quarto.yml").read_text(encoding="utf-8")
+chapters = sorted((root / "chapters").glob("*.qmd"))
+assert chapters
+assert re.findall(r"chapters/\d{2}_\w+\.qmd", cfg) == [f"chapters/{p.name}" for p in chapters]
+for i, p in enumerate(chapters, 1):
+    assert p.name.startswith(f"{i:02d}_")
+    t = p.read_text(encoding="utf-8")
+    assert t.startswith("# ") and "演習と解説" in t
+for file in ("index.qmd", "references.qmd", "DESIGN.md", "PROGRESS.md", "REVIEW.md", "research/evidence.md"):
+    assert (root / file).is_file(), file
+print(f"{len(chapters)}章の原稿構造確認")
