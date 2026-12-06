@@ -1,0 +1,80 @@
+project:
+  type: book
+  output-dir: _book
+lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
+book:
+  title: "会話と雑談の科学・実践"
+  subtitle: "相手・目的・関係に応じた会話行動を学ぶ"
+  author: "Learning with Codex"
+  output-file: conversation-and-small-talk
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部 会話を理解する"
+      chapters:
+        - chapters/01_conversation.qmd
+        - chapters/02_relationships.qmd
+        - chapters/03_modes.qmd
+        - chapters/04_turn_taking.qmd
+    - part: "第II部 会話の基本ムーブ"
+      chapters:
+        - chapters/05_listening.qmd
+        - chapters/06_questions.qmd
+        - chapters/07_responsiveness.qmd
+        - chapters/08_disclosure.qmd
+    - part: "第III部 雑談を始め、広げる"
+      chapters:
+        - chapters/09_opening.qmd
+        - chapters/10_details.qmd
+        - chapters/11_association.qmd
+        - chapters/12_story_closing.qmd
+    - part: "第IV部 面白い会話と掛け合い"
+      chapters:
+        - chapters/13_surprise.qmd
+        - chapters/14_boke_tsukkomi.qmd
+        - chapters/15_joint_humor.qmd
+        - chapters/16_repair_humor.qmd
+    - part: "第V部 職場の会話"
+      chapters:
+        - chapters/17_supervisor.qmd
+        - chapters/18_senior.qmd
+        - chapters/19_client.qmd
+        - chapters/20_junior.qmd
+    - part: "第VI部 対等な関係と社交"
+      chapters:
+        - chapters/21_colleagues.qmd
+        - chapters/22_friends.qmd
+        - chapters/23_groups.qmd
+        - chapters/24_invitations.qmd
+    - part: "第VII部 家庭の会話"
+      chapters:
+        - chapters/25_partner.qmd
+        - chapters/26_household.qmd
+        - chapters/27_infant.qmd
+        - chapters/28_peer_play.qmd
+    - part: "第VIII部 難しい場面と練習"
+      chapters:
+        - chapters/29_silence.qmd
+        - chapters/30_conflict.qmd
+        - chapters/31_cases.qmd
+        - chapters/32_practice.qmd
+    - glossary.qmd
+    - case_catalog.qmd
+    - references.qmd
+format:
+  html:
+    css: styles.css
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex

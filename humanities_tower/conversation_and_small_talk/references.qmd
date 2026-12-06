@@ -1,0 +1,71 @@
+# 参考文献 {.unnumbered}
+
+本文の参照先。原著・抄録・公開解説など確認範囲は各章と実例・資料ガイドに示す。
+
+- Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. *Language*, 50, 696–735. [DOI](https://doi.org/10.2307/412243)
+- Huang, K., et al. (2017). It doesn't hurt to ask: Question-asking increases liking. [PubMed](https://pubmed.ncbi.nlm.nih.gov/28447835/)
+- Kluger & Malloy (2019). Question Asking as a Dyadic Behavior. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6857721/)
+- Huang et al. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. [PubMed](https://pubmed.ncbi.nlm.nih.gov/31714109/)
+- Correction to Huang et al. (2025). [PubMed](https://pubmed.ncbi.nlm.nih.gov/40111841/)
+
+- R02: Brown, P. & Levinson, S. C. (1987). *Politeness: Some Universals in Language Usage*. Cambridge University Press. 枠組みの日本語への適用について [Politeness and honorifics II](https://www.cambridge.org/core/books/abs/japanese/politeness-and-honorifics-ii/6D5B9B6D19B1FFF1F2966D2DD4D906D8) の概要を確認。
+- R03: Clark, H. H. & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on socially shared cognition*, 127–149. [DOI](https://doi.org/10.1037/10096-006)。補助解説：[Common Ground](https://oecs.mit.edu/pub/i3s7fym4/release/1/)。
+- R04: Stivers, T. et al. (2009). Universals and cultural variation in turn-taking in conversation. *PNAS*, 106, 10587–10592. [PubMed](https://pubmed.ncbi.nlm.nih.gov/19553212/)（要旨確認）。
+- 国立国語研究所の公開資料 N01〜N05、動画 V01〜V04 は[実例台帳](case_catalog.qmd)を参照。各章に公開URLと確認範囲を記載。
+
+## 第II・III部追加
+
+- R05: Weger, H., Castle Bell, G., Minei, E. M., & Robinson, M. C. (2014). The relative effectiveness of active listening in initial interactions. *International Journal of Listening*, 28, 13–31. [大学掲載要旨](https://stars.library.ucf.edu/scopus2010/9657/)。
+- R06: Gable, S. L., Reis, H. T., Impett, E. A., & Asher, E. R. (2004). What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events. [要旨](https://pubmed.ncbi.nlm.nih.gov/15301629/)。
+- R07: Collins, N. L., & Miller, L. C. (1994). Self-disclosure and liking: A meta-analytic review. [要旨](https://pubmed.ncbi.nlm.nih.gov/7809308/)。
+- R08: Sandstrom, G. M., & Dunn, E. W. (2014). Social interactions and well-being: The surprising power of weak ties. [要旨](https://pubmed.ncbi.nlm.nih.gov/24769739/)。同著者のカフェ研究 Is efficiency overrated? [DOI](https://doi.org/10.1177/1948550613502990)。
+- R09: Kardas, M., Kumar, A., & Epley, N. (2022). Overly shallow? Miscalibrated expectations create a barrier to deeper conversation. [要旨](https://pubmed.ncbi.nlm.nih.gov/34591541/)。
+- R10: Talking about things: Image-based topical talk and intimacy in video-mediated family communication (2017). [DOI](https://doi.org/10.1075/prag.27.3.04zou)。公開検索抜粋を確認。
+- R11: Mastroianni, A. M. et al. (2021). Do conversations end when people want them to? [要旨](https://pubmed.ncbi.nlm.nih.gov/33649209/)。
+- R12: Towards a working definition of conversational narrative. *Narrative in English Conversation*. [Cambridge公開抜粋](https://www.cambridge.org/core/books/narrative-in-english-conversation/towards-a-working-definition-of-conversational-narrative/8914D891DFE0744DA4B05ABBACC845A2)。
+- R13: Schegloff, E. A., & Sacks, H. (1973). Opening up closings. *Semiotica*, 8, 289–327. [ISCAアーカイブ](https://www.conversationanalysis.org/schegloff-media-archive/opening-up-closings-1973/)。
+- 質問研究の2025年訂正文を確認：[PubMed](https://pubmed.ncbi.nlm.nih.gov/40111841/)、[監査・訂正資料の公開先](https://osf.io/rymv8/)（データ再分析未実施）。2019年批判と[著者応答の大学掲載要旨](https://www.hks.harvard.edu/publications/it-helps-ask-cumulative-benefits-asking-follow-questions)を併記。
+
+## 第IV・V部追加
+
+- R14: McGraw, A. P., & Warren, C. (2010). Benign violations: Making immoral behavior funny. [DOI](https://doi.org/10.1177/0956797610376073)。
+- R15: 河瀬彰宏（2025）. 漫才台本の構成分析：M-1グランプリにおける高評価パターンの抽出. 計量国語学, 35(3), 54–69. [DOI](https://doi.org/10.24701/mathling.35.3_54)。
+- R16: 漫才のボケに対するツッコミ動作の時間構造 (2013). [J-STAGE会議要旨](https://www.jstage.jst.go.jp/article/wii/2/0/2_15/_article/-char/ja/)。
+- R17: Bitterly, T. B., Brooks, A. W., & Schweitzer, M. E. (2017). Risky business: When humor increases and decreases status. [PubMed](https://pubmed.ncbi.nlm.nih.gov/27831701/)。
+- R18: Keltner, D., et al. (2001). Just teasing: A conceptual analysis and empirical review. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11316012/)。関連：[階層・親密関係のからかい研究 (1998)](https://pubmed.ncbi.nlm.nih.gov/9866185/)。
+- R19: Lewicki, R. J., Polin, B., & Lount, R. B. (2016). An exploration of the structure of effective apologies. [公開要旨](https://ncmr.lps.library.cmu.edu/article/id/264/)。
+- R20: 厚生労働省. [職場におけるハラスメントの防止のために](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/seisaku06/index.html)（2026-12-06確認）。
+- R21: Brooks, A. W., Gino, F., & Schweitzer, M. E. (2015). Smart people ask for (my) advice: Seeking advice boosts perceptions of competence. [DOI](https://doi.org/10.1287/mnsc.2014.2054)。
+- R22: Itani, O. S., Goad, E. A., & Jaramillo, F. (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales? [大学公開要旨](https://scholarworks.utrgv.edu/marketing_fac/98/)。
+- R23: Edmondson, A. (1999). Psychological safety and learning behavior in work teams. [Harvard公開書誌・要旨](https://dash.harvard.edu/entities/publication/13a7b031-0fdd-45ec-a7e0-2b80e2bc679f)。
+- R24: Nembhard, I. M., & Edmondson, A. C. (2006). Making it safe: The effects of leader inclusiveness and professional status on psychological safety and improvement efforts in health care teams. [DOI](https://doi.org/10.1002/job.413)。
+- W01〜W06は[実例台帳](case_catalog.qmd)を参照。
+
+## 第VI・VII部追加
+
+- R25: Hall, J. A. (2019; online 2018). How many hours does it take to make a friend? [DOI](https://doi.org/10.1177/0265407518761225)。
+- R26: Boothby, E. J., Cooney, G., Sandstrom, G. M., & Clark, M. S. (2018). The liking gap in conversations. [DOI](https://doi.org/10.1177/0956797618783714)。
+- R27: Egbert, M. M. (1997). Schisming: The collaborative transformation from a single conversation to multiple conversations. [DOI](https://doi.org/10.1207/s15327973rlsi3001_1)。
+- R28: Givi, J., & Kirk, C. P. (2024). Saying no: The negative ramifications from invitation declines are less severe than we think. [PubMed](https://pubmed.ncbi.nlm.nih.gov/38079463/)。
+- R29: Givi et al. (online 2025). Self-invitation hesitation: How and why people fail to ask to join the plans of others. [DOI](https://doi.org/10.1177/01461672251324232)。
+- R30: Gable, S. L., Gonzaga, G. C., & Strachman, A. (2006). Will you be there for me when things go right? [PubMed](https://pubmed.ncbi.nlm.nih.gov/17059309/)。
+- R31: Daminger, A. (2019). The cognitive dimension of household labor. [DOI](https://doi.org/10.1177/0003122419859007)。
+- R32: Schrodt, P., Witt, P. L., & Shimkowski, J. R. (2014). A meta-analytical review of the demand/withdraw pattern of interaction and its associations with individual, relational, and communicative outcomes. [DOI](https://doi.org/10.1080/03637751.2013.813632)。
+- R33: Romeo, R. R., et al. (2018). Beyond the 30-million-word gap: Children's conversational exposure is associated with language-related brain function. [DOI](https://doi.org/10.1177/0956797617742725)。
+- R34: 松井愛奈（2001）幼児の仲間への働きかけと遊び場面との関連. [J-STAGE](https://www.jstage.jst.go.jp/article/jjep1953/49/3/49_285/_article/-char/ja/)。
+- F04・F05: 瀬野由衣（2022）2〜3歳児は遊びの中でどのように他児と「一緒に」を求め，相互作用しているのか―目標共有の仕方に着目した縦断的観察―. 保育学研究60(1), 33–44. [J-STAGE](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_article/-char/ja/)。
+- N06・F01〜F03の書誌・確認範囲は[実例台帳](case_catalog.qmd)参照。
+
+## 第VIII部追加
+
+- R35: Koudenburg, N., Postmes, T., & Gordijn, E. H. (2011). Disrupting the flow: How brief silences in group conversations affect social needs. *Journal of Experimental Social Psychology*, 47, 512–515. [DOI](https://doi.org/10.1016/j.jesp.2010.12.006)。
+- R36: Koudenburg, N., Gordijn, E. H., & Postmes, T. (2014). More than words: Social validation in close relationships. [DOI](https://doi.org/10.1177/0146167214549945)。
+- R37: Dingemanse, M., Roberts, S. G., Baranova, J., et al. (2015). Universal principles in the repair of communication problems. *PLOS ONE*, 10(9), e0136100. [DOI](https://doi.org/10.1371/journal.pone.0136100)。
+- R38: Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. [DOI](https://doi.org/10.1016/S0065-2601(06)38002-1)。[NCIの著者解説](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions)。
+- R39: Harkin, B., Webb, T. L., Chang, B. P. I., et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. [DOI](https://doi.org/10.1037/bul0000025)。
+
+## 横断レビュー追加
+
+- 肖潔（2021）「知人関係における日本語の交感発話の特徴―会話開始部を中心に―」日本語用論学会第24回大会発表論文集第17号、pp.193–196. [公開論文集](https://pragmatics.gr.jp/content/files/proceedings/Proceedings_17_2022.pdf#page=208)。X01・X03〜X05。誌面表記年、例番号と会話IDを用いている。
+- 小磯花絵ほか（2023）「『日本語日常会話コーパス』設計と構築」『国立国語研究所論集』24、pp.153–168. [コーパスの公開方式・指定引用文献](https://www2.ninjal.ac.jp/conversation/cejc.html)。本書は公開ページおよび既刊研究中の事例を利用し、契約が必要なコーパス本体は取得していない。
+- ボイクマン総子（2021）[反対意見はどのように伝えるのがいいのでしょうか](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-110/)（N07、初出2005年）。

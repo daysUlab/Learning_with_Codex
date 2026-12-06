@@ -1,0 +1,25 @@
+name: 会話と雑談 原稿構造検査
+on:
+  push:
+    branches: ['work-conversation-restored-20261206']
+    paths:
+      - 'humanities_tower/conversation_and_small_talk/**'
+      - '.github/workflows/conversation-source.yml'
+permissions:
+  contents: read
+concurrency:
+  group: conversation-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: humanities_tower/conversation_and_small_talk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 教材固有の原稿検査
+        run: python3 scripts/check.py
