@@ -58,6 +58,8 @@ book:
         - chapters/30_conflict.qmd
         - chapters/31_cases.qmd
         - chapters/32_practice.qmd
+    - glossary.qmd
+    - case_catalog.qmd
     - references.qmd
 format:
   html:

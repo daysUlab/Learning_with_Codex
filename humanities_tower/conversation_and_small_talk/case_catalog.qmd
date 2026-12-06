@@ -1,0 +1,69 @@
+# 実例・資料ガイド {.unnumbered}
+
+本文に登場する資料IDから出典へたどれるようにしました。Vは公開動画由来の分析メモ、Nは国語研等の公開資料、Wは職場・接客の研究、Fは家庭・子供の研究・教育資料、Dは多言語自然会話研究、Xは日本語自然会話の公開論文中の事例です。すべてが逐語会話ではありません。原音未照合の動画は要約であり、掲載順は会話の時刻順とは限りません。
+
+- **V01** [橘ひなの・柊ツルギ・赤見かるびのApex雑談切り抜き](https://youtu.be/J9Fr1WeT_yQ)（2026-07-24取得メモの詳細要約・分析。鼻のビーズ、ゲームへの復帰。原音未確認。主な章：1,3）
+
+- **V02** [橘ひなの・藍沢エマ・柊ツルギの距離感雑談](https://youtu.be/d-C0ezaG7Ls)（2026-07-24取得メモの詳細要約。呼称、絵、誘い。原音未確認。主な章：2）
+
+- **V03** [夢野あかりらのタコパ・グローブの雑談](https://youtu.be/UCs8Ea9y4A4)（2026-08-25取得メモの詳細要約。断り、共同作業、趣味。原音未確認。主な章：2,3）
+
+- **V04** [橘ひなの・渡会雲雀・卯月コウ・白雪レイドの雑談](https://youtu.be/WKuBI1QdE2w)（2026-07-28取得メモの詳細要約。漫画、知識差、返信。原音未確認。主な章：3）
+
+- **N01** [聞いていることの示し方](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-111/)（公開解説本文。主な章：1,4）
+
+- **N02** [CEJC 転記テキスト仕様](https://www2.ninjal.ac.jp/conversation/cejc/transcript.html)（発話単位・転記単位の掲載表、タグ仕様。スーパーの会話。音声未聴取。主な章：1,4）
+
+- **N03** [そうっすの使い方](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-219/)（公開解説の検索抜粋。体育会系クラブの研究。主な章：2）
+
+- **N04** [上司の呼称と内外関係](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-133/)（公開解説の検索抜粋。主な章：2）
+
+- **N05** [言語学を語ろう①](https://kotoba.ninjal.ac.jp/digest/15-1/d-15-01/)（公開対談本文、フィラー・相槌・1958年録音への言及。主な章：4）
+
+- **V05** [柊ツルギのnosh案件・食レポ](https://youtu.be/_s7NYpHjV1c)（2026-07-24取得メモ、詳細要約。広告案件。原音未確認。主な章：9,10,12）
+
+- **V06** [若槻千夏か柊ツルギかクイズ](https://youtu.be/J3OZQqDcWeI)（2026-08-01取得メモ、詳細要約。過去発言・体験談。原音未確認。主な章：12）
+
+- **V07** [ボドカ・Biju・柊ツルギのApex雑談](https://youtu.be/PFozNDKB2Qk)（2026-08-01取得メモ、詳細要約。比喩・繰り返し・ゲーム復帰。原音未確認。主な章：11,12）
+
+- **V08** [猫屋敷美紅のスマートフォン雑談](https://youtu.be/Lr2F9BbgxUM)（2026-09-13取得メモの詳細要約。生活場面と判断。商品仕様は検証対象外。原音未確認。主な章：8,10）
+
+- **V09** [猫屋敷美紅の現代文化とサブスク](https://youtu.be/_u7HHC07Izc)（2026-09-13取得メモの詳細要約・話し方分析・自動字幕冒頭抜粋。原音未確認。主な章：9,11）
+
+- **W01** [横山（2025）マネジメントにおけるメタ学習](https://doi.org/10.11225/cs.2024.053)（実際のIT企業の会話。PDF抽出テキストp.97〜99、表6。ページ画像取得失敗、要約のみ。主な章：17,20）
+
+- **W02** [服部（2021）職場の雑談における話題の選択](https://www.jstage.jst.go.jp/article/jlem/28/1/28_36/_article/-char/ja)（IT企業3社の日越社員の自然会話。公開要旨、逐語データ未確認。主な章：17）
+
+- **W03** [髙橋亜里沙：日本の職場における上司のからかいに対して初めて気づいたと表すこと](https://emca.jp/archives/3756)（研究例会報告本文。日本企業の面談・会議・ランチの録音録画の分析報告。逐語データ未確認。主な章：16）
+
+- **W04** [チッターラーラック（2023）タイ人日本語話者による普通体の使用実態と文脈](https://doi.org/10.32252/tcg.20.0_131)（研究発表要旨本文。上司・部下役のロールプレイ、自然会話と区別。主な章：18）
+
+- **W05** [日本型クリエイティブ・サービスの理論分析とグローバル展開に向けた適用研究](https://www.jstage.jst.go.jp/article/serviceology/2/2/2_16/_html/-char/ja)（公開本文5.2節、鮨屋4店舗の会話分析の紹介。主な章：19）
+
+- **W06** [山内ら（2015）ルーチンの達成における説明可能性](https://www.jstage.jst.go.jp/article/soshikikagaku/49/2/49_53/_article/-char/ja/)（クリーニング店と顧客の会話分析。公開要旨のみ。主な章：19）
+
+- **N06** [CEJC会話一覧](https://www2.ninjal.ac.jp/conversation/cejc/convList.html)（T023_001,005,009,013の公開メタデータ。会話本文未取得。主な章：23,25）
+
+- **F01** [夫婦は自分たちの対話様態をどう相互評価しているか（2024）](https://www.jstage.jst.go.jp/article/jsaislud/100/0/100_143/_article/-char/ja/)（68組の夫婦ペア質問紙、抄録本文。結果詳細・会話逐語データ未確認。主な章：25,26）
+
+- **F02** [How Caregivers Can Boost Young Brains](https://www.gse.harvard.edu/ideas/usable-knowledge/17/11/how-caregivers-can-boost-young-brains)（Harvard公開解説本文、足を指す子の説明用例。実測事例ではない。主な章：27）
+
+- **F03** [子どもの日常会話における丁寧体使用（2025）](https://www.jstage.jst.go.jp/article/mathling/35/3/35_131/_article/-char/ja)（CEJC-Child 10人約50時間、公開抄録本文。発話原文未確認。主な章：27）
+
+- **F04** [瀬野（2022）事例1](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_pdf#page=4)（PDF抽出テキストp.36、紙を振る相互模倣。要約。主な章：28）
+
+- **F05** [瀬野（2022）事例3](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_pdf#page=5)（PDF抽出テキストp.37、犬のまねとトンネル役。画像取得失敗、逐語引用を除き要約に限定。主な章：28）
+
+- **D01** [Dingemanse et al. (2015), Fig 1・Results](https://doi.org/10.1371/journal.pone.0136100)（CC BY公開HTML本文、修復開始の三分類、図1説明。原録音・補足データ未照合。会話例の働きを要約。主な章：30）
+
+- **N07** [ボイクマン総子：反対意見の伝え方](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-110/)（2021年公開、2005年初出。公開解説本文。説明例は実測発話ではない。主な章：8）
+
+- **X01** [肖潔（2021）例(8)、T016_003](https://pragmatics.gr.jp/content/files/proceedings/Proceedings_17_2022.pdf#page=209)（p.194、夫婦の録画開始時、発話082。公開PDF抽出テキスト確認。ページ画像・原映像未取得。主な章：9,25,31）
+
+- **X03** [肖潔（2021）例(11)、S001_006](https://pragmatics.gr.jp/content/files/proceedings/Proceedings_17_2022.pdf#page=209)（pp.194–195、祝賀会、発話034。公開PDF抽出テキスト確認。ページ画像・原映像未取得。主な章：23）
+
+- **X04** [肖潔（2021）例(13)、T015_003](https://pragmatics.gr.jp/content/files/proceedings/Proceedings_17_2022.pdf#page=210)（p.195、取引先の打合せ。抽出テキストから要約。ページ画像・原映像未取得。主な章：9,19,31）
+
+- **X05** [肖潔（2021）例(14)、K004_010](https://pragmatics.gr.jp/content/files/proceedings/Proceedings_17_2022.pdf#page=210)（pp.195–196、歯科医院。抽出テキストから要約。ページ画像・原映像未取得。主な章：19）
+
+参照範囲は刊行物や公開資料により異なります。本文で研究の結果と本書の応用提案を区別しています。

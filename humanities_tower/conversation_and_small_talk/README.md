@@ -9,5 +9,7 @@
 - [実例台帳](research/cases.md)
 - [練習記録テンプレート](research/practice_log.md)
 - [公開前レビュー計画](research/final_review_plan.md)
+- [読者向け用語索引](glossary.qmd)
+- [読者向け実例・資料ガイド](case_catalog.qmd)
 
-第I〜VIII部（全32章）の初稿・一次自己レビュー完了。公開前の横断レビュー・ビルドは未完。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render`。生成物はコミットしない。公開・ビルド・CI登録は未実施。
+第I〜VIII部（全32章）の初稿・一次自己レビュー完了。横断レビュー第1回を実施（自然会話、相手別比較、索引の増補）。公開前の原版照合・ビルドは未完。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render` と `python3 scripts/check_rendered.py`。生成物はコミットしない。公開・ビルド・CI登録は未実施。
