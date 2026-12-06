@@ -1,0 +1,219 @@
+# 数式索引 {.unnumbered}
+
+代表式を初出章順に並べる。記号は章内で定義する（例えばSは第1章で探索時間、第4章では生存関数、Dは第11章で部分問題の費用、第16章で期限）。添字と単位、仮定を確認してから使用する。
+
+## 1. 総評価時間
+
+$$
+T=S+H+\frac{2d}{v}
+$$
+
+条件：探索Sは階移動を含まない。全項秒。第6章の定義と区別。 参照：[第1章](chapters/01_parking.qmd)。
+
+## 2. 追加探索の期待費用
+
+$$
+E[T_{\mathrm{search}}]=60+50p+300(1-p)
+$$
+
+条件：成功・失敗費用はこの例のみ。 参照：[第1章](chapters/01_parking.qmd)。
+
+## 3. 条件付き確率
+
+$$
+P(A\mid D)=\frac{P(A\cap D)}{P(D)}
+$$
+
+条件：分母正。 参照：[第2章](chapters/02_probability.qmd)。
+
+## 4. ベイズ公式
+
+$$
+P(A\mid D)=\frac{P(D\mid A)P(A)}{P(D\mid A)P(A)+P(D\mid A^c)P(A^c)}
+$$
+
+条件：二状態、観測の周辺確率が正。 参照：[第2章](chapters/02_probability.qmd)。
+
+## 5. 有限最適停止
+
+$$
+V_n=\min(F,c+p\min(a,V_{n-1})+(1-p)V_{n-1})
+$$
+
+条件：固定代替F、残り0回V0=F。 参照：[第3章](chapters/03_optimal_stopping.qmd)。
+
+## 6. 指数生存関数
+
+$$
+S(t)=e^{-\alpha t},\quad E[T]=1/\alpha
+$$
+
+条件：率一定・正。 参照：[第4章](chapters/04_stochastic_process.qmd)。
+
+## 7. 最初の出庫
+
+$$
+P(M>t)=e^{-m\alpha t}
+$$
+
+条件：独立同率m区画。 参照：[第4章](chapters/04_stochastic_process.qmd)。
+
+## 8. 二状態遷移
+
+$$
+q(t)=\pi+(q(0)-\pi)e^{-(\alpha+\beta)t},\quad\pi=\frac{\alpha}{\alpha+\beta}
+$$
+
+条件：率は時間の逆数。 参照：[第4章](chapters/04_stochastic_process.qmd)。
+
+## 9. 階の空車確率
+
+$$
+P(\text{空車あり})=1-\prod_i(1-q_i)
+$$
+
+条件：区画独立。 参照：[第5章](chapters/05_multilevel_search.qmd)。
+
+## 10. 標本平均と標準誤差
+
+$$
+\widehat\mu=N^{-1}\sum_iY_i,\quad \mathrm{SE}=\sigma/\sqrt N
+$$
+
+条件：独立同分布・有限分散。 参照：[第6章](chapters/06_monte_carlo.qmd)。
+
+## 11. 有限Bellman式
+
+$$
+V_n(s)=\min_{a\in\mathcal A(s)}[c(s,a)+\sum_{s'}P(s'\mid s,a)V_{n-1}(s')]
+$$
+
+条件：終端価値と許容行動。 参照：[第7章](chapters/07_dynamic_programming.qmd)。
+
+## 12. 信念予測
+
+$$
+b^-(x')=\sum_xP(x'\mid x,a)b(x)
+$$
+
+条件：状態遷移。 参照：[第8章](chapters/08_partial_observation.qmd)。
+
+## 13. 信念更新
+
+$$
+b^+(x')=\frac{O(o\mid x',a)b^-(x')}{\sum_yO(o\mid y,a)b^-(y)}
+$$
+
+条件：観測確率正。 参照：[第8章](chapters/08_partial_observation.qmd)。
+
+## 14. 最悪平均と最大後悔
+
+$$
+\min_a\max_\theta C(a,\theta),\quad R(a,\theta)=C(a,\theta)-\min_{a'}C(a',\theta)
+$$
+
+条件：有限候補内比較。 参照：[第9章](chapters/09_robust_optimization.qmd)。
+
+## 15. Littleの法則とM/M/1
+
+$$
+L=\lambda W,\quad W=\frac1{\mu-\lambda}
+$$
+
+条件：後式は安定なM/M/1、到着率は処理率未満。 参照：[第10章](chapters/10_queues_and_routes.qmd)。
+
+## 16. 更新間隔の残余待ち
+
+$$
+E[W]=\frac{E[H^2]}{2E[H]}
+$$
+
+条件：定常無作為時刻、有限二次モーメント。 参照：[第10章](chapters/10_queues_and_routes.qmd)。
+
+## 17. 巡回順序DP
+
+$$
+D(U,j)=\min_{i\in U\setminus\{j\}}[D(U\setminus\{j\},i)+d(i,j)]
+$$
+
+条件：移動一定、期限なし。 参照：[第11章](chapters/11_scheduling.qmd)。
+
+## 18. 右打切り指数率
+
+$$
+\widehat\alpha=\frac{\sum_i\delta_i}{\sum_it_i}
+$$
+
+条件：独立非情報的打切り、観測時間正。 参照：[第12章](chapters/12_model_validation.qmd)。
+
+## 19. Kaplan–Meier
+
+$$
+\widehat S(t)=\prod_{u_j\le t}(1-d_j/n_j)
+$$
+
+条件：事象時点のリスク集合。 参照：[第12章](chapters/12_model_validation.qmd)。
+
+## 20. 許容行動のみの比較
+
+$$
+a^*(s)\in\arg\min_{a\in\mathcal A_{\mathrm{allowed}}(s)} C(s,a)
+$$
+
+条件：安全は計算の外で確認、空集合なら解なし。 参照：[第13章](chapters/13_safety_constraints.qmd)。
+
+## 21. 共通障害付き通信
+
+$$
+P(C)=(1-q)[1-(1-p_1)(1-p_2)]
+$$
+
+条件：障害なし条件で独立。 参照：[第14章](chapters/14_family_and_travel.qmd)。
+
+## 22. 候補到着時刻
+
+$$
+T_i=\max(G_i,R_i,C_i)+d_i
+$$
+
+条件：事後計算、条件維持。 参照：[第14章](chapters/14_family_and_travel.qmd)。
+
+## 23. 単一資源不足
+
+$$
+L=(\min(T,G,H)-B)_+
+$$
+
+条件：一定消費、途中補給なし。 参照：[第15章](chapters/15_home_resources.qmd)。
+
+## 24. 期待資源不足
+
+$$
+E[L]=\int_B^{\min(G,H)}S(t)\,dt
+$$
+
+条件：固定G,H、上限>B。 参照：[第15章](chapters/15_home_resources.qmd)。
+
+## 25. 計画余裕
+
+$$
+\widehat D-t-\widehat L-m
+$$
+
+条件：架空の時間窓。安全判定ではない。 参照：[第16章](chapters/16_flood_deadlines.qmd)。
+
+## 26. 容量制約
+
+$$
+\sum_jx_{ij}(t)\le1,\qquad\sum_ix_{ij}(t)\le K_j(t)
+$$
+
+条件：世帯枠のモデル。 参照：[第17章](chapters/17_compound_disasters.qmd)。
+
+## 27. 対応差の標準誤差
+
+$$
+\mathrm{SE}(\overline D)=s_D/\sqrt M
+$$
+
+条件：M独立世界。世界内の世帯を独立扱いしない。 参照：[第18章](chapters/18_synthesis.qmd)。

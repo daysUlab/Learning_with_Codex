@@ -1,0 +1,200 @@
+name: 教科書差分ビルド・Pages公開
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'physics_tower/12_quantum_field_theory/**'
+      - 'logic_tower/06_logic_and_analysis/**'
+      - '.github/workflows/build_qft_book.yml'
+      - 'scripts/publish_textbooks.py'
+      - 'scripts/test_publish_textbooks.py'
+      - 'scripts/render_textbook_portal.py'
+      - 'textbook_portal/**'
+      - '.github/workflows/build_logic_book.yml'
+      - '.github/workflows/qft-book.yml'
+      - 'physics_tower/astrophysics_and_cosmology/**'
+      - '.github/workflows/astrophysics-book.yml'
+      - '.github/workflows/cosmic-physics-book.yml'
+      - 'physics_tower/neutrino_and_matter_origin/**'
+      - '.github/workflows/neutrino-matter-book.yml'
+      - 'math_tower/everyday_decision_optimization/**'
+      - 'db_tower/05_database_theory/**'
+      - 'humanities_tower/cultural_literacy_and_aesthetics/**'
+      - '.github/workflows/everyday-decision-book.yml'
+      - '.github/workflows/database-theory-book.yml'
+      - '.github/workflows/cultural-literacy-book.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/astrophysics-book.yml'
+      - '.github/workflows/cosmic-physics-book.yml'
+      - '.github/workflows/qft-book.yml'
+      - '.github/workflows/build_logic_book.yml'
+      - '.github/workflows/neutrino-matter-book.yml'
+      - '.github/workflows/everyday-decision-book.yml'
+      - '.github/workflows/database-theory-book.yml'
+      - '.github/workflows/cultural-literacy-book.yml'
+      - '.github/workflows/textbook-source-check.yml'
+      - 'scripts/check_textbook_sources.py'
+      - '.github/workflows/build_qft_book.yml'
+      - 'scripts/publish_textbooks.py'
+      - 'scripts/test_publish_textbooks.py'
+      - 'scripts/render_textbook_portal.py'
+      - 'textbook_portal/**'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: 全教科書を再生成する
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: textbook-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      qft: ${{ steps.plan.outputs.qft }}
+      logic: ${{ steps.plan.outputs.logic }}
+      cosmic: ${{ steps.plan.outputs.cosmic }}
+      cosmic_physics: ${{ steps.plan.outputs.cosmic_physics }}
+      neutrino: ${{ steps.plan.outputs.neutrino }}
+      decision: ${{ steps.plan.outputs.decision }}
+      database: ${{ steps.plan.outputs.database }}
+      culture: ${{ steps.plan.outputs.culture }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 公開ロジックの回帰試験
+        run: |
+          python3 scripts/test_publish_textbooks.py
+          python3 physics_tower/astrophysics_and_cosmology/scripts/check_cross_volume.py
+      - id: plan
+        if: github.event_name != 'pull_request'
+        name: 入力ハッシュと保存済み生成物を照合
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: python3 scripts/publish_textbooks.py plan
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: publication-plan
+          path: publication-plan.json
+  build:
+    needs: plan
+    if: needs.plan.outputs.qft == 'build'
+    uses: ./.github/workflows/qft-book.yml
+  logic:
+    needs: plan
+    if: needs.plan.outputs.logic == 'build'
+    uses: ./.github/workflows/build_logic_book.yml
+  cosmic:
+    needs: plan
+    if: needs.plan.outputs.cosmic == 'build'
+    uses: ./.github/workflows/astrophysics-book.yml
+  cosmic_physics:
+    needs: plan
+    if: needs.plan.outputs.cosmic_physics == 'build'
+    uses: ./.github/workflows/cosmic-physics-book.yml
+  neutrino:
+    needs: plan
+    if: needs.plan.outputs.neutrino == 'build'
+    uses: ./.github/workflows/neutrino-matter-book.yml
+  decision:
+    needs: plan
+    if: needs.plan.outputs.decision == 'build'
+    uses: ./.github/workflows/everyday-decision-book.yml
+  database:
+    needs: plan
+    if: needs.plan.outputs.database == 'build'
+    uses: ./.github/workflows/database-theory-book.yml
+  culture:
+    needs: plan
+    if: needs.plan.outputs.culture == 'build'
+    uses: ./.github/workflows/cultural-literacy-book.yml
+  assemble:
+    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision, database, culture]
+    if: always() && !cancelled() && needs.plan.result == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      partial: ${{ steps.assemble.outputs.partial }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: publication-plan
+      - id: assemble
+        name: 八冊の生成物を検証して統合（失敗した系統は旧版）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QFT_RESULT: ${{ needs.build.result }}
+          LOGIC_RESULT: ${{ needs.logic.result }}
+          COSMIC_RESULT: ${{ needs.cosmic.result }}
+          COSMIC_PHYSICS_RESULT: ${{ needs.cosmic_physics.result }}
+          NEUTRINO_RESULT: ${{ needs.neutrino.result }}
+          DECISION_RESULT: ${{ needs.decision.result }}
+          DATABASE_RESULT: ${{ needs.database.result }}
+          CULTURE_RESULT: ${{ needs.culture.result }}
+        run: python3 scripts/publish_textbooks.py assemble
+      - name: 教科書ポータルの生成とリンク検査
+        run: python3 scripts/render_textbook_portal.py site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication-versions
+          path: site/textbook-versions.json
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+  deploy:
+    if: always() && !cancelled() && needs.assemble.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: assemble
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: 八冊の公開と版を確認
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${SITE_URL%/}"
+          for i in $(seq 1 10); do
+            version=$(curl -fsSL --max-time 20 "$base/textbook-version.txt?v=$GITHUB_SHA" || true)
+            if [ "$version" = "$GITHUB_SHA" ]; then break; fi
+            sleep 10
+          done
+          test "$version" = "$GITHUB_SHA"
+          curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
+          grep -q "教科書ライブラリ" portal.html
+          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf /database-theory/ /database-theory/database-theory.pdf /culture/ /culture/cultural-literacy.pdf; do
+            curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
+          done
+  report:
+    needs: [assemble, deploy]
+    if: always() && !cancelled() && needs.assemble.result == 'success' && needs.deploy.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 一部旧版での公開を明示
+        env:
+          PARTIAL: ${{ needs.assemble.outputs.partial }}
+        run: |
+          if [ "$PARTIAL" = true ]; then
+            echo "::error::一部教科書はビルド失敗のため旧版を保持。textbook-versions.jsonを確認。"
+            exit 1
+          fi

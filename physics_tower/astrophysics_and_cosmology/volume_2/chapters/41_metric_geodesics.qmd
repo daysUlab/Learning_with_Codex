@@ -1,0 +1,231 @@
+# 第41章　計量と測地線 {#sec-41 .unnumbered}
+
+::: {.callout-note title="この章で学ぶ理由"}
+第30章では重力を物体に働く力として記述し、第39章では時計の固有時を計量から求めました。第40章で学んだ座標変換とテンソルを使えば、計量そのものから自由落下の方程式を求められます。ブラックホールを回る星も、重力で曲がる光も、同じ方法で軌道を計算できるようになることが本章の目標です。
+:::
+
+## 41.1　直線運動を極座標で表す {.unnumbered}
+
+第40章の極座標では、同じ角度差でも半径によって実際の距離が変わりました。ここでは平坦な平面で
+
+$$
+ds^2=dr^2+r^2d\theta^2
+$$
+
+という計量を考えます。直交座標で $x=2,\ y=t$ と無次元化して表した直線運動は
+
+$$
+r(t)=\sqrt{4+t^2},\qquad
+\theta(t)=\arctan(t/2)
+$$
+
+となります。半径・角度の速度は一定ではありません。これは力が働いたからではなく、座標の基底が変わるからです。
+
+![直線とその極座標表示。模式図。](../figures/41_polar_path.svg){#fig-41-polar-path width=85%}
+
+## 41.2　経路全体から微分方程式を取り出す {.unnumbered}
+
+第29章では与えられた運動方程式を解きました。今度は経路を入力として数値を返す積分から運動方程式を求めます。経路のパラメータを $\lambda$ とし、ドットを $d/d\lambda$ とします。
+
+$$
+L=\frac12g_{ij}(x)\dot x^i\dot x^j,
+\qquad S[x]=\int_{\lambda_1}^{\lambda_2}L\,d\lambda.
+$$
+
+$L$ はLagrangian、$S$ は作用です。平坦な直交座標で $\lambda=t$ なら $L$ は単位質量あたりの運動エネルギーです。
+
+端点を固定して経路を微小量 $\delta x^i$ だけ変形します。第40章の全微分を適用すると、一次の変化は
+
+$$
+\delta S=\int\left(
+\frac{\partial L}{\partial x^i}\delta x^i+
+\frac{\partial L}{\partial\dot x^i}\delta\dot x^i
+\right)d\lambda.
+$$
+
+第二項を部分積分します。端点で $\delta x^i=0$ なので境界項は消えます。
+
+$$
+\delta S=\int\left(
+\frac{\partial L}{\partial x^i}-
+\frac{d}{d\lambda}\frac{\partial L}{\partial\dot x^i}
+\right)\delta x^i d\lambda.
+$$
+
+任意の微小変形に対して一次変化が0なら、括弧内は0です（変分法の基本補題を借ります）。
+
+$$
+\frac{d}{d\lambda}\frac{\partial L}{\partial\dot x^i}
+-\frac{\partial L}{\partial x^i}=0.
+$$
+
+これがEuler–Lagrange方程式です。停留とは一次の変化が0という意味であり、あらゆる経路の中で大域的に最小とは限りません。二次形式の作用を用いると、アフィンパラメータで表した測地線が得られます。
+
+![端点を固定し、候補経路を少し変形する。模式図。](../figures/41_variation.svg){#fig-41-variation width=85%}
+
+## 41.3　計量から測地線方程式を導く {.unnumbered}
+
+前節の作用に計量を代入します。第40章の縮約規約を使えば
+
+$$
+\frac{\partial L}{\partial\dot x^i}=g_{ij}\dot x^j,
+\qquad
+\frac{\partial L}{\partial x^i}=\frac12\partial_i g_{jk}\dot x^j\dot x^k.
+$$
+
+一つ目の式を経路に沿って微分すると
+
+$$
+\frac{d}{d\lambda}(g_{ij}\dot x^j)
+=g_{ij}\ddot x^j+\partial_k g_{ij}\dot x^k\dot x^j.
+$$
+
+速度の積について添字を対称化し、逆計量 $g^{mi}$ を掛けると
+
+$$
+\ddot x^m+\Gamma^m_{jk}\dot x^j\dot x^k=0,
+$$
+
+$$
+\Gamma^m_{jk}=\frac12g^{mi}
+(\partial_jg_{ik}+\partial_kg_{ij}-\partial_i g_{jk}).
+$$
+
+これが測地線方程式とChristoffel記号です。計量を知れば運動方程式の係数を求められます。極座標では $g^{rr}=1,\ g^{\theta\theta}=1/r^2$ であり、非零成分は
+
+$$
+\Gamma^r_{\theta\theta}=-r,\qquad
+\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=1/r.
+$$
+
+例えば最初の成分は $-\partial_r(r^2)/2=-r$ です。従って
+
+$$
+\ddot r-r\dot\theta^2=0,\qquad
+\ddot\theta+2\dot r\dot\theta/r=0.
+$$
+
+第41.1節の直線では $\dot r=t/r,\ \ddot r=4/r^3,\ \dot\theta=2/r^2,\ \ddot\theta=-4t/r^4$ なので、両方の方程式を満たします。平面で接続係数が非零でも直線運動を再現できました。
+
+![計量から接続係数を求め、極座標の測地線方程式を作る。模式図。](../figures/41_connection.svg){#fig-41-connection width=85%}
+
+## 41.4　共変微分で基底の変化を補う {.unnumbered}
+
+第40.7節で普通の偏微分はベクトルのテンソル変換則を満たさないと確認しました。計量と整合し、ねじれを持たないLevi-Civita接続を採用すると、上付き成分と下付き成分の共変微分は
+
+$$
+\nabla_jV^i=\partial_jV^i+\Gamma^i_{jk}V^k,
+$$
+
+$$
+\nabla_jw_i=\partial_jw_i-\Gamma^k_{ji}w_k.
+$$
+
+極座標で直交座標の一定ベクトル $(1,0)$ を表すと $V^r=\cos\theta,\ V^\theta=-\sin\theta/r$ です。偏微分は0ではありませんが、
+
+$$
+\begin{aligned}
+\nabla_\theta V^r
+&=-\sin\theta-r(-\sin\theta/r)=0,\\
+\nabla_rV^\theta
+&=\sin\theta/r^2-\sin\theta/r^2=0.
+\end{aligned}
+$$
+
+残りの二成分も同様に0になります。基底の変化を補正すると一定ベクトルを正しく認識できます。
+
+経路に沿う平行移動の条件は
+
+$$
+\frac{DV^\mu}{d\lambda}=
+\frac{dV^\mu}{d\lambda}+
+\Gamma^\mu_{\nu\rho}\dot x^\nu V^\rho=0.
+$$
+
+$V^\mu=\dot x^\mu$ とすれば測地線方程式になります。Levi-Civita接続では計量の共変微分が0で、平行移動で内積が保たれます。
+
+![直交座標では一定の矢印でも極座標成分は場所で変わる。模式図。](../figures/41_parallel.svg){#fig-41-parallel width=85%}
+
+## 41.5　時空の測地線と自由落下 {.unnumbered}
+
+第39章の固有時を位置依存の時空計量へ拡張します。$x^0=ct$、符号は $(-,+,+,+)$ とします。
+
+$$
+ds^2=g_{\mu\nu}dx^\mu dx^\nu,\qquad
+d\tau=\sqrt{-ds^2}/c
+$$
+
+（時間的世界線）。非重力的な力や自己重力を無視した試験粒子は時間的測地線を進むという物理的入力を採用します。固有時を経路パラメータにすれば
+
+$$
+\frac{d^2x^\mu}{d\tau^2}
++\Gamma^\mu_{\nu\rho}
+\frac{dx^\nu}{d\tau}\frac{dx^\rho}{d\tau}=0.
+$$
+
+時間的測地線は固定端点間の固有時を停留させます。十分近い端点間では局所的に最大となります。光の固有時は0なので別のアフィンパラメータを使い、光的測地線の条件 $g_{\mu\nu}\dot x^\mu\dot x^\nu=0$ と運動方程式を解きます。
+
+## 41.6　弱い重力場でNewton力学へ戻る {.unnumbered}
+
+第30章の加速度を再現できるか確認します。静的・弱重力場でNewtonポテンシャル $\Phi$ を用い
+
+$$
+g_{00}\simeq-(1+2\Phi/c^2)
+$$
+
+と置きます。空間計量の主要項を $\delta_{ij}$、時間空間の交差項を0とします。$|\Phi|/c^2\ll1$ で粒子が低速なら $dt/d\tau\simeq1$ であり、
+
+$$
+\Gamma^i_{00}\simeq-\frac12\partial_i g_{00}
+=\partial_i\Phi/c^2.
+$$
+
+測地線方程式の主要項から
+
+$$
+\frac{d^2x^i}{dt^2}\simeq-c^2\Gamma^i_{00}
+=-\partial_i\Phi.
+$$
+
+$\Phi=-GM/r$ なら半径方向加速度は $-GM/r^2$ です。Newton重力に戻ります。
+
+同じ計量で静止時計は
+
+$$
+\frac{d\tau}{dt}\simeq
+\sqrt{1+2\Phi/c^2}\simeq1+\Phi/c^2.
+$$
+
+地表付近の高さ差 $h$ では $\Delta\Phi\simeq gh$ なので、高い時計ほど速く進みます。$g=9.81$ m/s²、$h=100$ m では相対差約 $1.09\times10^{-14}$、1日で約0.94 nsです。地球の回転・速度差・高度による重力変化を無視した弱重力計算です。
+
+![地表近くでの静止時計の1日あたりの差。一定重力の理論計算。](../figures/41_clocks.svg){#fig-41-clocks width=85%}
+
+二次形式の作用から得た測地線方程式はアフィンパラメータを使います。パラメータを非線形に変更すると接ベクトルに比例する追加項が現れます。光の場合も固有時の代わりに適切なアフィンパラメータを選びます。
+
+## 41.7　次章へ：本当に曲がっているとは何か {.unnumbered}
+
+計量が与えられれば、自由落下や光の経路を計算できます。しかし極座標でも接続が非零でした。座標によって生じる見かけの効果と、取り除けない曲率を区別しなければなりません。次章では平面と球面を計算して比較し、潮汐力へ接続します。
+
+## 演習と解答 {.unnumbered}
+
+1. 極座標で $r=4$ の二種類の非零接続係数を求める。
+2. 平坦な直交座標の測地線方程式を求める。
+3. 極座標で角度一定の測地線の $r(t)$ を求める。
+4. $\Phi=-GM/r$ から半径方向加速度を求める。
+5. 高さ差10 mの静止時計の1日あたりの差を求める。
+6. 光に固有時をパラメータとして使えない理由は何か。
+7. 接続が非零でも曲率が0になり得る理由は何か。
+
+**解答**
+
+1. $-4,\ 1/4$（座標に対応する単位を含む）。
+2. $\ddot x^i=0$。
+3. $r=at+b$（原点を避ける範囲）。
+4. $-\partial_r\Phi=-GM/r^2$。
+5. $86400gh/c^2\simeq9.43\times10^{-11}$ s、約0.094 ns。
+6. 光的世界線では固有時が変化しないため。
+7. 平坦な平面でも極座標の基底が位置によって変わるため。
+
+## 参考資料・計算条件 {.unnumbered}
+
+David Tong, [Geodesics in Spacetime](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S1.html)、[Introducing Riemannian Geometry](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S3.html) の作用・接続・測地線の公開講義を確認（2026-11-30）。極座標の数値例・時計差は本書の計算。測地線原理は物理的入力であり、弱重力計量と場の方程式の整合は第43章で確認する。

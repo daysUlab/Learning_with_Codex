@@ -1,0 +1,85 @@
+project:
+  type: book
+  output-dir: _book
+
+lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
+number-sections: false
+book:
+  title: "高校数学から解き明かす宇宙物理学"
+  subtitle: "宇宙のロマンを数学で再現する"
+  author: "Learning with Codex"
+  output-file: cosmic-physics
+  search: true
+  downloads: [pdf]
+  repo-url: https://github.com/daysUlab/Learning_with_Codex
+  chapters:
+    - index.qmd
+    - part: "第Ⅰ部　数学と数値計算"
+      chapters:
+        - chapters/27_functions_scales.qmd
+        - chapters/28_vectors_calculus.qmd
+        - chapters/29_differential_equations.qmd
+    - part: "第Ⅱ部　古典力学と光の観測"
+      chapters:
+        - chapters/30_newton_gravity.qmd
+        - chapters/31_energy_angular_momentum.qmd
+        - chapters/32_waves_optics_spectroscopy.qmd
+    - part: "第Ⅲ部　熱・恒星・惑星の物理"
+      chapters:
+        - chapters/33_thermodynamics_blackbody.qmd
+        - chapters/34_fluid_hydrostatic_equilibrium.qmd
+        - chapters/35_nuclear_fusion.qmd
+        - chapters/36_quantum_statistics.qmd
+        - chapters/37_planetary_energy_balance.qmd
+    - part: "第Ⅳ部　特殊相対論と時空の数学"
+      chapters:
+        - chapters/38_special_relativity.qmd
+        - chapters/39_minkowski_spacetime.qmd
+        - chapters/40_multivariable_tensors.qmd
+        - chapters/41_metric_geodesics.qmd
+        - chapters/42_riemann_curvature.qmd
+    - part: "第Ⅴ部　一般相対論と強重力天体"
+      chapters:
+        - chapters/43_einstein_equations.qmd
+        - chapters/44_schwarzschild.qmd
+        - chapters/45_black_hole_orbits.qmd
+        - chapters/46_kerr_spacetime.qmd
+        - chapters/47_relativistic_stellar_structure.qmd
+        - chapters/48_gravitational_waves.qmd
+    - part: "第Ⅵ部　数理宇宙論"
+      chapters:
+        - chapters/49_flrw_geometry.qmd
+        - chapters/50_friedmann_equations.qmd
+        - chapters/51_thermal_history.qmd
+        - chapters/52_structure_formation.qmd
+        - chapters/53_dark_energy.qmd
+        - chapters/54_future_cosmology.qmd
+    - part: "第Ⅶ部　量子場・ブラックホール熱力学・物理の限界"
+      chapters:
+        - chapters/55_quantum_fields_curved_spacetime.qmd
+        - chapters/56_black_hole_thermodynamics.qmd
+        - chapters/57_limits_modern_physics.qmd
+  appendices:
+    - roadmap.qmd
+    - glossary.qmd
+    - formula_index.qmd
+    - references.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    toc-depth: 1
+    include-in-header: japanese.tex

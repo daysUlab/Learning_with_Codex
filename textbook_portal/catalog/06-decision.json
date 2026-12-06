@@ -1,0 +1,21 @@
+{
+  "id": "decision",
+  "group": "decision",
+  "category": "数学・意思決定",
+  "series": "日常の数理モデル",
+  "title": "日常の意思決定と行動最適化",
+  "subtitle": "駐車場の探索から災害時の避難まで",
+  "description": "条件付き確率、最適停止、動的計画法から待ち行列・備蓄・施設容量へ。仮想研究の再現計算とモデルの限界を学ぶ。災害時は公的指示と安全確保を優先する。",
+  "level": "高校数学から数理モデルへ",
+  "status": "第1版",
+  "topics": [
+    "確率・最適停止",
+    "動的計画法",
+    "シミュレーション",
+    "災害時の意思決定"
+  ],
+  "html": "decision/",
+  "pdf": "decision/everyday-decision.pdf",
+  "motif": "E[T] → min",
+  "color": "teal"
+}

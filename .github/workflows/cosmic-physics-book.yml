@@ -1,0 +1,105 @@
+name: 宇宙物理後編 HTML・PDF 検証
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+    paths:
+      - 'physics_tower/astrophysics_and_cosmology/volume_2/**'
+      - '.github/workflows/cosmic-physics-book.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: 公開候補の原稿コミット確認
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          workflow="${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}"
+          workflow="${workflow%@*}"
+          case "$workflow" in .github/workflows/*.yml) ;; *) exit 1;; esac
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- "$workflow"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: 日本語PDF環境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk librsvg2-bin ffmpeg poppler-utils python3-pil
+          kpsewhich fontawesome5.sty
+      - name: 後編HTML・PDFの生成
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: |
+          python3 scripts/check.py
+          quarto render
+          test -s _book/index.html
+          test -s _book/cosmic-physics.pdf
+          test -s _book/chapters/27_functions_scales.html
+          test -s _book/chapters/28_vectors_calculus.html
+          test -s _book/chapters/29_differential_equations.html
+          test -s _book/chapters/30_newton_gravity.html
+          test -s _book/chapters/31_energy_angular_momentum.html
+          test -s _book/chapters/32_waves_optics_spectroscopy.html
+          test -s _book/chapters/33_thermodynamics_blackbody.html
+          test -s _book/chapters/34_fluid_hydrostatic_equilibrium.html
+          test -s _book/chapters/35_nuclear_fusion.html
+          test -s _book/chapters/36_quantum_statistics.html
+          test -s _book/chapters/37_planetary_energy_balance.html
+          test -s _book/chapters/38_special_relativity.html
+          test -s _book/chapters/39_minkowski_spacetime.html
+          test -s _book/chapters/40_multivariable_tensors.html
+          test -s _book/chapters/41_metric_geodesics.html
+          test -s _book/chapters/42_riemann_curvature.html
+          test -s _book/chapters/43_einstein_equations.html
+          test -s _book/chapters/44_schwarzschild.html
+          test -s _book/chapters/45_black_hole_orbits.html
+          test -s _book/chapters/46_kerr_spacetime.html
+          test -s _book/chapters/47_relativistic_stellar_structure.html
+          test -s _book/chapters/48_gravitational_waves.html
+          test -s _book/chapters/49_flrw_geometry.html
+          test -s _book/chapters/50_friedmann_equations.html
+          test -s _book/chapters/51_thermal_history.html
+          test -s _book/chapters/52_structure_formation.html
+          test -s _book/chapters/53_dark_energy.html
+          test -s _book/chapters/54_future_cosmology.html
+          test -s _book/chapters/55_quantum_fields_curved_spacetime.html
+          test -s _book/chapters/56_black_hole_thermodynamics.html
+          test -s _book/chapters/57_limits_modern_physics.html
+          pdfinfo _book/cosmic-physics.pdf
+      - name: 後編全図版のHTML検査とPDFレビュー用画像生成
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_figures.py
+      - name: 後編PDFの文字座標診断
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_pdf_layout.py
+      - name: 後編HTML全ページの内部リンク検査
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: /usr/bin/python3 scripts/check_html.py
+      - name: 後編HTMLの3画面幅ブラウザ診断
+        continue-on-error: true
+        working-directory: physics_tower/astrophysics_and_cosmology/volume_2
+        run: |
+          python3 -m venv "$RUNNER_TEMP/physics-browser"
+          "$RUNNER_TEMP/physics-browser/bin/pip" install playwright
+          "$RUNNER_TEMP/physics-browser/bin/python" scripts/check_html.py --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cosmic-physics-figure-review
+          path: physics_tower/astrophysics_and_cosmology/volume_2/_figure_review/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cosmic-physics-book
+          path: physics_tower/astrophysics_and_cosmology/volume_2/_book/
+          if-no-files-found: error

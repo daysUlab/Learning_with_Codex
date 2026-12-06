@@ -1,0 +1,20 @@
+{
+  "id": "logic",
+  "group": "logic",
+  "category": "数学・論理学",
+  "series": "数学基礎論",
+  "title": "高校数学から学ぶ数理論理学と超準解析",
+  "subtitle": "完全性・ブール値解析・強制法へ",
+  "description": "命題論理と集合から超実数、無限小による解析、ブール値宇宙、集合論の独立性へ。",
+  "level": "高校数学から専門へ",
+  "status": "全章初稿あり",
+  "topics": [
+    "論理",
+    "超準解析",
+    "集合論"
+  ],
+  "html": "logic/",
+  "pdf": "logic/logic.pdf",
+  "motif": "∀ ε > 0",
+  "color": "teal"
+}

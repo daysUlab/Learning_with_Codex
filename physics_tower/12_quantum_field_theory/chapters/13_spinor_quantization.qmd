@@ -1,0 +1,488 @@
+# スピノルとフェルミ粒子
+
+::: {.callout-note title="この章で学ぶ理由"}
+スカラー場だけでは電子のスピンや排他原理を表せないため、Dirac場と反交換関係を導入し、電子・反粒子の状態と伝播を構成できるようにします。
+:::
+
+## スピン1/2の場を作る
+
+スカラー場の計算が成功しても、それだけで電子のスピンや排他原理は説明できません。第11章の粒子分類に戻り、スピン1/2の状態を時空全体で記述できる場を構成します。
+
+前章の実スカラー場はスピン0の粒子を記述しました。電子のようなスピン1/2の粒子を記述するには、第9章のスピノルを時空の各点に割り当てる必要があります。
+
+この章では、自然単位系 c=ℏ=1、計量 $\eta=\operatorname{diag}(1,-1,-1,-1)$ を使い、質量 m>0 の自由Dirac場を構成します。まず古典的な波動方程式を考え、次に場の量子化へ進みます。
+
+## エネルギーを一次の微分で表す
+
+Schrödinger方程式のように状態の一階時間微分から発展を求めながら、相対論的なエネルギー関係も満たしたいと考えます。普通の数では二次式の平方根を一次式にできませんが、交換しない行列なら交差項を消せる可能性があります。
+
+相対論的な質量殻は
+
+$$
+E^2=\boldsymbol p^2+m^2
+$$
+
+です。第3章のSchrödinger方程式では初期状態だけで時間発展が決まりました。Klein–Gordon方程式では場の初期値と時間微分が必要です。$E=\sqrt{\boldsymbol p^2+m^2}$ をそのまま微分演算子にすると平方根の中に微分が入り、局所的な有限階の微分方程式として扱いにくくなります。そこで行列で質量殻の平方根を作ります。Klein–Gordon方程式は時間について二階ですが、量子力学の Schrödinger 方程式のような一階の時間発展を持つ線形な方程式を探してみます。空間微分についても一階とする仮定のもとで、
+
+$$
+i\partial_t\psi=H_D\psi,\qquad
+H_D=-i\boldsymbol\alpha\cdot\nabla+\beta m
+$$ {#eq-dirac-hamiltonian}
+ 
+と置きます。$\alpha_i,\beta$ は定数行列です。平面波では $H_D=\boldsymbol\alpha\cdot\boldsymbol p+\beta m$ です。欲しいのは任意の運動量について相対論的な質量殻を再現する行列です。特定の運動量でだけ一致しても意味がないので、運動量の各べきの係数を比較します。未知の行列について二乗を展開すると、
+
+$$
+H_D^2=\sum_i\alpha_i^2p_i^2+
+\sum_{i<j}(\alpha_i\alpha_j+\alpha_j\alpha_i)p_ip_j+
+m\sum_i(\alpha_i\beta+\beta\alpha_i)p_i+m^2\beta^2
+$$
+
+です。任意の運動量について $(\boldsymbol p^2+m^2)I$ と一致するには交差項が0、二乗の係数が I なので、
+
+$$
+\{\alpha_i,\alpha_j\}=2\delta_{ij}I,\qquad
+\{\alpha_i,\beta\}=0,\qquad \beta^2=I
+$$
+
+を得ます。ここで反交換子は
+
+$$
+\{A,B\}=AB+BA
+$$
+
+です。交換子とは異なり、順序を交換した積を足します。
+
+Pauli行列は三つの互いに反交換する行列を与えますが、二次元複素行列のままでは第四の非零行列を追加できません。任意の2×2複素行列は $B=b_0I+\sum_i b_i\sigma_i$ と展開できます。第9章の積の公式から $\{B,\sigma_i\}=2b_0\sigma_i+2b_iI$ です。すべての i で0なら全係数が0です。互いに反交換し二乗がIとなる三つのエルミートな2×2行列もPauli行列と同じ構造を持ちます。四次元の表現なら、
+
+$$
+\alpha_i=
+\begin{pmatrix}
+0&\sigma_i\\
+\sigma_i&0
+\end{pmatrix},\qquad
+\beta=
+\begin{pmatrix}
+I_2&0\\
+0&-I_2
+\end{pmatrix}
+$$
+
+と取れます。各ブロックは二次元行列です。普通の行列積と同じ方法で
+
+$$
+\alpha_i\beta=\begin{pmatrix}0&-\sigma_i\\\sigma_i&0\end{pmatrix},
+\qquad\beta\alpha_i=\begin{pmatrix}0&\sigma_i\\-\sigma_i&0\end{pmatrix}
+$$
+
+なので和は0です。$\alpha_i\alpha_j=\operatorname{diag}(\sigma_i\sigma_j,\sigma_i\sigma_j)$ から残りも確認できます。
+
+## ガンマ行列と共変な方程式
+
+時間成分と空間成分を別々に扱う形から、ローレンツ変換の下で整合する形へ進みます。ガンマ行列は新しい自由なパラメータではなく、先ほどの行列の反交換関係を時空の計量と一緒に表す道具です。
+
+$\gamma^0=\beta$、$\gamma^i=\beta\alpha_i$ と定義します。すると
+
+$$
+\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4
+$$ {#eq-clifford}
+
+を満たします。この関係をClifford代数と呼びます。@eq-dirac-hamiltonian の左から $\gamma^0$ を掛ければ、
+
+$$
+(i\gamma^\mu\partial_\mu-m)\psi=0
+$$ {#eq-dirac-equation}
+
+となります。これがDirac方程式です。この章ではガンマ行列と四元微分の縮約を明示します。$\gamma^0$ の二乗は I ですが、$\gamma^i=\beta\alpha_i$ では反交換の符号により $(\gamma^i)^2=-I$ です。
+
+微分同士は交換するため、和の添字を入れ替えると $\gamma^\mu\gamma^\nu\partial_\mu\partial_\nu=\frac12\{\gamma^\mu,\gamma^\nu\}\partial_\mu\partial_\nu=\Box I$ です。質量と微分の交差項も相殺します。すなわち、
+
+$$
+(i\gamma^\mu\partial_\mu+m)
+(i\gamma^\nu\partial_\nu-m)
+=-(\Box+m^2)I_4
+$$
+
+です。Dirac方程式の各成分はKlein–Gordon方程式を満たします。しかし逆に、四つの任意のKlein–Gordon解を並べただけではDirac方程式を満たすとは限りません。一階の方程式が成分間の関係を制約します。
+
+## 平面波解と正・負の周波数
+
+方程式が得られたら、どんなエネルギーとスピンの波が許されるかを調べます。平面波を入れれば微分が運動量の掛け算に変わり、問題は有限の連立方程式になります。負周波数を捨てずに残すことが後で反粒子につながります。
+
+正周波数の解を $\psi(x)=u_s(p)e^{-ip\cdot x}$ とすると、
+
+$$
+(\gamma^\mu p_\mu-m)u_s(p)=0
+$$
+
+となります。負周波数の解 $\psi(x)=v_s(p)e^{ip\cdot x}$ は
+
+$$
+(\gamma^\mu p_\mu+m)v_s(p)=0
+$$
+
+を満たします。どちらもここでは $p^0=E_{\boldsymbol p}>0$ としています。
+
+静止系では $H_D=m\beta$ なので、固有値は +m と −m がそれぞれ二つあります。一般の正周波数スピノルを二成分ずつ $(\xi,\zeta)^{\mathsf T}$ に分け、$H_Du=Eu$ を成分に直すと、
+
+$$
+(E-m)\xi=(\boldsymbol\sigma\cdot\boldsymbol p)\zeta,\qquad
+(E+m)\zeta=(\boldsymbol\sigma\cdot\boldsymbol p)\xi
+$$
+
+です。第二式を ζ について解き第一式に戻すと $(\boldsymbol\sigma\cdot\boldsymbol p)^2=\boldsymbol p^2I$ により質量殻と一致します。負周波数側も二成分の連立式で解けます。二成分の正規直交基底を $\chi_s$ とすると、一般の運動量に対する一つの規約は
+
+$$
+u_s(p)=\sqrt{E+m}
+\begin{pmatrix}
+\chi_s\\
+\frac{\boldsymbol\sigma\cdot\boldsymbol p}{E+m}\chi_s
+\end{pmatrix}
+$$
+
+$$
+v_s(p)=\sqrt{E+m}
+\begin{pmatrix}
+\frac{\boldsymbol\sigma\cdot\boldsymbol p}{E+m}\chi_s\\
+\chi_s
+\end{pmatrix}
+$$
+
+です。係数 $\sqrt{E+m}$ は $u^\dagger u=2E$ という規格化から決まります。実際 $(E+m)[1+\boldsymbol p^2/(E+m)^2]=2E$ です。負周波数側も同じノルムです。反粒子のスピン基底の選び方には規約の自由があります。
+
+![自由Dirac Hamiltonianの正・負のエネルギー枝。各運動量で二重に縮退する。](../figures/dirac_branches.png){#fig-dirac-branches}
+
+::: {.callout-note title="数値例：z方向へ運動するスピノル"}
+m=2、$p_z=3$、$p_x=p_y=0$ とします。E=√13≈3.606 です。上向きの二成分基底を選ぶと、u の成分は第1成分と第3成分だけが非零になります。下側成分と上側成分の比は 3/(√13+2)≈0.535 です。
+
+全成分の二乗和で割った下側成分の割合は $(E-m)/(2E)\simeq0.223$ です。これは反粒子が22.3%混ざっているという意味ではありません。正周波数の一粒子モードの内部成分比です。
+:::
+
+![運動量の増加とともに正エネルギースピノルの下側成分の割合が増える。](../figures/dirac_components.png){#fig-dirac-components}
+
+## ローレンツ変換とDirac共役
+
+スピノルの成分は回転だけでなくboostでも変わります。通常の複素内積をそのまま時空のスカラーとして使うことはできないため、変換の下で適切に縮約できる共役を作ります。
+
+スピノル場の変換を
+
+$$
+\psi'(x')=S(\Lambda)\psi(x),\qquad x'=\Lambda x
+$$
+
+と書きます。Dirac方程式が同じ形を保つには
+
+$$
+S(\Lambda)^{-1}\gamma^\mu S(\Lambda)
+=\Lambda^\mu{}_\nu\gamma^\nu
+$$
+
+が必要です。連鎖律は $\partial'_\mu=(\Lambda^{-1})^\nu{}_\mu\partial_\nu$ です。変換後の方程式へ代入し左から $S^{-1}$ を掛けると、上の条件で元の方程式に戻ることが分かります。回転では第9章のSU(2)が現れ、boostでは一般にSはユニタリではありません。例えばz軸方向の能動boostをラピディティ ξ で表すと、時間・z成分の非対角要素は $+\sinh\xi$ です（第6章の受動的な座標変換は $-\sinh\chi$ なので、同じ数値のラピディティで逆の変換になります）。上の規約で $S=\exp(\xi\alpha_z/2)$ です。
+
+スピノルのDirac共役を
+
+$$
+\bar\psi=\psi^\dagger\gamma^0
+$$
+
+と定義します。boostでは $S^\dagger\gamma^0 S=\gamma^0$ です。例えば z boost では $\alpha_z^\dagger=\alpha_z$、$\gamma^0\alpha_z=-\alpha_z\gamma^0$ なので指数の展開から $S^\dagger\gamma^0=\gamma^0 S^{-1}$ が得られます。このため $\psi'^\dagger\gamma^0=\bar\psi S^{-1}$ です。$\bar\psi$ は $\bar\psi'=\bar\psi S^{-1}$ と変換するので、$\bar\psi\psi$ はローレンツスカラーです。一方、$\bar\psi\gamma^\mu\psi$ は四元ベクトルになります。
+
+例えば先ほどの正エネルギースピノルについて、
+
+$$
+u_s^\dagger(p)u_r(p)=2E\delta_{sr},
+\qquad
+\bar u_s(p)u_r(p)=2m\delta_{sr}
+$$
+
+です。負周波数のスピノルでは $v_s^\dagger v_r=2E\delta_{sr}$、$\bar v_s v_r=-2m\delta_{sr}$ です。Dirac共役による積は正定値の確率ノルムではない点に注意します。
+
+## 作用と保存電流
+
+方程式だけでなく作用から導ければ、第10章で学んだ対称性と保存則の道具を再利用できます。特に内部の位相を回す対称性から、何が保存されるかを調べます。
+
+自由Dirac場のラグランジアン密度を
+
+$$
+\mathcal L_D=\bar\psi(i\gamma^\mu\partial_\mu-m)\psi
+$$
+
+と定めます。$\bar\psi$ の変分の係数は $(i\gamma^\mu\partial_\mu-m)\psi$ です。$\psi$ の変分では微分項を部分積分すると $-i(\partial_\mu\bar\psi)\gamma^\mu-m\bar\psi$ になります。各係数を0にしてDirac方程式と共役方程式を得ます。共役方程式は
+
+$$
+i(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0
+$$
+
+です。作用の境界項を無視できる条件では、微分項を左右対称な形に書いても同じ運動方程式になります。
+
+一定の位相変換 $\psi\to e^{-i\theta}\psi$ は作用を不変にします。第10章のNoetherの定理から、
+
+$$
+j^\mu=\bar\psi\gamma^\mu\psi,\qquad
+\partial_\mu j^\mu=0
+$$
+
+を得ます。時間成分は $j^0=\psi^\dagger\psi$ です。古典的な複素数値のDirac波動関数については非負です。量子化した場の正規順序された電荷密度では、粒子と反粒子が反対符号で寄与します。
+
+## 場を量子化する：なぜ反交換関係か
+
+第12章と同じように負周波数も含む場を演算子で展開しますが、電子はフェルミ粒子です。第5章の反交換関係を使うとエネルギーと電荷の符号がどうなるかを、モードごとに確かめます。
+
+第12章と同様、モードごとに生成消滅演算子を導入します。ただしDirac場では交換子ではなく反交換子を使います。
+
+まず有限の周期箱で考えます。モード展開は
+
+$$
+\begin{aligned}
+\psi(x)=\frac1{\sqrt V}\sum_{\boldsymbol p,s}
+\frac1{\sqrt{2E_{\boldsymbol p}}}\big[
+&b_{\boldsymbol p,s}u_s(p)e^{-ip\cdot x}\\
++&d^\dagger_{\boldsymbol p,s}v_s(p)e^{ip\cdot x}
+\big]
+\end{aligned}
+$$ {#eq-dirac-mode}
+
+です。b は粒子の消滅演算子、d は反粒子の消滅演算子です。負周波数の項には反粒子の生成演算子を割り当てます。
+
+正準反交換関係は
+
+$$
+\{b_{\boldsymbol p,s},b^\dagger_{\boldsymbol q,r}\}
+=\{d_{\boldsymbol p,s},d^\dagger_{\boldsymbol q,r}\}
+=\delta_{\boldsymbol p\boldsymbol q}\delta_{sr}
+$$
+
+で、それ以外の二演算子の反交換子は0です。場の成分については同時刻に
+
+$$
+\{\psi_a(t,\boldsymbol x),
+\psi_b^\dagger(t,\boldsymbol y)\}
+=\delta_{ab}\delta^{(3)}(\boldsymbol x-\boldsymbol y)
+$$
+
+となります。箱では周期的デルタ関数、カットオフがあれば射影核です。
+
+反交換関係から同一モードの生成演算子の二乗は0になります。
+
+$$
+(b^\dagger)^2=0
+$$
+
+したがって粒子数固有値は0または1です。排他原理はこの代数に直接組み込まれます。ただし、運動量が同じでもスピンが異なるなら別モードです。
+
+![ボース粒子とフェルミ粒子の単一モードの占有数。フェルミ粒子では0または1に限られる。](../figures/dirac_occupation.png){#fig-dirac-occupation}
+
+### エネルギーの正値性
+
+負周波数を単純な負エネルギーの粒子と考えると、いくらでもエネルギーが下がる問題が生じます。反粒子の生成と消滅を使った表記に直し、反交換の符号が励起エネルギーをどう変えるかを追いましょう。
+
+古典的なDirac Hamiltonianの積分 $\int d^3x\,\psi^\dagger H_D\psi$ にモード展開を代入します。正周波数解には E、負周波数解（空間運動量は −p）には −E が掛かります。箱の直交性と $u^\dagger u=v^\dagger v=2E$ で規格化因子が相殺し、同じ空間運動量の正・負固有ベクトルの直交性で交差項が消えます。従って正周波数の寄与と負周波数の寄与は概略として
+
+$$
+H=\sum_{\boldsymbol p,s}E_{\boldsymbol p}
+(b^\dagger b-dd^\dagger)
+$$
+
+になります。各項の添字は省略しています。反交換関係を使えば $dd^\dagger=1-d^\dagger d$ です。よって
+
+$$
+H=\sum_{\boldsymbol p,s}E_{\boldsymbol p}
+(b^\dagger b+d^\dagger d-1)
+$$
+
+となります。真空エネルギーを差し引いた自由Hamiltonianは
+
+$$
+:H:=\sum_{\boldsymbol p,s}E_{\boldsymbol p}
+(b^\dagger b+d^\dagger d)
+$$ {#eq-dirac-energy}
+
+です。粒子と反粒子はいずれも正のエネルギーを持ちます。例えば E=3 の負周波数モードは $-3dd^\dagger=-3+3d^\dagger d$ です。真空の −3 を引けば占有数0,1のエネルギーは0,3です。通常のボース交換関係なら真空を引いても $-3d^\dagger d$ となります。
+
+もし同じ負周波数モードに通常の正ノルムのボース交換関係を使うと、$dd^\dagger=1+d^\dagger d$ となり、反粒子の励起を増やしてエネルギーを際限なく下げられます。この問題は真空エネルギーを引くだけでは解決しません。
+
+第5章ではフェルミ粒子に排他原理があることを入力として受け入れました。しかし、今の計算ではDirac方程式の負周波数解を含めた場に普通のボース交換関係を課すと、エネルギーに下限がなくなるという具体的な障害に直面しました。反交換関係なら負周波数の寄与を反粒子の正エネルギーとして解釈でき、同一モードへの二重生成も零になります。こうして第11章で分類したスピン1/2の場と、第5章の統計が一つの物理的な要求の下で結び付く様子が見えます。
+
+これは自由Dirac場で反交換関係が必要になる事情の一例です。一般のスピン統計定理そのものの証明ではありません。相対論的局所性、正エネルギー、正定値の状態空間などの仮定のもとで、半整数スピンとフェルミ統計の関係が成立します。
+
+## 粒子と反粒子の電荷
+
+反粒子のエネルギーが正になったことは、電荷の符号まで同じになることを意味しません。同じ演算子の順序を整えたとき、エネルギーとNoether電荷でどの符号が異なるかに注目します。
+
+Noether電荷 $q\int d^3x\,\psi^\dagger\psi$ はモード展開から $q\sum(b^\dagger b+dd^\dagger)$ です。エネルギーの場合と異なり負周波数側にも正符号があります。$dd^\dagger=1-d^\dagger d$ を使い真空の定数を除けば、
+
+$$
+Q=q\sum_{\boldsymbol p,s}(b^\dagger b-d^\dagger d)
+$$
+
+となります。自由Dirac場の粒子と反粒子は反対の電荷を持ちます。電子の電荷を −e とすれば、陽電子の電荷は +e です。
+
+![電子と陽電子の励起はいずれも正エネルギーを持つが、電荷は逆符号である。](../figures/dirac_particle_charge.png){#fig-dirac-particle-charge}
+
+::: {.callout-note title="数値例：電子1個と陽電子1個"}
+質量0.511 MeVの電子と陽電子が、自由な模型で静止していると考えます。真空に対する全エネルギーは1.022 MeV、全電荷は0、全運動量は0です。電荷が打ち消されてもエネルギーは打ち消されません。相互作用による束縛エネルギーはこの例では無視しています。
+:::
+
+## スピン和とDirac伝播関数
+
+散乱でスピンを一つずつ指定しない場合には、許されるスピンの寄与を足す必要があります。その和をガンマ行列の組み合わせにまとめれば、スピノルの具体的な成分を毎回求めずに計算できます。
+
+先ほどの規格化では、スピン和は
+
+$$
+\sum_s u_s(p)\bar u_s(p)=\gamma^\mu p_\mu+m
+$$
+
+$$
+\sum_s v_s(p)\bar v_s(p)=\gamma^\mu p_\mu-m
+$$
+
+です。例えば静止系の正エネルギー側では、左辺は上側の二成分に2m、下側に0を持つ行列になり、右辺 $m(\gamma^0+I)$ と一致します。一般の運動量でも $\sum_s\chi_s\chi_s^\dagger=I_2$ を使い、$B=\boldsymbol\sigma\cdot\boldsymbol p$ とすれば、
+
+$$
+\sum_s u_s\bar u_s=
+\begin{pmatrix}(E+m)I_2&-B\\B&-(E-m)I_2\end{pmatrix}
+$$
+
+です。右下は $-B^2/(E+m)=-(E-m)I_2$ で、これが $\gamma^\mu p_\mu+m$ と一致します。vも同様です。また $\sum_s[u_s(p)u_s^\dagger(p)+v_s(-p)v_s^\dagger(-p)]=2EI_4$ となります。等時反交換子の負周波数側の運動量を反転してFourier位相を揃えると、これにより周期デルタ関数が得られます。
+
+フェルミオンの時間順序積は、時刻を入れ替える際に演算子の順序も入れ替わるので符号を伴います。
+
+$$
+S_F(x-y)=
+\langle0|T\{\psi(x)\bar\psi(y)\}|0\rangle
+$$
+
+ここで x の時刻が y より前の場合は $-\bar\psi(y)\psi(x)$ の順序を、対応する成分の添字を保って取ります。時間差が正なら $u\bar u$、負ならマイナス符号付きの $v\bar v$ が残ります。第12章の時間 Fourier 変換と同じように二つの分母を合わせます。別の確認として $(i\gamma^\mu\partial_\mu+m)D_F(x)$ に第12章のFourier表示を代入しても、分子は $\gamma^\mu p_\mu+m$ になります。場のモード展開とスピン和を使うと、
+
+$$
+S_F(x-y)=\int\frac{d^4p}{(2\pi)^4}
+\frac{i(\gamma^\mu p_\mu+m)}{p^2-m^2+i0}e^{-ip\cdot(x-y)}
+$$ {#eq-dirac-propagator}
+
+です。Dirac演算子を作用させると、
+
+$$
+(i\gamma^\mu\partial_\mu-m)S_F(x)=i\delta^{(4)}(x)I_4
+$$
+
+となります。第12章のスカラー伝播関数と分母は同じですが、分子にスピノル構造があります。
+
+局所性については、自由Dirac場の場同士の適切な反交換子が空間的間隔で0になります。観測量として使う偶数個のフェルミ場から作られた局所演算子は、空間的に離れた領域で交換します。
+
+## Grassmann変数：反交換する数
+
+経路積分を使いたいのに、通常の数を使うとフェルミ粒子の交換符号を再現できません。そこで掛け算の順序で符号が変わる代数を用意し、積分に相当する操作を定義します。
+
+経路積分でフェルミ場を扱うには、通常の実数・複素数とは異なる変数を使います。二つのGrassmann変数を θ₁、θ₂ とすると、
+
+$$
+\theta_1\theta_2=-\theta_2\theta_1,\qquad
+\theta_1^2=\theta_2^2=0
+$$
+
+です。例えば一変数の関数は
+
+$$
+f(\theta)=a+b\theta
+$$
+
+で打ち切られます。Grassmann変数は生成消滅演算子そのものではなく、反交換する形式的な積分変数です。
+
+Berezin積分を
+
+$$
+\int d\theta\,1=0,\qquad
+\int d\theta\,\theta=1
+$$
+
+と定義します。普通の実数の積分と異なり、Grassmann変数の最高次数の係数を取り出す代数的な操作です。
+
+独立な二変数 $\bar\theta,\theta$ の積分について、ここでは
+
+$$
+\int d\bar\theta\,d\theta\,\theta\bar\theta=1
+$$
+
+という順序規約を採用します。すると数 a に対して、
+
+$$
+e^{-\bar\theta a\theta}=1+a\theta\bar\theta
+$$
+
+なので、
+
+$$
+\int d\bar\theta\,d\theta\,
+e^{-\bar\theta a\theta}=a
+$$
+
+になります。積分順序や被積分関数の順序を変えると符号が変わる点に注意してください。
+
+多変数では適切に揃えた積分順序を用いると、
+
+$$
+\int\prod_{i=1}^n(d\bar\theta_i\,d\theta_i)
+\exp(-\bar\theta_i A_{ij}\theta_j)=\det A
+$$ {#eq-grassmann-gaussian}
+
+を得ます。繰り返し添字 i,j は和を取ります。二対の変数なら $X=\bar\theta_1(A_{11}\theta_1+A_{12}\theta_2)+\bar\theta_2(A_{21}\theta_1+A_{22}\theta_2)$ とすると指数の二次項だけが全変数を含み、
+
+$$
+\frac{X^2}{2}=(A_{11}A_{22}-A_{12}A_{21})
+\theta_1\bar\theta_1\theta_2\bar\theta_2
+$$
+
+です。対角項と非対角項の符号が反交換によって逆になります。積分がこの係数を取り出すので行列式になります。一般にも各変数が一回ずつ現れる項の符号付きの和になります。
+
+一方、正定値の実対称行列Aに対する通常の実Gaussian積分は、
+
+$$
+\int d^nx\,e^{-x^{\mathsf T}Ax/2}
+=\frac{(2\pi)^{n/2}}{\sqrt{\det A}}
+$$
+
+です。実ボース場とフェルミ場のGaussian積分が行列式の異なる冪を生むことは、量子補正を計算する際に重要になります。
+
+![通常の実Gaussian積分とGrassmann Gaussian積分のスケーリングの違い。一変数模型で比較。](../figures/grassmann_gaussian.png){#fig-grassmann-gaussian}
+
+::: {.callout-note title="数値例：二変数のGrassmann積分"}
+行列 A=((2,1),(1,3)) の行列式は 2×3−1=5 です。上の規約でGrassmann Gaussian積分は5になります。同じ行列を通常の二次元実Gaussian積分に使うと 2π/√5≈2.810 です。
+:::
+
+## 初読の到達目標
+
+Dirac方程式の行列が何を実現するために導入されたか、反粒子のエネルギーと電荷の符号がなぜ違うかを説明できることを重視します。
+
+質量殻の平方根を行列で表す理由、スピノルの連立方程式、反交換によって反粒子の励起エネルギーが正になること、電荷が逆になる理由を確認してください。Grassmann積分はまず二対の変数で展開を再現することを目標にします。
+
+## 演習
+
+行列の反交換は両方の順序を計算して確かめてください。モード展開では負周波数の項と負エネルギーの物理状態を同一視しないようにします。
+
+1. Pauli行列を使って $\alpha_x\beta+\beta\alpha_x=0$ を確かめてください。
+2. Dirac Hamiltonianの二乗が $(\boldsymbol p^2+m^2)I$ になる理由を説明してください。
+3. m=3、$p_z=4$ の正エネルギースピノルについて、下側成分と上側成分の比を求めてください。
+4. 同じ粒子モードの生成演算子を二回作用させると0になることを示してください。
+5. 電子2個、陽電子1個の全電荷を求めてください。
+6. 静止系の正エネルギースピノルのスピン和を求めてください。
+7. Grassmann変数について $(\theta_1+\theta_2)^2$ を求めてください。
+8. A=diag(2,5) の二変数Grassmann Gaussian積分を求めてください。
+9. 質量mの粒子・反粒子をそれぞれ一つずつ生成した静止状態の真空からのエネルギー差はいくらですか。
+
+::: {.callout-tip collapse="true" title="解答・検算"}
+1. $\alpha_x\beta$ と $\beta\alpha_x$ の非対角ブロックの符号が反対になる。
+2. 反交換関係により異なる成分間の交差項と質量との交差項が消え、対角項だけが残る。
+3. E=5、比は4/(5+3)=1/2（z方向上向き基底）。
+4. $\{b^\dagger,b^\dagger\}=2(b^\dagger)^2=0$。
+5. −e。
+6. $m(\gamma^0+I)$。上側二成分に2m、下側に0。
+7. 各二乗が0で交差項も相殺するので0。
+8. det A=10。
+9. 2m。
+:::
+
+## 次章へ
+
+電子と陽電子を記述できる場が得られました。電子同士の相互作用を考えるには光子の場が必要ですが、その四成分を全部量子化してよいのかが次の問題です。
+
+スピン1/2の自由場を量子化し、反粒子、排他原理、Dirac伝播関数を得ました。次章では時空ベクトルの場を考えます。四成分の場から質量を持つスピン1の三状態、質量ゼロの光子の二状態がどのように取り出されるかを、拘束条件とゲージ対称性から理解します。

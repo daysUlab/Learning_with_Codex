@@ -1,0 +1,79 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render: python3 scripts/fetch_images.py
+
+lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
+book:
+  title: "数式なしでわかる宇宙のロマン"
+  subtitle: "人類はどこまで宇宙を理解したのか"
+  author: "Learning with Codex"
+  output-file: cosmic-romance
+  search: true
+  downloads: [pdf]
+  repo-url: https://github.com/daysUlab/Learning_with_Codex
+  chapters:
+    - index.qmd
+    - part: "第Ⅰ部　宇宙の広さと構造"
+      chapters:
+        - chapters/01_cosmic_scale.qmd
+        - chapters/02_looking_back.qmd
+        - chapters/03_galaxies_cosmic_web.qmd
+    - part: "第Ⅱ部　星の誕生と進化"
+      chapters:
+        - chapters/04_why_stars_shine.qmd
+        - chapters/05_stellar_evolution.qmd
+        - chapters/06_origin_of_elements.qmd
+    - part: "第Ⅲ部　惑星と生命"
+      chapters:
+        - chapters/07_exoplanets.qmd
+        - chapters/08_habitability.qmd
+    - part: "第Ⅳ部　宇宙の極限天体"
+      chapters:
+        - chapters/09_neutron_stars.qmd
+        - chapters/10_pulsars_magnetars.qmd
+        - chapters/11_black_hole_discovery.qmd
+        - chapters/12_falling_into_black_holes.qmd
+        - chapters/13_active_galaxies_and_bursts.qmd
+    - part: "第Ⅴ部　時間・空間・重力"
+      chapters:
+        - chapters/14_special_relativity.qmd
+        - chapters/15_general_relativity_observations.qmd
+        - chapters/16_gravitational_waves.qmd
+        - chapters/17_hawking_information.qmd
+    - part: "第Ⅵ部　宇宙の誕生・進化・終焉"
+      chapters:
+        - chapters/18_big_bang.qmd
+        - chapters/19_inflation_cmb.qmd
+        - chapters/20_cosmic_dawn.qmd
+        - chapters/21_dark_matter.qmd
+        - chapters/22_dark_energy.qmd
+        - chapters/23_cosmic_fate.qmd
+    - part: "第Ⅶ部　人類の知識の最前線"
+      chapters:
+        - chapters/24_wormholes_quantum_gravity.qmd
+        - chapters/25_extraterrestrial_intelligence.qmd
+        - chapters/26_observing_the_universe.qmd
+
+  appendices:
+    - roadmap.qmd
+    - glossary.qmd
+    - references.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex

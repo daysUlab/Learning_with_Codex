@@ -1,0 +1,33 @@
+# 季節別展示カタログ
+
+第31章の年間計画を固定図版と詩歌索引に接続します。組合せは現代の鑑賞案であり、史実としての関係・制作季節を主張するものではありません。
+
+| 月 | 主役・A ID | 関連詩歌・B ID | 問い |
+| --- | --- | --- | --- |
+| 1 | [冨嶽三十六景 凱風快晴](https://commons.wikimedia.org/wiki/File:Fine_Wind%2C_Clear_Morning_by_Hokusai_%28Shimane_Art_Museum%29.jpg)（A058） | 山部赤人「田子の浦に」（B004） | 富士・地図 |
+| 2 | [名所江戸百景 亀戸梅屋舗](https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_%28Kameido_umeyashiki%29_%28CBL_J_2693%29.jpg)（A059） | 紀貫之「人はいさ」（B031） | 梅・記憶 |
+| 3 | [American Flamingo](https://commons.wikimedia.org/wiki/File:Audubon-Flamingo.jpg)（A035） | 小林一茶「われと来て」（B074） | 鳥の姿 |
+| 4 | [桜越しに見る富士（Commonsの英語題名による仮訳）](https://commons.wikimedia.org/wiki/File:Mount_Fuji_seen_throught_cherry_blossom.jpg)（A061） | 紀友則「ひさかたの」（B029） | 花と時間 |
+| 5 | [Irises at Yatsuhashi (Eight Bridges)](https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%A9%8B%E5%9B%B3%E5%B1%8F%E9%A2%A8_-Irises_at_Yatsuhashi_(Eight_Bridges)_MET_DT230.jpg)（A017） | 阿倍仲麻呂「天の原」（B007） | 旅の歌、伊勢物語も読む |
+| 6 | [名所江戸百景 大はしあたけの夕立](https://commons.wikimedia.org/wiki/File:%C5%8Chashi_Atake_no_y%C5%ABdachi-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E5%A4%A7%E3%81%AF%E3%81%97%E3%81%82%E3%81%9F%E3%81%91%E3%81%AE%E5%A4%95%E7%AB%8B-Sudden_Shower_over_Shin-%C5%8Chashi_Bridge_and_Atake_%28%C5%8Chashi_Atake_no_y%C5%ABdachi%29%2C_from_the_series_One_Hundred_Famous_Views_of_Edo_%28Meisho_Edo_hyakkei%29_MET_DP130156.jpg)（A062） | 松尾芭蕉「五月雨を集めて」（B061） | 雨と川 |
+| 7 | [Planisphaerium Ptolemaicum](https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg)（A037） | 松尾芭蕉「荒海や」（B064） | 星空・宇宙観 |
+| 8 | [神奈川沖浪裏](https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura)%2C_also_known_as_The_Great_Wave%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141063.jpg)（A002） | 源重之「風をいたみ」（B035） | 波の形 |
+| 9 | [近江八景 石山秋月](https://commons.wikimedia.org/wiki/File:Hiroshige_Full_moon_over_a_mountain_landscape.jpg)（A060） | 大江千里「月見れば」（B020） | 月相・季節 |
+| 10 | [The Harvesters](https://commons.wikimedia.org/wiki/File:The_Harvesters.jpg)（A006） | 天智天皇「秋の田の」（B001） | 食物・労働 |
+| 11 | [名所江戸百景 真間の紅葉 手古那の社 継はし](https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_The_maple_leaves_of_Mama%2C_Tekona_shrine_and_Tsugi_bridge_-_Google_Art_Project.jpg)（A063） | 在原業平朝臣「ちはやぶる」（B016） | 紅葉・川 |
+| 12 | [蒲原 夜の雪](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-A_Snowy_Evening_at_Kambara_Station_MET_DP122189.jpg)（A033） | 柳宗元「江雪」（B086） | 雪景色と結晶 |
+
+
+月や季語が合わない場合は入れ替えます。冒頭語から全文を確認し、現代語訳や印刷の権利条件も確かめます。
+
+## 通年テーマ
+
+| テーマ | 主役・補助作品 | 調べること |
+|---|---|---|
+| 学問 | 天球図、アストロラーベ、天文学者 | 観測と計算の歴史 |
+| 言葉と造形 | 八橋図、硯箱、伊勢物語 | 文章と絵・工芸の差 |
+| 自然の形 | 放散虫、雪の結晶、人体図 | 対称性と実測 |
+
+## 展示カード
+
+題名・作者、所蔵・固定画像の出典、観察した事実、学んだ背景、選んだ個人的理由、次の問い、展示日を記録します。例えば神奈川沖浪裏なら「波の奥に富士が見える」「冨嶽三十六景の一図」「自然の力と静けさを考えたい」と分けます。

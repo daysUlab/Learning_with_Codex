@@ -1,0 +1,20 @@
+{
+  "id": "neutrino",
+  "group": "neutrino",
+  "category": "物理学",
+  "series": "素粒子・宇宙論",
+  "title": "なぜ宇宙には物質が存在するのか",
+  "subtitle": "ニュートリノの発見から逆向きに学ぶ現代物理学",
+  "description": "ニュートリノ振動から質量、CP対称性の破れ、レプトジェネシスへ。数式の導出と数値計算で仮説を検証する。",
+  "level": "高校数学から専門へ",
+  "status": "全章初稿あり",
+  "topics": [
+    "ニュートリノ",
+    "素粒子",
+    "宇宙の物質起源"
+  ],
+  "html": "neutrino/",
+  "pdf": "neutrino/neutrino-matter.pdf",
+  "motif": "νₑ → νμ",
+  "color": "violet"
+}

@@ -1,0 +1,52 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/generate_figure.py
+lang: ja
+book:
+  title: "日常の意思決定と行動最適化"
+  subtitle: "駐車場の探索から災害時の避難まで"
+  author: "Learning with Codex"
+  output-file: everyday-decision
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - chapters/01_parking.qmd
+    - chapters/02_probability.qmd
+    - chapters/03_optimal_stopping.qmd
+    - chapters/04_stochastic_process.qmd
+    - chapters/05_multilevel_search.qmd
+    - chapters/06_monte_carlo.qmd
+    - chapters/07_dynamic_programming.qmd
+    - chapters/08_partial_observation.qmd
+    - chapters/09_robust_optimization.qmd
+    - chapters/10_queues_and_routes.qmd
+    - chapters/11_scheduling.qmd
+    - chapters/12_model_validation.qmd
+    - chapters/13_safety_constraints.qmd
+    - chapters/14_family_and_travel.qmd
+    - chapters/15_home_resources.qmd
+    - chapters/16_flood_deadlines.qmd
+    - chapters/17_compound_disasters.qmd
+    - chapters/18_synthesis.qmd
+    - roadmap.qmd
+    - glossary.qmd
+    - formula_index.qmd
+    - references.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: responsive.css
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex

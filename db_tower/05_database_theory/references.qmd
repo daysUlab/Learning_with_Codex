@@ -1,0 +1,49 @@
+# 参考文献 {.unnumbered}
+
+本節冒頭は基礎理論の参考文献候補であり、原著全文は未照合である。以降の節では執筆時に確認した資料と参照範囲・確認日を記録する。数式の証明・図・例題は本書独自の構成で、企業・データは架空である。有限モデル検算や公式仕様の確認は原著全文の照合とは区別する。
+
+- E. F. Codd, “A Relational Model of Data for Large Shared Data Banks,” Communications of the ACM 13(6), 1970, 377–387. DOI: 10.1145/362384.362685.
+- Serge Abiteboul, Richard Hull, Victor Vianu, Foundations of Databases, Addison-Wesley, 1995.
+- SQLite Documentation、Python標準ライブラリ sqlite3（実験仕様の確認先）。
+
+## 第5章で確認した公式資料（2026-11-30） {.unnumbered}
+
+- SQLite [CREATE TABLE](https://www.sqlite.org/lang_createtable.html)：PRIMARY KEY、UNIQUE、NOT NULLとSQLiteの例外。
+- SQLite [Foreign Key Support](https://www.sqlite.org/foreignkeys.html)：接続単位の有効化、参照先・参照元のキー、索引、削除時の制約。
+- SQLite [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)：SCAN/SEARCH、索引利用の表示、出力形式が版により変わる注意事項。
+
+## 第11〜13章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Rensselaer Polytechnic Institute, CSCI 4380, [Normalization（2024年秋）](https://www.cs.rpi.edu/academics/courses/fall24/csci4380/fall2024/course_notes/normalization.html)。Decomposition Properties、Projecting functional dependencies、Dependency Preserving、Chase test、BCNF decompositionの記述を参照。証明・コード・製造業の例は本書の独自構成。
+- Ronald Fagin (1977), [Multivalued Dependencies and a New Normal Form for Relational Databases](https://research.ibm.com/publications/multivalued-dependencies-and-a-new-normal-form-for-relational-databases), ACM TODS 2(3), 262–278, DOI 10.1145/320557.320571。IBM Research掲載の要旨を確認（4NFと無損失分解）。原著全文未照合。
+- Ronald Fagin (1979), [Normal Forms and Relational Database Operators](https://research.ibm.com/publications/normal-forms-and-relational-database-operators), ACM SIGMOD, 153–160。IBM Research掲載の概要を確認（PJ/NFの位置づけ）。原著全文未照合。
+
+## 第14〜16章の参考資料（2026-11-30確認） {.unnumbered}
+
+- SQLite, [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)：SCAN/SEARCH、COVERING INDEX、一時B-tree、出力の版依存性を参照。
+- SQLite, [Query Planning](https://www.sqlite.org/queryplanner.html)：複合索引、カバリング、検索と整列の関係を参照。
+- SQLite, [Database File Format](https://www.sqlite.org/fileformat2.html)：ページとtable/index b-treeの区別を参照。本文のB+木とページ費用は理想化した独自モデル。
+- PostgreSQL 18, [Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)、[EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)：推定・実測行数、loops、BUFFERS、ANALYZEの実行と測定負荷を参照。PostgreSQL自体は今回未実行。
+
+## 第17〜19章の参考資料（2026-11-30確認） {.unnumbered}
+
+- PostgreSQL 18, [Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)、[Planner/Optimizer](https://www.postgresql.org/docs/18/planner-optimizer.html)：結合方式・計画探索。
+- PostgreSQL 18, [Statistics Used by the Planner](https://www.postgresql.org/docs/18/planner-stats.html)、[CREATE STATISTICS](https://www.postgresql.org/docs/18/sql-createstatistics.html)：相関・拡張統計と結合推定への適用限界。本文の費用・推定式は独自の簡略モデル。
+- PostgreSQL 18, [Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html)：標準と実装の分離保証の違い、Serializableの再試行。
+- PostgreSQL 18, [Introduction to MVCC](https://www.postgresql.org/docs/18/mvcc-intro.html)、[Write-Ahead Logging](https://www.postgresql.org/docs/18/wal-intro.html)：MVCCの読み書き競合、WAL先行書込みとREDO。
+- SQLite, [Isolation](https://www.sqlite.org/isolation.html)、[Write-Ahead Logging](https://www.sqlite.org/wal.html)、[Result and Error Codes](https://sqlite.org/rescode.html)：WALスナップショット、SQLITE_BUSY_SNAPSHOT、2026年のWAL-reset修正情報。実験は一時DBの単一スレッド・二接続に限定。PostgreSQLの実機検証は未実施。
+
+## 第20〜22章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Ralph Kimball, [Fact Tables](https://www.kimballgroup.com/2008/11/fact-tables/) (2008-11)：粒度の宣言、イベント・定期・累積スナップショットの説明を確認。
+- Kimball Group, [Additive, Semi-Additive, and Non-Additive Facts](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/)：加法性、比率の分子・分母の集約を確認。
+- Microsoft Learn, [Understand star schema and the importance for Power BI](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)：スター型、代理キー、スノーフレーク型、Type 1/2 SCDの該当節を確認。Power BI固有の実装を一般のDBMSへ一般化しない。本書の製造業データ・図・SQLは独自の架空例。
+
+## 第23〜24章の参考資料（2026-11-30確認） {.unnumbered}
+
+- Apache Parquet, [File Format](https://parquet.apache.org/docs/file-format/)（2024-07-07更新）、[Concepts](https://parquet.apache.org/docs/concepts/)：row group、column chunk、page、メタデータによる読み取り。
+- Snowflake, [Micro-partitions & Data Clustering](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions)、[Overview of warehouses](https://docs.snowflake.com/en/user-guide/warehouses-overview)：標準テーブルの自動マイクロパーティション、pruning、計算資源。継続更新型サービスの2026-11-30閲覧時点の説明。
+- Databricks on AWS, [What is Delta Lake in Databricks?](https://docs.databricks.com/aws/en/delta/)（2026-07-10更新）、[Data skipping](https://docs.databricks.com/aws/en/tables/data-skipping)（2026-06-18更新）、[Use liquid clustering for tables](https://docs.databricks.com/aws/en/tables/clustering)（2026-07-10更新）：Delta Lakeのログ、ファイル統計、DeltaテーブルのRuntime 15.4 LTS以降の一般提供を確認。
+- Databricks on AWS, [Best practices for performance efficiency](https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices)：小ファイル・配置の保守。
+- Apache Spark 3.5.7, [Performance Tuning](https://spark.apache.org/docs/3.5.7/sql-performance-tuning.html)：AQE、shuffle後の区画結合、broadcastへの切替、skew対処。各機能は設定と実行条件に依存する。
+- 本章の配置・費用の計算とSQLite実験は独自の教育用モデル。Snowflake・Databricks・Spark実機の測定や実際の料金比較ではない。

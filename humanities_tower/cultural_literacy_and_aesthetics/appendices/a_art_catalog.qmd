@@ -1,0 +1,125 @@
+# 名画・書画・文化資料100選
+
+絵画だけでなく、書、彫刻、工芸、科学図譜、建築史料を含む100件の鑑賞候補です。名声による順位ではありません。本文図版63件（64画像。松林図屏風の左右を一作品と数える）と増補候補37件を区別します。本文図版は取得・権利表示の機械検査に成功しましたが、全画像の内容・印刷品質の目視確認と作品情報の精査は残っています。増補候補の年代・帰属は目安で、固定ファイル・所蔵・権利の個別照合前です。検索結果から無条件に画像を使用しないでください。
+
+## 本文図版63件
+
+::: {.catalog-scroll}
+
+| ID | 作品・資料／作者 | 年代 | 主題 | 出典・主な参照章 |
+| --- | --- | --- | --- | --- |
+| A001 | Landscape with Waterfall（観瀑山水図）／中林竹洞 | 江戸時代 | 山水・文人 | [画像1](https://commons.wikimedia.org/wiki/File:%E8%A6%B3%E7%80%91%E5%B1%B1%E6%B0%B4%E5%9B%B3-Landscape_with_Waterfall_MET_DP221066.jpg)／[1章](../chapters/01_literacy.qmd) |
+| A002 | 神奈川沖浪裏／葛飾北斎 | 1830–32年頃 | 波・遠近 | [画像1](https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura)%2C_also_known_as_The_Great_Wave%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141063.jpg)／[2章](../chapters/02_beauty.qmd) |
+| A003 | Tea Bowl（建窯茶碗）／作者不詳 | 宋代（960–1279） | 茶・器 | [画像1](https://commons.wikimedia.org/wiki/File:China%2C_Fujian_province%2C_Song_dynasty_-_Tea_Bowl-_Jian_ware_-_1956.704_-_Cleveland_Museum_of_Art.jpg)／[4章](../chapters/04_aesthetics.qmd) |
+| A004 | Twilight Landscape／一休宗純様式（本人作と断定しない） | 室町時代 | 墨・余白 | [画像1](https://commons.wikimedia.org/wiki/File:MET_36_100_31_108849.jpg)／[4章](../chapters/04_aesthetics.qmd) |
+| A005 | The Oxbow／Thomas Cole | 1836 | 自然・人間 | [画像1](https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Oxbow.jpg)／[4章](../chapters/04_aesthetics.qmd) |
+| A006 | The Harvesters／Pieter Bruegel the Elder | 1565 | 労働・収穫 | [画像1](https://commons.wikimedia.org/wiki/File:The_Harvesters.jpg)／[3章](../chapters/03_looking.qmd) |
+| A007 | Poem by Ki no Tsurayuki on Decorated Paper with Cherry Blossoms／尾形宗謙 | 17世紀中〜後期 | 和歌・書 | [画像1](https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E4%B8%8B%E7%B5%B5%E5%92%8C%E6%AD%8C%E8%89%B2%E7%B4%99_%E7%B4%80_%E8%B2%AB%E4%B9%8B-Poem_by_Ki_no_Tsurayuki_(ca._872%E2%80%93945)_on_Decorated_Paper_with_Cherry_Blossoms_MET_DP-12232-299.jpg)／[5章](../chapters/05_waka.qmd) |
+| A008 | 古今和歌集の歌／本阿弥光悦・俵屋宗達 | 17世紀初期 | 和歌・料紙 | [画像1](https://commons.wikimedia.org/wiki/File:Hon'ami_Koetsu_-_Poem_from_the_Kokin_Wakashu_(%22Collection_of_Japanese_Poems_of_Ancient_and_Modern_Times%22)_-_78.69_-_Detroit_Institute_of_Arts.jpg)／[5章](../chapters/05_waka.qmd) |
+| A009 | Hokku poem “On a withered branch”／松尾芭蕉 | 1680年代と推定 | 俳諧・枯枝 | [画像1](https://commons.wikimedia.org/wiki/File:Hokku_poem_%E2%80%9COn_a_withered_branch%E2%80%9D_MET_LC-TR_123_24_2020_sr1-009.jpg)／[6章](../chapters/06_poetry.qmd) |
+| A010 | 寒山五言絶句「秋月」／売茶翁 | 1760年 | 漢詩・書 | [画像1](https://commons.wikimedia.org/wiki/File:Chinese_poem_by_Hanshan%2C_%E2%80%9CMy_heart_is_like_the_autumn_moon%E2%80%9D_MET_DP-19315-002.jpg)／[6章](../chapters/06_poetry.qmd) |
+| A011 | 五言詩「余家有竹林」／良寛 | 19世紀初期 | 良寛・自然 | [画像1](https://commons.wikimedia.org/wiki/File:Chinese_Poem-_%E2%80%9CThere_is_a_bamboo_grove_around_my_house%E2%80%9D_MET_LC-2018_853_29_002.jpg)／[7章](../chapters/07_ryokan.qmd) |
+| A012 | 漢詩六曲屏風一双（鵬齋逸才子のある面）／良寛 | 19世紀初期 | 良寛・交流 | [画像1](https://commons.wikimedia.org/wiki/File:Ry%C5%8Dkan_Taigu_%E8%89%AF%E5%AF%9B_-_Calligraphy_%E3%80%8C%E9%B5%AC%E9%BD%8B%E9%80%B8%E6%89%8D%E5%AD%90%E3%80%8D_%E6%9B%B8_-_2023.583.23.1%2C_.2_-_Metropolitan_Museum_of_Art.jpg)／[7章](../chapters/07_ryokan.qmd) |
+| A013 | Running-script Calligraphic Couplet／梁同書 | 18世紀 | 行書 | [画像1](https://commons.wikimedia.org/wiki/File:MET_1978_23ab_mtg.jpeg)／[8章](../chapters/08_calligraphy.qmd) |
+| A014 | Regular-script Calligraphic Couplet／翁同龢 | 清代 | 楷書 | [画像1](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%BF%81%E5%90%8C%E9%BE%A2_%E5%B0%8D%E8%BB%B8-Regular-script_Calligraphic_Couplet_MET_1976_384_2ab_mtg.jpeg)／[8章](../chapters/08_calligraphy.qmd) |
+| A015 | Channel Markers／作者不詳 | 南北朝〜室町時代 | 物語・絵巻 | [画像1](https://commons.wikimedia.org/wiki/File:MET_DP237171.jpg)／[9章](../chapters/09_japanese_painting.qmd) |
+| A016 | Birds and Flowers of the Four Seasons／作者不詳（狩野派様式） | 桃山時代 | 四季・屏風 | [画像1](https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%AD%A3%E8%8A%B1%E9%B3%A5%E5%9B%B3%E5%B1%8F%E9%A2%A8-Birds_and_Flowers_of_the_Four_Seasons_MET_DT1626_CRD.jpg)／[9章](../chapters/09_japanese_painting.qmd) |
+| A017 | Irises at Yatsuhashi (Eight Bridges)／尾形光琳 | 江戸時代・18世紀初期 | 文学・杜若 | [画像1](https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%A9%8B%E5%9B%B3%E5%B1%8F%E9%A2%A8_-Irises_at_Yatsuhashi_(Eight_Bridges)_MET_DT230.jpg)／[9章](../chapters/09_japanese_painting.qmd) |
+| A018 | Hen and Rooster with Grapevine／伊藤若冲 | 江戸時代 | 鳥・観察 | [画像1](https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%97%A4%E8%8B%A5%E6%B2%96%E7%AD%86_%E8%91%A1%E8%90%84%E5%8F%8C%E9%B6%8F%E5%9B%B3-Hen_and_Rooster_with_Grapevine_MET_DT10494.jpg)／[9章](../chapters/09_japanese_painting.qmd) |
+| A019 | Old Trees, Level Distance／郭熙 | 11世紀後半 | 山水・遠近 | [画像1](https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B_%E9%83%AD%E7%86%99_%E6%A8%B9%E8%89%B2%E5%B9%B3%E9%81%A0%E5%9C%96_%E5%8D%B7_-Old_Trees%2C_Level_Distance_MET_DP167811.jpg)／[10章](../chapters/10_chinese_painting.qmd) |
+| A020 | Twin Pines, Level Distance／趙孟頫 | 元代 | 筆線・松 | [画像1](https://commons.wikimedia.org/wiki/File:Twin_Pines%2C_Level_Distance_(IA_mma_twin_pines_level_distance_40508).jpg)／[10章](../chapters/10_chinese_painting.qmd) |
+| A021 | Landscape／石濤 | 1699年 | 画論・山水 | [画像1](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%9F%B3%E6%BF%A4_(%E6%9C%B1%E8%8B%A5%E6%A5%B5)_%E5%B1%B1%E6%B0%B4%E5%9C%96_%E6%89%87%E9%A0%81-Landscape_MET_DP153893.jpg)／[10章](../chapters/10_chinese_painting.qmd) |
+| A022 | Madonna and Child／ドゥッチョ | 1290–1300年頃 | 宗教画 | [画像1](https://commons.wikimedia.org/wiki/File:Ducciomadonna.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A023 | Madonna and Child Enthroned with Saints／ラファエロ | 1504年頃 | 祭壇画 | [画像1](https://commons.wikimedia.org/wiki/File:Madonna_and_Child_Enthroned_with_Saints.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A024 | The Musicians／カラヴァッジョ | 1590年代 | 音楽・寓意 | [画像1](https://commons.wikimedia.org/wiki/File:MusiciansCaravaggio.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A025 | Aristotle with a Bust of Homer／レンブラント | 1653年 | 哲学・名声 | [画像1](https://commons.wikimedia.org/wiki/File:Aristotle_with_a_Bust_of_Homer_MET_DP319026.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A026 | The Boulevard Montmartre on a Winter Morning／カミーユ・ピサロ | 1897年 | 都市・光 | [画像1](https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning_MET_DT1906.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A027 | Mont Sainte-Victoire and the Viaduct of the Arc River Valley／ポール・セザンヌ | 1880年代 | 色面・風景 | [画像1](https://commons.wikimedia.org/wiki/File:Mont_Sainte-Victoire_and_the_Viaduct_of_the_Arc_River_Valley_MET_DT889.jpg)／[11章](../chapters/11_western_painting.qmd) |
+| A028 | Marble statue of a kouros (youth)／作者不詳 | 紀元前590–580年頃 | 身体・彫刻 | [画像1](https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_kouros_(youth)_MET_DT356.jpg)／[12章](../chapters/12_sculpture_crafts.qmd) |
+| A029 | The Thinker／オーギュスト・ロダン | 19世紀末の原型・20世紀初期の鋳造 | 思索・彫刻 | [画像1](https://commons.wikimedia.org/wiki/File:The_Thinker_MET_131255.jpg)／[12章](../chapters/12_sculpture_crafts.qmd) |
+| A030 | Red Raku Tea Bowl (Chawan)／作者不詳（本阿弥光悦様式） | 18世紀 | 茶・修理 | [画像1](https://commons.wikimedia.org/wiki/File:MET_DP258078.jpg)／[12章](../chapters/12_sculpture_crafts.qmd) |
+| A031 | Vase in Meiping Shape with Phoenix／作者不詳 | 明・万暦年間（1573–1620） | 磁器・意匠 | [画像1](https://commons.wikimedia.org/wiki/File:MET_DP271799.jpg)／[12章](../chapters/12_sculpture_crafts.qmd) |
+| A032 | Writing Box (Suzuribako) with Episodes from the Tales of Ise (Ise monogatari)／中山胡民 | 江戸時代 | 文学・工芸 | [画像1](https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E8%83%A1%E6%B0%91%E4%BD%9C_%E4%BC%8A%E5%8B%A2%E7%89%A9%E8%AA%9E%E7%A1%AF%E7%AE%B1-Writing_Box_(Suzuribako)_with_Episodes_from_the_Tales_of_Ise_(Ise_monogatari)_MET_14_40_879a-n_O6_sf.jpg)／[12章](../chapters/12_sculpture_crafts.qmd) |
+| A033 | 蒲原 夜の雪／歌川広重 | 江戸時代 | 雪・旅 | [画像1](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-A_Snowy_Evening_at_Kambara_Station_MET_DP122189.jpg)／[13章](../chapters/13_seasons.qmd) |
+| A034 | Kunstformen der Natur 第11図 Discoidea／エルンスト・ヘッケル | 1899年 | 微小生物 | [画像1](https://commons.wikimedia.org/wiki/File:Haeckel_Discoidea.jpg)／[14章](../chapters/14_natural_history.qmd) |
+| A035 | American Flamingo／ジョン・ジェームズ・オーデュボン | 19世紀 | 鳥・図譜 | [画像1](https://commons.wikimedia.org/wiki/File:Audubon-Flamingo.jpg)／[14章](../chapters/14_natural_history.qmd) |
+| A036 | 日本地図（明治11年）／伊能測量に基づく後世の地図（作者詳細未確認） | 1878年 | 測量・地理 | [画像1](https://commons.wikimedia.org/wiki/File:1878_Meiji_11_Ino_Tadataka_Japanese_Military_Map_of_Japan_-_Geographicus_-_Japan-ino-1878.jpg)／[15章](../chapters/15_maps_instruments.qmd) |
+| A037 | Planisphaerium Ptolemaicum／アンドレアス・セラリウス | 1661年 | 宇宙観 | [画像1](https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg)／[15章](../chapters/15_maps_instruments.qmd) |
+| A038 | アストロラーベ／ウマル・イブン・ユースフ | 1291年 | 観測・計算 | [画像1](https://commons.wikimedia.org/wiki/File:Astrolabe_of_%E2%80%98Umar_ibn_Yusuf_ibn_%E2%80%98Umar_ibn_%E2%80%98Ali_ibn_Rasul_al-Muzaffari_MET_DP170386.jpg)／[15章](../chapters/15_maps_instruments.qmd) |
+| A039 | ウィトルウィウス的人体図／レオナルド・ダ・ヴィンチ | 1490年頃 | 身体・比例 | [画像1](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci-_Vitruvian_Man.JPG)／[16章](../chapters/16_math_physics.qmd) |
+| A040 | 雪の結晶写真の図版／ウィルソン・ベントレー | 1902年（掲載元ファイルは後世に修整） | 結晶・対称性 | [画像1](https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg)／[16章](../chapters/16_math_physics.qmd) |
+| A041 | Buddha Preaching the First Sermon at Sarnath／ヴィジャカ（台座の銘文による） | 11世紀・パーラ朝期 | 仏教・印相 | [画像1](https://commons.wikimedia.org/wiki/File:MET_DP314866.jpg)／[17章](../chapters/17_buddhism_zen.qmd) |
+| A042 | Portrait of Daruma（達磨図）／白隠慧鶴 | 江戸時代・18世紀 | 禅・筆線 | [画像1](https://commons.wikimedia.org/wiki/File:Hakuin_Ekaku_-_Portrait_of_Daruma_-_2015.500.9.3_-_Metropolitan_Museum_of_Art.jpg)／[17章](../chapters/17_buddhism_zen.qmd) |
+| A043 | 至聖先賢半身像・孔子／作者不詳 | 元代（1330年以降とされる） | 儒教・肖像 | [画像1](https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Confucius.jpg)／[18章](../chapters/18_confucian_daoist.qmd) |
+| A044 | 老子騎牛図／張路 | 明代 | 道家・伝承 | [画像1](https://commons.wikimedia.org/wiki/File:Zhang_Lu-Laozi_Riding_an_Ox.jpg)／[18章](../chapters/18_confucian_daoist.qmd) |
+| A045 | アテナイの学堂／ラファエロ | 1509–1511年頃 | 哲学・対話 | [画像1](https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg)／[19章](../chapters/19_western_philosophy.qmd) |
+| A046 | ソクラテスの死／ジャック＝ルイ・ダヴィッド | 1787年 | 信念・歴史画 | [画像1](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg)／[19章](../chapters/19_western_philosophy.qmd) |
+| A047 | Vanitas Still Life／ピーテル・クラーエス | 1630年（所蔵館の現行記録。Commonsでは1632年） | 有限性 | [画像1](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg)／[20章](../chapters/20_life_mortality.qmd) |
+| A048 | The Three Ages of Man（人生の三世代）／ドッソ・ドッシ | 16世紀 | 人生の時間 | [画像1](https://commons.wikimedia.org/wiki/File:Dosso_Dossi_-_The_Three_Ages_of_Man.jpg)／[20章](../chapters/20_life_mortality.qmd) |
+| A049 | 広い床の間を持つ客間（図123）／エドワード・S・モース | 1885年の図版 | 住居・床の間 | [画像1](https://commons.wikimedia.org/wiki/File:JapanHomes123_GUEST-ROOM%2C_WITH_WIDE_TOKONOMA.jpg)／[21章](../chapters/21_japanese_architecture.qmd) |
+| A050 | 龍安寺石庭／Fg2（撮影） | 2005年公開（撮影日不詳） | 庭園・余白 | [画像1](https://commons.wikimedia.org/wiki/File:Ryoanji3361.jpg)／[22章](../chapters/22_gardens.qmd) |
+| A051 | ヴェルサイユ庭園図／作者詳細未確認 | 1746年 | 庭園・幾何 | [画像1](https://commons.wikimedia.org/wiki/File:Print%2C_Plan_of_Gardens_at_Versailles%2C_1746_%28CH_18425235%29.jpg)／[22章](../chapters/22_gardens.qmd) |
+| A052 | インペラートの博物収集室／作者不詳（フェランテ・インペラートの著書） | 1599年 | 博物学・収集 | [画像1](https://commons.wikimedia.org/wiki/File:RitrattoMuseoFerranteImperato.jpg)／[23章](../chapters/23_intellectual_spaces.qmd) |
+| A053 | 天文学者／ヨハネス・フェルメール | 1668年 | 科学・室内 | [画像1](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg)／[23章](../chapters/23_intellectual_spaces.qmd) |
+| A054 | トリニティ・カレッジ図書館（ダブリン）のロングルーム／ジェームズ・マルトン | 18世紀（詳細不詳） | 図書館 | [画像1](https://commons.wikimedia.org/wiki/File:James_Malton_Trinity_College_Library_Dublin.jpg)／[23章](../chapters/23_intellectual_spaces.qmd) |
+| A055 | 音楽の稽古／ヨハネス・フェルメール | 1660年代 | 音楽・室内 | [画像1](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg)／[24章](../chapters/24_sound_light_scent.qmd) |
+| A056 | 香炉（koro）／作者不詳（詳細はファイル記録参照） | 制作年代は追加照合対象 | 香・工芸 | [画像1](https://commons.wikimedia.org/wiki/File:Incense_burner_%28koro%29_MET_DP349121.jpg)／[24章](../chapters/24_sound_light_scent.qmd) |
+| A057 | 松林図屏風（左右隻）／長谷川等伯 | 安土桃山時代・16世紀 | 墨・自然 | [画像1](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_right_hand_screen.jpg)・[画像2](https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_%28Sh%C5%8Drin-zu_by%C5%8Dbu%29_-_left_hand_screen.jpg)／[25章](../chapters/25_choosing_art.qmd) |
+| A058 | 冨嶽三十六景 凱風快晴／葛飾北斎 | 1831–1833年頃（Commons記録） | 富士・構図 | [画像1](https://commons.wikimedia.org/wiki/File:Fine_Wind%2C_Clear_Morning_by_Hokusai_%28Shimane_Art_Museum%29.jpg)／[26章](../chapters/26_framing_layout.qmd) |
+| A059 | 名所江戸百景 亀戸梅屋舗／歌川広重 | 1857年 | 梅・名所 | [画像1](https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_%28Kameido_umeyashiki%29_%28CBL_J_2693%29.jpg)／[28章](../chapters/28_seasonal_exhibition.qmd) |
+| A060 | 近江八景 石山秋月／歌川広重 | 1834年頃（Commons記録） | 月・風景 | [画像1](https://commons.wikimedia.org/wiki/File:Hiroshige_Full_moon_over_a_mountain_landscape.jpg)／[28章](../chapters/28_seasonal_exhibition.qmd) |
+| A061 | 桜越しに見る富士（Commonsの英語題名による仮訳）／葛飾北斎 | 江戸時代（制作年未確認） | 桜・遠景 | [画像1](https://commons.wikimedia.org/wiki/File:Mount_Fuji_seen_throught_cherry_blossom.jpg)／[31章](../chapters/31_annual_exhibition.qmd) |
+| A062 | 名所江戸百景 大はしあたけの夕立／歌川広重 | 1857年 | 雨・橋 | [画像1](https://commons.wikimedia.org/wiki/File:%C5%8Chashi_Atake_no_y%C5%ABdachi-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E5%A4%A7%E3%81%AF%E3%81%97%E3%81%82%E3%81%9F%E3%81%91%E3%81%AE%E5%A4%95%E7%AB%8B-Sudden_Shower_over_Shin-%C5%8Chashi_Bridge_and_Atake_%28%C5%8Chashi_Atake_no_y%C5%ABdachi%29%2C_from_the_series_One_Hundred_Famous_Views_of_Edo_%28Meisho_Edo_hyakkei%29_MET_DP130156.jpg)／[30章](../chapters/30_family_children.qmd) |
+| A063 | 名所江戸百景 真間の紅葉 手古那の社 継はし／歌川広重 | 1857年 | 紅葉・地理 | [画像1](https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_The_maple_leaves_of_Mama%2C_Tekona_shrine_and_Tsugi_bridge_-_Google_Art_Project.jpg)／[31章](../chapters/31_annual_exhibition.qmd) |
+
+:::
+
+
+## 増補候補37件（画像未収録）
+
+::: {.catalog-scroll}
+
+| ID | 作品／作者 | 時代の目安 | 鑑賞の入口 |
+| --- | --- | --- | --- |
+| A064 | 高松塚古墳壁画／作者不詳 | 古代日本 | 壁画・服飾・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Takamatsuzuka%20tomb%20murals&title=Special%3AMediaSearch&type=image) |
+| A065 | 鳥獣人物戯画（甲巻）／作者不詳 | 平安末〜鎌倉期 | 動物・動き・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Choju%20giga%20scroll%20A&title=Special%3AMediaSearch&type=image) |
+| A066 | 伴大納言絵巻／作者不詳 | 平安末期 | 物語・群衆・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Ban%20Dainagon%20Ekotoba&title=Special%3AMediaSearch&type=image) |
+| A067 | 源氏物語絵巻（国宝）／作者不詳 | 平安後期 | 物語・料紙・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Genji%20Monogatari%20Emaki%20Tokugawa&title=Special%3AMediaSearch&type=image) |
+| A068 | 秋冬山水図／雪舟等楊 | 室町期 | 山水・墨・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Sesshu%20Autumn%20Winter%20Landscape&title=Special%3AMediaSearch&type=image) |
+| A069 | 風神雷神図屏風／俵屋宗達 | 江戸初期 | 神話・余白・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Tawaraya%20Sotatsu%20Wind%20God%20Thunder%20God&title=Special%3AMediaSearch&type=image) |
+| A070 | 燕子花図屏風／尾形光琳 | 江戸期 | 花・反復・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Ogata%20Korin%20Irises%20Nezu%20Museum&title=Special%3AMediaSearch&type=image) |
+| A071 | 紅白梅図屏風／尾形光琳 | 江戸期 | 花・流水・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Ogata%20Korin%20Red%20and%20White%20Plum%20Blossoms&title=Special%3AMediaSearch&type=image) |
+| A072 | 動植綵絵・群鶏図／伊藤若冲 | 江戸期 | 鳥・装飾・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Ito%20Jakuchu%20Colorful%20Realm%20Roosters&title=Special%3AMediaSearch&type=image) |
+| A073 | 雪松図屏風／円山応挙 | 江戸期 | 雪・墨・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Maruyama%20Okyo%20Pine%20Trees%20in%20Snow&title=Special%3AMediaSearch&type=image) |
+| A074 | 夜桜／横山大観 | 昭和期 | 夜・桜・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Yokoyama%20Taikan%20Night%20Cherry%20Blossoms&title=Special%3AMediaSearch&type=image) |
+| A075 | 湖畔／黒田清輝 | 明治期 | 近代洋画・人物・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Kuroda%20Seiki%20Lakeside&title=Special%3AMediaSearch&type=image) |
+| A076 | 早春図／郭熙 | 北宋 | 山水・季節・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Guo%20Xi%20Early%20Spring&title=Special%3AMediaSearch&type=image) |
+| A077 | 谿山行旅図／范寛 | 北宋 | 山水・尺度・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Fan%20Kuan%20Travelers%20among%20Mountains%20and%20Streams&title=Special%3AMediaSearch&type=image) |
+| A078 | 千里江山図／王希孟 | 北宋 | 青緑山水・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Wang%20Ximeng%20A%20Thousand%20Li%20of%20Rivers%20and%20Mountains&title=Special%3AMediaSearch&type=image) |
+| A079 | 清明上河図（北京故宮本）／張択端 | 北宋とされる | 都市・生活・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Zhang%20Zeduan%20Along%20the%20River%20During%20Qingming%20Festival&title=Special%3AMediaSearch&type=image) |
+| A080 | 富春山居図（無用師巻）／黄公望 | 元代 | 山水・巻子・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Huang%20Gongwang%20Dwelling%20in%20Fuchun%20Mountains&title=Special%3AMediaSearch&type=image) |
+| A081 | 六君子図／倪瓚 | 元代 | 樹木・余白・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Ni%20Zan%20Six%20Gentlemen&title=Special%3AMediaSearch&type=image) |
+| A082 | 墨葡萄図／徐渭 | 明代 | 墨・筆線・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Xu%20Wei%20Grapes%20ink&title=Special%3AMediaSearch&type=image) |
+| A083 | 漢宮春暁図／仇英 | 明代 | 宮廷・物語・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Qiu%20Ying%20Spring%20Morning%20in%20the%20Han%20Palace&title=Special%3AMediaSearch&type=image) |
+| A084 | 洛神賦図（伝顧愷之・後世の模本）／伝顧愷之 | 後世の模本 | 文学・絵巻・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Nymph%20of%20the%20Luo%20River%20Gu%20Kaizhi%20copy&title=Special%3AMediaSearch&type=image) |
+| A085 | ヴィーナスの誕生／ボッティチェリ | 15世紀後半 | 神話・構図・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Botticelli%20Birth%20of%20Venus&title=Special%3AMediaSearch&type=image) |
+| A086 | 春（プリマヴェーラ）／ボッティチェリ | 15世紀後半 | 春・寓意・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Botticelli%20Primavera&title=Special%3AMediaSearch&type=image) |
+| A087 | モナ・リザ／レオナルド・ダ・ヴィンチ | 16世紀初期 | 肖像・光・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Leonardo%20Mona%20Lisa&title=Special%3AMediaSearch&type=image) |
+| A088 | 最後の晩餐／レオナルド・ダ・ヴィンチ | 15世紀末 | 宗教・遠近・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Leonardo%20Last%20Supper&title=Special%3AMediaSearch&type=image) |
+| A089 | アダムの創造／ミケランジェロ | 16世紀初期 | 身体・宗教・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Michelangelo%20Creation%20of%20Adam&title=Special%3AMediaSearch&type=image) |
+| A090 | バベルの塔（ウィーン本）／ブリューゲル（父） | 1563年 | 建築・物語・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Bruegel%20Tower%20of%20Babel%20Vienna&title=Special%3AMediaSearch&type=image) |
+| A091 | 雪中の狩人／ブリューゲル（父） | 1565年 | 冬・生活・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Bruegel%20Hunters%20in%20the%20Snow&title=Special%3AMediaSearch&type=image) |
+| A092 | 夜警／レンブラント | 1642年 | 集団肖像・光・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Rembrandt%20Night%20Watch&title=Special%3AMediaSearch&type=image) |
+| A093 | 真珠の耳飾りの少女／フェルメール | 17世紀 | 光・色・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Vermeer%20Girl%20with%20a%20Pearl%20Earring&title=Special%3AMediaSearch&type=image) |
+| A094 | 牛乳を注ぐ女／フェルメール | 17世紀 | 日常・光・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Vermeer%20Milkmaid&title=Special%3AMediaSearch&type=image) |
+| A095 | 雲海の上の旅人／フリードリヒ | 19世紀初期 | 自然・崇高・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Caspar%20David%20Friedrich%20Wanderer%20above%20the%20Sea%20of%20Fog&title=Special%3AMediaSearch&type=image) |
+| A096 | 雨、蒸気、速度／ターナー | 1844年 | 鉄道・大気・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Turner%20Rain%20Steam%20and%20Speed&title=Special%3AMediaSearch&type=image) |
+| A097 | 印象・日の出／モネ | 1872年 | 光・港・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Monet%20Impression%20Sunrise&title=Special%3AMediaSearch&type=image) |
+| A098 | 睡蓮の池に架かる橋／モネ | 1899年 | 庭・光・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Monet%20Bridge%20over%20a%20Pond%20of%20Water%20Lilies%201899&title=Special%3AMediaSearch&type=image) |
+| A099 | 星月夜／ゴッホ | 1889年 | 夜・筆触・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Van%20Gogh%20Starry%20Night&title=Special%3AMediaSearch&type=image) |
+| A100 | ひまわり（ロンドンのナショナル・ギャラリー所蔵作）／ゴッホ | 1888年 | 花・色彩・[Commons検索](https://commons.wikimedia.org/w/index.php?search=Van%20Gogh%20Sunflowers%20National%20Gallery%20London&title=Special%3AMediaSearch&type=image) |
+
+:::
+
+
+まず画像を眺め、作者・年代・所蔵・制作目的を調べ、他作品と比較します。最後に展示するなら何を学びたいかを書きます。印刷前には第27章の手順で元画像の権利と解像度を確認してください。

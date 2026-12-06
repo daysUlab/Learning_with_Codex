@@ -1,0 +1,244 @@
+# 関係計算とSQL：宣言型問い合わせ {#sec-relational-calculus}
+
+## この章で学ぶ理由 {.unnumbered}
+
+前章では演算を組み合わせて検索結果を作ったが、業務上の問いは「何を満たすものが欲しいか」と表されることが多い。関係計算を導入し、述語による検索条件とSQLを対応させ、集合意味論から外れる重複・NULLの挙動を説明できるようにする。
+
+例は前章と同じ使用関係U（製品p、部品c）と部品マスタM（部品c、名称n）を用いる。理論部分は有限の関係、古典二値論理、NULLなしを前提とする。
+
+## 関係計算：結果が満たす条件を書く
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：結果の条件を先に明文化し、SQLの処理手順に縛られず問い合わせを組み立てられる。
+
+高校数学の集合を条件で定義する記法と、第2章の述語を組み合わせる。初読では演算手順と結果の条件の違いを理解する。
+:::
+
+例えばA01を使う製品を求める関係代数は
+
+$$
+\pi_p(\sigma_{c=\mathrm{A01}}(U))
+$$
+
+であった。これを条件で直接定義すると、
+
+$$
+\{p\mid U(p,\mathrm{A01})\}
+$$
+
+となる。pは結果に現れる自由変数である。U(p,c)は組(p,c)が使用関係に属するという述語である。
+
+部品名がボルトの部品を使う製品を求めるなら、名称の条件と共通部品の存在を記述する。
+
+$$
+\{p\mid\exists c\ (U(p,c)\land
+M(c,b))\}.
+$$
+
+cは存在量化子で束縛される変数であり、出力に現れない。ここでbは文字列「ボルト」を表す定数である。前章の等値結合・選択・射影と同じ集合が得られる。このように、変数を属性の値に取る表現をドメイン関係計算という。
+
+タプル関係計算では変数tをタプルとして扱い、例えば製品P01の使用行を
+
+$$
+\{t\mid t\in U\land t.p=\mathrm{P01}\}
+$$
+
+と書く。t.pはタプルtの製品属性の値である。両形式とも述語を用いるが、変数の単位が異なる。
+
+## 安全性と関係代数との対応
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：入力に現れない無限の候補を暗黙に要求する条件を避け、有限の検索対象を指定できる。
+
+数学では無限集合も定義できるが、データベースの問い合わせは入力から有限の結果を得たい。初読では候補範囲を限定する意味を押さえる。
+:::
+
+「A01を使わない製品」を単に
+
+$$
+\{p\mid\neg U(p,\mathrm{A01})\}
+$$
+
+とすると、pが任意の文字列を動く場合、製品でない文字列まで結果に含まれ得る。ドメインを拡張しただけで答えが変わる。製品マスタを述語P(p)として候補を制限する。
+
+$$
+\{p\mid P(p)\land\neg U(p,\mathrm{A01})\}.
+$$
+
+これは関係代数で $P-\pi_p(\sigma_{c=\mathrm{A01}}(U))$ となる（属性スキーマを揃える）。存在しない事実を調べるには、どの集合を母集団にするかが必要である。
+
+入力関係と式に現れる定数以外の値をドメインに追加しても結果が変わらない性質をドメイン独立性という。有限の入力で、出力の属性値も入力または式中の有限の定数に制限されるなら有限結果になる。安全性の形式的な定義には流儀があり、本書では候補制限を明示した式を使う。一般の関係計算式に対する判定アルゴリズムを主張するものではない。
+
+古典的な関係代数とドメイン独立な関係計算の表現力の一致は、Coddの定理として知られる。ここでは有限関係上の集合意味論と、両形式で整合する定数・等値比較の扱いを前提とする。本書は定理の完全な証明は行わず、次の基本演算の対応で直感を得る。
+
+| 関係代数 | 述語による記述 |
+|---|---|
+| 選択 | 条件との論理積 |
+| 射影 | 捨てる属性を存在量化 |
+| 和 | 論理和 |
+| 差 | 所属と非所属の論理積 |
+| 結合 | 共通属性を共有して論理積 |
+
+例えば射影の意味は「あるcが存在しU(p,c)」であり、結合の意味は「同じcについてU(p,c)かつM(c,n)」である。SQLはこのような宣言型の記述に近いが、重複やNULL、集約などを持つため古典関係計算そのものではない。
+
+## SQLは何を指定し、何を指定しないか
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：SQLを書き換える際、結果の意味を変えず実行方式だけを変える余地を見つけられる。
+
+関係計算の式をFROMとWHEREへ移す。初読では問い合わせの意味と実行計画の違いを理解する。
+:::
+
+SQLでは、使用関係uと部品マスタmを結合し、名称がボルトである製品を次のように取得できる。
+
+```sql
+SELECT DISTINCT u.p
+FROM u JOIN m ON u.c=m.c
+WHERE m.n='ボルト';
+```
+
+Uが(P01,A01)、(P01,A02)、(P02,A01)を持ち、A01がボルトならP01とP02を返す。どの表を先に読むか、索引を使うか、ハッシュ表を作るかはこの文で指定しない。DBMSは意味を保持する範囲で実行方法を選択できる。第15〜17章で扱う。
+
+論理的にはFROMとJOINで候補を構成し、WHEREで条件を適用し、SELECTで属性を取り出し、DISTINCTで重複を除く。この順番は意味を理解するための説明であり、物理的に巨大な直積を作ることを要求しない。
+
+## バッグ意味論：同じ値が何回現れるか
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：売上や実績の重複行を正しく扱い、UNIONとUNION ALLの選択を説明できる。
+
+集合では要素が属するか否かだけを考えた。SQLでは同じ行が何回出現するかも意味を持つ。初読ではDISTINCTの有無による違いを数える。
+:::
+
+バッグ（多重集合）では、各タプルtの重複度 $m_R(t)$ を非負整数で表す。集合なら重複度は0か1に限られる。
+
+同じスキーマのバッグに対するUNION ALLの重複度は
+
+$$
+m_{R\uplus S}(t)=m_R(t)+m_S(t)
+$$
+
+である。射影では同じ値に写る元タプルの重複度を足す。
+
+$$
+m_{\pi_X(R)}(x)=
+\sum_{t:t|_X=x}m_R(t).
+$$
+
+例えばUのP01が2部品、P02が1部品を使用すると、製品だけをSELECTした結果ではP01が2回、P02が1回現れる。DISTINCTは出現回数を正なら1、0なら0に写す。COUNT(*)は行の総重複度を数える。結合では各一致組の重複度が掛け合わされる。異なる組が同じ出力へ射影されるとさらに足し合わせる。
+
+同じ製品・部品の事実が重複して保存された場合、数量2を意味するとは限らない。数量や取引イベントの識別子をモデルで明示し、安易にDISTINCTで業務上の重複を隠さない。
+
+## NULLと三値論理
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：NULLを含むNOT INや条件式が予想外の結果を返す理由を診断できる。
+
+古典論理は真と偽を扱った。SQLのNULLを含む比較はUNKNOWNになり得る。初読ではUNKNOWNがFALSEと同じ値ではないと理解する。
+:::
+
+NULLは通常の文字列や数値ではない。未入力、未確認、適用外など複数の業務上の意味を持ち得るため、用途はスキーマで決める。SQLの通常の等号比較でNULLを比較した結果はUNKNOWNとなる（NULL同士も同様）。NULLかどうかはIS NULLで検査する。
+
+次の図は三値論理のAND・OR・NOTを示す。TはTRUE、FはFALSE、UはUNKNOWNである。
+
+![SQLの三値論理の真理値表（T、F、Uの模式図）。](../figures/04_three_valued.svg){#fig-three-valued width=100%}
+
+WHEREで通過するのはTRUEの行だけである。FALSEとUNKNOWNはどちらも除外されるが、NOTを付けた結果は異なる。NOT FALSEはTRUE、NOT UNKNOWNはUNKNOWNのままである。例えば工場コードがNULLの行は、factory='F01'にもfactory<>'F01'にも通過しない。工場未定も対象としたいなら、IS NULLを明示的に論理和で加える。
+
+また、NOT INの候補にNULLが含まれる場合、どの既知の候補とも一致しない値の比較がUNKNOWNとなり、行が返らないことがある。NOT EXISTSは部分問い合わせにTRUEとなる一致行があるかを検査するため挙動が異なる。どちらを使うべきかはNULLに求める業務上の意味と比較条件による。
+
+COUNT(*)は全行を数えるがCOUNT(factory)はNULLを除く。DISTINCTやGROUP BYにおけるNULLの扱いは通常の等号比較とは異なり、例えばSQLiteでは複数のNULLをDISTINCTで一つにまとめる。NULLを単に空文字や0へ置換すると事実の意味が変わる。
+
+## SQLiteで関係計算・バッグ・NULLを検証する
+
+::: {.callout-tip}
+**なぜ学ぶのか・できるようになること**：境界ケースの小さなテストを作り、SQL書換えによる意味の変化を発見できる。
+
+同じ小さな表で宣言型検索、重複、NULLを比較する。初読では予想した結果と実際の結果を照合する。
+:::
+
+```python
+import sqlite3
+from collections import Counter
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE u(p TEXT NOT NULL,c TEXT NOT NULL);
+CREATE TABLE m(c TEXT NOT NULL,n TEXT NOT NULL);
+CREATE TABLE product(p TEXT NOT NULL);
+CREATE TABLE assignment(p TEXT NOT NULL,factory TEXT);
+CREATE TABLE excluded(factory TEXT);
+INSERT INTO u VALUES ('P01','A01'),('P01','A02'),
+ ('P02','A01');
+INSERT INTO m VALUES ('A01','ボルト'),('A02','ナット');
+INSERT INTO product VALUES ('P01'),('P02'),('P03');
+INSERT INTO assignment VALUES ('P01','F01'),
+ ('P02','F02'),('P03',NULL);
+INSERT INTO excluded VALUES ('F01'),(NULL);
+""")
+def rows(sql):
+    return db.execute(sql).fetchall()
+calc = set(rows("""SELECT DISTINCT u.p FROM u
+ JOIN m ON u.c=m.c WHERE m.n='ボルト'"""))
+no_a01 = set(rows("""SELECT p FROM product x
+ WHERE NOT EXISTS (SELECT 1 FROM u
+ WHERE u.p=x.p AND u.c='A01')"""))
+bag = Counter(rows("SELECT p FROM u"))
+distinct = set(rows("SELECT DISTINCT p FROM u"))
+equal = rows("SELECT p FROM assignment WHERE factory='F01'")
+unequal = rows("SELECT p FROM assignment WHERE factory<>'F01'")
+unknown = rows("SELECT p FROM assignment WHERE factory IS NULL")
+not_in = rows("""SELECT p FROM assignment
+ WHERE factory NOT IN (SELECT factory FROM excluded)""")
+not_exists = set(rows("""SELECT p FROM assignment a
+ WHERE NOT EXISTS (SELECT 1 FROM excluded e
+ WHERE a.factory=e.factory)"""))
+counts = rows("SELECT COUNT(*),COUNT(factory) FROM assignment")
+print(calc, no_a01, bag, distinct)
+print(equal, unequal, unknown, not_in, not_exists, counts)
+```
+
+結果は次の通りである。順序は指定していない。集合として扱う結果と、重複度を保持するバッグの結果を区別する。
+
+| 問い合わせ | 結果 |
+|---|---|
+| ボルト使用製品 | P01、P02 |
+| A01を使わない製品 | P03 |
+| 製品のバッグ | P01が2行、P02が1行 |
+| DISTINCT | P01、P02 |
+| F01と等しい | P01 |
+| F01と異なる | P02 |
+| NULL | P03 |
+| NOT IN | なし |
+| NOT EXISTS | P02、P03 |
+| COUNT(*)、COUNT(factory) | 3、2 |
+
+NOT EXISTSにP03が含まれるのは、NULLと等しい候補が通常の等号ではTRUEにならないからである。担当未定を除外する要件ならa.factory IS NOT NULLを追加する。実験はSQLiteでの結果であり、型変換や照合順序など製品固有の挙動まで一般化しない。
+
+## 演習と解答 {.unnumbered}
+
+1. A02を使う製品を関係計算で記述せよ。
+2. Pに属する全製品のうち部品を一つも使わない製品を述語で表せ。
+3. Uの製品列をSELECTした行数とDISTINCTの行数を求めよ。
+4. 同じタプルがRで2回、Sで3回現れるときUNION ALLの重複度を求めよ。
+5. UNKNOWN AND FALSE、UNKNOWN OR TRUE、NOT UNKNOWNの真理値を求めよ。
+6. factoryがNULLの行はfactory<>'F01'で得られるか。
+7. 実験でNOT EXISTSを担当確定済み製品だけに制限すると何が返るか。
+8. COUNT(*)とCOUNT(factory)の差は何を数えるか。
+
+### 解答 {.unnumbered}
+
+1. $\{p\mid U(p,\mathrm{A02})\}$。
+2. $\{p\mid P(p)\land\neg\exists c\,U(p,c)\}$。
+3. 3行と2行。
+4. 2+3=5回。
+5. FALSE、TRUE、UNKNOWN。
+6. 得られない。比較がUNKNOWNで、WHEREはTRUEだけを通す。
+7. P02のみ。P03をIS NOT NULLで除外する。
+8. factoryがNULLである行の数。本例では1行。
+
+## 初読の到達目標 {.unnumbered}
+
+関係計算で条件を記述し、候補集合の明示が必要な理由を説明できる。集合とバッグの重複度、NULLと三値論理を区別し、SQLの否定条件を正しく解釈できる。
+
+## 次章へ {.unnumbered}
+
+第I部で関係と検索の数学を揃えた。第II部では関係の構造を制約として記述する。まずキーと参照整合性を導入し、どの属性が一つのタプルを識別するかを考える。

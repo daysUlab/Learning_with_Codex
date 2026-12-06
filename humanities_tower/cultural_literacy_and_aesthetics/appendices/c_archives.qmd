@@ -1,0 +1,34 @@
+# 美術館・デジタルアーカイブ
+
+以下は調査先の入口です。閲覧可能であることは画像を再利用できることを意味しません。本書の外部図版取得はCommons限定です。
+
+| 機関・資料 | 用途 |
+| --- | --- |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | 固定画像・権利・出典 |
+| [ColBase](https://colbase.nich.go.jp/) | 国立博物館の作品情報 |
+| [e国宝](https://emuseum.nich.go.jp/) | 国宝・重要文化財 |
+| [ジャパンサーチ](https://jpsearch.go.jp/) | 機関横断検索 |
+| [文化遺産オンライン](https://bunka.nii.ac.jp/) | 文化財の所在 |
+| [国立国会図書館サーチ](https://ndlsearch.ndl.go.jp/) | 書誌・所蔵 |
+| [国立国会図書館デジタルコレクション](https://dl.ndl.go.jp/) | 古典籍・図譜・地図 |
+| [国書データベース](https://kokusho.nijl.ac.jp/) | 古典籍の書誌・本文画像 |
+| [Wikisource](https://ja.wikisource.org/) | 古典本文 |
+| [中國哲學書電子化計劃](https://ctext.org/) | 中国古典 |
+| [The Met collection](https://www.metmuseum.org/art/collection) | 所蔵品情報 |
+| [National Gallery of Art](https://www.nga.gov/) | 作品・教育活動 |
+| [Smithsonian Open Access](https://www.si.edu/openaccess) | 自然史・文化史 |
+| [ルーヴル美術館コレクション](https://collections.louvre.fr/) | 作品情報 |
+| [国立故宮博物院](https://www.npm.gov.tw/) | 中国書画・工芸 |
+| [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) | 思想・美学 |
+| [国立天文台 暦計算室](https://eco.mtk.nao.ac.jp/koyomi/) | 暦・天文 |
+
+
+## 調査の手順
+
+1. 作者・作品名の異表記を確認し所蔵館の作品IDを探す。
+2. 年代・媒体・寸法・帰属・来歴を記録する。同題の別作品を区別する。
+3. Commonsで同一作品の固定ファイルを探し、出典・著作者・ライセンス・改変歴・画面範囲を確認する。
+4. 元画像の解像度、取得日、URL、クレジットを記録し、画像と解説を目視照合する。
+5. 説明できない相違がある場合は採用を保留する。
+
+古典籍では書誌と本文閲覧を区別します。良寛歌のような原典未同定資料は歌集索引と実際の本文を確認します。調査入口として[国立文化財機構のリンク集](https://cpcp.nich.go.jp/modules/r_free_page/index.php?id=21&lang=ja)、[NDLの文化財調査案内](https://ndlsearch.ndl.go.jp/rnavi/humanities/heritage)、[国書データベース案内](https://www.nijl.ac.jp/ddh/kokushokontents/)を参照。各サイトの規約や到達性は利用時に再確認してください。

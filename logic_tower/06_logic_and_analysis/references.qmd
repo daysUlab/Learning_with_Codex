@@ -1,0 +1,52 @@
+# 参考資料 {.unnumbered}
+
+2026-11-28確認。以下は概説・公開案内の確認に用いた資料と、後続章の発展学習候補です。本文や目次の転載は行わず、各定理の証明と具体例は執筆時に改めて検証します。
+
+- Stanford Encyclopedia of Philosophy, [Propositional Logic](https://plato.stanford.edu/entries/logic-propositional/)：命題論理の構文・意味と完全性の概説。
+- Stanford Encyclopedia of Philosophy, [Classical Logic](https://plato.stanford.edu/entries/logic-classical/)：一階論理・健全性・完全性の概説。
+- H. Jerome Keisler, [Foundations of Infinitesimal Calculus](https://people.math.wisc.edu/~hkeisler/foundations.html)：超実数の基礎と微積分の発展資料。
+- H. Jerome Keisler, [Elementary Calculus: An Infinitesimal Approach](https://people.math.wisc.edu/~hkeisler/calc.html)：無限小を用いた微積分の参考候補。
+- A. G. Kusraev and S. S. Kutateladze, [Invitation to Boolean valued analysis](https://www.mathnet.ru/php/archive.phtml?jrnid=vmj&option_lang=eng&paperid=655&wshow=paper), 2018：書誌・概要を確認。
+- A. G. Kusraev and S. S. Kutateladze, [The Gordon theorem: origins and meaning](https://www.mathnet.ru/php/archive.phtml?jrnid=vmj&option_lang=eng&paperid=707&wshow=paper), 2019：書誌・概要を確認。
+- Benedikt Löwe, [Forcing & the Continuum Hypothesis](https://www.math.uni-hamburg.de/home/loewe/Lent2025/)：大学講義の公開案内。強制法の後続章での参考候補。
+
+- Stanford Encyclopedia of Philosophy, [Set Theory (Spring 2023)](https://plato.stanford.edu/archives/spr2023/entries/set-theory/index.html)：順序数・超限再帰の概説（2026-11-28確認）。
+- Dumas and McCarthy, [The Least Upper Bound Property](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Transition_to_Higher_Mathematics_%28Dumas_and_McCarthy%29/08%3A_New_Page/8.05%3A_New_Page), Mathematics LibreTexts：Dedekind切断と上限性の参考（2026-11-28確認）。
+
+- Stanford Encyclopedia of Philosophy, [Set Theory](https://plato.stanford.edu/entries/set-theory/index.html)：ZF/ZFC、CHと相対的無矛盾性（2026-11-28概説確認）。
+- Stanford Encyclopedia of Philosophy, [Gödel’s Incompleteness Theorems](https://plato.stanford.edu/entries/goedel-incompleteness/)：第一・第二不完全性定理とRosserの強化（2026-11-28概説確認）。定理の完全な証明は本章の範囲外。
+
+- Wolfram MathWorld, [Stone Representation Theorem](https://mathworld.wolfram.com/StoneRepresentationTheorem.html)：表現定理の位相的な形を確認（2026-11-28）。本文の証明・例は独自に記述。
+
+## 第14〜15章：ブール値解析と定理の翻訳
+
+- A. G. Kusraev and S. S. Kutateladze, [The Gordon theorem: origins and meaning](https://doi.org/10.23671/VNC.2019.21.44626), 2019：Gordonの定理とKantorovichの移行の考え方（概要確認）。
+- [Geometric Characterization of Injective Banach Lattices](https://www.mdpi.com/2227-7390/9/3/250), Mathematics 9(3), 250, 2021：Gordonの定理と有界下降のStone空間上の連続関数表現を確認。
+- Masanao Ozawa, [From Boolean Valued Analysis to Quantum Set Theory: Mathematical Worldview of Gaisi Takeuti](https://www.mdpi.com/2227-7390/9/4/397), Mathematics 9(4), 397, 2021：移行による外部定理への翻訳、自己共役作用素、von Neumann代数の応用を確認。
+- [Boolean Valued Representation of Random Sets and Markov Kernels with Application to Large Deviations](https://www.mdpi.com/2227-7390/8/10/1848), Mathematics 8(10), 1848, 2020：移行・最大・混合原理と測度代数による表現の参考。
+- [Boolean valued interpretation of Banach space theory and module structures of von Neumann algebras](https://www.cambridge.org/core/journals/nagoya-mathematical-journal/article/boolean-valued-interpretation-of-banach-space-theory-and-module-structures-of-von-neumann-algebras/4D74794FF43BC416E87A5697ABDAE929)：Banach加群への移行の論文概要を確認。
+
+2026-11-28確認。第15章のモニック多項式の根の移行例は引用した表現定理と代数学の基本定理・根の評価から本書で導出した例であり、文献からの転載ではない。
+
+## 冒頭と第16章の参考資料
+
+- R. M. Anderson, A non-standard representation for Brownian motion and Itô integration, Israel Journal of Mathematics 25 (1976), 15–46：超有限ランダムウォークとLoeb測度によるBrown運動の構成。論文の概要を確認、証明は本書の範囲外。
+- [Set Theory](https://plato.stanford.edu/entries/set-theory/), Stanford Encyclopedia of Philosophy：Cohen強制法とCH独立性の説明（2026-11-28確認）。
+- [The Continuum Hypothesis](https://plato.stanford.edu/entries/continuum-hypothesis/), Stanford Encyclopedia of Philosophy：Gödel・Cohenの相対的無矛盾性（2026-11-28確認）。
+
+## 第17章の参考資料
+
+- Benedikt Löwe, [The Forcing Method (SS 2026)](https://www.math.uni-hamburg.de/spag/ml/Lehre/SS26_FM.html)：名前、強制定理、ZFC保存、鎖条件による基数保存の講義構成を確認。
+- Benedikt Löwe, [Forcing & the Continuum Hypothesis (L25)](https://www.math.uni-hamburg.de/home/loewe/Lent2025/)：一般強制定理、基数保存と相対的無矛盾性のメタ数学的区別の参考。
+- Stanford Encyclopedia of Philosophy, [Set Theory](https://plato.stanford.edu/entries/set-theory/)：強制拡大の概説。第17章の一般強制定理は引用し、Cohen条件のブール値表示による真理補題は本文で導出。
+
+## 第18章の参考資料
+
+- Stanford Encyclopedia of Philosophy, [Set Theory](https://plato.stanford.edu/entries/set-theory/)：構成可能宇宙、GCH、Cohenの相対的無矛盾性と基数保存の概説（2026-11-28確認）。
+- Quarto, [Book Structure](https://quarto.org/docs/books/book-structure)：五部構成を標準のpart機能で登録（2026-11-28確認）。
+
+Δシステム補題と多重Cohen条件のcccの証明は本文で記述し、一般の相対的無矛盾性と構成可能宇宙の定理は引用した。
+
+## 補章1の参考資料
+
+- Naoto Shiraishi, [Frustration-freeness is decidable but unprovable](https://arxiv.org/abs/2611.07337v1), arXiv:2611.07337v1, 2026-11-05：本文の定理1、系2、定理3、定理4と補足資料を2026-11-28に[ミラーPDF](https://arxiv.cnoctave.top/pdf/2611.07337)の抽出テキストで確認。公式PDFとページ画像は取得できなかった。査読状況・引用先のタイル構成の独立検証は未確認。

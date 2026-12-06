@@ -1,0 +1,132 @@
+{
+  "hazard_before_day7": 0.06797850067030467,
+  "hazard_after_day7": 0.01618682448431991,
+  "median_days": 20.424354855908128,
+  "mae": 0.07666671028424027,
+  "rows": [
+    {
+      "day": 3,
+      "observed": null,
+      "linear_proxy": 0.8377244227952672,
+      "old_4d": 0.6743830544326562,
+      "old_8d": 0.9383689037882884,
+      "weibull": 0.7118524081563156,
+      "piecewise_exponential": 0.8155149685666039
+    },
+    {
+      "day": 7,
+      "observed": 0.6213569865222901,
+      "linear_proxy": 0.6213569865222901,
+      "old_4d": 0.18960535278052448,
+      "old_8d": 0.5830975838413341,
+      "weibull": 0.6213569865222901,
+      "piecewise_exponential": 0.6213569865222901
+    },
+    {
+      "day": 14,
+      "observed": null,
+      "linear_proxy": 0.5625724800834861,
+      "old_4d": 0.024503641063191698,
+      "old_8d": 0.18960535278052448,
+      "weibull": 0.5343825150266641,
+      "piecewise_exponential": 0.554794626487925
+    },
+    {
+      "day": 30,
+      "observed": 0.4282078939376486,
+      "linear_proxy": 0.4282078939376486,
+      "old_4d": 0.0007725151740279384,
+      "old_8d": 0.01890353264402118,
+      "weibull": 0.4282078939376485,
+      "piecewise_exponential": 0.4282078939376485
+    },
+    {
+      "day": 64,
+      "observed": 0.180645296415369,
+      "linear_proxy": 0.180645296415369,
+      "old_4d": 0.000006606905950132585,
+      "old_8d": 0.0005425177250898092,
+      "weibull": 0.3179323794936525,
+      "piecewise_exponential": 0.2469675073251623
+    },
+    {
+      "day": 90,
+      "observed": null,
+      "linear_proxy": 0.07786074080279817,
+      "old_4d": 4.987326351643346e-7,
+      "old_8d": 0.00007143168565260266,
+      "weibull": 0.2692641910988792,
+      "piecewise_exponential": 0.1621301393555735
+    },
+    {
+      "day": 92,
+      "observed": 0.0699542365249081,
+      "linear_proxy": 0.0699542365249081,
+      "old_4d": 4.1822196664911844e-7,
+      "old_8d": 0.00006209861580889528,
+      "weibull": 0.26618466873940694,
+      "piecewise_exponential": 0.15696544618359534
+    },
+    {
+      "day": 150,
+      "observed": null,
+      "linear_proxy": null,
+      "old_4d": 6.182616480082202e-9,
+      "old_8d": 0.0000020553076860753065,
+      "weibull": 0.20045596970616864,
+      "piecewise_exponential": 0.061386495811039915
+    }
+  ],
+  "holdout": [
+    {
+      "day": 64,
+      "observed": 0.180645296415369,
+      "linear_proxy": 0.180645296415369,
+      "old_4d": 0.000006606905950132585,
+      "old_8d": 0.0005425177250898092,
+      "weibull": 0.3179323794936525,
+      "piecewise_exponential": 0.2469675073251623
+    },
+    {
+      "day": 92,
+      "observed": 0.0699542365249081,
+      "linear_proxy": 0.0699542365249081,
+      "old_4d": 4.1822196664911844e-7,
+      "old_8d": 0.00006209861580889528,
+      "weibull": 0.26618466873940694,
+      "piecewise_exponential": 0.15696544618359534
+    }
+  ],
+  "scenarios": [
+    {
+      "stock_days": 7,
+      "horizon_days": 90,
+      "alternate_supply_day": 7,
+      "mean_shortage_days": 0,
+      "shortage_rate": 0
+    },
+    {
+      "stock_days": 7,
+      "horizon_days": 90,
+      "alternate_supply_day": 14,
+      "mean_shortage_days": 4.112132065386664,
+      "shortage_rate": 0.6213569865222901
+    },
+    {
+      "stock_days": 7,
+      "horizon_days": 90,
+      "alternate_supply_day": 30,
+      "mean_shortage_days": 11.932488157653628,
+      "shortage_rate": 0.6213569865222901
+    },
+    {
+      "stock_days": 7,
+      "horizon_days": 90,
+      "alternate_supply_day": null,
+      "mean_shortage_days": 28.370407863117368,
+      "shortage_rate": 0.6213569865222901
+    }
+  ],
+  "checks": 3,
+  "warning": "Candidate added after inspecting holdout; no independent validation."
+}

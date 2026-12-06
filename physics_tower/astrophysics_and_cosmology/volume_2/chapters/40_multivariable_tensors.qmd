@@ -1,0 +1,234 @@
+# 第40章　多変数微積分とテンソル {#sec-40 .unnumbered}
+
+::: {.callout-note title="この章で学ぶ理由"}
+第39章ではLorentz変換で時空間隔が不変になることを確かめました。しかしブラックホールには球座標、膨張宇宙には膨張とともに動く座標が便利です。座標を選び直すたびに物理法則を作り直すわけにはいきません。高校数学の合成関数の微分と内積から出発し、座標が変わっても距離や物理的な変化率が同じ値になる仕組みを計算します。次章で計量から重力場の軌道を求めるための準備です。
+:::
+
+## 40.1　場所と時間の両方で変化する量 {.unnumbered}
+
+第34章で密度を位置と時間の関数として扱いました。計量も位置と時刻に依存し得るため、一変数の微分を複数の変数へ拡張します。
+
+平面上の説明用の関数 $f(x,y)=x^2+2y$ を考えます（変数・関数値は無次元）。$y$ を固定して $x$ だけ微分する操作が偏微分です。
+
+$$
+\frac{\partial f}{\partial x}=2x,\qquad
+\frac{\partial f}{\partial y}=2.
+$$
+
+$(1,2)$ では $f=5$、二方向の変化率は2と2です。両変数が少し変化する場合、一次の変化を足し合わせた全微分は
+
+$$
+df=\frac{\partial f}{\partial x}dx+
+\frac{\partial f}{\partial y}dy.
+$$
+
+$dx=0.1,\ dy=-0.05$ なら一次の変化は0.1、正確な変化は0.11です。差0.01は二次項 $dx^2$ です。
+
+![関数の等値線と二方向の変化率。説明用の計算図。](../figures/40_gradient.svg){#fig-40-gradient width=85%}
+
+経路 $x=x(t),y=y(t)$ に沿うなら
+
+$$
+\frac{df}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}
++\frac{\partial f}{\partial y}\frac{dy}{dt}.
+$$
+
+これは合成関数の微分です。これを座標変換そのものへ使います。
+
+## 40.2　直交座標と極座標で同じ場所を表す {.unnumbered}
+
+第31章では楕円軌道を半径と角度で表しました。平面の直交座標と極座標の関係は
+
+$$
+x=r\cos\theta,\qquad y=r\sin\theta.
+$$
+
+$r>0$ で角度の範囲を適切に選ぶと局所的に可逆です。原点では極座標は特異になります。全微分を取ると
+
+$$
+\begin{aligned}
+dx&=\cos\theta\,dr-r\sin\theta\,d\theta,\\
+dy&=\sin\theta\,dr+r\cos\theta\,d\theta.
+\end{aligned}
+$$
+
+係数をまとめたJacobian行列は
+
+$$
+J=\frac{\partial(x,y)}{\partial(r,\theta)}
+=\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix}.
+$$
+
+![同じ点を直交座標と極座標で表す。模式図。](../figures/40_polar.svg){#fig-40-polar width=85%}
+
+$r=2$ m、$\theta=0$ で $dr=0.1$ m、$d\theta=0.05$ radなら一次近似で $dx=dy=0.1$ mです。角度方向の変化には半径が掛かります。二次元の行列式の絶対値が面積倍率になるという既知の結果を用いると
+
+$$
+\det J=r(\cos^2\theta+\sin^2\theta)=r,\qquad
+dx\,dy=r\,dr\,d\theta.
+$$
+
+最後の式は微小面積要素を意味します。球座標の体積を扱う準備になります。
+
+## 40.3　ベクトルの成分は座標に応じて変わる {.unnumbered}
+
+第28章の速度は位置の時間微分でした。旧座標を $x^i$、新座標を $x'^a$ とし、経路のパラメータを $\lambda$ とします。接ベクトル $V^i=dx^i/d\lambda$ は合成関数の微分から
+
+$$
+V'^a=\sum_i\frac{\partial x'^a}{\partial x^i}V^i.
+$$
+
+この変換則を持つ量を反変ベクトルと呼びます。例えば $r=2$ m、$\theta=0$ で直交座標の速度が $(1,2)$ m/sなら $\dot r=1$ m/s、$\dot\theta=1$ rad/s です。
+
+![同じ速度を直交座標と極座標の成分に分解する。模式図。](../figures/40_basis.svg){#fig-40-basis width=85%}
+
+成分 $(1,1)$ を普通に二乗して足しても速さにはなりません。角度方向の基底の長さが半径に依存するためです。同じ運動の速さは $\sqrt5$ m/s のままです。
+
+## 40.4　関数の変化率を表す共変ベクトル {.unnumbered}
+
+第40.1節の全微分では、変化率と移動方向を掛け合わせました。スカラー関数 $f$ は同じ点で座標表示によらず同じ値を持ちます。偏微分の成分 $w_i=\partial f/\partial x^i$ は
+
+$$
+w'_a=\sum_i\frac{\partial x^i}{\partial x'^a}w_i.
+$$
+
+反変成分とは逆向きのJacobianが現れます。この変換則を持つ量を共変ベクトル（一形式）と呼び、上付き・下付きの添字で区別します。
+
+$f=x+2y$、$r=2,\theta=0$ なら直交座標で $(w_x,w_y)=(1,2)$、極座標で $(w_r,w_\theta)=(1,4)$ です。前節の速度を掛けると
+
+$$
+\begin{aligned}
+\sum_i w_i V^i&=1\times1+2\times2=5,\\
+\sum_a w'_a V'^a&=1\times1+4\times1=5.
+\end{aligned}
+$$
+
+異なる成分でも同じ関数の時間変化を得ます。
+
+![反変・共変成分の変換と不変な変化率。数値例の模式図。](../figures/40_dual.svg){#fig-40-dual width=85%}
+
+## 40.5　計量はなぜ二つの添字を持つのか {.unnumbered}
+
+第39章では時空の内積を定義しました。まず平坦な平面でも座標で内積の係数が変わることを確認します。第40.2節の全微分を $ds^2=dx^2+dy^2$ に代入すれば
+
+$$
+\begin{aligned}
+ds^2&=(\cos\theta\,dr-r\sin\theta\,d\theta)^2\\
+&\quad+(\sin\theta\,dr+r\cos\theta\,d\theta)^2\\
+&=dr^2+r^2d\theta^2.
+\end{aligned}
+$$
+
+交差項が打ち消し合い、極座標の計量は
+
+$$
+g=\begin{pmatrix}1&0\\0&r^2\end{pmatrix}
+$$
+
+です。第40.3節の速度は $v^2=\dot r^2+r^2\dot\theta^2=1+4=5$ で、直交座標の結果と一致します。
+
+![微小な半径方向の長さと角度方向の弧長。模式図。](../figures/40_metric.svg){#fig-40-metric width=85%}
+
+一般に $ds^2=\sum_{ij}g_{ij}dx^i dx^j$ です。$dx^i=\sum_a(\partial x^i/\partial x'^a)dx'^a$ を代入し、新しい二次式の係数を読み取ると
+
+$$
+g'_{ab}=\sum_{ij}
+\frac{\partial x^i}{\partial x'^a}
+\frac{\partial x^j}{\partial x'^b}g_{ij}.
+$$
+
+二つの添字がそれぞれ共変に変換します。行列表示では $g'=J^{\mathsf T}gJ$（$J$ は旧座標を新座標で微分したもの）です。直交座標で $g=I$ なら $J^{\mathsf T}J$ となります。
+
+計量が位置に依存しても平面は平坦です。係数の位置依存性と曲率は別物であり、第42章で両者を区別する量を導きます。
+
+## 40.6　テンソルの変換と縮約 {.unnumbered}
+
+前節では計量の各添字が共変成分のように変換しました。複数の添字について決まった変換則を持つ量をテンソルと呼びます。単なる数値配列がすべてテンソルではありません。
+
+例えば反変ベクトル二つの積 $T^{ij}=A^iB^j$ は
+
+$$
+T'^{ab}=\sum_{ij}
+\frac{\partial x'^a}{\partial x^i}
+\frac{\partial x'^b}{\partial x^j}T^{ij}
+$$
+
+と変換します。上付きと下付きが混在しても、各添字に対応する変換を使います。
+
+以後、上付きと下付きで同じ添字が一回ずつ現れるときにその添字について和を取るEinsteinの縮約記法を採用します。
+
+$$
+w_iV^i=\sum_i w_iV^i,\qquad
+ds^2=g_{ij}dx^idx^j.
+$$
+
+和を取る添字の名前は変更できます。自由に残る添字は式の左右で一致させます。
+
+計量の逆行列を $g^{ij}$ と書けば $g^{ik}g_{kj}=\delta^i_j$ です。$\delta^i_j$ は添字が等しいとき1、異なるとき0です。$V_i=g_{ij}V^j$ として添字を下げ、逆計量で $V^i=g^{ij}V_j$ として上げます。極座標 $r=2$ で $V^r=V^\theta=1$ なら $V_r=1,V_\theta=4$、内積は5です。
+
+第43章のエネルギー運動量テンソルはエネルギー密度だけでなく運動量や圧力を一つのテンソルにまとめます。今回は変換則だけを理解し、具体的な物理的意味は必要となる第43章に譲ります。
+
+## 40.7　普通の微分だけでは加速度を計算できない {.unnumbered}
+
+第28章の直交座標では基底の向きが一定でした。極座標では位置によって基底が変わります。半径 $R$、角速度 $\omega$ の円運動は
+
+$$
+r=R,\quad\theta=\omega t,\quad
+\dot r=0,\quad\dot\theta=\omega.
+$$
+
+成分をただ時間微分すると両方0です。ところが第28章では向心加速度が得られました。
+
+![円周上で半径方向・角度方向の基底が回転する。模式図。](../figures/40_derivative.svg){#fig-40-derivative width=85%}
+
+矛盾ではありません。基底の変化を成分の普通の微分が含まないためです。例えば反変成分の変換を微分すると
+
+$$
+\begin{aligned}
+\frac{\partial V'^a}{\partial x'^b}
+&=\frac{\partial x^j}{\partial x'^b}
+\frac{\partial x'^a}{\partial x^i}
+\frac{\partial V^i}{\partial x^j}\\
+&\quad+\frac{\partial x^j}{\partial x'^b}
+\frac{\partial^2 x'^a}{\partial x^j\partial x^i}V^i.
+\end{aligned}
+$$
+
+第二項があるため、通常の偏微分は一般の座標変換でテンソル変換則を満たしません。異なる点のベクトルを比較するための新しい規則が必要です。
+
+Jacobianが可逆であることが成分変換の前提です。極座標の原点では角度が定まらず座標表示が退化しますが、平面自体の物理的特異点ではありません。第44章でも座標特異性と曲率特異性を区別します。
+
+## 40.8　次章へ：計量から運動を求める {.unnumbered}
+
+この章で座標変換、微小距離、内積、テンソルの変換を計算しました。平坦な平面でさえ座標によって距離の係数が変化し、速度成分をただ微分するだけでは加速度にならないことも確かめました。
+
+次章では共変微分を導入し、力を受けずに進む物体の経路である測地線を計量から求めます。ここからは重力を時空の幾何学として理解する段階です。
+
+## 演習と解答 {.unnumbered}
+
+1. $f=x^2+2y$ の $(2,1)$ における二つの偏微分を求める。
+2. $r=3,\theta=0$ のJacobianを求める。
+3. $r=3$ m、$d\theta=0.1$ radに対応する弧の長さを求める。
+4. $r=3$ m、$\dot r=2$ m/s、$\dot\theta=0.5$ rad/sなら速さを求める。
+5. $f=x+2y$ の $r=3,\theta=0$ での共変成分を求める。
+6. $g=\operatorname{diag}(1,9)$ の逆行列を求める。
+7. 同じ点で反変成分 $(2,0.5)$ の添字を下げ、内積を求める。
+8. 極座標計量の位置依存性だけで曲率を判断できない理由は何か。
+
+**解答**
+
+1. $(4,2)$。
+2. $\operatorname{diag}(1,3)$。
+3. 0.3 m。
+4. $\sqrt{4+9(0.5)^2}=2.5$ m/s。
+5. $(1,6)$。
+6. $\operatorname{diag}(1,1/9)$。
+7. $(2,4.5)$、内積6.25（対応する単位を含む）。
+8. 平坦な平面を別の座標で記述し直しただけであるため。
+
+## 参考資料・計算条件 {.unnumbered}
+
+[Sean Carroll, Lecture Notes on General Relativity](https://preposterousuniverse.com/grnotes/) の座標・テンソル・計量・共変微分の講義構成と [Curvature](https://w0.ned.ipac.caltech.edu/level5/March01/Carroll3/Carroll3.html) の公開説明を参照（2026-11-30）。本章は平面の座標変換を中心にした独自の橋渡し。多様体論全体の定義と証明は扱わない。図・数値例は説明用数学モデルである。

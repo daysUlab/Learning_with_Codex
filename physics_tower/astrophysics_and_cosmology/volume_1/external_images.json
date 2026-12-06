@@ -1,0 +1,534 @@
+{
+  "checked": "2026-11-28",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "assets": [
+    {
+      "file": "andromeda_heic2501a.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic2501a.jpg",
+      "source": "https://esahubble.org/images/heic2501a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA, B. Williams (University of Washington)",
+      "date": "2025-01-16",
+      "type": "観測モザイク",
+      "chapter": 1
+    },
+    {
+      "file": "mom_z14_weic2603a.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2603a.jpg",
+      "source": "https://esawebb.org/images/weic2603a/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)",
+      "date": "2026-01-28",
+      "type": "観測画像・拡大枠付き合成",
+      "chapter": 2
+    },
+    {
+      "file": "ngc1300.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/opo0501a.jpg",
+      "source": "https://esahubble.org/images/opo0501a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+      "date": "2005-01-11",
+      "type": "観測画像（棒渦巻銀河）",
+      "chapter": 3
+    },
+    {
+      "file": "ngc1132.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0804a.jpg",
+      "source": "https://esahubble.org/images/heic0804a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgment: M. West (ESO, Chile)",
+      "date": "2008-02-05",
+      "type": "観測画像（楕円銀河）",
+      "chapter": 3
+    },
+    {
+      "file": "ic10.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/potw1924a.jpg",
+      "source": "https://esahubble.org/images/potw1924a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA and F. Bauer",
+      "date": "2019-06-17",
+      "type": "観測画像（不規則銀河）",
+      "chapter": 3
+    },
+    {
+      "file": "abell2744.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic1401a.jpg",
+      "source": "https://esahubble.org/images/heic1401a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA, and J. Lotz, M. Mountain, A. Koekemoer, and the HFF Team (STScI).",
+      "date": "2014-01-07",
+      "type": "観測画像（銀河団）",
+      "chapter": 3
+    },
+    {
+      "file": "cosmic_filament.jpg",
+      "url": "https://cdn.eso.org/images/large/potw2504a.jpg",
+      "source": "https://www.eso.org/public/images/potw2504a/",
+      "policy": "https://www.eso.org/public/copyright/",
+      "credit": "ESO/D. Tornotti et al./Hubble: M. Revalski, P. Francis et al.",
+      "date": "2025-01-29",
+      "type": "観測画像（ガス放射の疑似色重ね合わせ）",
+      "chapter": 3
+    },
+    {
+      "file": "protostar_l1527.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2219a.jpg",
+      "source": "https://esawebb.org/images/weic2219a/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, and STScI, J. DePasquale (STScI)",
+      "date": "2022-11-16",
+      "type": "近赤外線観測画像",
+      "chapter": 4
+    },
+    {
+      "file": "pillars_creation.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2216e.jpg",
+      "source": "https://esawebb.org/images/weic2216e/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI).",
+      "date": "2022-10-19",
+      "type": "近赤外線観測画像",
+      "chapter": 4
+    },
+    {
+      "file": "ring_nebula.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2320b.jpg",
+      "source": "https://esawebb.org/images/weic2320b/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+      "date": "2023-08-21",
+      "type": "近赤外線観測画像（惑星状星雲）",
+      "chapter": 5
+    },
+    {
+      "file": "cassiopeia_a.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2330a.jpg",
+      "source": "https://esawebb.org/images/weic2330a/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)",
+      "date": "2023-12-11",
+      "type": "近赤外線観測画像（超新星残骸）",
+      "chapter": 5
+    },
+    {
+      "file": "crab_nebula.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0515a.jpg",
+      "source": "https://esahubble.org/images/heic0515a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+      "date": "2005-12-01",
+      "type": "可視光観測モザイク（超新星残骸）",
+      "chapter": 6
+    },
+    {
+      "file": "grb230307a.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2325b.jpg",
+      "source": "https://esawebb.org/images/weic2325b/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, STScI, A. Levan (IMAPP, Warw), A. Pagan (STScI)",
+      "date": "2023-10-25",
+      "type": "近赤外線観測合成画像（公式注釈付き）",
+      "chapter": 6
+    },
+    {
+      "file": "hh30.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/potm2501b.jpg",
+      "source": "https://esawebb.org/images/potm2501b/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "ESA/Webb, NASA & CSA, ESA/Hubble, ALMA (ESO/NAOJ/NRAO)",
+      "date": "2025-02-04",
+      "type": "多波長観測画像の比較",
+      "chapter": 7
+    },
+    {
+      "file": "hip65426b.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/HIP-65426b.jpg",
+      "source": "https://esawebb.org/images/HIP-65426b/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA/ESA/CSA, A Carter (UCSC), the ERS 1386 team, and A. Pagan (STScI)",
+      "date": "2022-09-01",
+      "type": "赤外線直接撮像の比較",
+      "chapter": 7
+    },
+    {
+      "file": "trappist1e_spectrum.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/trappist1e.jpg",
+      "source": "https://esawebb.org/images/trappist1e/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, ESA, CSA, STScI, J. Olmsted (STScI)",
+      "date": "2025-09-08",
+      "type": "実測スペクトルとモデル比較の解説図",
+      "chapter": 8
+    },
+    {
+      "file": "k218b_spectrum.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2321b.jpg",
+      "source": "https://esawebb.org/images/weic2321b/",
+      "policy": "https://esawebb.org/copyright/",
+      "credit": "NASA, CSA, ESA, J. Olmstead (STScI), N. Madhusudhan (Cambridge University)",
+      "date": "2023-09-11",
+      "type": "実測スペクトルと当時のモデル・想像図の合成",
+      "chapter": 8
+    },
+    {
+      "file": "rxj1856_hubble.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/opo9732a.jpg",
+      "source": "https://esahubble.org/images/opo9732a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "Fred Walter (State University of New York at Stony Brook) and NASA/ESA",
+      "date": "1997-09-24",
+      "type": "紫外・可視光観測合成（公式注釈付き）",
+      "chapter": 9
+    },
+    {
+      "file": "vela_remnant.jpg",
+      "url": "https://cdn.eso.org/images/publicationjpg/vela-snr-schmidtourcomp.jpg",
+      "source": "https://www.eso.org/public/images/vela-snr-schmidtourcomp/",
+      "policy": "https://www.eso.org/public/copyright/",
+      "credit": "ESO",
+      "date": "2009-12-03",
+      "type": "可視光観測画像（超新星残骸）",
+      "chapter": 9
+    },
+    {
+      "file": "crab_2024_hubble.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic2607a.jpg",
+      "source": "https://esahubble.org/images/heic2607a/",
+      "policy": "https://esahubble.org/copyright/",
+      "credit": "NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI)",
+      "date": "2026-03-23",
+      "type": "可視光観測画像（2024年観測）",
+      "chapter": 10
+    },
+    {
+      "file": "m87_eht2019.jpg",
+      "url": "https://cdn.eso.org/images/publicationjpg/eso1907a.jpg",
+      "source": "https://www.eso.org/public/images/eso1907a/",
+      "policy": "https://www.eso.org/public/copyright/",
+      "credit": "EHT Collaboration",
+      "date": "2019-04-10",
+      "type": "電波干渉計観測からの再構成画像",
+      "chapter": 11
+    },
+    {
+      "file": "sgra_eht2022.jpg",
+      "url": "https://cdn.eso.org/images/publicationjpg/eso2208-eht-mwa.jpg",
+      "source": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+      "policy": "https://www.eso.org/public/copyright/",
+      "credit": "EHT Collaboration",
+      "date": "2022-05-12",
+      "type": "電波干渉計観測からの平均再構成画像",
+      "chapter": 11
+    },
+    {
+      "file": "centaurus_a_jets.jpg",
+      "url": "https://cdn.eso.org/images/large/eso0903a.jpg",
+      "source": "https://www.eso.org/public/images/eso0903a/",
+      "policy": "https://www.eso.org/public/copyright/",
+      "credit": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray)",
+      "date": "2009-01-28",
+      "type": "可視光・サブミリ波・X線の観測合成",
+      "chapter": 13
+    },
+    {
+      "file": "j0030_hotspots_nasa.jpg",
+      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013200/a013240/Two_NS_Model_Still.jpg",
+      "source": "https://svs.gsfc.nasa.gov/13240/",
+      "credit": "NASA's Goddard Space Flight Center",
+      "date": "2019-12-12",
+      "type": "NICER観測に基づく二つの表面温度分布モデルの可視化",
+      "chapter": 9,
+      "policy": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA Media Usage Guidelines（米国政府制作物は原則米国著作権の対象外。第三者素材の例外あり）",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "checked": "2026-11-29",
+      "render_file": "j0030_hotspots_nasa.svg",
+      "allow_unavailable_notice": true,
+      "alternate_urls": [
+        "https://svs.gsfc.nasa.gov/vis/a010000/a013200/a013240/Two_NS_Model_Still_print.jpg"
+      ],
+      "render_size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "bh_optics_nasa.jpg",
+      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_optics_explained.jpg",
+      "source": "https://svs.gsfc.nasa.gov/13326/",
+      "credit": "NASA's Goddard Space Flight Center/Jeremy Schnittman",
+      "date": "2019-09-25",
+      "type": "降着円盤の計算可視化・光路の解説図",
+      "chapter": 11,
+      "policy": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA Media Usage Guidelines（米国政府制作物は原則米国著作権の対象外。第三者素材の例外あり）",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "checked": "2026-11-29",
+      "render_file": "bh_optics_nasa.svg",
+      "allow_unavailable_notice": true,
+      "render_size": [
+        1920,
+        1305
+      ]
+    },
+    {
+      "file": "bh_sim_angle1.jpg",
+      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/Black_Hole_Accretion_Disk_Sim_4k_ProRes.00386_print.jpg",
+      "source": "https://svs.gsfc.nasa.gov/13326/",
+      "credit": "NASA’s Goddard Space Flight Center/Jeremy Schnittman",
+      "date": "2019-09-25",
+      "type": "降着円盤の計算可視化・静止画（斜めの視線）",
+      "chapter": 11,
+      "policy": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA Media Usage Guidelines",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "checked": "2026-11-29",
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 0,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
+    },
+    {
+      "file": "bh_sim_angle2.jpg",
+      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_360_4k.00250_print.jpg",
+      "source": "https://svs.gsfc.nasa.gov/13326/",
+      "credit": "NASA’s Goddard Space Flight Center/Jeremy Schnittman",
+      "date": "2019-09-25",
+      "type": "降着円盤の計算可視化・静止画（別の視線）",
+      "chapter": 11,
+      "policy": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA Media Usage Guidelines",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "checked": "2026-11-29",
+      "allow_unavailable_notice": false,
+      "video_fallback": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Black_Hole_Accretion_Disk_Visualization.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Accretion_Disk_Visualization.webm",
+        "seconds": 6,
+        "license": "NASA制作・米国内パブリックドメイン、Commons配布"
+      }
+    },
+    {
+      "file": "einstein_ring_smacs0028.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/potm2503a.jpg",
+      "source": "https://esawebb.org/images/potm2503a/",
+      "credit": "ESA/Webb, NASA & CSA, G. Mahler. Acknowledgement: M. A. McDonald",
+      "date": "2025-03-27",
+      "type": "Webb・Hubbleの観測合成画像",
+      "chapter": 15,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29"
+    },
+    {
+      "file": "quasar_lens_rxj1131.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/potm2406a.jpg",
+      "source": "https://esawebb.org/images/potm2406a/",
+      "credit": "ESA/Webb, NASA & CSA, A. Nierenberg",
+      "date": "2024-07-05",
+      "type": "Webb MIRI赤外線観測画像",
+      "chapter": 15,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29"
+    },
+    {
+      "file": "gw150914_waveform.jpg",
+      "url": "https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/45/huge/ligo20160211a.jpg?1455158181=",
+      "source": "https://www.ligo.caltech.edu/image/ligo20160211a",
+      "credit": "Caltech/MIT/LIGO Lab",
+      "type": "観測波形・理論波形の比較",
+      "render_size": [
+        1200,
+        1500
+      ],
+      "chapter": 16,
+      "date": "2016-02-11",
+      "policy": "https://www.ligo.caltech.edu/page/image-use-policy",
+      "license": "LIGO Image Use Policy（SXSの第三者素材は教育用途として利用）",
+      "license_url": "https://www.ligo.caltech.edu/page/image-use-policy",
+      "checked": "2026-11-29",
+      "render_file": "gw150914_waveform.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "gw150914_merger_sxs.jpg",
+      "url": "https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/48/huge/ligo20160211d.jpg?1455160092=",
+      "source": "https://www.ligo.caltech.edu/image/ligo20160211d",
+      "credit": "The SXS (Simulating eXtreme Spacetimes) Project",
+      "type": "数値相対論による合体の可視化",
+      "render_size": [
+        1500,
+        844
+      ],
+      "chapter": 16,
+      "date": "2016-02-11",
+      "policy": "https://www.ligo.caltech.edu/page/image-use-policy",
+      "license": "LIGO Image Use Policy（SXSの第三者素材は教育用途として利用）",
+      "license_url": "https://www.ligo.caltech.edu/page/image-use-policy",
+      "checked": "2026-11-29",
+      "render_file": "gw150914_merger_sxs.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "planck_cmb_2013.jpg",
+      "url": "https://planck.ipac.caltech.edu/system/avm_image_sqls/binaries/19/huge/planck13-002a.jpg?1366073568=",
+      "source": "https://planck.ipac.caltech.edu/image/planck13-002a",
+      "date": "2013-04-16",
+      "type": "Planck全天温度ゆらぎの観測データから再構成した正距円筒図",
+      "render_size": [
+        1500,
+        750
+      ],
+      "credit": "ESA and the Planck Collaboration",
+      "chapter": 19,
+      "policy": "https://planck.ipac.caltech.edu/page/image_use_policy",
+      "license": "IPAC Planck Image Use Policy・ESA教育利用条件（クレジット付き無改変）",
+      "license_url": "https://planck.ipac.caltech.edu/page/image_use_policy",
+      "checked": "2026-11-29",
+      "render_file": "planck_cmb_2013.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "planck_cmb_spectrum_2013.jpg",
+      "url": "https://planck.ipac.caltech.edu/system/avm_image_sqls/binaries/6/huge/planck13-001f.jpg?1363990949=",
+      "source": "https://planck.ipac.caltech.edu/image/planck13-001f",
+      "date": "2013-03-21",
+      "type": "温度ゆらぎの角度パワースペクトル（観測点・誤差・標準宇宙論の適合曲線）",
+      "render_size": [
+        1500,
+        1158
+      ],
+      "credit": "ESA and the Planck Collaboration",
+      "chapter": 19,
+      "policy": "https://planck.ipac.caltech.edu/page/image_use_policy",
+      "license": "IPAC Planck Image Use Policy・ESA教育利用条件（クレジット付き無改変）",
+      "license_url": "https://planck.ipac.caltech.edu/page/image_use_policy",
+      "checked": "2026-11-29",
+      "render_file": "planck_cmb_spectrum_2013.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "gs_z13_1_field.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2505a.jpg",
+      "source": "https://esawebb.org/images/weic2505a/",
+      "credit": "ESA/Webb, NASA, STScI, CSA, JADES Collaboration, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA), J. Witstok, P. Jakobsen, A. Pagan (STScI), M. Zamani (ESA/Webb)",
+      "type": "NIRCam観測画像・拡大注釈合成",
+      "render_size": [
+        8300,
+        4200
+      ],
+      "date": "2025-03-26",
+      "chapter": 20,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "gs_z13_1_field.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "gs_z13_1_spectrum.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2505c.jpg",
+      "source": "https://esawebb.org/images/weic2505c/",
+      "credit": "ESA/Webb, NASA, CSA, STScI, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), P. Jakobsen",
+      "type": "NIRSpec観測スペクトルの公式グラフ",
+      "render_size": [
+        3840,
+        2160
+      ],
+      "date": "2025-03-26",
+      "chapter": 20,
+      "policy": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "gs_z13_1_spectrum.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "bullet_cluster_2006.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/large/opo0639a.jpg",
+      "source": "https://esahubble.org/images/opo0639a/",
+      "credit": "X-ray: NASA/CXC/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.",
+      "date": "2012-11-01",
+      "type": "可視光・X線・重力レンズ質量分布の合成（2006年研究）",
+      "policy": "https://esahubble.org/copyright/",
+      "render_size": [
+        3000,
+        2168
+      ],
+      "chapter": 21,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "bullet_cluster_2006.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "bullet_cluster_webb_2025.jpg",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/bullet-cluster.jpg",
+      "source": "https://esawebb.org/images/bullet-cluster/",
+      "credit": "NASA, ESA, CSA, STScI, J. Jee (Yonsei University, UC Davis), S. Cha (Yonsei University), K. Finner (Caltech/IPAC)",
+      "date": "2025-06-30",
+      "type": "Webb NIRCam多波長観測画像",
+      "policy": "https://esawebb.org/copyright/",
+      "render_size": [
+        11235,
+        4714
+      ],
+      "chapter": 21,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "bullet_cluster_webb_2025.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "crab_multiband_2017.jpg",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/potw1720a.jpg",
+      "source": "https://esahubble.org/images/potw1720a/",
+      "credit": "NASA, ESA, G. Dubner (IAFE, CONICET-University of Buenos Aires) et al.; A. Loll et al.; T. Temim et al.; F. Seward et al.; VLA/NRAO/AUI/NSF; Chandra/CXC; Spitzer/JPL-Caltech; XMM-Newton/ESA; and Hubble/STScI",
+      "date": "2017-05-15",
+      "type": "五波長の観測データ合成",
+      "policy": "https://esahubble.org/copyright/",
+      "render_size": [
+        5290,
+        5290
+      ],
+      "chapter": 26,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "crab_multiband_2017.svg",
+      "allow_unavailable_notice": true
+    },
+    {
+      "file": "alma_array_aerial.jpg",
+      "url": "https://cdn.eso.org/images/publicationjpg/eso1312a.jpg",
+      "source": "https://www.eso.org/public/images/eso1312a/",
+      "credit": "Clem & Adri Bacri-Normier (wingsforscience.com)/ESO",
+      "date": "2013-03-13",
+      "type": "2012年12月撮影の観測施設写真",
+      "policy": "https://www.eso.org/public/copyright/",
+      "render_size": [
+        11520,
+        7680
+      ],
+      "chapter": 26,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checked": "2026-11-29",
+      "render_file": "alma_array_aerial.svg",
+      "allow_unavailable_notice": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# 参考資料の案内 {.unnumbered}
+
+各章末の出典・計算条件が一次の参照先です。資料の参照範囲は章末記載に従います。ここでは章ごとの資料への導線をまとめ、観測・理論・説明用模型の区別を維持します。外部リンクの現時点での到達性や原著の全件精読を保証するものではありません。
+
+- [第1章 人間は宇宙のどこにいるのか](chapters/01_cosmic_scale.qmd) — 本文末の資料・出典・計算条件
+- [第2章 遠くを見ると過去が見える](chapters/02_looking_back.qmd) — 本文末の資料・出典・計算条件
+- [第3章 銀河と宇宙の巨大構造](chapters/03_galaxies_cosmic_web.qmd) — 本文末の資料・出典・計算条件
+- [第4章 星はなぜ輝くのか](chapters/04_why_stars_shine.qmd) — 本文末の資料・出典・計算条件
+- [第5章 星の一生と宇宙の大爆発](chapters/05_stellar_evolution.qmd) — 本文末の資料・出典・計算条件
+- [第6章 私たちの身体は星から生まれた](chapters/06_origin_of_elements.qmd) — 本文末の資料・出典・計算条件
+- [第7章 太陽系の外に広がる無数の世界](chapters/07_exoplanets.qmd) — 本文末の資料・出典・計算条件
+- [第8章 生命が存在できる惑星の条件](chapters/08_habitability.qmd) — 本文末の資料・出典・計算条件
+- [第9章 中性子星という異常な天体](chapters/09_neutron_stars.qmd) — 本文末の資料・出典・計算条件
+- [第10章 パルサーとマグネター](chapters/10_pulsars_magnetars.qmd) — 本文末の資料・出典・計算条件
+- [第11章 ブラックホールの発見](chapters/11_black_hole_discovery.qmd) — 本文末の資料・出典・計算条件
+- [第12章 ブラックホールに落ちたらどうなるか](chapters/12_falling_into_black_holes.qmd) — 本文末の資料・出典・計算条件
+- [第13章 宇宙最大級の爆発と巨大ブラックホール](chapters/13_active_galaxies_and_bursts.qmd) — 本文末の資料・出典・計算条件
+- [第14章 時間は誰にとっても同じではない](chapters/14_special_relativity.qmd) — 本文末の資料・出典・計算条件
+- [第15章 重力によって曲がる宇宙](chapters/15_general_relativity_observations.qmd) — 本文末の資料・出典・計算条件
+- [第16章 重力波と時空の振動](chapters/16_gravitational_waves.qmd) — 本文末の資料・出典・計算条件
+- [第17章 ホーキング放射と情報の謎](chapters/17_hawking_information.qmd) — 本文末の資料・出典・計算条件
+- [第18章 ビッグバンと宇宙の誕生](chapters/18_big_bang.qmd) — 本文末の資料・出典・計算条件
+- [第19章 インフレーションと最初の光](chapters/19_inflation_cmb.qmd) — 本文末の資料・出典・計算条件
+- [第20章 星も銀河も存在しなかった時代](chapters/20_cosmic_dawn.qmd) — 本文末の資料・出典・計算条件
+- [第21章 見えない宇宙](chapters/21_dark_matter.qmd) — 本文末の資料・出典・計算条件
+- [第22章 宇宙を加速させるダークエネルギー](chapters/22_dark_energy.qmd) — 本文末の資料・出典・計算条件
+- [第23章 宇宙はどのように終わるのか](chapters/23_cosmic_fate.qmd) — 本文末の資料・出典・計算条件
+- [第24章 ワームホール・別宇宙・量子重力](chapters/24_wormholes_quantum_gravity.qmd) — 本文末の資料・出典・計算条件
+- [第25章 宇宙に私たち以外の知性はいるのか](chapters/25_extraterrestrial_intelligence.qmd) — 本文末の資料・出典・計算条件
+- [第26章 人類はなぜ宇宙をここまで理解できたのか](chapters/26_observing_the_universe.qmd) — 本文末の資料・出典・計算条件

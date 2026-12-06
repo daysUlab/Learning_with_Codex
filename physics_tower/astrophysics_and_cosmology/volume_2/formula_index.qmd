@@ -1,0 +1,251 @@
+# 主要数式索引 {.unnumbered}
+
+各章の代表式31組を収録します。すべての途中式の索引ではありません。式の導出、記号の定義、演習はリンク先の本文を参照してください。
+
+## 第27章　視差距離と光度距離の基礎 {.unnumbered}
+
+$$
+d_{\mathrm{pc}}\simeq1/p_{\mathrm{as}},\quad F=L/(4\pi d^2)
+$$
+
+条件：小角・静的等方放射・吸収なし。（[第27章](chapters/27_functions_scales.qmd)）
+
+## 第28章　速度と加速度 {.unnumbered}
+
+$$
+\mathbf v=d\mathbf r/dt,\quad\mathbf a=d\mathbf v/dt
+$$
+
+条件：慣性系の位置関数。（[第28章](chapters/28_vectors_calculus.qmd)）
+
+## 第29章　速度Verlet法 {.unnumbered}
+
+$$
+\mathbf r_{n+1}=\mathbf r_n+h\mathbf v_n+\tfrac12 h^2\mathbf a_n
+$$
+
+条件：位置依存加速度、滑らかな有限時間解。速度更新は本文参照。（[第29章](chapters/29_differential_equations.qmd)）
+
+## 第30章　二体のKepler則 {.unnumbered}
+
+$$
+T^2=\frac{4\pi^2r^3}{G(M+m)}
+$$
+
+条件：円相対軌道、Newton近似。楕円では長半径。（[第30章](chapters/30_newton_gravity.qmd)）
+
+## 第31章　軌道と比エネルギー {.unnumbered}
+
+$$
+\varepsilon=\tfrac12v^2-\mu/r,\quad r=\frac{\ell^2/\mu}{1+e\cos\theta}
+$$
+
+条件：非衝突中心力・非零角運動量、近日点を角度原点。（[第31章](chapters/31_energy_angular_momentum.qmd)）
+
+## 第32章　回折と低速Doppler {.unnumbered}
+
+$$
+\theta_{\mathrm R}\simeq1.22\lambda/D,\quad z\simeq v_r/c
+$$
+
+条件：理想円形開口、低速視線運動。（[第32章](chapters/32_waves_optics_spectroscopy.qmd)）
+
+## 第33章　黒体の全光度 {.unnumbered}
+
+$$
+L=4\pi R^2\sigma T_{\mathrm{eff}}^4
+$$
+
+条件：球面、全波長、有効温度。（[第33章](chapters/33_thermodynamics_blackbody.qmd)）
+
+## 第34章　静水圧平衡 {.unnumbered}
+
+$$
+M'=4\pi r^2\rho,\quad P'=-GM\rho/r^2
+$$
+
+条件：Newton・静的球対称。（[第34章](chapters/34_fluid_hydrostatic_equilibrium.qmd)）
+
+## 第35章　核反応Q値 {.unnumbered}
+
+$$
+Q=(4m_{\mathrm H}-m_{\mathrm{He}})c^2
+$$
+
+条件：pp連鎖の正味総エネルギー。ニュートリノ損失込み。（[第35章](chapters/35_nuclear_fusion.qmd)）
+
+## 第36章　非相対論的縮退圧 {.unnumbered}
+
+$$
+P=\frac{\hbar^2}{5m_e}(3\pi^2)^{2/3}n_e^{5/3}
+$$
+
+条件：温度ゼロ、自由電子、非相対論的。（[第36章](chapters/36_quantum_statistics.qmd)）
+
+## 第37章　惑星の平衡温度 {.unnumbered}
+
+$$
+T_{\mathrm{eq}}=\left[\frac{(1-A_B)L_\star}{16\pi\sigma a^2}\right]^{1/4}
+$$
+
+条件：円軌道、完全熱再分配、黒体放射。（[第37章](chapters/37_planetary_energy_balance.qmd)）
+
+## 第38章　Lorentz因子 {.unnumbered}
+
+$$
+\gamma=(1-v^2/c^2)^{-1/2}
+$$
+
+条件：慣性系の相対速度。（[第38章](chapters/38_special_relativity.qmd)）
+
+## 第39章　相対論的エネルギー {.unnumbered}
+
+$$
+E^2=p^2c^2+m^2c^4
+$$
+
+条件：静止質量を用いる。（[第39章](chapters/39_minkowski_spacetime.qmd)）
+
+## 第40章　計量 {.unnumbered}
+
+$$
+ds^2=g_{ij}dx^idx^j
+$$
+
+条件：座標基底の成分、添字の和。（[第40章](chapters/40_multivariable_tensors.qmd)）
+
+## 第41章　測地線 {.unnumbered}
+
+$$
+\ddot x^\mu+\Gamma^\mu_{\nu\rho}\dot x^\nu\dot x^\rho=0
+$$
+
+条件：アフィンパラメータ。（[第41章](chapters/41_metric_geodesics.qmd)）
+
+## 第42章　Ricci縮約 {.unnumbered}
+
+$$
+R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu},\quad R=g^{\sigma\nu}R_{\sigma\nu}
+$$
+
+条件：第42章の曲率符号規約。（[第42章](chapters/42_riemann_curvature.qmd)）
+
+## 第43章　Einstein方程式 {.unnumbered}
+
+$$
+G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
+$$
+
+条件：四次元・古典的な一般相対論。（[第43章](chapters/43_einstein_equations.qmd)）
+
+## 第44章　Schwarzschild半径 {.unnumbered}
+
+$$
+r_s=2GM/c^2
+$$
+
+条件：非回転・非電荷、宇宙定数なし。（[第44章](chapters/44_schwarzschild.qmd)）
+
+## 第45章　光子球・ISCO {.unnumbered}
+
+$$
+r_{\mathrm{ph}}=3GM/c^2,\quad r_{\mathrm{ISCO}}=6GM/c^2
+$$
+
+条件：Schwarzschild計量。（[第45章](chapters/45_black_hole_orbits.qmd)）
+
+## 第46章　Kerr外側地平面 {.unnumbered}
+
+$$
+r_+=m(1+\sqrt{1-\chi^2})
+$$
+
+条件：重力半径 m と無次元スピン χ。（[第46章](chapters/46_kerr_spacetime.qmd)）
+
+## 第47章　TOV方程式 {.unnumbered}
+
+$$
+\frac{dP}{dr}=-\frac{G(\rho+P/c^2)(M+4\pi r^3P/c^2)}{r^2[1-2GM/(rc^2)]}
+$$
+
+条件：静的球対称完全流体。（[第47章](chapters/47_relativistic_stellar_structure.qmd)）
+
+## 第48章　チャープ周波数 {.unnumbered}
+
+$$
+\dot f=\frac{96}{5}\pi^{8/3}\left(\frac{G\mathcal M}{c^3}\right)^{5/3} f^{11/3}
+$$
+
+条件：低速・準円軌道・源の時刻。（[第48章](chapters/48_gravitational_waves.qmd)）
+
+## 第49章　宇宙論的赤方偏移 {.unnumbered}
+
+$$
+1+z=a(t_0)/a(t_e)
+$$
+
+条件：共動する放出・観測者。（[第49章](chapters/49_flrw_geometry.qmd)）
+
+## 第50章　第一Friedmann方程式 {.unnumbered}
+
+$$
+H^2=\frac{8\pi G}{3}\rho-\frac{Kc^2}{a^2}+\frac{\Lambda c^2}{3}
+$$
+
+条件：一様等方宇宙、質量相当密度。（[第50章](chapters/50_friedmann_equations.qmd)）
+
+## 第51章　光子温度と膨張 {.unnumbered}
+
+$$
+T_\gamma=T_0/a,\quad g_{*s}T^3a^3=\mathrm{const.}
+$$
+
+条件：前者は自由伝播または一定自由度の断熱熱浴、後者は断熱熱浴。（[第51章](chapters/51_thermal_history.qmd)）
+
+## 第52章　線形密度揺らぎ {.unnumbered}
+
+$$
+\ddot\delta+2H\dot\delta-\frac{c_s^2}{a^2}\nabla^2\delta-4\pi G\bar\rho\delta=0
+$$
+
+条件：弱重力・非相対論的流体・小摂動、共動勾配。（[第52章](chapters/52_structure_formation.qmd)）
+
+## 第53章　一定状態方程式の密度 {.unnumbered}
+
+$$
+\rho(a)=\rho_0a^{-3(1+w)}
+$$
+
+条件：独立保存する一定w成分。（[第53章](chapters/53_dark_energy.qmd)）
+
+## 第54章　未来時間の積分 {.unnumbered}
+
+$$
+t(a)-t_0=\int_1^a\frac{da'}{a'H(a')}
+$$
+
+条件：単調膨張枝。（[第54章](chapters/54_future_cosmology.qmd)）
+
+## 第55章　Bogoliubov粒子数 {.unnumbered}
+
+$$
+\langle0_a|\hat b^\dagger\hat b|0_a\rangle=|\beta|^2
+$$
+
+条件：単一振動子の正準変換。（[第55章](chapters/55_quantum_fields_curved_spacetime.qmd)）
+
+## 第56章　ホーキング温度と面積則 {.unnumbered}
+
+$$
+T_H=\frac{\hbar c^3}{8\pi GMk_B},\quad S_{\mathrm{BH}}=\frac{k_B A}{4\ell_P^2}
+$$
+
+条件：非回転非電荷、半古典近似。（[第56章](chapters/56_black_hole_thermodynamics.qmd)）
+
+## 第57章　純粋全体系のエントロピー上限 {.unnumbered}
+
+$$
+s_R\leq\min(\ln d_R,\ln d_B)
+$$
+
+条件：有限次元の純粋二部分系、自然対数。（[第57章](chapters/57_limits_modern_physics.qmd)）

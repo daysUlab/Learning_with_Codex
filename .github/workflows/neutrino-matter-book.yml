@@ -1,0 +1,64 @@
+name: ニュートリノと物質の起源 教科書ビルド
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [main]
+    paths:
+      - 'physics_tower/neutrino_and_matter_origin/**'
+      - '.github/workflows/neutrino-matter-book.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'work-') && !startsWith(github.head_ref, 'work-publication-'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: 公開候補の原稿コミット確認
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          workflow="${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}"
+          workflow="${workflow%@*}"
+          case "$workflow" in .github/workflows/*.yml) ;; *) exit 1;; esac
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- "$workflow"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.7.34'
+      - name: 日本語TeX環境
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-lang-english poppler-utils librsvg2-bin
+          rsvg-convert --version
+      - name: 数値計算の依存関係
+        working-directory: physics_tower/neutrino_and_matter_origin
+        run: python3 -m pip install -r requirements.txt
+      - name: 原稿と数値検査
+        working-directory: physics_tower/neutrino_and_matter_origin
+        run: |
+          python3 scripts/leptogenesis.py --output figures
+          python3 scripts/check.py
+      - name: HTMLとPDFの生成
+        working-directory: physics_tower/neutrino_and_matter_origin
+        run: |
+          quarto render
+          test -s _book/index.html
+          test -s _book/neutrino-matter.pdf
+          pdfinfo _book/neutrino-matter.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neutrino-matter-book
+          path: physics_tower/neutrino_and_matter_origin/_book
+          if-no-files-found: error
