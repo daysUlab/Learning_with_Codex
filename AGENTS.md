@@ -92,3 +92,10 @@ Use single quotes in examples to avoid shell interpolation issues with parenthes
 gh pr create --base main --head "$theme_branch" --title 'docs: AGENTS.md運用ルールを更新' --body 'AGENTS.mdの運用ルールを更新'
 gh pr list --head "$theme_branch" --state all
 ```
+
+## Publicリポジトリの履歴・個人情報保護
+
+- 著者・コミッターは匿名化メール（daysUlab: 260809366+daysUlab@users.noreply.github.com）を使用し、公開前に双方のメタデータを確認する。
+- 個人情報・認証情報・会話やメモリ由来の私的情報を不用意に公開しない。
+- 不要になったマージ済みブランチは保全を確認して適宜削除する。
+- 履歴整理時は非公開で復元可能なバックアップを作り、原稿ツリー一致を確認する。履歴変更後の公開は既存CIの祖先・入力ハッシュ検証を緩めず全冊再生成する。
