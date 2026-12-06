@@ -12,3 +12,16 @@
 - R03: Clark, H. H. & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on socially shared cognition*, 127–149. <https://doi.org/10.1037/10096-006>。補助解説：[Common Ground](https://oecs.mit.edu/pub/i3s7fym4/release/1/)。
 - R04: Stivers, T. et al. (2009). Universals and cultural variation in turn-taking in conversation. *PNAS*, 106, 10587–10592. <https://pubmed.ncbi.nlm.nih.gov/19553212/>（要旨確認）。
 - 国立国語研究所の公開資料 N01〜N05、動画 V01〜V04 は[実例台帳](research/cases.md)を参照。各章に公開URLと確認範囲を記載。
+
+## 第II・III部追加
+
+- R05: Weger, H., Castle Bell, G., Minei, E. M., & Robinson, M. C. (2014). The relative effectiveness of active listening in initial interactions. *International Journal of Listening*, 28, 13–31. [大学掲載要旨](https://stars.library.ucf.edu/scopus2010/9657/)。
+- R06: Gable, S. L., Reis, H. T., Impett, E. A., & Asher, E. R. (2004). What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events. [要旨](https://pubmed.ncbi.nlm.nih.gov/15301629/)。
+- R07: Collins, N. L., & Miller, L. C. (1994). Self-disclosure and liking: A meta-analytic review. [要旨](https://pubmed.ncbi.nlm.nih.gov/7809308/)。
+- R08: Sandstrom, G. M., & Dunn, E. W. (2014). Social interactions and well-being: The surprising power of weak ties. [要旨](https://pubmed.ncbi.nlm.nih.gov/24769739/)。同著者のカフェ研究 Is efficiency overrated? [DOI](https://doi.org/10.1177/1948550613502990)。
+- R09: Kardas, M., Kumar, A., & Epley, N. (2022). Overly shallow? Miscalibrated expectations create a barrier to deeper conversation. [要旨](https://pubmed.ncbi.nlm.nih.gov/34591541/)。
+- R10: Talking about things: Image-based topical talk and intimacy in video-mediated family communication (2017). [DOI](https://doi.org/10.1075/prag.27.3.04zou)。公開検索抜粋を確認。
+- R11: Mastroianni, A. M. et al. (2021). Do conversations end when people want them to? [要旨](https://pubmed.ncbi.nlm.nih.gov/33649209/)。
+- R12: Towards a working definition of conversational narrative. *Narrative in English Conversation*. [Cambridge公開抜粋](https://www.cambridge.org/core/books/narrative-in-english-conversation/towards-a-working-definition-of-conversational-narrative/8914D891DFE0744DA4B05ABBACC845A2)。
+- R13: Schegloff, E. A., & Sacks, H. (1973). Opening up closings. *Semiotica*, 8, 289–327. [ISCAアーカイブ](https://www.conversationanalysis.org/schegloff-media-archive/opening-up-closings-1973/)。
+- 質問研究の2025年訂正文を確認：[PubMed](https://pubmed.ncbi.nlm.nih.gov/40111841/)、[監査・訂正資料の公開先](https://osf.io/rymv8/)（データ再分析未実施）。2019年批判と[著者応答の大学掲載要旨](https://www.hks.harvard.edu/publications/it-helps-ask-cumulative-benefits-asking-follow-questions)を併記。

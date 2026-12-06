@@ -16,6 +16,18 @@ book:
         - chapters/02_relationships.qmd
         - chapters/03_modes.qmd
         - chapters/04_turn_taking.qmd
+    - part: "第II部 会話の基本ムーブ"
+      chapters:
+        - chapters/05_listening.qmd
+        - chapters/06_questions.qmd
+        - chapters/07_responsiveness.qmd
+        - chapters/08_disclosure.qmd
+    - part: "第III部 雑談を始め、広げる"
+      chapters:
+        - chapters/09_opening.qmd
+        - chapters/10_details.qmd
+        - chapters/11_association.qmd
+        - chapters/12_story_closing.qmd
     - references.qmd
 format:
   html:

@@ -8,4 +8,4 @@
 - [根拠台帳](research/evidence.md)
 - [実例台帳](research/cases.md)
 
-第I部（第1〜4章）の初稿・一次自己レビュー。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render`。生成物はコミットしない。公開・ビルド・CI登録は未実施。
+第I〜III部（第1〜12章）の初稿・一次自己レビュー。QuartoでHTML・日本語LuaLaTeX PDFを予定。教材ディレクトリで `python3 scripts/check.py`、公開候補時に `quarto render`。生成物はコミットしない。公開・ビルド・CI登録は未実施。

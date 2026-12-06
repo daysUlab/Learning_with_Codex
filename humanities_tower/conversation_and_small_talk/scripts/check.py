@@ -18,3 +18,15 @@ print(f"{len(chapters)}章の原稿構造確認")
 import runpy
 runpy.run_path(str(root / "scripts/check_timing.py"))
 assert (root / "research/cases.md").is_file()
+
+# 図・実例台帳の構造（原著・権利の検査ではない）
+import xml.etree.ElementTree as ET
+for p in chapters:
+    for rel in re.findall(r"\]\(\.\./(figures/[^)]+\.svg)\)", p.read_text(encoding="utf-8")):
+        target = root / rel
+        assert target.is_file(), target
+        ET.parse(target)
+cases = (root / "research/cases.md").read_text(encoding="utf-8")
+ids = re.findall(r"^\| (V\d{2}|N\d{2}) \|", cases, re.M)
+assert len(ids) == len(set(ids)), ids
+print(f"{len(ids)}件の実例台帳ID・図の参照確認")
