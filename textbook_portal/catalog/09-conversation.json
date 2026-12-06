@@ -1,0 +1,21 @@
+{
+  "id": "conversation",
+  "group": "conversation",
+  "category": "人文学・生活文化",
+  "series": "対人コミュニケーション",
+  "title": "会話と雑談の科学・実践",
+  "subtitle": "相手・目的・関係に応じた会話行動を学ぶ",
+  "description": "会話の基本、雑談の展開、ユーモア、職場・友人・家庭での使い分け、難しい場面と練習。全32章、実例・資料ガイド、用語索引。公開配信由来の分析メモと自然会話研究を区別して扱う。",
+  "level": "前提知識なし・成人向け",
+  "status": "第1版",
+  "topics": [
+    "傾聴・質問・自己開示",
+    "雑談と掛け合い",
+    "職場・友人・家庭",
+    "修復と日常練習"
+  ],
+  "html": "conversation/",
+  "pdf": "conversation/conversation-and-small-talk.pdf",
+  "motif": "聴・話・関",
+  "color": "teal"
+}

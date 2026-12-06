@@ -13,6 +13,7 @@ BOOKS={
     "math_tower/everyday_decision_optimization": ["scripts/check.py", "scripts/check_parking.py"],
     "db_tower/05_database_theory": ["scripts/generate_figures.py", "scripts/check.py"],
     "humanities_tower/cultural_literacy_and_aesthetics": ["scripts/check.py"],
+    "humanities_tower/conversation_and_small_talk": ["scripts/check.py"],
 }
 def run(*args,cwd=ROOT):
     subprocess.run(args,cwd=cwd,check=True)
