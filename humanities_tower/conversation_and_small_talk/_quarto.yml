@@ -40,6 +40,18 @@ book:
         - chapters/18_senior.qmd
         - chapters/19_client.qmd
         - chapters/20_junior.qmd
+    - part: "第VI部 対等な関係と社交"
+      chapters:
+        - chapters/21_colleagues.qmd
+        - chapters/22_friends.qmd
+        - chapters/23_groups.qmd
+        - chapters/24_invitations.qmd
+    - part: "第VII部 家庭の会話"
+      chapters:
+        - chapters/25_partner.qmd
+        - chapters/26_household.qmd
+        - chapters/27_infant.qmd
+        - chapters/28_peer_play.qmd
     - references.qmd
 format:
   html:

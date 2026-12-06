@@ -1,4 +1,4 @@
-# 実例台帳（第I〜V部）
+# 実例台帳（第I〜VII部）
 
 2026-12-06確認。Vは公開動画に由来する既存分析メモの要約。元動画を直接再生していないため、逐語引用・厳密な時刻・笑いの意図は確定しない。Nは国立国語研究所の公開ページ。引用は原文に一致する必要最小限に限定し、出典・区別を近くに置く。会話の流れは要約、解釈は著者の分析とする。私的な情報・内部リポジトリのURLは掲載しない。
 
@@ -42,3 +42,18 @@ Wは職場・接客に関する公開研究の事例。逐語引用ではなく�
 | W06 | [山内ら（2015）ルーチンの達成における説明可能性](https://www.jstage.jst.go.jp/article/soshikikagaku/49/2/49_53/_article/-char/ja/) | クリーニング店と顧客の会話分析。公開要旨のみ | 19 |
 
 V01〜V09の再利用：V01(15)、V02(16)、V03(14,15,16)、V04(13,18,20)、V06(13)、V07(13,14,15)。既存メモの再読・前回確認範囲による要約。原音・正確な時刻は未確認。第IV部の漫才研究はR15・R16参照。
+
+## 第VI・VII部追加（2026-12-06）
+
+Fは家族・子供に関する公開研究または教育資料。実際の観察、質問紙、教育用例を区別する。
+
+| ID | 公開出典 | 確認範囲 | 章 |
+|---|---|---|---|
+| N06 | [CEJC会話一覧](https://www2.ninjal.ac.jp/conversation/cejc/convList.html) | T023_001,005,009,013の公開メタデータ。会話本文未取得 | 23,25 |
+| F01 | [夫婦は自分たちの対話様態をどう相互評価しているか（2024）](https://www.jstage.jst.go.jp/article/jsaislud/100/0/100_143/_article/-char/ja/) | 68組の夫婦ペア質問紙、抄録本文。結果詳細・会話逐語データ未確認 | 25,26 |
+| F02 | [How Caregivers Can Boost Young Brains](https://www.gse.harvard.edu/ideas/usable-knowledge/17/11/how-caregivers-can-boost-young-brains) | Harvard公開解説本文、足を指す子の説明用例。実測事例ではない | 27 |
+| F03 | [子どもの日常会話における丁寧体使用（2025）](https://www.jstage.jst.go.jp/article/mathling/35/3/35_131/_article/-char/ja) | CEJC-Child 10人約50時間、公開抄録本文。発話原文未確認 | 27 |
+| F04 | [瀬野（2022）事例1](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_pdf#page=4) | PDF抽出テキストp.36、紙を振る相互模倣。要約 | 28 |
+| F05 | [瀬野（2022）事例3](https://www.jstage.jst.go.jp/article/reccej/60/1/60_33/_pdf#page=5) | PDF抽出テキストp.37、犬のまねとトンネル役。画像取得失敗、短い引用は公開前照合 | 28 |
+
+再利用 V07(21)、V03(22,24)、V06(22)、V04(23)。配信分析は過去の取得メモに基づく要約。CEJC/CEJC-Childのコーパス本体は未取得。[子ども版コーパスの公開・利用条件](https://www2.ninjal.ac.jp/conversation/cejc-childM.html)参照。
