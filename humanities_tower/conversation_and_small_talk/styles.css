@@ -1,0 +1,3 @@
+/* 長い出典URLをページの幅に収める。表や画像の寸法は変更しない。 */
+main.content, main.content section { min-width: 0; }
+main.content a { overflow-wrap: anywhere; word-break: normal; }

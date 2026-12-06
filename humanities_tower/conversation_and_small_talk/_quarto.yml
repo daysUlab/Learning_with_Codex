@@ -2,6 +2,8 @@ project:
   type: book
   output-dir: _book
 lang: ja
+filters:
+  - scripts/pdf_table_widths.lua
 book:
   title: "会話と雑談の科学・実践"
   subtitle: "相手・目的・関係に応じた会話行動を学ぶ"
@@ -63,6 +65,7 @@ book:
     - references.qmd
 format:
   html:
+    css: styles.css
     theme:
       light: cosmo
       dark: darkly

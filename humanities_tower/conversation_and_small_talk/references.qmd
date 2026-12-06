@@ -2,15 +2,15 @@
 
 本文の参照先。原著・抄録・公開解説など確認範囲は各章と実例・資料ガイドに示す。
 
-- Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. *Language*, 50, 696–735. <https://doi.org/10.2307/412243>
-- Huang, K., et al. (2017). It doesn't hurt to ask: Question-asking increases liking. <https://pubmed.ncbi.nlm.nih.gov/28447835/>
-- Kluger & Malloy (2019). Question Asking as a Dyadic Behavior. <https://pmc.ncbi.nlm.nih.gov/articles/PMC6857721/>
-- Huang et al. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. <https://pubmed.ncbi.nlm.nih.gov/31714109/>
-- Correction to Huang et al. (2025). <https://pubmed.ncbi.nlm.nih.gov/40111841/>
+- Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. *Language*, 50, 696–735. [DOI](https://doi.org/10.2307/412243)
+- Huang, K., et al. (2017). It doesn't hurt to ask: Question-asking increases liking. [PubMed](https://pubmed.ncbi.nlm.nih.gov/28447835/)
+- Kluger & Malloy (2019). Question Asking as a Dyadic Behavior. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6857721/)
+- Huang et al. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. [PubMed](https://pubmed.ncbi.nlm.nih.gov/31714109/)
+- Correction to Huang et al. (2025). [PubMed](https://pubmed.ncbi.nlm.nih.gov/40111841/)
 
 - R02: Brown, P. & Levinson, S. C. (1987). *Politeness: Some Universals in Language Usage*. Cambridge University Press. 枠組みの日本語への適用について [Politeness and honorifics II](https://www.cambridge.org/core/books/abs/japanese/politeness-and-honorifics-ii/6D5B9B6D19B1FFF1F2966D2DD4D906D8) の概要を確認。
-- R03: Clark, H. H. & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on socially shared cognition*, 127–149. <https://doi.org/10.1037/10096-006>。補助解説：[Common Ground](https://oecs.mit.edu/pub/i3s7fym4/release/1/)。
-- R04: Stivers, T. et al. (2009). Universals and cultural variation in turn-taking in conversation. *PNAS*, 106, 10587–10592. <https://pubmed.ncbi.nlm.nih.gov/19553212/>（要旨確認）。
+- R03: Clark, H. H. & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on socially shared cognition*, 127–149. [DOI](https://doi.org/10.1037/10096-006)。補助解説：[Common Ground](https://oecs.mit.edu/pub/i3s7fym4/release/1/)。
+- R04: Stivers, T. et al. (2009). Universals and cultural variation in turn-taking in conversation. *PNAS*, 106, 10587–10592. [PubMed](https://pubmed.ncbi.nlm.nih.gov/19553212/)（要旨確認）。
 - 国立国語研究所の公開資料 N01〜N05、動画 V01〜V04 は[実例台帳](case_catalog.qmd)を参照。各章に公開URLと確認範囲を記載。
 
 ## 第II・III部追加
