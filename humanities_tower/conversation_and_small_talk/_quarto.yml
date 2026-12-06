@@ -28,6 +28,18 @@ book:
         - chapters/10_details.qmd
         - chapters/11_association.qmd
         - chapters/12_story_closing.qmd
+    - part: "第IV部 面白い会話と掛け合い"
+      chapters:
+        - chapters/13_surprise.qmd
+        - chapters/14_boke_tsukkomi.qmd
+        - chapters/15_joint_humor.qmd
+        - chapters/16_repair_humor.qmd
+    - part: "第V部 職場の会話"
+      chapters:
+        - chapters/17_supervisor.qmd
+        - chapters/18_senior.qmd
+        - chapters/19_client.qmd
+        - chapters/20_junior.qmd
     - references.qmd
 format:
   html:

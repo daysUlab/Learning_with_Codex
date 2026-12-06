@@ -25,3 +25,18 @@
 - R12: Towards a working definition of conversational narrative. *Narrative in English Conversation*. [Cambridge公開抜粋](https://www.cambridge.org/core/books/narrative-in-english-conversation/towards-a-working-definition-of-conversational-narrative/8914D891DFE0744DA4B05ABBACC845A2)。
 - R13: Schegloff, E. A., & Sacks, H. (1973). Opening up closings. *Semiotica*, 8, 289–327. [ISCAアーカイブ](https://www.conversationanalysis.org/schegloff-media-archive/opening-up-closings-1973/)。
 - 質問研究の2025年訂正文を確認：[PubMed](https://pubmed.ncbi.nlm.nih.gov/40111841/)、[監査・訂正資料の公開先](https://osf.io/rymv8/)（データ再分析未実施）。2019年批判と[著者応答の大学掲載要旨](https://www.hks.harvard.edu/publications/it-helps-ask-cumulative-benefits-asking-follow-questions)を併記。
+
+## 第IV・V部追加
+
+- R14: McGraw, A. P., & Warren, C. (2010). Benign violations: Making immoral behavior funny. [DOI](https://doi.org/10.1177/0956797610376073)。
+- R15: 漫才台本の構成分析：M-1グランプリにおける高評価パターンの抽出 (2025). 計量国語学, 35(3), 54–69. [DOI](https://doi.org/10.24701/mathling.35.3_54)。
+- R16: 漫才のボケに対するツッコミ動作の時間構造 (2013). [J-STAGE会議要旨](https://www.jstage.jst.go.jp/article/wii/2/0/2_15/_article/-char/ja/)。
+- R17: Bitterly, T. B., Brooks, A. W., & Schweitzer, M. E. (2017). Risky business: When humor increases and decreases status. [PubMed](https://pubmed.ncbi.nlm.nih.gov/27831701/)。
+- R18: Keltner, D., et al. (2001). Just teasing: A conceptual analysis and empirical review. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11316012/)。関連：[階層・親密関係のからかい研究 (1998)](https://pubmed.ncbi.nlm.nih.gov/9866185/)。
+- R19: Lewicki, R. J., Polin, B., & Lount, R. B. (2016). An exploration of the structure of effective apologies. [公開要旨](https://ncmr.lps.library.cmu.edu/article/id/264/)。
+- R20: 厚生労働省. [職場におけるハラスメントの防止のために](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/seisaku06/index.html)（2026-12-06確認）。
+- R21: Brooks, A. W., Gino, F., & Schweitzer, M. E. (2015). Smart people ask for (my) advice: Seeking advice boosts perceptions of competence. [DOI](https://doi.org/10.1287/mnsc.2014.2054)。
+- R22: Itani, O. S., Goad, E. A., & Jaramillo, F. (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales? [大学公開要旨](https://scholarworks.utrgv.edu/marketing_fac/98/)。
+- R23: Edmondson, A. (1999). Psychological safety and learning behavior in work teams. [Harvard公開書誌・要旨](https://dash.harvard.edu/entities/publication/13a7b031-0fdd-45ec-a7e0-2b80e2bc679f)。
+- R24: Nembhard, I. M., & Edmondson, A. C. (2006). Making it safe: The effects of leader inclusiveness and professional status on psychological safety and improvement efforts in health care teams. [DOI](https://doi.org/10.1002/job.413)。
+- W01〜W06は[実例台帳](research/cases.md)を参照。
