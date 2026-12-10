@@ -8,9 +8,11 @@ lean --version
 lean lean/Examples.lean >"$out" 2>&1
 cat "$out"
 if grep -E 'sorryAx|warning:|error:' "$out"; then exit 1; fi
-grep -F 'firstSum' "$out"
-grep -F 'swapAnd' "$out"
-# 初期章の2定理は追加公理なしのはず。出力書式も版固定の下で検査する。
+# 全ての本文定理を公理監査の対象にする。
+while read -r name; do
+  grep -F "'$name' does not depend on any axioms" "$out"
+done < <(sed -n 's/^#print axioms //p' lean/Examples.lean)
+# 第1〜12章では全定理について追加公理なしを要求。
 if grep -E 'depends on axioms:' "$out"; then exit 1; fi
 if lean lean/ExpectedFailure.lean >"$bad" 2>&1; then
   echo '誤った等式が受理された'; exit 1

@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 6
-counts = [6, 7, 7, 6, 7, 7]
+assert len(chapters) == 12
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7]
 success, failure = [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -23,7 +23,11 @@ for n, (path, count) in enumerate(zip(chapters, counts), 1):
     failure.extend(x.strip() for x in re.findall(r"```lean-fail\n(.*?)```", src, re.S))
     ET.parse(root / "figures" / f"fig{n}.svg")
     assert f"chapters/{path.name}" in (root / "_quarto.yml").read_text()
-actual = (root / "lean/Examples.lean").read_text().split("\n#print axioms")[0].strip()
+lean_source = (root / "lean/Examples.lean").read_text()
+actual = lean_source.split("\n#print axioms")[0].strip()
+names = re.findall(r"^theorem (\w+)", actual, re.M)
+assert re.findall(r"^#print axioms (\w+)", lean_source, re.M) == names
+assert len(names) == len(set(names))
 assert actual == "\n\n".join(success)
 assert (root / "lean/ExpectedFailure.lean").read_text().strip() == "\n\n".join(failure)
 assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", actual)
@@ -41,4 +45,22 @@ for p,q in itertools.product([False,True], repeat=2):
     assert imp(p,q) == imp(not q,not p)
     assert (not (p and q)) == ((not p) or (not q))
     assert imp(p and q,p)
+D=range(3)
+assert all(any(x+y==2 for y in D) for x in D)
+assert not any(all(x+y==2 for x in D) for y in D)
+assert all(any(x==y for y in D) for x in D)
+assert not any(all(x==y for x in D) for y in D)
+assert not all(any(y>x for y in D) for x in D)
+from math import gcd
+for a,b in itertools.product(range(41), repeat=2):
+    original=gcd(a,b)
+    while b:
+        r=a%b
+        assert 0<=r<b
+        a,b=b,r
+        assert gcd(a,b)==original
+    assert a==original
+assert gcd(48,18)==6 and gcd(30,12)==6
+assert (lambda f,x:f(f(x)))(lambda x:x+1,3)==5
+assert (lambda f,x:f(f(x)))(lambda x:x+2,10)==14
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)}成功コードブロック、{len(failure)}失敗コードブロック")

@@ -15,6 +15,14 @@ book:
     - part: "第II部 推論を数学として扱う"
       chapters:
         - chapters/06_propositional_logic.qmd
+        - chapters/07_predicate_logic.qmd
+        - chapters/08_natural_deduction.qmd
+        - chapters/09_context_and_scope.qmd
+        - chapters/10_truth_and_limits.qmd
+    - part: "第III部 関数だけで計算する世界"
+      chapters:
+        - chapters/11_algorithms_and_computation.qmd
+        - chapters/12_functions_as_values.qmd
 lang: ja
 format:
   html:
