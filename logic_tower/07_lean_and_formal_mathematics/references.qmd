@@ -1,0 +1,26 @@
+# 参考資料・発展学習 {.unnumbered}
+
+本編の各章末に個別の資料と参照範囲を示しています。ここでは読み進めるための入口をまとめます。オンライン文書は更新されるため、コードの挙動は本書の固定版（Lean 4.33.0、Mathlib v4.33.0）で確認してください。
+
+## Leanの公式教材
+
+- [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/)：論理・型・証明の学習。
+- [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/)：関数・帰納型・プログラム。
+- [Lean Language Reference](https://lean-lang.org/doc/reference/latest/)：言語と検査機構の仕様。
+- [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/)：Mathlibで数学を証明する例。
+- [Mathlibソース](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d)：本書の固定コミット。
+
+## 数学AIの原論文・公式発表
+
+- [GPT-f（2020）](https://arxiv.org/abs/2009.03393)
+- [LeanDojo（2023）](https://arxiv.org/abs/2306.15626)
+- [AlphaProof](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999475/)
+- [DeepSeek-Prover-V2（2025）](https://arxiv.org/abs/2504.21801)
+- [Aristotle（2025）](https://arxiv.org/abs/2510.01346)
+- [AlphaProof Nexus（2026、v2は6月8日）](https://arxiv.org/abs/2605.22763v2)
+- [球充填プロジェクト](https://thefundamentaltheor3m.github.io/Sphere-Packing-Lean/)
+- [Anthropicのフェルマー形式化発表](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+- [Lean FROの公式沿革](https://lean-lang.org/fro/about/)
+- [クレイ数学研究所の声明（2026-12-04）](https://www.claymath.org/news/millennium-prize-problems-update/)
+
+2026年12月11日確認。論文要旨・取得可能な本文・検索概要の確認範囲は[第44章](chapters/44_history_of_math_ai.qmd)・[第45章](chapters/45_research_frontier_2026.qmd)と研究台帳に明記しています。フェルマー発表とクレイ研究所声明の本文取得は失敗しており、独立再実行・全文精査を完了したことを意味しません。

@@ -182,5 +182,16 @@ assert tiny_infer([],("lam",p,("var",0)))==("arr",p,p)
 assert tiny_infer([],("lam",p,("lam",q,("var",1))))==("arr",p,("arr",q,p))
 assert tiny_infer([],("lam",p,("app",("var",0),("var",0)))) is None
 assert tiny_infer([],("var",0)) is None
+# 付録・索引の参照と章一覧を確認する。
+cfg = (root / "_quarto.yml").read_text()
+for name in ["appendix.qmd", "glossary.qmd", "formula_index.qmd", "references.qmd"]:
+    path = root / name
+    assert path.is_file() and name in cfg
+    for target in re.findall(r"\]\((chapters/[^)]+\.qmd)\)", path.read_text()):
+        assert (root / target).is_file(), (path, target)
+appendix = (root / "appendix.qmd").read_text()
+assert re.findall(r"^## ([A-O])　", appendix, re.M) == list("ABCDEFGHIJKLMNO")
+assert set(re.findall(r"\]\((chapters/[^)]+\.qmd)\)", appendix)) == {f"chapters/{p.name}" for p in chapters}
+assert set(json.loads((root/"lean/mathlib_axioms_expected.json").read_text())) == set(math_names)
 print(f"Mathlibコード同期: {len(math_success)}成功ブロック、{len(math_names)}監査対象")
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)+len(math_success)}成功コードブロック、{len(failure)}失敗コードブロック")

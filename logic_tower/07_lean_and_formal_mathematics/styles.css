@@ -1,0 +1,4 @@
+main.content { overflow-wrap: anywhere; }
+main.content pre { max-width: 100%; overflow-x: auto; }
+main.content .math.display { overflow-x: auto; max-width: 100%; }
+main.content img { max-width: 100%; height: auto; }

@@ -1,0 +1,30 @@
+# 数式・記号索引 {.unnumbered}
+
+記号の意味は文脈によって変わります。とくに「:」はLeanの型判断で用い、「=」は等号の命題を表す場合があります。
+
+| 記号・式 | 意味 | 解説章 |
+|---|---|---|
+| $2k+1$ | 奇数の表現 | [第2章](chapters/02_methods_of_proof.qmd) |
+| $\sum_{k=1}^n k=n(n+1)/2$ | 自然数の和 | [第30章](chapters/30_induction_practice.qmd) |
+| $P\land Q$、$P\lor Q$ | 論理積・論理和 | [第6章](chapters/06_propositional_logic.qmd) |
+| $\forall x\,P(x)$、$\exists x\,P(x)$ | 全称・存在 | [第7章](chapters/07_predicate_logic.qmd) |
+| $\Gamma\vdash P$ | 文脈から導出 | [第9章](chapters/09_context_and_scope.qmd) |
+| $(\lambda x.t)u$ | 関数の適用 | [第13章](chapters/13_lambda_reduction.qmd) |
+| $C_n=\lambda f.\lambda x.f^n(x)$ | n回反復するチャーチ数（$f^n$は反復） | [第14章](chapters/14_church_encodings.qmd) |
+| $t:A$ | 型判断 | [第16章](chapters/16_types_and_terms.qmd) |
+| $P\to Q$ | 含意・関数型の対応 | [第18章](chapters/18_curry_howard.qmd) |
+| $A\times B$ | 積型 | [第19章](chapters/19_logic_as_data.qmd) |
+| $\prod_{x:A}B(x)$ | 依存関数型 | [第22章](chapters/22_dependent_functions.qmd) |
+| $\sum_{x:A}B(x)$ | 依存対型（数値の和ではない） | [第23章](chapters/23_dependent_pairs.qmd) |
+| $t\equiv u$ | 定義的等しさ | [第25章](chapters/25_equality.qmd) |
+| $a=b$ | 等号の命題 | [第25章](chapters/25_equality.qmd) |
+| $a\mid b$ | aがbを割り切る | [第33章](chapters/33_integer_number_theory.qmd) |
+| $A\subseteq B$ | 部分集合 | [第34章](chapters/34_sets_and_maps.qmd) |
+| $(a*b)*c=a*(b*c)$ | 結合律 | [第35章](chapters/35_algebraic_structures.qmd) |
+| $|u(n)-L|<\varepsilon$ | 数列の誤差条件 | [第36章](chapters/36_limits_and_continuity.qmd) |
+| $|x-a|<\delta$ | 連続性における入力誤差 | [第36章](chapters/36_limits_and_continuity.qmd) |
+| $P(E\mid A)$ | 条件付き確率 | [第37章](chapters/37_probability_and_physics.qmd) |
+| $x(t)=x_0+vt$ | 等速運動のモデル | [第37章](chapters/37_probability_and_physics.qmd) |
+| $a^n+b^n=c^n$ | フェルマーの問題の式 | [第45章](chapters/45_research_frontier_2026.qmd) |
+| $\operatorname{Re}(s)=1/2$ | リーマン予想の非自明零点の条件 | [第45章](chapters/45_research_frontier_2026.qmd) |
+| $(n+1)^2-n^2=2n+1$ | 平方数の差 | [第46章](chapters/46_future_of_mathematicians.qmd) |

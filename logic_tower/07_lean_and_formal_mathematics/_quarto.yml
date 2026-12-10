@@ -1,8 +1,12 @@
 project:
   type: book
+  output-dir: _book
 book:
   title: "数学はコンピュータで証明できるのか"
   subtitle: "高校数学から数理論理学・型理論・Lean・AIによる数学研究へ"
+  author: "Learning with Codex"
+  output-file: lean-formal-mathematics
+  downloads: [pdf]
   chapters:
     - index.qmd
     - part: "第I部 証明とは何だろう"
@@ -73,14 +77,25 @@ book:
       chapters:
         - chapters/47_tiny_proof_checker.qmd
         - chapters/48_research_with_ai.qmd
+
+    - appendix.qmd
+    - glossary.qmd
+    - formula_index.qmd
+    - references.qmd
 lang: ja
+number-depth: 1
 format:
   html:
     toc: true
+    css: styles.css
     code-overflow: wrap
   pdf:
     pdf-engine: lualatex
     documentclass: scrbook
+    classoption: [openany]
+    papersize: a4
+    fontsize: 11pt
+    geometry: margin=23mm,includefoot,footskip=10mm
     mainfont: "Noto Serif CJK JP"
     sansfont: "Noto Sans CJK JP"
     include-in-header: japanese.tex
