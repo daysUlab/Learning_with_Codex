@@ -210,6 +210,121 @@ theorem constantFilterLimit :
 theorem linearContinuous : Continuous (fun x : ℝ => 2*x+1) := by
   fun_prop
 
+def dieEvenFaces : Finset Nat := {2, 4, 6}
+theorem dieEvenCount : dieEvenFaces.card = 3 := by
+  decide
+
+theorem dieConditional : ((1 : ℚ)/6) / (3/6) = 1/3 := by
+  norm_num
+
+theorem dieMean : ((1 : ℚ)+2+3+4+5+6)/6 = 7/2 := by
+  norm_num
+
+theorem bayesBoxes :
+    ((3 : ℚ)/4 * (1/2)) / (3/4*(1/2)+1/4*(1/2)) = 3/4 := by
+  norm_num
+
+def uniformPosition (x0 v t : ℝ) : ℝ := x0 + v*t
+theorem uniformPositionFour : uniformPosition 2 3 4 = 14 := by
+  unfold uniformPosition
+  norm_num
+
+theorem exchangeConservesTotal (p q J : ℝ) :
+    (p+J)+(q-J) = p+q := by
+  ring
+
+theorem parseOrder : (2 : Nat)+3*4 = 14 := by
+  rfl
+theorem parseParentheses : ((2 : Nat)+3)*4 = 20 := by
+  rfl
+
+macro "doubleBook!" t:term : term => `(($t) + ($t))
+theorem macroDouble : doubleBook! (3 : Nat) = 6 := by
+  rfl
+
+#check (3 + 4 : Nat)
+#check (3 + 4 : ℤ)
+
+theorem fillProofHole (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by
+  refine ⟨p, ?_⟩
+  exact q
+
+#synth AddCommMonoid Nat
+#synth AddCommMonoid ℤ
+
+#check Lean.Expr
+#check Lean.Expr.app
+#check Lean.Expr.bvar
+
+theorem kernelApplication (P Q : Prop) (f : P → Q) (p : P) : Q :=
+  f p
+
+def deltaBook : Nat := 3
+theorem reduceDelta : deltaBook = 3 := by rfl
+theorem reduceZeta : (let x : Nat := 3; x+1) = 4 := by rfl
+theorem reduceIota : (match true with | true => 1 | false => 0) = 1 := by
+  rfl
+
+def indexThreeBook (i : Fin (1+2)) : Fin 3 := i
+
+theorem unificationBook (P : Nat → Prop) (h : ∀ n : Nat, P n) : P 3 := by
+  apply h
+
+theorem puzzleCell (x : Nat) (h : x = 2 ∨ x = 4) (hne : x ≠ 2) :
+    x = 4 := by
+  cases h with
+  | inl h2 => exact False.elim (hne h2)
+  | inr h4 => exact h4
+
+theorem simplifyBook (x : Nat) : 0+(x+0) = x := by
+  simp only [Nat.zero_add, Nat.add_zero]
+
+theorem normalizePolynomial (x : ℤ) : (x+1)^2 = x^2+2*x+1 := by
+  ring
+
+def checkEvenBook (n : Nat) : Bool := n % 2 == 0
+theorem checkEvenSix : checkEvenBook 6 = true := by
+  decide
+
+theorem reverseTwiceBook (xs : List Nat) :
+    xs.reverse.reverse = xs :=
+  List.reverse_reverse xs
+
+def sortTwoBook (a b : Int) : Int × Int :=
+  if a ≤ b then (a,b) else (b,a)
+theorem sortTwoOrdered (a b : Int) :
+    (sortTwoBook a b).1 ≤ (sortTwoBook a b).2 := by
+  unfold sortTwoBook
+  split <;> omega
+
+theorem sortTwoSum (a b : Int) :
+    (sortTwoBook a b).1 + (sortTwoBook a b).2 = a+b := by
+  unfold sortTwoBook
+  split <;> omega
+
+theorem sortTwoPermutation (a b : Int) :
+    sortTwoBook a b = (a,b) ∨ sortTwoBook a b = (b,a) := by
+  unfold sortTwoBook
+  split
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+def xorBook (a b : Bool) : Bool := a != b
+theorem xorSelfBook (a : Bool) : xorBook a a = false := by
+  cases a <;> decide
+
+theorem mapLengthBook (xs : List Nat) :
+    (xs.map (fun n => n+1)).length = xs.length := by
+  simp
+
+theorem oddProductBook (k l : ℤ) :
+    (2*k+1)*(2*l+1) = 2*(2*k*l+k+l)+1 := by
+  ring
+theorem oddProductCounterexample : ¬ (∃ m : ℤ, 3*5 = 2*m) := by
+  intro h
+  obtain ⟨m, hm⟩ := h
+  omega
+
 #print axioms decideSmall
 #print axioms fractionArithmetic
 #print axioms powerArithmetic
@@ -253,3 +368,30 @@ theorem linearContinuous : Continuous (fun x : ℝ => 2*x+1) := by
 #print axioms linearEpsilonDelta
 #print axioms constantFilterLimit
 #print axioms linearContinuous
+#print axioms dieEvenCount
+#print axioms dieConditional
+#print axioms dieMean
+#print axioms bayesBoxes
+#print axioms uniformPositionFour
+#print axioms exchangeConservesTotal
+#print axioms parseOrder
+#print axioms parseParentheses
+#print axioms macroDouble
+#print axioms fillProofHole
+#print axioms kernelApplication
+#print axioms reduceDelta
+#print axioms reduceZeta
+#print axioms reduceIota
+#print axioms unificationBook
+#print axioms puzzleCell
+#print axioms simplifyBook
+#print axioms normalizePolynomial
+#print axioms checkEvenSix
+#print axioms reverseTwiceBook
+#print axioms sortTwoOrdered
+#print axioms sortTwoSum
+#print axioms sortTwoPermutation
+#print axioms xorSelfBook
+#print axioms mapLengthBook
+#print axioms oddProductBook
+#print axioms oddProductCounterexample

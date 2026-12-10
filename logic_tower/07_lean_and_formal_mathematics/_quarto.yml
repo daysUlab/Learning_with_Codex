@@ -55,6 +55,16 @@ book:
         - chapters/34_sets_and_maps.qmd
         - chapters/35_algebraic_structures.qmd
         - chapters/36_limits_and_continuity.qmd
+        - chapters/37_probability_and_physics.qmd
+    - part: "第VIII部 Leanの内部をのぞいてみる"
+      chapters:
+        - chapters/38_elaboration.qmd
+        - chapters/39_kernel.qmd
+        - chapters/40_proof_search.qmd
+        - chapters/41_formal_verification.qmd
+    - part: "第IX部 AIが数学を研究する時代"
+      chapters:
+        - chapters/42_ai_mathematical_reasoning.qmd
 lang: ja
 format:
   html:

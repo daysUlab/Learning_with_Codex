@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 36
-counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 8, 7, 7, 8, 7, 7, 7, 7, 7]
+assert len(chapters) == 42
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 8, 7, 7, 8, 7, 7, 7, 7, 7, 7, 8, 9, 9, 7, 7]
 success, math_success, failure = [], [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -144,5 +144,17 @@ for e in [Fraction(1,10),Fraction(1,100),Fraction(1,1000)]:
     assert all(Fraction(1,n+1)<e for n in range(N,N+10))
     d=e/2
     assert abs(2*(d/2))<e
+# 第37〜42章の有限確率・運動・探索・データ操作の独立検算
+assert Fraction(1,6)/Fraction(3,6)==Fraction(1,3)
+assert Fraction(sum(range(1,7)),6)==Fraction(7,2)
+assert (Fraction(3,4)*Fraction(1,2))/(Fraction(3,4)*Fraction(1,2)+Fraction(1,4)*Fraction(1,2))==Fraction(3,4)
+assert 2+3*4==14 and (2+3)*4==20
+assert 3**5==243 and 3**10==59049
+for a,b,j in itertools.product(range(-4,5),repeat=3):
+    assert (a+j)+(b-j)==a+b
+    x,y=(a,b) if a<=b else (b,a)
+    assert x<=y and sorted([x,y])==sorted([a,b])
+for k,l in itertools.product(range(-10,11),repeat=2):
+    assert (2*k+1)*(2*l+1)==2*(2*k*l+k+l)+1
 print(f"Mathlibコード同期: {len(math_success)}成功ブロック、{len(math_names)}監査対象")
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)+len(math_success)}成功コードブロック、{len(failure)}失敗コードブロック")
