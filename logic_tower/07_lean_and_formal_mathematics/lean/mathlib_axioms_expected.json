@@ -1,14 +1,98 @@
 {
+  "aesopSwap": [
+    "propext"
+  ],
+  "aiOddSumFixed": [
+    "propext"
+  ],
+  "assocInGroup": [],
+  "bayesBoxes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cancelWithInverse": [
+    "propext"
+  ],
+  "checkEvenSix": [],
+  "complementUnion": [
+    "Quot.sound",
+    "propext"
+  ],
+  "constantFilterLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "decideSmall": [],
+  "dieConditional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "dieEvenCount": [
+    "Quot.sound",
+    "propext"
+  ],
+  "dieMean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "distributiveLaw": [],
+  "dividesChain": [
+    "propext"
+  ],
+  "dividesTwelve": [],
+  "doubleInjective": [
+    "Quot.sound",
+    "propext"
+  ],
+  "exchangeConservesTotal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "expandSquare": [
+    "propext"
+  ],
+  "fillProofHole": [],
+  "fiveConsecutiveResearch": [
+    "propext"
+  ],
+  "fourSubsetNonnegative": [
+    "Quot.sound",
+    "propext"
+  ],
   "fractionArithmetic": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "powerArithmetic": [
+  "gcdDividesLeft": [
+    "Quot.sound",
     "propext"
   ],
-  "expandSquare": [
+  "gcdFortyEight": [],
+  "genericRightZero": [],
+  "genericSwap": [],
+  "genericSwapInt": [
+    "propext"
+  ],
+  "genericSwapNat": [
+    "propext"
+  ],
+  "grindEquality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "imageDouble": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "intSubExample": [
     "propext"
   ],
   "integerBounds": [
@@ -19,123 +103,13 @@
     "Quot.sound",
     "propext"
   ],
-  "linearBound": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "squareLowerBound": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "aesopSwap": [
-    "propext"
-  ],
-  "grindEquality": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "nameExample": [
-    "propext"
-  ],
-  "genericSwap": [],
-  "genericSwapNat": [
-    "propext"
-  ],
-  "genericSwapInt": [
-    "propext"
-  ],
-  "genericRightZero": [],
-  "natSubExample": [],
-  "intSubExample": [
-    "propext"
-  ],
-  "oddSumEven": [
-    "propext"
-  ],
-  "dividesTwelve": [],
-  "dividesChain": [
-    "propext"
-  ],
-  "gcdFortyEight": [],
-  "gcdDividesLeft": [
-    "Quot.sound",
-    "propext"
-  ],
-  "primeSeven": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "notPrimeNine": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
+  "kernelApplication": [],
   "largerPrime": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "threeInNonnegative": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "fourSubsetNonnegative": [
-    "Quot.sound",
-    "propext"
-  ],
-  "complementUnion": [
-    "Quot.sound",
-    "propext"
-  ],
-  "imageDouble": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "preimageSquare": [
-    "Quot.sound",
-    "propext"
-  ],
-  "doubleInjective": [
-    "Quot.sound",
-    "propext"
-  ],
-  "shiftSurjective": [
-    "propext"
-  ],
-  "remainderRelation": [],
-  "unitUnique": [],
-  "cancelWithInverse": [
-    "propext"
-  ],
-  "distributiveLaw": [],
-  "rationalInverse": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "stretchAdd": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "assocInGroup": [],
-  "reciprocalLimit": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "linearEpsilonDelta": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "constantFilterLimit": [
+  "linearBound": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -145,65 +119,25 @@
     "Quot.sound",
     "propext"
   ],
-  "dieEvenCount": [
-    "Quot.sound",
-    "propext"
-  ],
-  "dieConditional": [
+  "linearEpsilonDelta": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "dieMean": [
-    "Classical.choice",
-    "Quot.sound",
+  "macroDouble": [],
+  "mapLengthBook": [
     "propext"
   ],
-  "bayesBoxes": [
-    "Classical.choice",
-    "Quot.sound",
+  "nameExample": [
     "propext"
   ],
-  "uniformPositionFour": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "exchangeConservesTotal": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "parseOrder": [],
-  "parseParentheses": [],
-  "fillProofHole": [],
-  "kernelApplication": [],
-  "reduceDelta": [],
-  "reduceZeta": [],
-  "reduceIota": [],
-  "unificationBook": [],
-  "puzzleCell": [],
-  "simplifyBook": [
-    "propext"
-  ],
+  "natSubExample": [],
   "normalizePolynomial": [
     "propext"
   ],
-  "checkEvenSix": [],
-  "reverseTwiceBook": [
-    "propext"
-  ],
-  "sortTwoOrdered": [
+  "notPrimeNine": [
+    "Classical.choice",
     "Quot.sound",
-    "propext"
-  ],
-  "sortTwoSum": [
-    "Quot.sound",
-    "propext"
-  ],
-  "sortTwoPermutation": [],
-  "xorSelfBook": [],
-  "mapLengthBook": [
     "propext"
   ],
   "oddProductBook": [
@@ -212,5 +146,107 @@
   "oddProductCounterexample": [
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "oddSumEven": [
+    "propext"
+  ],
+  "parityPairBook": [
+    "propext"
+  ],
+  "parseOrder": [],
+  "parseParentheses": [],
+  "powerArithmetic": [
+    "propext"
+  ],
+  "preimageSquare": [
+    "Quot.sound",
+    "propext"
+  ],
+  "primeSeven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "puzzleCell": [],
+  "rationalInverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reciprocalLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reduceDelta": [],
+  "reduceIota": [],
+  "reduceZeta": [],
+  "remainderRelation": [],
+  "reverseTwiceBook": [
+    "propext"
+  ],
+  "shiftSurjective": [
+    "propext"
+  ],
+  "simplifyBook": [
+    "propext"
+  ],
+  "sortTwoOrdered": [
+    "Quot.sound",
+    "propext"
+  ],
+  "sortTwoPermutation": [],
+  "sortTwoSum": [
+    "Quot.sound",
+    "propext"
+  ],
+  "squareGrowthBook": [
+    "propext"
+  ],
+  "squareLowerBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stretchAdd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "threeConsecutiveResearch": [
+    "propext"
+  ],
+  "threeInNonnegative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tinyBadAppRejected": [
+    "propext"
+  ],
+  "tinyComparison": [],
+  "tinyFreeVarRejected": [
+    "propext"
+  ],
+  "tinyIdentityAccepted": [
+    "propext"
+  ],
+  "tinyKeepFirstAccepted": [
+    "propext"
+  ],
+  "tinyWrongTarget": [
+    "propext"
+  ],
+  "twoConsecutiveCounterexample": [
+    "Quot.sound",
+    "propext"
+  ],
+  "unificationBook": [],
+  "uniformPositionFour": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unitUnique": [],
+  "xorSelfBook": []
 }

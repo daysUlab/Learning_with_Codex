@@ -93,7 +93,7 @@ $$\zeta(s)=\sum_{n=1}^{\infty}n^{-s}$$
 
 という級数で表せます。さらに解析接続という方法で別の領域にも定義を広げます。リーマン予想は、自明な零点を除いた零点の実部がすべて1/2であるという主張です。級数の式をそのまま実部1/2に代入して足し続ければよいという意味ではありません。初読では素数の分布と関数の零点が関係することを理解すれば十分です。
 
-2026年11月20日、Levent AlpögeによるLean証明が発表されました。Lean FROの公式年表は形式検証された証明の公開を記録しています。クレイ数学研究所も12月4日の声明でこの発表に言及しました。公開後、短い版や人間向けの読み解きが進んだという報告もありますが、本書では原コードと各独立チェッカーの全件再実行をしていません。形式検証の報告、数学的な理解・専門家による評価、懸賞の認定はそれぞれ異なります。現時点の資料から懸賞問題としての正式認定完了までは断定しません。
+2026年11月20日、Levent AlpögeによるLean証明が発表されました。Lean FROの公式年表は形式検証された証明の公開を記録しています。クレイ数学研究所も12月4日の公式声明で、形式検証された証明が発表されたことの歴史的意義を認め、理解を伴う幅広い受容に向けた作業を重視する姿勢を示しました。公開後、短い版や人間向けの読み解きが進んだという報告もありますが、本書では原コードと各独立チェッカーの全件再実行をしていません。形式検証の報告、数学的な理解・専門家による評価、懸賞の認定はそれぞれ異なります。現時点の資料から懸賞問題としての正式認定完了までは断定しません。
 
 ## 45.6 巨大証明と可読化
 
@@ -163,4 +163,4 @@ Lean FROやMathlibのコミュニティは、ライブラリや検査基盤の�
 
 ## 参考資料
 
-2026-12-11確認。[AlphaProof Nexus原論文](https://arxiv.org/abs/2605.22763)（要旨・本文の導入、設計、実験節・付録の抜粋を確認）、[球充填プロジェクト](https://thefundamentaltheor3m.github.io/Sphere-Packing-Lean/)・[論文](https://arxiv.org/abs/2604.23468)（検索概要・要旨）、[Anthropicの発表](https://www.anthropic.com/research/formalizing-fermats-last-theorem)（検索概要のみ、本文取得失敗）、[Lean FRO公式年表](https://lean-lang.org/fro/about/)（検索概要）、[CMI公式ニュース](https://www.claymath.org/news/)（12月4日声明の検索概要、ページ取得時は古い版）、[CMIリーマン予想解説](https://www.claymath.org/millennium/riemann-hypothesis/)、[Microsoft Researchの発表](https://www.microsoft.com/en-us/research/blog/verifying-rust-cryptography-in-symcrypt-from-standards-to-code/)（検索概要）。各資料の取得範囲と残課題はresearch/CASE_STUDIES.md。証明コード全件の再実行・学術的受容の独立評価は未実施。
+2026-12-11確認。[AlphaProof Nexus原論文](https://arxiv.org/abs/2605.22763)（要旨・本文の導入、設計、実験節・付録の抜粋を確認）、[球充填プロジェクト](https://thefundamentaltheor3m.github.io/Sphere-Packing-Lean/)・[論文](https://arxiv.org/abs/2604.23468)（検索概要・要旨）、[Anthropicの発表](https://www.anthropic.com/research/formalizing-fermats-last-theorem)（検索概要のみ、本文取得失敗）、[Lean FRO公式年表](https://lean-lang.org/fro/about/)（検索概要）、[CMI公式ニュース](https://www.claymath.org/news/millennium-prize-problems-update/)（12月4日声明の検索概要、ページ取得時は古い版）、[CMIリーマン予想解説](https://www.claymath.org/millennium/riemann-hypothesis/)、[Microsoft Researchの発表](https://www.microsoft.com/en-us/research/blog/verifying-rust-cryptography-in-symcrypt-from-standards-to-code/)（検索概要）。各資料の取得範囲と残課題はresearch/CASE_STUDIES.md。証明コード全件の再実行・学術的受容の独立評価は未実施。
