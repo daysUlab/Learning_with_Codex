@@ -206,3 +206,10 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 公開キー `conversation`、入力 `humanities_tower/conversation_and_small_talk/`、個別 `conversation-book.yml`、artifact `conversation-book`、共通job `conversation / build`。
 - 公開先 `/conversation/`、`/conversation/conversation-and-small-talk.pdf`、カタログ `textbook_portal/catalog/09-conversation.json`。既存8冊のキー・パス・入力ハッシュは維持。
 - 本体PR #182はDraft。利用者の公開承認後にReady化し、最新headの原稿検査、Quarto生成、HTML内部リンク・PDF・表示診断と実際の成果物を確認してmerge commitで統合する。本登録PRはその後にのみマージする。登録PRのCI成功は本体の品質検査に代用しない。個別workflowは本体PRと同一内容を維持する。本体統合後、共通軽量検査登録の反映と暫定専用source workflowの整理を確認する。
+
+
+## 第10冊：高校生向けLean・形式数学の登録（準備）
+
+- 公開キー `lean_formal`、入力 `logic_tower/07_lean_and_formal_mathematics/`、個別 `lean-formal-mathematics-book.yml`、artifact `lean-formal-mathematics-book`、共通job `lean_formal / build`。
+- 公開先 `/lean-formal-mathematics/` と `/lean-formal-mathematics/lean-formal-mathematics.pdf`、カタログ `textbook_portal/catalog/10-lean-formal.json`。既存9冊のキー・パス・入力ハッシュを維持する。
+- 本体PR #184の最新headの公開候補CI、生成物の実物確認を終え、merge commitで本体をmainに統合した後にのみ登録PRをマージする。登録のCI成功を本体の品質検査に代用しない。個別workflowは本体と同一内容とする。本体統合後、共通軽量検査登録の反映と暫定専用source workflowの整理を確認する。

@@ -25,6 +25,8 @@ on:
       - '.github/workflows/database-theory-book.yml'
       - '.github/workflows/cultural-literacy-book.yml'
       - '.github/workflows/conversation-book.yml'
+      - 'logic_tower/07_lean_and_formal_mathematics/**'
+      - '.github/workflows/lean-formal-mathematics-book.yml'
   pull_request:
     paths:
       - '.github/workflows/astrophysics-book.yml'
@@ -36,6 +38,7 @@ on:
       - '.github/workflows/database-theory-book.yml'
       - '.github/workflows/cultural-literacy-book.yml'
       - '.github/workflows/conversation-book.yml'
+      - '.github/workflows/lean-formal-mathematics-book.yml'
       - '.github/workflows/textbook-source-check.yml'
       - 'scripts/check_textbook_sources.py'
       - '.github/workflows/build_qft_book.yml'
@@ -68,6 +71,7 @@ jobs:
       database: ${{ steps.plan.outputs.database }}
       culture: ${{ steps.plan.outputs.culture }}
       conversation: ${{ steps.plan.outputs.conversation }}
+      lean_formal: ${{ steps.plan.outputs.lean_formal }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -124,8 +128,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.conversation == 'build'
     uses: ./.github/workflows/conversation-book.yml
+  lean_formal:
+    needs: plan
+    if: needs.plan.outputs.lean_formal == 'build'
+    uses: ./.github/workflows/lean-formal-mathematics-book.yml
   assemble:
-    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision, database, culture, conversation]
+    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision, database, culture, conversation, lean_formal]
     if: always() && !cancelled() && needs.plan.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
@@ -141,7 +149,7 @@ jobs:
         with:
           name: publication-plan
       - id: assemble
-        name: 九冊の生成物を検証して統合（失敗した系統は旧版）
+        name: 十冊の生成物を検証して統合（失敗した系統は旧版）
         env:
           GH_TOKEN: ${{ github.token }}
           QFT_RESULT: ${{ needs.build.result }}
@@ -153,6 +161,7 @@ jobs:
           DATABASE_RESULT: ${{ needs.database.result }}
           CULTURE_RESULT: ${{ needs.culture.result }}
           CONVERSATION_RESULT: ${{ needs.conversation.result }}
+          LEAN_FORMAL_RESULT: ${{ needs.lean_formal.result }}
         run: python3 scripts/publish_textbooks.py assemble
       - name: 教科書ポータルの生成とリンク検査
         run: python3 scripts/render_textbook_portal.py site
@@ -177,7 +186,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: 九冊の公開と版を確認
+      - name: 十冊の公開と版を確認
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -191,7 +200,7 @@ jobs:
           test "$version" = "$GITHUB_SHA"
           curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
           grep -q "教科書ライブラリ" portal.html
-          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf /database-theory/ /database-theory/database-theory.pdf /culture/ /culture/cultural-literacy.pdf /conversation/ /conversation/conversation-and-small-talk.pdf; do
+          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf /database-theory/ /database-theory/database-theory.pdf /culture/ /culture/cultural-literacy.pdf /conversation/ /conversation/conversation-and-small-talk.pdf /lean-formal-mathematics/ /lean-formal-mathematics/lean-formal-mathematics.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
   report:

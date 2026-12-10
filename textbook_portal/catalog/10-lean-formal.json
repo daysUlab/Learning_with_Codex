@@ -1,0 +1,21 @@
+{
+  "id": "lean_formal",
+  "group": "lean_formal",
+  "category": "数学・数理論理学",
+  "series": "数理論理学と形式数学",
+  "title": "数学はコンピュータで証明できるのか",
+  "subtitle": "高校数学から数理論理学・型理論・Lean・AIによる数学研究へ",
+  "description": "高校数学を起点に、証明、述語論理、ラムダ計算、依存型、LeanとMathlib、数学AI、2026年の研究事例、自由研究へ進む全48章。付録・用語集・演習と解答を収録。",
+  "level": "高校生向け・プログラミング・大学数学未習",
+  "status": "第1版",
+  "topics": [
+    "論理・証明",
+    "ラムダ計算・型理論",
+    "Lean・Mathlib",
+    "数学AI・研究"
+  ],
+  "html": "lean-formal-mathematics/",
+  "pdf": "lean-formal-mathematics/lean-formal-mathematics.pdf",
+  "motif": "論・型・証",
+  "color": "teal"
+}
