@@ -101,6 +101,10 @@
     "Quot.sound",
     "propext"
   ],
+  "doubleInjective": [
+    "Quot.sound",
+    "propext"
+  ],
   "shiftSurjective": [
     "propext"
   ],
@@ -138,6 +142,74 @@
   ],
   "linearContinuous": [
     "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "dieEvenCount": [
+    "Quot.sound",
+    "propext"
+  ],
+  "dieConditional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "dieMean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bayesBoxes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "uniformPositionFour": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exchangeConservesTotal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "parseOrder": [],
+  "parseParentheses": [],
+  "fillProofHole": [],
+  "kernelApplication": [],
+  "reduceDelta": [],
+  "reduceZeta": [],
+  "reduceIota": [],
+  "unificationBook": [],
+  "puzzleCell": [],
+  "simplifyBook": [
+    "propext"
+  ],
+  "normalizePolynomial": [
+    "propext"
+  ],
+  "checkEvenSix": [],
+  "reverseTwiceBook": [
+    "propext"
+  ],
+  "sortTwoOrdered": [
+    "Quot.sound",
+    "propext"
+  ],
+  "sortTwoSum": [
+    "Quot.sound",
+    "propext"
+  ],
+  "sortTwoPermutation": [],
+  "xorSelfBook": [],
+  "mapLengthBook": [
+    "propext"
+  ],
+  "oddProductBook": [
+    "propext"
+  ],
+  "oddProductCounterexample": [
     "Quot.sound",
     "propext"
   ]

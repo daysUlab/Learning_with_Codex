@@ -239,7 +239,7 @@ theorem parseParentheses : ((2 : Nat)+3)*4 = 20 := by
   rfl
 
 macro "doubleBook!" t:term : term => `(($t) + ($t))
-theorem macroDouble : doubleBook! (3 : Nat) = 6 := by
+theorem macroDouble : (doubleBook! (3 : Nat)) = 6 := by
   rfl
 
 #check (3 + 4 : Nat)
