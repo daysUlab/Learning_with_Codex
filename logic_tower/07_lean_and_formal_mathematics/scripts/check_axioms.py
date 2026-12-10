@@ -21,6 +21,9 @@ expected = {
     "parityQuotExample": {"Quot.sound"},
     "propositionExtExample": {"propext"},
     "useClassicalDemo": classical,
+    # job 149086812605 の実測：簡約・帰納法のライブラリ証明に由来。
+    "simpDemo": {"propext"},
+    "doubleSumFormula": {"propext"},
 }
 assert set(expected) <= set(names)
 seen = {}
