@@ -2,7 +2,9 @@
 
 高校数学から数理論理学・型理論・Lean・AIによる数学研究へ。高校生向け、プログラミング・大学数学・形式論理未習を想定した独立Quarto教材。
 
-現在は設計初稿のみです。本文・実行環境・公開URLは未作成です。
+現在は第1〜6章の初稿と原稿検証環境を作成しました。公開URL・生成物は未作成です。
+
+ローカルで教材ディレクトリから `python3 scripts/check.py` と `bash scripts/check_lean.sh` を実行します（後者はElanと固定版Leanが必要）。Quartoと日本語LuaLaTeXを用意した場合は `quarto render` で生成します。通常の執筆pushでは全量ビルドしません。
 
 - [設計と全48章目次](DESIGN.md)
 - [制作進捗](PROGRESS.md)
