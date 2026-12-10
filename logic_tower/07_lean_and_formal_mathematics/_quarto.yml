@@ -65,6 +65,14 @@ book:
     - part: "第IX部 AIが数学を研究する時代"
       chapters:
         - chapters/42_ai_mathematical_reasoning.qmd
+        - chapters/43_ai_lean_workflow.qmd
+        - chapters/44_history_of_math_ai.qmd
+        - chapters/45_research_frontier_2026.qmd
+        - chapters/46_future_of_mathematicians.qmd
+    - part: "第X部 自分で数学を研究してみる"
+      chapters:
+        - chapters/47_tiny_proof_checker.qmd
+        - chapters/48_research_with_ai.qmd
 lang: ja
 format:
   html:

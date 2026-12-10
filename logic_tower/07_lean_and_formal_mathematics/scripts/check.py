@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 42
-counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 8, 7, 7, 8, 7, 7, 7, 7, 7, 7, 8, 9, 9, 7, 7]
+assert len(chapters) == 48
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 8, 7, 7, 8, 7, 7, 7, 7, 7, 7, 8, 9, 9, 7, 7, 8, 8, 8, 7, 8, 8]
 success, math_success, failure = [], [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -156,5 +156,31 @@ for a,b,j in itertools.product(range(-4,5),repeat=3):
     assert x<=y and sorted([x,y])==sorted([a,b])
 for k,l in itertools.product(range(-10,11),repeat=2):
     assert (2*k+1)*(2*l+1)==2*(2*k*l+k+l)+1
+# 第43〜48章：候補の反例・独立の型検査器・自由研究の検算
+for k,l in itertools.product(range(-10,11),repeat=2):
+    assert (2*k+1)+(2*l+1)==2*(k+l+1)
+    assert (2*k+1)*(2*l+1)==2*(2*k*l+k+l)+1
+for n in range(-20,21):
+    assert (n+1)**2-n*n==2*n+1
+    for r in range(10):
+        assert sum(range(n-r,n+r+1))==(2*r+1)*n
+    assert (n+(n+1))%2==1
+assert 9/353*100>2.5 and 44/492*100<9
+# Pythonで同じ小さな型規則を独立実装。有限テストのみ。
+def tiny_infer(ctx,t):
+    if t[0]=="var":
+        return ctx[t[1]] if 0<=t[1]<len(ctx) else None
+    if t[0]=="lam":
+        b=tiny_infer([t[1]]+ctx,t[2])
+        return ("arr",t[1],b) if b is not None else None
+    if t[0]=="app":
+        f=tiny_infer(ctx,t[1]); x=tiny_infer(ctx,t[2])
+        return f[2] if f and f[0]=="arr" and f[1]==x else None
+    return None
+p,q=("atom",0),("atom",1)
+assert tiny_infer([],("lam",p,("var",0)))==("arr",p,p)
+assert tiny_infer([],("lam",p,("lam",q,("var",1))))==("arr",p,("arr",q,p))
+assert tiny_infer([],("lam",p,("app",("var",0),("var",0)))) is None
+assert tiny_infer([],("var",0)) is None
 print(f"Mathlibコード同期: {len(math_success)}成功ブロック、{len(math_names)}監査対象")
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)+len(math_success)}成功コードブロック、{len(failure)}失敗コードブロック")

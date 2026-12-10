@@ -2,7 +2,7 @@
 
 高校数学から数理論理学・型理論・Lean・AIによる数学研究へ。高校生向け、プログラミング・大学数学・形式論理未習を想定した独立Quarto教材。
 
-現在は第1〜42章の初稿と原稿検証環境を作成しました。公開URL・生成物は未作成です。
+現在は第1〜48章の初稿と原稿検証環境を作成しました。公開URL・生成物は未作成です。
 
 ローカルで教材ディレクトリから `python3 scripts/check.py` と `bash scripts/check_lean.sh` を実行します（後者はElanと固定版Leanが必要）。Quartoと日本語LuaLaTeXを用意した場合は `quarto render` で生成します。通常の執筆pushでは全量ビルドしません。
 
@@ -15,3 +15,6 @@
 
 
 第31章以降はMathlib v4.33.0（固定コミットdb584cd6d46c92f209a44c0f1c829460d327499d）を用いる。教材ディレクトリで `lake exe cache get`、`lake env lean lean/MathlibExamples.lean`。前半の `lean lean/Examples.lean` は標準Leanのみで引き続き検査する。
+
+
+2026-12-11：全48章の本文初稿を配置。付録・索引・横断レビュー・HTML/PDF候補検査と公開承認は未完了。

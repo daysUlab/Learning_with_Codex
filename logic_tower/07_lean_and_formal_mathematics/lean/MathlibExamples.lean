@@ -325,6 +325,98 @@ theorem oddProductCounterexample : ¬ (∃ m : ℤ, 3*5 = 2*m) := by
   obtain ⟨m, hm⟩ := h
   omega
 
+theorem aiOddSumFixed (k l : ℤ) :
+    ∃ m : ℤ, (2*k+1)+(2*l+1) = 2*m := by
+  refine ⟨k+l+1, ?_⟩
+  ring
+
+#check add_assoc
+#check mul_add
+#check add_mul
+
+theorem parityPairBook (k l : ℤ) :
+    (∃ m : ℤ, (2*k+1)+(2*l+1) = 2*m) ∧
+    (∃ m : ℤ, (2*k+1)*(2*l+1) = 2*m+1) := by
+  constructor
+  · exact aiOddSumFixed k l
+  · refine ⟨2*k*l+k+l, ?_⟩
+    ring
+
+theorem squareGrowthBook (n : ℤ) :
+    (n+1)^2-n^2 = 2*n+1 := by
+  ring
+
+inductive TinyTy where
+  | atom (n : Nat)
+  | arr (a b : TinyTy)
+  deriving DecidableEq, Repr
+
+inductive TinyTm where
+  | var (i : Nat)
+  | lam (a : TinyTy) (body : TinyTm)
+  | app (f x : TinyTm)
+  deriving Repr
+
+def tinyInfer (ctx : List TinyTy) : TinyTm → Option TinyTy
+  | .var i => ctx[i]?
+  | .lam a body =>
+    match tinyInfer (a :: ctx) body with
+    | some b => some (.arr a b)
+    | none => none
+  | .app f x =>
+    match tinyInfer ctx f, tinyInfer ctx x with
+    | some (.arr a b), some c =>
+      if a = c then some b else none
+    | _, _ => none
+
+def tinyP : TinyTy := .atom 0
+def tinyQ : TinyTy := .atom 1
+def tinyCheck (t : TinyTm) (goal : TinyTy) : Bool :=
+  match tinyInfer [] t with
+  | some a => decide (a = goal)
+  | none => false
+
+def tinyIdentity : TinyTm := .lam tinyP (.var 0)
+theorem tinyIdentityAccepted :
+    tinyCheck tinyIdentity (.arr tinyP tinyP) = true := by
+  decide
+
+def tinyKeepFirst : TinyTm := .lam tinyP (.lam tinyQ (.var 1))
+theorem tinyKeepFirstAccepted :
+    tinyCheck tinyKeepFirst (.arr tinyP (.arr tinyQ tinyP)) = true := by
+  decide
+
+theorem tinyWrongTarget :
+    tinyCheck tinyIdentity (.arr tinyP tinyQ) = false := by
+  decide
+
+def tinyBadApp : TinyTm := .lam tinyP (.app (.var 0) (.var 0))
+theorem tinyBadAppRejected :
+    tinyCheck tinyBadApp (.arr tinyP tinyP) = false := by
+  decide
+theorem tinyFreeVarRejected :
+    tinyCheck (.var 0) tinyP = false := by
+  decide
+
+theorem tinyComparison (P Q : Prop) : P → Q → P :=
+  fun p _ => p
+
+theorem threeConsecutiveResearch (n : ℤ) :
+    ∃ m : ℤ, n+(n+1)+(n+2) = 3*m := by
+  refine ⟨n+1, ?_⟩
+  ring
+
+theorem fiveConsecutiveResearch (n : ℤ) :
+    ∃ m : ℤ, n+(n+1)+(n+2)+(n+3)+(n+4) = 5*m := by
+  refine ⟨n+2, ?_⟩
+  ring
+
+theorem twoConsecutiveCounterexample :
+    ¬ (∃ m : ℤ, 1+2 = 2*m) := by
+  intro h
+  obtain ⟨m, hm⟩ := h
+  omega
+
 #print axioms decideSmall
 #print axioms fractionArithmetic
 #print axioms powerArithmetic
@@ -395,3 +487,15 @@ theorem oddProductCounterexample : ¬ (∃ m : ℤ, 3*5 = 2*m) := by
 #print axioms mapLengthBook
 #print axioms oddProductBook
 #print axioms oddProductCounterexample
+#print axioms aiOddSumFixed
+#print axioms parityPairBook
+#print axioms squareGrowthBook
+#print axioms tinyIdentityAccepted
+#print axioms tinyKeepFirstAccepted
+#print axioms tinyWrongTarget
+#print axioms tinyBadAppRejected
+#print axioms tinyFreeVarRejected
+#print axioms tinyComparison
+#print axioms threeConsecutiveResearch
+#print axioms fiveConsecutiveResearch
+#print axioms twoConsecutiveCounterexample
