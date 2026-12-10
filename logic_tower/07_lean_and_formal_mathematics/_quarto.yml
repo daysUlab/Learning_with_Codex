@@ -47,6 +47,14 @@ book:
         - chapters/28_basic_tactics.qmd
         - chapters/29_rewriting.qmd
         - chapters/30_induction_practice.qmd
+        - chapters/31_automated_tactics.qmd
+        - chapters/32_mathlib_reuse.qmd
+    - part: "第VII部 高校数学から大学数学へ"
+      chapters:
+        - chapters/33_integer_number_theory.qmd
+        - chapters/34_sets_and_maps.qmd
+        - chapters/35_algebraic_structures.qmd
+        - chapters/36_limits_and_continuity.qmd
 lang: ja
 format:
   html:

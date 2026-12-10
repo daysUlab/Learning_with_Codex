@@ -25,3 +25,5 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: 証明と意図的な失敗を検査
         run: bash scripts/check_lean.sh
+      - name: 固定版Mathlibの証明と公理監査
+        run: bash scripts/check_mathlib.sh
