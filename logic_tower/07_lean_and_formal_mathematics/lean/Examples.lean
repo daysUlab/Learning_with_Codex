@@ -253,7 +253,7 @@ theorem packedLength : packedVec.1 = 2 := by
   rfl
 
 theorem packedSecondValue :
-    packedVec.2 (0 : Fin packedVec.1) = 4 := by
+    packedVec.2 ⟨0, Nat.zero_lt_succ 1⟩ = 4 := by
   rfl
 
 def smallNat : { n : Nat // n ≤ 4 } := ⟨3, by decide⟩

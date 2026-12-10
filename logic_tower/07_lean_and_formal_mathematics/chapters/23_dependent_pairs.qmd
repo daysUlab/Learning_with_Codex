@@ -43,11 +43,11 @@ theorem packedLength : packedVec.1 = 2 := by
   rfl
 
 theorem packedSecondValue :
-    packedVec.2 (0 : Fin packedVec.1) = 4 := by
+    packedVec.2 ⟨0, Nat.zero_lt_succ 1⟩ = 4 := by
   rfl
 ```
 
-Sigma NatVecは自然数nとNatVec nのデータを組にした型です。値nと、それに適合するデータが取り出せます。
+Sigma NatVecは自然数nとNatVec nのデータを組にした型です。値nと、それに適合するデータが取り出せます。packedVec.1は定義により2です。添字0を組の記法で明示的に構成し、0<2の根拠Nat.zero_lt_succ 1を渡します。依存型の添字を数値記法で自動推論する処理が失敗しても、型に適合する項を明示して作ることができます。
 
 ## 23.3 Subtype
 
