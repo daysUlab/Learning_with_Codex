@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 18
-counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7]
+assert len(chapters) == 24
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8]
 success, failure = [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -25,11 +25,11 @@ for n, (path, count) in enumerate(zip(chapters, counts), 1):
     assert f"chapters/{path.name}" in (root / "_quarto.yml").read_text()
 lean_source = (root / "lean/Examples.lean").read_text()
 actual = lean_source.split("\n#print axioms")[0].strip()
-names = re.findall(r"^theorem (\w+)", actual, re.M)
+names = re.findall(r"^(?:theorem|noncomputable def) (\w+)", actual, re.M)
 assert re.findall(r"^#print axioms (\w+)", lean_source, re.M) == names
 assert len(names) == len(set(names))
 assert actual == "\n\n".join(success)
-failure_files = ["ExpectedFailure.lean", "ExpectedTypeFailure.lean"]
+failure_files = ["ExpectedFailure.lean", "ExpectedTypeFailure.lean", "ExpectedExistsFailure.lean"]
 assert len(failure_files) == len(failure)
 for name, block in zip(failure_files, failure):
     assert (root / "lean" / name).read_text().strip() == block
@@ -95,4 +95,18 @@ for p,q in itertools.product([T,F], repeat=2):
     assert p(q)(F) is (q if p is T else F)
 from math import factorial
 assert factorial(3)==6
+# 有限添字・ベクトル・行列の例の独立検算
+assert list(range(3)) == [0,1,2]
+assert [x+y for x,y in zip([4,7],[4,7])] == [8,14]
+assert sum(x*y for x,y in zip([2,3],[4,5])) == 23
+assert 4+4==8
+# 独自の帰納自然数を0=None、後者=(n,)として検算
+def nat_encode(n):
+    return None if n==0 else (nat_encode(n-1),)
+def nat_decode(n):
+    return 0 if n is None else 1+nat_decode(n[0])
+def nat_add(a,b):
+    return a if b is None else (nat_add(a,b[0]),)
+for a,b in itertools.product(range(10),repeat=2):
+    assert nat_decode(nat_add(nat_encode(a),nat_encode(b))) == a+b
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)}成功コードブロック、{len(failure)}失敗コードブロック")

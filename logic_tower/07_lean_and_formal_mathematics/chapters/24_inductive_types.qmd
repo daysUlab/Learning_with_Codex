@@ -1,0 +1,244 @@
+# 0から自然数の世界を作る
+
+**この章で学ぶ理由：** これまで既知の型を使ってきたため、型そのものを構成子と除去規則から作る帰納型を学び、帰納法との関係を明確にします。
+
+## 24.1 帰納型と構成子
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 値をどのように生成するかから型を定義します。
+
+**具体的なイメージ：** 二種類の信号を考えます。
+
+**初読の理解範囲：** 構成子と場合分けの関係を理解します。
+:::
+
+帰納型は、値を作る基本的な規則（構成子）を与えて定義する型です。例えば赤と青の二種類の信号を考えます。
+
+```lean
+inductive LightExample where
+  | red
+  | blue
+
+def lightCode (l : LightExample) : Nat :=
+  match l with
+  | .red => 0
+  | .blue => 1
+
+theorem blueCode : lightCode LightExample.blue = 1 := by
+  rfl
+```
+
+inductiveは帰納型の定義です。redとblueが値を作る構成子です。構成子に従う場合分けによって関数を定義できます。型が持つ値の構成規則を明示することにより、どのように全てのケースを扱うかが分かります。
+
+## 24.2 Natの定義
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 0と後者の規則から自然数を構成します。
+
+**具体的なイメージ：** 0、S(0)、S(S(0))を作ります。
+
+**初読の理解範囲：** 帰納的な生成と第3章の後者の関係を理解します。
+:::
+
+自然数には0という基本の値と、既にある自然数から次の自然数を作る後者があります。LeanのNatの構成を理解するため、自分の自然数型を作ります。
+
+```lean
+inductive MyNat where
+  | zero
+  | succ (n : MyNat)
+
+def myTwo : MyNat := .succ (.succ .zero)
+```
+
+zeroは引数なしで値を作り、succは既にあるMyNatの値を一つ受け取って新しい値を作ります。この生成を有限回繰り返せば、0,1,2,…に対応します。
+
+数学的帰納法の基底と帰納段階は、この二つの構成子に対応します。標準のNatには効率的な数の表現や演算もありますが、その論理上の基本的な構成は0と後者です。
+
+## 24.3 リストと木
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 再帰的な構成子を持つ別の型を作ります。
+
+**具体的なイメージ：** 空のリスト、先頭と残りのリスト、木の葉と分岐を考えます。
+
+**初読の理解範囲：** 構成子が再び同じ型を受け取る構造を読みます。
+:::
+
+リストは空のリストnilと、要素aと残りのリストxsから新しいリストを作るconsによって生成できます。長さ3のリストはconsを三回使って作れます。木では、一つの葉から始め、左と右の部分木を組み合わせる構成子を使えます。
+
+```lean
+inductive MyList (A : Type) where
+  | nil
+  | cons (head : A) (tail : MyList A)
+
+inductive MyTree where
+  | leaf (value : Nat)
+  | branch (left right : MyTree)
+```
+
+MyList AではAが要素の型を指定するパラメータです。MyTreeではbranchが二つの部分木を受け取ります。自然数は一本道の生成、リストは各段階に要素を付けた一本道、木は分岐する生成と考えられます。
+
+## 24.4 パターンマッチ
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 生成の仕方を見て処理を選びます。
+
+**具体的なイメージ：** MyNatを標準のNatへ変換します。
+
+**初読の理解範囲：** 各構成子に対する処理を書く方法を理解します。
+:::
+
+```lean
+def myNatToNat : MyNat → Nat
+  | .zero => 0
+  | .succ n => myNatToNat n + 1
+
+theorem myTwoDecoded : myNatToNat myTwo = 2 := by
+  rfl
+```
+
+zeroのケースでは0を返し、succ nのケースでは内側のnを変換して1を足します。これはパターンマッチと再帰を組み合わせた定義です。myTwoを代入するとmyNatToNat(succ(succ zero))からmyNatToNat(succ zero)+1、さらにmyNatToNat(zero)+1+1へ進み、2になります。
+
+再帰呼出しの対象が構成子の内部のより小さい部分であるため、構造再帰として停止性を確認できます。
+
+## 24.5 再帰とrecursor
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 構成子の各場合を指定して関数を作る原理を学びます。
+
+**具体的なイメージ：** MyNatの加算を右引数に沿って定義します。
+
+**初読の理解範囲：** 再帰関数と除去規則を結びつけます。
+:::
+
+加算を第3章の規則に合わせて定義します。
+
+```lean
+def myAdd (a : MyNat) : MyNat → MyNat
+  | .zero => a
+  | .succ b => .succ (myAdd a b)
+
+def myListLength {A : Type} : MyList A → Nat
+  | .nil => 0
+  | .cons _ xs => myListLength xs + 1
+
+theorem myAddTwoTwo :
+    myNatToNat (myAdd myTwo myTwo) = 4 := by
+  rfl
+
+theorem myListLengthTwo :
+    myListLength (MyList.cons 4 (MyList.cons 7 MyList.nil)) = 2 := by
+  rfl
+
+#check MyNat.rec
+```
+
+Leanは帰納型にrecursor（再帰原理・除去原理）を生成します。MyNat.recは基底の場合と後者の場合の処理から、任意のMyNatに対する結果を得るための原理です。一般には結果の型が元の値に依存することもできます。
+
+再帰は単に関数が自分を呼ぶというだけでなく、構成子に沿って小さな部分へ進むことで全体の定義を作る操作です。
+
+この図では、本章の中心となる操作の関係を確認します。
+
+![zero：基底 → succ：構成子 → 再帰原理と帰納法 → 任意の自然数の処理（自作模式図）](../figures/fig24.svg){#fig-ch24}
+
+矢印は説明上の流れを表します。厳密な推論・型判断の成立条件は本文で確認してください。
+
+## 24.6 帰納法
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 帰納型の除去原理を命題の証明に使います。
+
+**具体的なイメージ：** 任意のMyNatについて0+n=nを示します。
+
+**初読の理解範囲：** 基底と帰納法の仮定の役割を理解します。
+:::
+
+myAddは右引数の構造に沿って定義されているので、a+0=aは直接計算で成立します。しかし0+b=bを任意のbについて示すには帰納法を用いる方法があります。
+
+```lean
+theorem myZeroAdd (b : MyNat) : myAdd .zero b = b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change MyNat.succ (myAdd .zero b) = MyNat.succ b
+    rw [ih]
+```
+
+基底zeroでは定義通りです。後者の場合、ihは内側のbについてmyAdd zero b=bという帰納法の仮定です。changeで等式の形を定義に従って明示し、rwでihを使って左辺を右辺に一致させます。
+
+これは第2章の帰納法を、自然数の構成規則に基づく証明として書き直したものです。
+
+## 24.7 帰納族
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 帰納型を添字によって変わる型族へ拡張します。
+
+**具体的なイメージ：** 長さ付きリストを生成します。
+
+**初読の理解範囲：** 構成子が添字を変化させる規則を読みます。
+:::
+
+長さ付きのリストは、空のリストの長さを0とし、要素を一つ追加すれば長さが1増えるという規則で作れます。
+
+```lean
+inductive SizedList (A : Type) : Nat → Type where
+  | nil : SizedList A 0
+  | cons {n : Nat} (x : A) (xs : SizedList A n) :
+      SizedList A (n + 1)
+
+def sizedHead {A : Type} {n : Nat} :
+    SizedList A (n + 1) → A
+  | .cons x _ => x
+
+theorem sizedHeadExample :
+    sizedHead (SizedList.cons 9 SizedList.nil) = 9 := by
+  rfl
+```
+
+SizedList A nは添字nを持つ帰納族です。nilは長さ0、consは長さn+1の項を作ります。sizedHeadは長さn+1のリストだけを受け取るためnilの場合は起こりません。
+
+第21章の有限関数によるベクトルと比べると、ここではデータを構成子から作ることと長さの制約が同時に表現されています。
+
+## 24.8 正値性と停止性（発展）
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 帰納型を自由に定義できるわけではない理由を考えます。
+
+**具体的なイメージ：** 構成子が自分の型を関数の入力に含む場合を考えます。
+
+**初読の理解範囲：** 帰納型の形成制限と再帰の停止性を区別します。
+:::
+
+MyNatのsuccでは既存のMyNatを直接引数として受け取ります。これに対して、仮にBadという型の構成子が(Bad→Nat)を引数として受け取ることを無制限に認めれば、Badが関数の入力側に現れ、通常の厳密正値性の条件に反します。
+
+厳密正値性は帰納型の定義を安全な形に制限する規則です。単に矢印があるかどうかではなく、再帰的な型の現れ方を調べます。詳細な規則はLeanのカーネルの章で扱います。
+
+また帰納型が正しく定義されても、任意の再帰関数が停止するとは限りません。再帰の定義には構造的に小さな引数へ進む、または別の整礎的な減少を示すことなどが必要です。型形成の検査と関数定義の停止性の検査は別の問題です。
+
+::: {.callout-note title="コラム：自然数の定義は一つではない"}
+第14章のチャーチ数は反復を表す関数、第24章のMyNatは0と後者から生成する帰納型でした。表現が違っても自然数の構造を対応づけられます。演算と帰納法の使いやすさ、計算効率は表現によって変わります。
+:::
+
+## 演習問題
+
+**問題1（基礎）**　MyNatの構成子は何ですか。
+
+**問題2（標準）**　myAdd a (succ zero)を定義で簡約しなさい。
+
+**問題3（発展）**　SizedList A 0にconsで作った項をそのまま入れられない理由は何ですか。
+
+## 解答・解説
+
+**問題1**　zeroとsuccです。
+
+**問題2**　succ(myAdd a zero)=succ a。
+
+**問題3**　consの結果の添字はn+1であり、0ではないためです。
+
+## まとめと次章
+
+帰納型・依存型と帰納法の関係を理解しました。次章では定義による等しさと、証明によって得る等しさの違いを考えます。
+
+## 参考資料
+
+Lean公式 [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/)、[Induction and Recursion](https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/)、[Inductive Types（リファレンス）](https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/)（検索結果の概要を2026-12-10確認）。 本章の例・解説・模式図は独自に作成。原典の全文精査・メタ定理の完全な証明は未実施。コードは固定版LeanのCIで検査する。

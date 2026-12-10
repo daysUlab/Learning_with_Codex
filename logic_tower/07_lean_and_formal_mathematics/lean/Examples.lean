@@ -141,6 +141,220 @@ theorem composeProofTactic (P Q R : Prop) :
   intro f g p
   exact g (f p)
 
+def swapData (A B : Type) (p : A × B) : B × A :=
+  (p.2, p.1)
+
+theorem swapDataExample :
+    swapData Nat Bool (3, true) = (true, 3) := by
+  rfl
+
+theorem andAsPair (P Q : Prop) : P ∧ Q → Q ∧ P :=
+  fun h => ⟨h.right, h.left⟩
+
+def sumLeftExample : Sum Nat Bool := Sum.inl 3
+def sumRightExample : Sum Nat Bool := Sum.inr true
+
+theorem orFromLeft (P Q : Prop) : P → P ∨ Q :=
+  fun h => Or.inl h
+
+def onlyUnit : Unit := ()
+theorem alwaysTrueExample : True := True.intro
+
+def fromEmpty (A : Type) (x : Empty) : A :=
+  nomatch x
+
+theorem fromFalse (P : Prop) : False → P :=
+  fun h => False.elim h
+
+theorem notBothExample (P : Prop) : ¬ (P ∧ ¬ P) :=
+  fun h => h.right h.left
+
+def sumToNat (s : Sum Nat Bool) : Nat :=
+  match s with
+  | .inl n => n + 1
+  | .inr b => if b then 1 else 0
+
+theorem sumLeftValue : sumToNat (Sum.inl 3) = 4 := by
+  rfl
+
+theorem sumRightValue : sumToNat (Sum.inr true) = 1 := by
+  rfl
+
+theorem eightHasHalf : ∃ k : Nat, k + k = 8 :=
+  ⟨4, rfl⟩
+
+theorem doubleNegIntro (P : Prop) : P → ¬ ¬ P :=
+  fun p np => np p
+
+theorem classicalExcludedExample (P : Prop) : P ∨ ¬ P :=
+  Classical.em P
+
+theorem classicalDoubleNeg (P : Prop) : ¬ ¬ P → P := by
+  intro h
+  cases Classical.em P with
+  | inl p => exact p
+  | inr np => exact False.elim (h np)
+
+#check ([1, 2] : List Nat)
+#check ([1, 2, 3] : List Nat)
+
+def validIndex : Fin 3 := ⟨2, by decide⟩
+theorem validIndexValue : validIndex.val = 2 := by
+  rfl
+
+def NatVec (n : Nat) := Fin n → Nat
+def vec47 : NatVec 2 :=
+  fun i => if i.val = 0 then 4 else 7
+
+def vecAdd {n : Nat} (u v : NatVec n) : NatVec n :=
+  fun i => u i + v i
+
+theorem vecAddFirst : vecAdd vec47 vec47 0 = 8 := by
+  rfl
+
+def DimMatrix (r c : Nat) := Fin r → Fin c → Nat
+
+def matrixMulTwo {r c : Nat}
+    (a : DimMatrix r 2) (b : DimMatrix 2 c) : DimMatrix r c :=
+  fun i j => a i 0 * b 0 j + a i 1 * b 1 j
+
+def row23 : DimMatrix 1 2 :=
+  fun _ j => if j.val = 0 then 2 else 3
+def col45 : DimMatrix 2 1 :=
+  fun i _ => if i.val = 0 then 4 else 5
+
+theorem matrixProductExample :
+    matrixMulTwo row23 col45 0 0 = 23 := by
+  rfl
+
+def zeroVecFor (n : Nat) : NatVec n :=
+  fun _ => 0
+
+#check zeroVecFor 3
+theorem zeroVecAtOne : zeroVecFor 3 1 = 0 := by
+  rfl
+
+theorem allAddZeroTerm : ∀ n : Nat, n + 0 = n :=
+  fun _ => rfl
+
+def firstIndex (n : Nat) : Fin (n + 1) :=
+  ⟨0, Nat.zero_lt_succ n⟩
+
+theorem firstIndexValue (n : Nat) : (firstIndex n).val = 0 := by
+  rfl
+
+theorem specializeAnyPredicate (P : Nat → Prop)
+    (h : ∀ n : Nat, P n) : P 0 :=
+  h 0
+
+def packedVec : Sigma NatVec := ⟨2, vec47⟩
+
+theorem packedLength : packedVec.1 = 2 := by
+  rfl
+
+theorem packedSecondValue :
+    packedVec.2 (0 : Fin packedVec.1) = 4 := by
+  rfl
+
+def smallNat : { n : Nat // n ≤ 4 } := ⟨3, by decide⟩
+
+theorem smallNatValue : smallNat.val = 3 := by
+  rfl
+
+theorem smallNatBound : smallNat.val ≤ 4 :=
+  smallNat.property
+
+def halfOfEight : { k : Nat // k + k = 8 } := ⟨4, rfl⟩
+
+theorem halfOfEightValue : halfOfEight.val = 4 := by
+  rfl
+
+theorem halfOfEightExists : ∃ k : Nat, k + k = 8 :=
+  ⟨halfOfEight.val, halfOfEight.property⟩
+
+theorem moveExists (h : ∃ k : Nat, k + k = 8) :
+    ∃ n : Nat, n + n = 8 := by
+  cases h with
+  | intro k hk => exact ⟨k, hk⟩
+
+noncomputable def chooseHalf (h : ∃ n : Nat, n + n = 8) : Nat :=
+  Classical.choose h
+
+theorem chooseHalfSpec (h : ∃ n : Nat, n + n = 8) :
+    chooseHalf h + chooseHalf h = 8 :=
+  Classical.choose_spec h
+
+inductive LightExample where
+  | red
+  | blue
+
+def lightCode (l : LightExample) : Nat :=
+  match l with
+  | .red => 0
+  | .blue => 1
+
+theorem blueCode : lightCode LightExample.blue = 1 := by
+  rfl
+
+inductive MyNat where
+  | zero
+  | succ (n : MyNat)
+
+def myTwo : MyNat := .succ (.succ .zero)
+
+inductive MyList (A : Type) where
+  | nil
+  | cons (head : A) (tail : MyList A)
+
+inductive MyTree where
+  | leaf (value : Nat)
+  | branch (left right : MyTree)
+
+def myNatToNat : MyNat → Nat
+  | .zero => 0
+  | .succ n => myNatToNat n + 1
+
+theorem myTwoDecoded : myNatToNat myTwo = 2 := by
+  rfl
+
+def myAdd (a : MyNat) : MyNat → MyNat
+  | .zero => a
+  | .succ b => .succ (myAdd a b)
+
+def myListLength {A : Type} : MyList A → Nat
+  | .nil => 0
+  | .cons _ xs => myListLength xs + 1
+
+theorem myAddTwoTwo :
+    myNatToNat (myAdd myTwo myTwo) = 4 := by
+  rfl
+
+theorem myListLengthTwo :
+    myListLength (MyList.cons 4 (MyList.cons 7 MyList.nil)) = 2 := by
+  rfl
+
+#check MyNat.rec
+
+theorem myZeroAdd (b : MyNat) : myAdd .zero b = b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change MyNat.succ (myAdd .zero b) = MyNat.succ b
+    rw [ih]
+
+inductive SizedList (A : Type) : Nat → Type where
+  | nil : SizedList A 0
+  | cons {n : Nat} (x : A) (xs : SizedList A n) :
+      SizedList A (n + 1)
+
+def sizedHead {A : Type} {n : Nat} :
+    SizedList A (n + 1) → A
+  | .cons x _ => x
+
+theorem sizedHeadExample :
+    sizedHead (SizedList.cons 9 SizedList.nil) = 9 := by
+  rfl
+
 #print axioms firstSum
 #print axioms swapAnd
 #print axioms allAddZero
@@ -169,3 +383,37 @@ theorem composeProofTactic (P Q R : Prop) :
 #print axioms applyProof
 #print axioms composeProofTerm
 #print axioms composeProofTactic
+#print axioms swapDataExample
+#print axioms andAsPair
+#print axioms orFromLeft
+#print axioms alwaysTrueExample
+#print axioms fromFalse
+#print axioms notBothExample
+#print axioms sumLeftValue
+#print axioms sumRightValue
+#print axioms eightHasHalf
+#print axioms doubleNegIntro
+#print axioms classicalExcludedExample
+#print axioms classicalDoubleNeg
+#print axioms validIndexValue
+#print axioms vecAddFirst
+#print axioms matrixProductExample
+#print axioms zeroVecAtOne
+#print axioms allAddZeroTerm
+#print axioms firstIndexValue
+#print axioms specializeAnyPredicate
+#print axioms packedLength
+#print axioms packedSecondValue
+#print axioms smallNatValue
+#print axioms smallNatBound
+#print axioms halfOfEightValue
+#print axioms halfOfEightExists
+#print axioms moveExists
+#print axioms chooseHalf
+#print axioms chooseHalfSpec
+#print axioms blueCode
+#print axioms myTwoDecoded
+#print axioms myAddTwoTwo
+#print axioms myListLengthTwo
+#print axioms myZeroAdd
+#print axioms sizedHeadExample

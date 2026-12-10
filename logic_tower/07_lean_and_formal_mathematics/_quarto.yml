@@ -31,6 +31,14 @@ book:
         - chapters/16_types_and_terms.qmd
         - chapters/17_typed_lambda_calculus.qmd
         - chapters/18_curry_howard.qmd
+        - chapters/19_logic_as_data.qmd
+        - chapters/20_constructive_and_classical.qmd
+    - part: "第V部 数学そのものを型から作る"
+      chapters:
+        - chapters/21_dependent_type_families.qmd
+        - chapters/22_dependent_functions.qmd
+        - chapters/23_dependent_pairs.qmd
+        - chapters/24_inductive_types.qmd
 lang: ja
 format:
   html:

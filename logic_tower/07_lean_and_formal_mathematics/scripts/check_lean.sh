@@ -8,12 +8,8 @@ lean --version
 lean lean/Examples.lean >"$out" 2>&1
 cat "$out"
 if grep -E 'sorryAx|warning:|error:' "$out"; then exit 1; fi
-# 全ての本文定理を公理監査の対象にする。
-while read -r name; do
-  grep -F "'$name' does not depend on any axioms" "$out"
-done < <(sed -n 's/^#print axioms //p' lean/Examples.lean)
-# 第1〜18章では全定理について追加公理なしを要求。
-if grep -E 'depends on axioms:' "$out"; then exit 1; fi
+# 公理依存を宣言単位で検査する。古典原理は明示した宣言に限定。
+python3 scripts/check_axioms.py "$out"
 if lean lean/ExpectedFailure.lean >"$bad" 2>&1; then
   echo '誤った等式が受理された'; exit 1
 fi
@@ -29,3 +25,10 @@ grep -Ei 'error:' "$bad"
 grep -Ei 'type mismatch' "$bad"
 grep -F 'Bool' "$bad"
 grep -F 'Nat' "$bad"
+
+if lean lean/ExpectedExistsFailure.lean >"$bad" 2>&1; then
+  echo 'Existsからの直接のデータ抽出が受理された'; exit 1
+fi
+cat "$bad"
+grep -Ei 'error:' "$bad"
+grep -Ei 'eliminat.*Prop|recursor.*Exists|Exists.*recursor' "$bad"
