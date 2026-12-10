@@ -1,23 +1,30 @@
--- A5のPDFで用紙外候補が検出された3列表だけを折り返し列にする。
--- HTMLや他の表・数値列の配置は変更しない。
-local widths = {
-  ["観察軸|問い|会話に与える影響"] = {0.22, 0.39, 0.39},
-  ["材料の所在|何を拾うか|注意点"] = {0.27, 0.36, 0.37},
-  ["目的|材料|自分からできる行動"] = {0.22, 0.35, 0.43},
-  ["場面|選びやすい材料|避けたいこと"] = {0.27, 0.37, 0.36}
-}
+-- PDFの文章中心の表に幅を割り当て、長い日本語セルを折り返す。
 function Table(t)
-  if not FORMAT:match("latex") or #t.colspecs ~= 3 then return nil end
+  if not FORMAT:match("latex") then return nil end
+  local n = #t.colspecs
+  if n ~= 2 and n ~= 3 then return nil end
   local head = t.head.rows[1]
-  if not head or #head.cells ~= 3 then return nil end
-  local headers = {}
-  for i = 1, 3 do
-    headers[i] = pandoc.utils.stringify(head.cells[i].contents)
+  if not head or #head.cells ~= n then return nil end
+  local lengths = {}
+  for i=1,n do lengths[i]=0 end
+  for _, body in ipairs(t.bodies) do
+    for _, row in ipairs(body.body) do
+      for i, cell in ipairs(row.cells) do
+        if i<=n then
+          local s=pandoc.utils.stringify(cell.contents)
+          lengths[i]=math.max(lengths[i],utf8.len(s) or #s)
+        end
+      end
+    end
   end
-  local w = widths[table.concat(headers, "|")]
-  if not w then return nil end
-  local spec = {}
-  for i = 1, 3 do spec[i] = {t.colspecs[i][1], w[i]} end
-  t.colspecs = spec
+  local total=0
+  local weights={}
+  for i=1,n do
+    weights[i]=math.max(0.3,math.sqrt(math.min(lengths[i],100)/100))
+    total=total+weights[i]
+  end
+  local spec={}
+  for i=1,n do spec[i]={t.colspecs[i][1],weights[i]/total} end
+  t.colspecs=spec
   return t
 end
