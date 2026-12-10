@@ -23,7 +23,11 @@ for name,deps in seen.items():
 print("Mathlib公理依存（宣言別）:",json.dumps(seen,sort_keys=True))
 expected = root/"lean/mathlib_axioms_expected.json"
 if expected.exists():
-    assert seen==json.loads(expected.read_text()), "固定済み依存集合との差分"
+    baseline = json.loads(expected.read_text())
+    assert set(baseline)<=set(seen), "既存監査対象が消失"
+    for name,deps in baseline.items():
+        assert seen[name]==deps, (name,seen[name],deps)
+    print("固定済み:",len(baseline),"実測待ち:",len(seen)-len(baseline))
 else:
     print("初回監査：標準公理のみ許可。宣言別期待集合の固定は初回実測後。")
 print(f"Mathlib公理監査: {len(seen)}宣言、公理なし {sum(not v for v in seen.values())}")

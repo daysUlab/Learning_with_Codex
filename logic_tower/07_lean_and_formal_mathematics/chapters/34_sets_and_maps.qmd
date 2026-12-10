@@ -133,6 +133,7 @@ theorem preimageSquare :
 ```lean
 theorem doubleInjective : Function.Injective (fun n : Nat => 2*n) := by
   intro a b h
+  change 2 * a = 2 * b at h
   omega
 
 theorem shiftSurjective : Function.Surjective (fun n : ℤ => n+1) := by
@@ -140,7 +141,7 @@ theorem shiftSurjective : Function.Surjective (fun n : ℤ => n+1) := by
   exact ⟨y-1, by ring⟩
 ```
 
-最初は出力の等しさから入力の等しさを示し、二つ目は任意の行き先yに対して元y−1を作っています。
+最初は出力の等しさをchangeで2*a=2*bという形に明示してから、入力の等しさを示し、二つ目は任意の行き先yに対して元y−1を作っています。
 
 ## 34.6 同値関係
 

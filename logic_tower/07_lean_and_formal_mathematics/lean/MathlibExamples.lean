@@ -130,6 +130,7 @@ theorem preimageSquare :
 
 theorem doubleInjective : Function.Injective (fun n : Nat => 2*n) := by
   intro a b h
+  change 2 * a = 2 * b at h
   omega
 
 theorem shiftSurjective : Function.Surjective (fun n : ℤ => n+1) := by

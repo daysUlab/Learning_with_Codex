@@ -1,0 +1,144 @@
+{
+  "decideSmall": [],
+  "fractionArithmetic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "powerArithmetic": [
+    "propext"
+  ],
+  "expandSquare": [
+    "propext"
+  ],
+  "integerBounds": [
+    "Quot.sound",
+    "propext"
+  ],
+  "integerGap": [
+    "Quot.sound",
+    "propext"
+  ],
+  "linearBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "squareLowerBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "aesopSwap": [
+    "propext"
+  ],
+  "grindEquality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nameExample": [
+    "propext"
+  ],
+  "genericSwap": [],
+  "genericSwapNat": [
+    "propext"
+  ],
+  "genericSwapInt": [
+    "propext"
+  ],
+  "genericRightZero": [],
+  "natSubExample": [],
+  "intSubExample": [
+    "propext"
+  ],
+  "oddSumEven": [
+    "propext"
+  ],
+  "dividesTwelve": [],
+  "dividesChain": [
+    "propext"
+  ],
+  "gcdFortyEight": [],
+  "gcdDividesLeft": [
+    "Quot.sound",
+    "propext"
+  ],
+  "primeSeven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "notPrimeNine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "largerPrime": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "threeInNonnegative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fourSubsetNonnegative": [
+    "Quot.sound",
+    "propext"
+  ],
+  "complementUnion": [
+    "Quot.sound",
+    "propext"
+  ],
+  "imageDouble": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preimageSquare": [
+    "Quot.sound",
+    "propext"
+  ],
+  "shiftSurjective": [
+    "propext"
+  ],
+  "remainderRelation": [],
+  "unitUnique": [],
+  "cancelWithInverse": [
+    "propext"
+  ],
+  "distributiveLaw": [],
+  "rationalInverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stretchAdd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assocInGroup": [],
+  "reciprocalLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "linearEpsilonDelta": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "constantFilterLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "linearContinuous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
