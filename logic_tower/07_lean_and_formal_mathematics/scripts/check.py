@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 24
-counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8]
+assert len(chapters) == 30
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 8, 7, 7]
 success, failure = [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -29,7 +29,7 @@ names = re.findall(r"^(?:theorem|noncomputable def) (\w+)", actual, re.M)
 assert re.findall(r"^#print axioms (\w+)", lean_source, re.M) == names
 assert len(names) == len(set(names))
 assert actual == "\n\n".join(success)
-failure_files = ["ExpectedFailure.lean", "ExpectedTypeFailure.lean", "ExpectedExistsFailure.lean"]
+failure_files = ["ExpectedFailure.lean", "ExpectedTypeFailure.lean", "ExpectedExistsFailure.lean", "ExpectedAddCommFailure.lean"]
 assert len(failure_files) == len(failure)
 for name, block in zip(failure_files, failure):
     assert (root / "lean" / name).read_text().strip() == block
@@ -109,4 +109,12 @@ def nat_add(a,b):
     return a if b is None else (nat_add(a,b[0]),)
 for a,b in itertools.product(range(10),repeat=2):
     assert nat_decode(nat_add(nat_encode(a),nat_encode(b))) == a+b
+# 代数の恒等式・数列・リストの独立検算
+for a,b,c in itertools.product(range(9), repeat=3):
+    assert a*(b+c)==a*c+a*b
+    assert (a+b)+c==a+(b+c)
+for n in range(101):
+    assert 2*sum(range(1,n+1))==n*(n+1)
+for a,b in itertools.product(range(10), repeat=2):
+    assert len(list(range(a))+list(range(b)))==a+b
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)}成功コードブロック、{len(failure)}失敗コードブロック")

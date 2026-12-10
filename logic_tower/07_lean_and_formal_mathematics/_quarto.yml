@@ -39,6 +39,14 @@ book:
         - chapters/22_dependent_functions.qmd
         - chapters/23_dependent_pairs.qmd
         - chapters/24_inductive_types.qmd
+        - chapters/25_equality.qmd
+        - chapters/26_universes_and_foundations.qmd
+    - part: "第VI部 Leanで数学を証明する"
+      chapters:
+        - chapters/27_lean_environment.qmd
+        - chapters/28_basic_tactics.qmd
+        - chapters/29_rewriting.qmd
+        - chapters/30_induction_practice.qmd
 lang: ja
 format:
   html:

@@ -11,7 +11,7 @@ if ! lean lean/Examples.lean >"$out" 2>&1; then
 fi
 cat "$out"
 if grep -E 'sorryAx|warning:|error:' "$out"; then exit 1; fi
-# 公理依存を宣言単位で検査する。古典原理は明示した宣言に限定。
+# 公理依存を宣言単位で検査する。標準公理は宣言ごとに期待集合と照合。
 python3 scripts/check_axioms.py "$out"
 if lean lean/ExpectedFailure.lean >"$bad" 2>&1; then
   echo '誤った等式が受理された'; exit 1
@@ -35,3 +35,10 @@ fi
 cat "$bad"
 grep -Ei 'error:' "$bad"
 grep -Ei 'eliminat.*Prop|recursor.*Exists|Exists.*recursor' "$bad"
+
+if lean lean/ExpectedAddCommFailure.lean >"$bad" 2>&1; then
+  echo '一般の加法交換律がrflだけで受理された'; exit 1
+fi
+cat "$bad"
+grep -Ei 'error[:(]' "$bad"
+grep -Ei 'rfl|reflexivity' "$bad"

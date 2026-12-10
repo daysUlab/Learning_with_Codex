@@ -355,6 +355,232 @@ theorem sizedHeadExample :
     sizedHead (SizedList.cons 9 SizedList.nil) = 9 := by
   rfl
 
+theorem addCommExample (a b : Nat) : a + b = b + a :=
+  Nat.add_comm a b
+
+theorem equalityReflexive (n : Nat) : n = n :=
+  Eq.refl n
+
+theorem equalityByCompute : (2 : Nat) + 2 = 4 := by
+  rfl
+
+theorem transportProperty (P : Nat → Prop) (a b : Nat)
+    (h : a = b) (hp : P a) : P b :=
+  h ▸ hp
+
+theorem equalInputs (a b : Nat) (h : a = b) :
+    a + 1 = b + 1 :=
+  congrArg (fun n => n + 1) h
+
+theorem pointwiseEqualNat (f g : Nat → Nat)
+    (h : ∀ n : Nat, f n = g n) : f = g :=
+  funext h
+
+theorem rightZeroCompute (a : Nat) : a + 0 = a := by
+  rfl
+
+theorem leftZeroLaw (a : Nat) : 0 + a = a :=
+  Nat.zero_add a
+
+#check (3 : Nat)
+#check Nat
+#check Prop
+#check Type
+
+universe u
+def universeIdentity {A : Type u} (a : A) : A := a
+
+theorem universeIdentityNat : universeIdentity (8 : Nat) = 8 := by
+  rfl
+
+theorem universeIdentityType : universeIdentity Nat = Nat := by
+  rfl
+
+theorem proofIrrelevanceExample (P : Prop) (p q : P) :
+    p = q := by
+  rfl
+
+def parityRel (a b : Nat) : Prop := a % 2 = b % 2
+
+theorem parityQuotExample :
+    Quot.mk parityRel 0 = Quot.mk parityRel 2 :=
+  Quot.sound (show parityRel 0 2 from rfl)
+
+theorem propositionExtExample (P Q : Prop) (h : P ↔ Q) :
+    P = Q :=
+  propext h
+
+theorem practiceFirst : (3 : Nat) + 4 = 7 := by
+  rfl
+
+def plusTwoDemo (n : Nat) : Nat := n + 2
+
+theorem plusTwoDemoThree : plusTwoDemo 3 = 5 := by
+  rfl
+
+#check plusTwoDemo
+#eval plusTwoDemo 3
+#print plusTwoDemo
+
+theorem unicodeDemo (P Q : Prop) : P ∧ Q → P :=
+  fun h => h.left
+
+theorem goalReadingDemo (P : Prop) : P → P := by
+  intro h
+  exact h
+
+namespace TextbookDemo
+def triple (n : Nat) : Nat := n + n + n
+end TextbookDemo
+
+#check TextbookDemo.triple
+
+def implicitIdentityDemo {A : Type} (a : A) : A := a
+
+theorem implicitIdentityValue :
+    implicitIdentityDemo (9 : Nat) = 9 := by
+  rfl
+
+#check @implicitIdentityDemo
+
+theorem termModeDemo (P : Prop) : P → P :=
+  fun h => h
+
+theorem tacticModeDemo (P : Prop) : P → P := by
+  intro h
+  exact h
+
+theorem introExactDemo (P Q : Prop) : P → Q → P := by
+  intro hp _
+  exact hp
+
+theorem applyDemo (P Q R : Prop) (p : P)
+    (f : P → Q) (g : Q → R) : R := by
+  apply g
+  apply f
+  exact p
+
+theorem constructorDemo (P Q : Prop) (p : P) (q : Q) : P ∧ Q := by
+  constructor
+  · exact p
+  · exact q
+
+theorem casesDemo (P Q : Prop) : P ∨ Q → Q ∨ P := by
+  intro h
+  cases h with
+  | inl p => exact Or.inr p
+  | inr q => exact Or.inl q
+
+theorem haveShowDemo (P Q : Prop) (p : P) (f : P → Q) :
+    P ∧ Q := by
+  have q : Q := f p
+  show P ∧ Q
+  exact ⟨p, q⟩
+
+theorem forallDemo : ∀ n : Nat, n + 0 = n := by
+  intro n
+  rfl
+
+theorem existsDemo : ∃ k : Nat, k + k = 8 := by
+  exact ⟨4, rfl⟩
+
+theorem useClassicalDemo (P : Prop) (h : ¬ ¬ P) : P :=
+  classicalDoubleNeg P h
+
+theorem rflDemo (n : Nat) : n + 0 = n := by
+  rfl
+
+theorem rewriteDemo (a b : Nat) (h : a = b) :
+    a + 2 = b + 2 := by
+  rw [h]
+
+theorem rewriteReverseDemo (a b : Nat) (h : a = b) :
+    b + 2 = a + 2 := by
+  rw [← h]
+
+theorem calcDemo (a b c : Nat) :
+    a * (b + c) = a * b + a * c :=
+  Nat.mul_add a b c
+
+theorem calcChainDemo (a b c : Nat) :
+    a * (b + c) = a * c + a * b := by
+  calc
+    a * (b + c) = a * b + a * c := Nat.mul_add a b c
+    _ = a * c + a * b := Nat.add_comm (a * b) (a * c)
+
+theorem simpDemo (n : Nat) : (0 + n) + 0 = n := by
+  simp only [Nat.zero_add, Nat.add_zero]
+
+theorem rewriteHypDemo (a b c : Nat)
+    (h1 : a = b) (h2 : b = c) : a + 1 = c + 1 := by
+  rw [h1, h2]
+
+theorem shortRewriteDemo (a b : Nat) (h : a = b) :
+    a + 1 = b + 1 := by
+  rw [h]
+
+theorem explicitCongrDemo (a b : Nat) (h : a = b) :
+    a + 1 = b + 1 :=
+  congrArg (fun n => n + 1) h
+
+theorem zeroAddByInduction (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change Nat.succ (0 + n) = Nat.succ n
+    rw [ih]
+
+theorem addAssocByInduction (a b c : Nat) :
+    (a + b) + c = a + (b + c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih =>
+    change Nat.succ ((a + b) + c) = Nat.succ (a + (b + c))
+    rw [ih]
+
+def sumToDemo : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumToDemo n + (n + 1)
+
+theorem doubleSumFormula (n : Nat) :
+    2 * sumToDemo n = n * (n + 1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    calc
+      2 * sumToDemo (n + 1) =
+          2 * sumToDemo n + 2 * (n + 1) := by
+        change 2 * (sumToDemo n + (n + 1)) =
+          2 * sumToDemo n + 2 * (n + 1)
+        exact Nat.mul_add 2 (sumToDemo n) (n + 1)
+      _ = n * (n + 1) + 2 * (n + 1) := by rw [ih]
+      _ = (n + 2) * (n + 1) := (Nat.add_mul n 2 (n + 1)).symm
+      _ = (n + 1) * (n + 2) := Nat.mul_comm _ _
+
+def bookAppend {A : Type} : MyList A → MyList A → MyList A
+  | .nil, ys => ys
+  | .cons x xs, ys => .cons x (bookAppend xs ys)
+
+theorem bookAppendLength {A : Type} (xs ys : MyList A) :
+    myListLength (bookAppend xs ys) =
+      myListLength xs + myListLength ys := by
+  induction xs with
+  | nil =>
+    change myListLength ys = 0 + myListLength ys
+    exact (Nat.zero_add _).symm
+  | cons x xs ih =>
+    change myListLength (bookAppend xs ys) + 1 =
+      (myListLength xs + 1) + myListLength ys
+    rw [ih]
+    calc
+      myListLength xs + myListLength ys + 1 =
+          myListLength xs + (myListLength ys + 1) :=
+        Nat.add_assoc _ _ _
+      _ = myListLength xs + (1 + myListLength ys) :=
+        congrArg (fun k => myListLength xs + k) (Nat.add_comm _ _)
+      _ = (myListLength xs + 1) + myListLength ys :=
+        (Nat.add_assoc _ _ _).symm
+
 #print axioms firstSum
 #print axioms swapAnd
 #print axioms allAddZero
@@ -417,3 +643,44 @@ theorem sizedHeadExample :
 #print axioms myListLengthTwo
 #print axioms myZeroAdd
 #print axioms sizedHeadExample
+#print axioms addCommExample
+#print axioms equalityReflexive
+#print axioms equalityByCompute
+#print axioms transportProperty
+#print axioms equalInputs
+#print axioms pointwiseEqualNat
+#print axioms rightZeroCompute
+#print axioms leftZeroLaw
+#print axioms universeIdentityNat
+#print axioms universeIdentityType
+#print axioms proofIrrelevanceExample
+#print axioms parityQuotExample
+#print axioms propositionExtExample
+#print axioms practiceFirst
+#print axioms plusTwoDemoThree
+#print axioms unicodeDemo
+#print axioms goalReadingDemo
+#print axioms implicitIdentityValue
+#print axioms termModeDemo
+#print axioms tacticModeDemo
+#print axioms introExactDemo
+#print axioms applyDemo
+#print axioms constructorDemo
+#print axioms casesDemo
+#print axioms haveShowDemo
+#print axioms forallDemo
+#print axioms existsDemo
+#print axioms useClassicalDemo
+#print axioms rflDemo
+#print axioms rewriteDemo
+#print axioms rewriteReverseDemo
+#print axioms calcDemo
+#print axioms calcChainDemo
+#print axioms simpDemo
+#print axioms rewriteHypDemo
+#print axioms shortRewriteDemo
+#print axioms explicitCongrDemo
+#print axioms zeroAddByInduction
+#print axioms addAssocByInduction
+#print axioms doubleSumFormula
+#print axioms bookAppendLength
