@@ -23,6 +23,14 @@ book:
       chapters:
         - chapters/11_algorithms_and_computation.qmd
         - chapters/12_functions_as_values.qmd
+        - chapters/13_lambda_reduction.qmd
+        - chapters/14_church_encodings.qmd
+        - chapters/15_computability_limits.qmd
+    - part: "第IV部 証明とプログラムが一つになる"
+      chapters:
+        - chapters/16_types_and_terms.qmd
+        - chapters/17_typed_lambda_calculus.qmd
+        - chapters/18_curry_howard.qmd
 lang: ja
 format:
   html:

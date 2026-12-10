@@ -2,7 +2,7 @@
 
 高校数学から数理論理学・型理論・Lean・AIによる数学研究へ
 
-設計版 2026-12-10。状態：第1〜12章初稿。第1〜6章の軽量・Lean CI成功、最新headの検査結果・公開は未確認。
+設計版 2026-12-10。状態：第1〜18章初稿。第1〜12章の軽量・Lean CI成功、最新headの検査結果・公開は未確認。
 
 ## 読者・教育的意図
 
@@ -751,7 +751,7 @@
 
 ## Leanの正確性と検査仕様（実装予定）
 
-- Lean 4およびMathlibの互換版を実装開始時に公式資料で選定し、lean-toolchain・lakefile.toml（またはlakefile.lean）・lake-manifest.jsonで固定。第1〜12章はLean 4.33.0を固定し、Mathlibを使わず標準環境のみとする。Mathlib導入時に対応する版・manifestを確定する。
+- Lean 4およびMathlibの互換版を実装開始時に公式資料で選定し、lean-toolchain・lakefile.toml（またはlakefile.lean）・lake-manifest.jsonで固定。第1〜18章はLean 4.33.0を固定し、Mathlibを使わず標準環境のみとする。Mathlib導入時に対応する版・manifestを確定する。
 - lean/ に章対応の実行ソースを配置。本文と検証用コードは単一ソースから取り込むか、抽出比較で差異を検出する。概念的疑似コード・歴史的コード・意図的失敗例は明示して分離する。実行可能と表示したものは依存環境下で全件検査する。
 - 成功例はlake env lean等で検査。失敗例は独立した検査または#guard_msgsを用い、意図した原因で失敗することを確認する。単なる失敗終了を合格としない。数学的命題の固定・条件・量化範囲・型（Nat/Int/Real）を人手確認する。
 - 証明済み宣言の公理依存は#print axiomsまたは対応APIで監査する。標準の公理と追加公理を区別し、sorry/sorryAx、admit、任意のaxiom、信頼基盤を拡張する機能の無断使用を禁止。公理や失敗を説明する例は隔離・明示する。native_decide等の信頼境界は使用版の公式仕様で確認。

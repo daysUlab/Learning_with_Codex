@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 chapters = sorted((root / "chapters").glob("*.qmd"))
-assert len(chapters) == 12
-counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7]
+assert len(chapters) == 18
+counts = [6, 7, 7, 6, 7, 7, 8, 7, 7, 8, 6, 7, 8, 8, 7, 7, 7, 7]
 success, failure = [], []
 for n, (path, count) in enumerate(zip(chapters, counts), 1):
     src = path.read_text(encoding="utf-8")
@@ -29,7 +29,10 @@ names = re.findall(r"^theorem (\w+)", actual, re.M)
 assert re.findall(r"^#print axioms (\w+)", lean_source, re.M) == names
 assert len(names) == len(set(names))
 assert actual == "\n\n".join(success)
-assert (root / "lean/ExpectedFailure.lean").read_text().strip() == "\n\n".join(failure)
+failure_files = ["ExpectedFailure.lean", "ExpectedTypeFailure.lean"]
+assert len(failure_files) == len(failure)
+for name, block in zip(failure_files, failure):
+    assert (root / "lean" / name).read_text().strip() == block
 assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", actual)
 for a, b in itertools.product(range(-10,11), repeat=2):
     assert (a+b)**2 == a*a+2*a*b+b*b
@@ -63,4 +66,33 @@ for a,b in itertools.product(range(41), repeat=2):
 assert gcd(48,18)==6 and gcd(30,12)==6
 assert (lambda f,x:f(f(x)))(lambda x:x+1,3)==5
 assert (lambda f,x:f(f(x)))(lambda x:x+2,10)==14
+# チャーチ数の反復を独立のPython実装で検算する。
+def church(n):
+    def numeral(f):
+        def apply(x):
+            for _ in range(n):
+                x = f(x)
+            return x
+        return apply
+    return numeral
+def decode(c):
+    return c(lambda x: x+1)(0)
+def succ(n):
+    return lambda f: lambda x: f(n(f)(x))
+def add(m,n):
+    return lambda f: lambda x: m(f)(n(f)(x))
+def mul(m,n):
+    return lambda f: lambda x: m(n(f))(x)
+for m,n in itertools.product(range(8), repeat=2):
+    assert decode(succ(church(m))) == m+1
+    assert decode(add(church(m),church(n))) == m+n
+    assert decode(mul(church(m),church(n))) == m*n
+T=lambda a: lambda b:a
+F=lambda a: lambda b:b
+for p,q in itertools.product([T,F], repeat=2):
+    assert p(7)(9) == (7 if p is T else 9)
+    assert p(F)(T) is (F if p is T else T)
+    assert p(q)(F) is (q if p is T else F)
+from math import factorial
+assert factorial(3)==6
 print(f"構造・コード同期・数値検算: {len(chapters)}章、{sum(counts)}節、{len(success)}成功コードブロック、{len(failure)}失敗コードブロック")
