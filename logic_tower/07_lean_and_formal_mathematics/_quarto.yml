@@ -84,6 +84,8 @@ book:
     - references.qmd
 lang: ja
 number-depth: 1
+filters:
+  - scripts/pdf_table_widths.lua
 format:
   html:
     toc: true
@@ -96,6 +98,7 @@ format:
     papersize: a4
     fontsize: 11pt
     geometry: margin=23mm,includefoot,footskip=10mm
+    monofont: "DejaVu Sans Mono"
     mainfont: "Noto Serif CJK JP"
     sansfont: "Noto Sans CJK JP"
     include-in-header: japanese.tex
