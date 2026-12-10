@@ -5,7 +5,10 @@ out=$(mktemp)
 bad=$(mktemp)
 trap 'rm -f "$out" "$bad"' EXIT
 lean --version
-lean lean/Examples.lean >"$out" 2>&1
+if ! lean lean/Examples.lean >"$out" 2>&1; then
+  cat "$out"
+  exit 1
+fi
 cat "$out"
 if grep -E 'sorryAx|warning:|error:' "$out"; then exit 1; fi
 # 公理依存を宣言単位で検査する。古典原理は明示した宣言に限定。
