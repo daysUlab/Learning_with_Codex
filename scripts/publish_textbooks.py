@@ -30,11 +30,13 @@ BOOKS = {
                  (("cultural-literacy-book", "culture", "cultural-literacy.pdf"),)),
     "conversation": ("humanities_tower/conversation_and_small_talk", "conversation-book.yml",
                      (("conversation-book", "conversation", "conversation-and-small-talk.pdf"),)),
+    "lean_formal": ("logic_tower/07_lean_and_formal_mathematics", "lean-formal-mathematics-book.yml",
+                    (("lean-formal-mathematics-book", "lean-formal-mathematics", "lean-formal-mathematics.pdf"),)),
 }
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
 SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
-RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation",
+RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation", "lean-formal-mathematics",
             "textbook-version.txt", "textbook-versions.json")
 
 SCHEMA = 2
@@ -114,7 +116,7 @@ def choose(key, candidate, force=False):
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
              "cosmic":"cosmic / render", "cosmic_physics":"cosmic_physics / render", "neutrino":"neutrino / build",
-             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build"}
+             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build", "lean_formal":"lean_formal / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")

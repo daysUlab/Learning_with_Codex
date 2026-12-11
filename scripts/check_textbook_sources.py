@@ -14,6 +14,7 @@ BOOKS={
     "db_tower/05_database_theory": ["scripts/generate_figures.py", "scripts/check.py"],
     "humanities_tower/cultural_literacy_and_aesthetics": ["scripts/check.py"],
     "humanities_tower/conversation_and_small_talk": ["scripts/check.py"],
+    "logic_tower/07_lean_and_formal_mathematics": ["scripts/check.py"],
 }
 def run(*args,cwd=ROOT):
     subprocess.run(args,cwd=cwd,check=True)
