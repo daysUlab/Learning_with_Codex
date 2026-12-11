@@ -16,7 +16,7 @@
 
 高校数学でも、三角形の合同条件を使うたびにそれを一から証明する必要はありません。定理として確立された知識を使い、新しい問題を解きます。MathlibはLeanの上に構築された数学の定義・定理・タクティクなどのライブラリです。Lean本体が言語と証明検査の基盤を提供し、Mathlibが数学の知識を広げます。
 
-本書ではLean 4.33.0と、それに対応するMathlib v4.33.0（コミットdb584cd6d46c92f209a44c0f1c829460d327499d）を固定しています。Mathlibのタグのlean-toolchainとlake-manifest.jsonを確認して、依存先も固定しました。Mathlibの定理もその前提・型・公理依存を確認して使います。
+本書ではLean 4.33.0と、それに対応する[Mathlib v4.33.0（コミットdb584cd）](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d)を固定しています。Mathlibのタグのlean-toolchainとlake-manifest.jsonを確認して、依存先も固定しました。Mathlibの定理もその前提・型・公理依存を確認して使います。
 
 ## 32.2 定義と補題の検索
 
