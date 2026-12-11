@@ -1,0 +1,229 @@
+# 付録A〜O：復習と実践の手引き {.unnumbered}
+
+この付録は本編を読んで疑問が生じたときに戻る場所です。初読で全て覚える必要はありません。
+
+## A　記号・論理規則
+
+[第6章](chapters/06_propositional_logic.qmd)〜[第9章](chapters/09_context_and_scope.qmd)の復習です。命題PとQはそれぞれ真偽を問える文章を表します。
+
+| 記号 | 読み方 | 例 |
+|---|---|---|
+| $\neg P$ | Pでない | 3は偶数でない |
+| $P\land Q$ | PかつQ | 2以上かつ5以下 |
+| $P\lor Q$ | PまたはQ | 2または3（両方も可） |
+| $P\to Q$ | PならばQ | 4の倍数なら偶数 |
+| $P\leftrightarrow Q$ | PとQが同値 | 偶数と2の倍数 |
+| $\forall x$ | すべてのx | 任意の整数n |
+| $\exists x$ | あるxが存在 | 2x=8となる整数x |
+| $\Gamma\vdash P$ | 仮定ΓからPを導ける | P,QからP |
+
+含意の導入ではPを仮定してQを示します。除去ではP→QとPを使いQを得ます。全称の導入では対象を任意に選ぶ条件が必要です。存在の除去では取り出した証人に依存する情報を不用意に結論へ残せません。例と変数条件は[第8章](chapters/08_natural_deduction.qmd)・[第9章](chapters/09_context_and_scope.qmd)を参照してください。
+
+**確認問題：** 4の倍数なら偶数であることから、偶数なら4の倍数といえますか。答えはいいえです。6が反例です。
+
+## B　ラムダ計算の問題集
+
+ラムダ記号は関数を作る記法です。$\lambda x.x$ は入力をそのまま返します。適用は括弧を明示すると読みやすくなります。
+
+| 問題 | 解答と根拠 |
+|---|---|
+| $(\lambda x.x)y$ | $y$（入力の代入） |
+| $(\lambda x.\lambda y.x)z$ | $\lambda y.z$（zはyと異なる自由変数とする） |
+| $(\lambda x.\lambda y.x)y$ | $\lambda w.y$（wを新しい名前に選ぶ） |
+| $C_2 f\,x$ | $f(f(x))$（2回適用） |
+
+三つ目では内側の束縛変数yをwに変更してから代入します。変数捕獲の理由は[第13章](chapters/13_lambda_reduction.qmd)、チャーチ数は[第14章](chapters/14_church_encodings.qmd)へ戻ります。関数適用の記号と数の掛け算を混同しないよう、掛け算には×を使います。
+
+## C　型理論の推論規則
+
+文脈Γに型の情報を記録します。例えばf:A→Bとa:Aがあればf a:Bです。
+
+$$
+\frac{\Gamma\vdash f:A\to B\qquad\Gamma\vdash a:A}
+{\Gamma\vdash f\,a:B}
+$$
+
+ラムダ抽象の規則は、Γにx:Aを加えた文脈でt:Bが確認できれば、元の文脈でλx.t:A→Bを構成できるというものです（xの束縛と自由変数の扱いに注意）。
+
+依存型では結果の型B(x)が入力xに依存します。Π型は全ての入力に応じた値、Σ型は一つの入力と対応する値の組です。[第17章](chapters/17_typed_lambda_calculus.qmd)、[第21章](chapters/21_dependent_type_families.qmd)〜[第26章](chapters/26_universes_and_foundations.qmd)へ。
+
+## D　Lean文法の読み方
+
+次の例は[第27章](chapters/27_lean_environment.qmd)・[第28章](chapters/28_basic_tactics.qmd)で扱う記法の短い読み方です。コードの完全な実行例は本文の対応する章にあります。
+
+| 記法 | 意味 |
+|---|---|
+| `def f (x : Nat) : Nat := x + 1` | 関数の定義 |
+| `theorem ... : P := ...` | 命題Pの証明を登録 |
+| `fun x => x` | 無名の恒等関数 |
+| `{A : Type}` | 型を推論する暗黙引数 |
+| `[Group G]` | 群の構造を要求 |
+| `by` | タクティクで証明項を作る |
+| `⟨a, h⟩` | 値と証明など、構成子の組 |
+| `?_ ` | 残ったゴールを表す穴（完成時には埋める） |
+
+括弧で式のまとまりを明示し、コロンの右側は型または命題、`:=`の右側は値や証明だと確認します。
+
+## E　タクティク逆引き
+
+| ゴール・目的 | 最初に考える操作 |
+|---|---|
+| 含意や全称 | intro |
+| 仮定がそのまま使える | exact |
+| 補題の結論と一致 | apply |
+| 論理積 | constructor |
+| 場合分け | cases |
+| 等号の置換 | rw |
+| 途中式の明示 | calc |
+| 定義的等しさ | rfl |
+| 帰納型に沿う証明 | induction |
+| 数値式 | norm_num |
+| 可換な多項式 | ring |
+| 自然数・整数の線形算術 | omega |
+| 実数などの線形不等式 | linarith |
+
+失敗しても命題が偽とは限りません。[第28章](chapters/28_basic_tactics.qmd)〜[第31章](chapters/31_automated_tactics.qmd)の手動証明と比較してください。
+
+## F　エラー辞典
+
+- 型の不一致：式の型とゴールの型を確認します。NatとIntでは減算の意味が違います。
+- 未解決のゴール：InfoViewで残った目標を読み、仮定を確認します。
+- 未知の識別子：定理名、名前空間、import、版を確認します。
+- 型クラス推論失敗：必要な型注釈や明示引数を追加します。
+- rfl失敗：両辺が定義的に一致するか確認し、必要なら既存の等式や帰納法を使います。
+
+[第23章](chapters/23_dependent_pairs.qmd)の有限添字や[第38章](chapters/38_elaboration.qmd)のマクロ適用では、曖昧な推論を明示的にすることが役立ちます。エラーを消すために問題の仮定や結論を勝手に変えないでください。
+
+## G　Mathlibの検索
+
+第31章以降の例はMathlib v4.33.0を用います。まず [公式APIドキュメント](https://leanprover-community.github.io/mathlib4_docs/) で候補名を探し、固定版の環境で `#check` を実行します。例えば加法の交換律なら `add_comm`、自然数に特化した定理なら `Nat.add_comm` が候補です。
+
+次に仮定と結論、引数の順序を読みます。見つけた定理が対象とする型を確認し、目標に合わなければ無理に使いません。[第32章](chapters/32_mathlib_reuse.qmd)を参照してください。
+
+## H　証明支援系の比較
+
+| 系 | 基礎・主な特徴 |
+|---|---|
+| Lean | 依存型理論、数学ライブラリとプログラミング |
+| Rocq（旧Coq） | 帰納的構成の計算、証明とプログラム |
+| Isabelle/HOL | 高階論理を用いる証明支援 |
+| HOL Light | 高階論理、LCF系の設計 |
+| Agda | 依存型を持つ関数型言語 |
+
+同じ数学の内容でも定義やライブラリは異なります。単純な性能順位ではなく、形式体系、既存資産、信頼基盤、使う目的で比較します。[第5章](chapters/05_history_of_provers.qmd)・[第26章](chapters/26_universes_and_foundations.qmd)へ。
+
+## I　SAT・SMT・CASの違い
+
+SATは真偽値の割当て、SMTは整数の不等式などの理論も含む充足可能性を調べます。CAS（数式処理システム）は展開や因数分解などの計算を得意とします。定理証明支援系では、それらの結果をどう論理的な根拠として検査するかが問題になります。
+
+例えばP∨Qと¬PはQ=trueで満たせます。さらに¬Qを加えると矛盾します。一方、(x+1)²の展開は多項式の計算です。[第40章](chapters/40_proof_search.qmd)へ。
+
+## J　AIの評価指標
+
+評価時には問題集合、形式化の版、試行回数、計算予算、正答の判定方法を記録します。成功割合の数字だけを比較しません。
+
+例えば100問を1回ずつ解いて80問成功した場合と、各問10回試行して90問成功した場合は、成功割合80%と90%でも同じ実験ではありません。既知の問題を学習データで見た可能性も確認します。[第44章](chapters/44_history_of_math_ai.qmd)へ。
+
+## K　歴史年表
+
+| 年 | 出来事・参照 |
+|---|---|
+| 1879 | フレーゲの『概念記法』、[第5章](chapters/05_history_of_provers.qmd) |
+| 1931 | ゲーデルの不完全性定理、[第4章](chapters/04_foundations_crisis.qmd)・[第10章](chapters/10_truth_and_limits.qmd) |
+| 1930年代 | ラムダ計算・計算可能性研究、[第13章](chapters/13_lambda_reduction.qmd)・[第15章](chapters/15_computability_limits.qmd) |
+| 1960年代 | Automath、[第5章](chapters/05_history_of_provers.qmd) |
+| 1970年代 | LCFの研究、[第5章](chapters/05_history_of_provers.qmd) |
+| 2013 | Leanプロジェクト開始 |
+| 2018 | Lean 4開発開始 |
+| 2023-09-08 | Lean 4.0公開 |
+| 2024 | AlphaProof等のIMO実験 |
+| 2026 | 研究レベルの形式化・探索の事例、[第45章](chapters/45_research_frontier_2026.qmd) |
+
+Leanの開始・Lean 4の時期は[公式説明](https://lean-lang.org/doc/reference/latest/)を参照。年表の詳しい文献は本編に記載します。
+
+## L　演習解答索引
+
+各章に基礎・標準・発展の3問と解説があります。対応する章の「演習問題」と「解答・解説」へ進んでください。
+
+| 章 | 題名 |
+|---|---|
+| [第1章](chapters/01_computer_and_proof.qmd) | コンピュータは数学を理解できるのか |
+| [第2章](chapters/02_methods_of_proof.qmd) | 正しいことと証明できること |
+| [第3章](chapters/03_axioms_and_numbers.qmd) | 数学の世界は何から作られているのか |
+| [第4章](chapters/04_foundations_crisis.qmd) | 数学者たちが直面した危機 |
+| [第5章](chapters/05_history_of_provers.qmd) | 証明を機械に任せるまでの歴史 |
+| [第6章](chapters/06_propositional_logic.qmd) | 文章を論理式に翻訳する |
+| [第7章](chapters/07_predicate_logic.qmd) | すべての数について述べる |
+| [第8章](chapters/08_natural_deduction.qmd) | 証明を小さな操作に分解する |
+| [第9章](chapters/09_context_and_scope.qmd) | 仮定から結論へ進む |
+| [第10章](chapters/10_truth_and_limits.qmd) | 数学の真理と形式体系の限界 |
+| [第11章](chapters/11_algorithms_and_computation.qmd) | 計算とは何をすることなのか |
+| [第12章](chapters/12_functions_as_values.qmd) | 関数を関数に渡す |
+| [第13章](chapters/13_lambda_reduction.qmd) | 関数を計算するための規則 |
+| [第14章](chapters/14_church_encodings.qmd) | 数字も真理値も関数から作る |
+| [第15章](chapters/15_computability_limits.qmd) | 計算できないことはあるのか |
+| [第16章](chapters/16_types_and_terms.qmd) | 数字と文字を区別するための数学 |
+| [第17章](chapters/17_typed_lambda_calculus.qmd) | 関数にも型を与える |
+| [第18章](chapters/18_curry_howard.qmd) | 命題を型として考える |
+| [第19章](chapters/19_logic_as_data.qmd) | 論理をデータとして表現する |
+| [第20章](chapters/20_constructive_and_classical.qmd) | 存在することと作れること |
+| [第21章](chapters/21_dependent_type_families.qmd) | 長さが型の一部になる |
+| [第22章](chapters/22_dependent_functions.qmd) | すべての対象について証明する関数 |
+| [第23章](chapters/23_dependent_pairs.qmd) | 答えと証拠を一緒に持つ |
+| [第24章](chapters/24_inductive_types.qmd) | 0から自然数の世界を作る |
+| [第25章](chapters/25_equality.qmd) | 等しいとはどういうことなのか |
+| [第26章](chapters/26_universes_and_foundations.qmd) | 型の世界にも階層が必要になる |
+| [第27章](chapters/27_lean_environment.qmd) | Leanを自分の手で動かす |
+| [第28章](chapters/28_basic_tactics.qmd) | 証明を一歩ずつ組み立てる |
+| [第29章](chapters/29_rewriting.qmd) | 等式を変形して証明する |
+| [第30章](chapters/30_induction_practice.qmd) | 無限個の命題を一度に証明する |
+| [第31章](chapters/31_automated_tactics.qmd) | コンピュータに証明を探させる |
+| [第32章](chapters/32_mathlib_reuse.qmd) | 数学の知識を再利用する |
+| [第33章](chapters/33_integer_number_theory.qmd) | 整数と素数の数学 |
+| [第34章](chapters/34_sets_and_maps.qmd) | 集合と写像の数学 |
+| [第35章](chapters/35_algebraic_structures.qmd) | 計算の共通構造を取り出す |
+| [第36章](chapters/36_limits_and_continuity.qmd) | 無限に近づくことを証明する |
+| [第37章](chapters/37_probability_and_physics.qmd) | 確率と物理法則を形式化する |
+| [第38章](chapters/38_elaboration.qmd) | Leanはコードをどう理解するのか |
+| [第39章](chapters/39_kernel.qmd) | なぜ証明の正しさを判定できるのか |
+| [第40章](chapters/40_proof_search.qmd) | コンピュータはどうやって証明を探すのか |
+| [第41章](chapters/41_formal_verification.qmd) | 数学以外も証明できるのか |
+| [第42章](chapters/42_ai_mathematical_reasoning.qmd) | AIはどうやって数学の問題を解くのか |
+| [第43章](chapters/43_ai_lean_workflow.qmd) | AIとLeanを組み合わせる |
+| [第44章](chapters/44_history_of_math_ai.qmd) | 数学AIの進化をたどる |
+| [第45章](chapters/45_research_frontier_2026.qmd) | 2026年の数学研究の最前線 |
+| [第46章](chapters/46_future_of_mathematicians.qmd) | AIは数学者になれるのか |
+| [第47章](chapters/47_tiny_proof_checker.qmd) | 小さな定理証明器を作る |
+| [第48章](chapters/48_research_with_ai.qmd) | AIと一緒に数学を研究する |
+
+## M　実行・検証手順
+
+教材ディレクトリを開きます。Elanを導入した上で、版を確認し、Python 3で原稿を検査します。
+
+```sh
+lean --version
+python3 scripts/check.py
+bash scripts/check_lean.sh
+bash scripts/check_mathlib.sh
+```
+
+Mathlib検査は初回に依存物とビルド済みキャッシュの取得を行うため、ネット接続と空き容量が必要です。失敗の理由はログから確認します。証明の検査結果とHTML/PDFの生成・品質確認は別の作業です。
+
+## N　用語・参考文献
+
+[用語集](glossary.qmd)で概念の意味と章への導線、[数式・記号索引](formula_index.qmd)で式の読み方、[参考資料](references.qmd)で出典の種類と学習先を確認できます。
+
+## O　2026年の研究年表（2026-12-11確認）
+
+[第45章](chapters/45_research_frontier_2026.qmd)の事例に戻るための索引です。
+
+| 発表時期 | 事例 | 区分 |
+|---|---|---|
+| 2月23日 | 8次元球充填 | 既存定理の形式化 |
+| 5月21日 | AlphaProof Nexus（6月8日改訂） | 研究問題探索の著者報告 |
+| 7月 | SymCrypt | 産業応用 |
+| 9月4日 | フェルマーの最終定理 | 既存定理の形式化発表 |
+| 11月20日 | リーマン予想 | 形式証明の発表 |
+| 12月4日 | クレイ数学研究所声明 | 学術的評価に関する公式発表 |
+
+発表、形式検証、独立再検査、査読、理解を伴う学界の受容を区別します。本書の調査範囲は第45章とリポジトリの研究台帳に記載しています。

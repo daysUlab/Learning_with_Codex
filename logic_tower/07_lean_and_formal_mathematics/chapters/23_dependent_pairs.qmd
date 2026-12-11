@@ -1,0 +1,208 @@
+# 答えと証拠を一緒に持つ
+
+**この章で学ぶ理由：** 存在命題の証明と実際の値の取得は異なるため、Σ型・Subtype・Existsの違いを学びます。
+
+## 23.1 依存対型の動機
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 普通の積型を第二成分が第一成分に依存する場合へ広げます。
+
+**具体的なイメージ：** 長さnと長さnのベクトルを組にします。
+
+**初読の理解範囲：** 組の第一成分が第二成分の型を決めることを理解します。
+:::
+
+第19章の積型A×Bでは第二成分の型Bは第一成分の値に依存しません。しかし長さnと長さnのベクトルを一緒に持つなら、n=2の場合はNatVec 2、n=3の場合はNatVec 3が必要です。
+
+このとき単にNatと普通のリストの組にすると長さが一致する条件を別途確認する必要があります。型族NatVec nを使って、その条件を組の型に組み込む方法が依存対です。
+
+## 23.2 Σ型の形成・導入・除去
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 値に依存する組を形式的に記述します。
+
+**具体的なイメージ：** n=2とvec47を組にします。
+
+**初読の理解範囲：** Σ型の形成・構成・射影を読みます。
+:::
+
+Aが型、B(x)がx:Aに依存する型族なら、依存対型
+
+$$\sum_{x:A}B(x)$$
+
+を形成できます。これはΣ型（シグマ型）と呼ばれます。項a:Aとb:B(a)があれば組(a,b)を構成できます。
+
+$$\frac{a:A\quad b:B(a)}{(a,b):\sum_{x:A}B(x)}.$$
+
+射影は第一成分π₁(p):A、第二成分π₂(p):B(π₁(p))です。第二成分の型は第一成分の値に依存する点に注意します。
+
+```lean
+def packedVec : Sigma NatVec := ⟨2, vec47⟩
+
+theorem packedLength : packedVec.1 = 2 := by
+  rfl
+
+theorem packedSecondValue :
+    packedVec.2 ⟨0, Nat.zero_lt_succ 1⟩ = 4 := by
+  rfl
+```
+
+Sigma NatVecは自然数nとNatVec nのデータを組にした型です。値nと、それに適合するデータが取り出せます。packedVec.1は定義により2です。添字0を組の記法で明示的に構成し、0<2の根拠Nat.zero_lt_succ 1を渡します。依存型の添字を数値記法で自動推論する処理が失敗しても、型に適合する項を明示して作ることができます。
+
+## 23.3 Subtype
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 値と命題の証明を組にして保持します。
+
+**具体的なイメージ：** 4以下の自然数として3を持ちます。
+
+**初読の理解範囲：** 値と条件の証明を射影で得られることを理解します。
+:::
+
+第一成分がデータ、第二成分が命題P(x)の証明の場合、LeanではSubtypeという型が使えます。
+
+```lean
+def smallNat : { n : Nat // n ≤ 4 } := ⟨3, by decide⟩
+
+theorem smallNatValue : smallNat.val = 3 := by
+  rfl
+
+theorem smallNatBound : smallNat.val ≤ 4 :=
+  smallNat.property
+```
+
+波括弧と二重斜線は条件を満たす部分型を表す記法です。smallNat.valは値3、smallNat.propertyは3≤4の証明です。普通の値とその制約を一つのデータにまとめられます。
+
+Fin nも、範囲条件を満たす自然数を保持する構造としてこの考え方に近いものです。
+
+## 23.4 存在命題Exists
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 値を保持する型と、存在を述べる命題を分けます。
+
+**具体的なイメージ：** 8の半分が存在するという命題を考えます。
+
+**初読の理解範囲：** ExistsがPropに属することを確認します。
+:::
+
+第20章のeightHasHalfは、∃k:Nat, k+k=8という命題の証明でした。LeanのExistsはPropに属します。これに対して実際に値を利用したいならSubtypeを構成できます。
+
+```lean
+def halfOfEight : { k : Nat // k + k = 8 } := ⟨4, rfl⟩
+
+theorem halfOfEightValue : halfOfEight.val = 4 := by
+  rfl
+
+theorem halfOfEightExists : ∃ k : Nat, k + k = 8 :=
+  ⟨halfOfEight.val, halfOfEight.property⟩
+```
+
+SubtypeからExistsの証明を作ることは簡単です。逆にExistsの証明だけから実行可能なSubtypeを一般に作れるとは限りません。これが次の二節のテーマです。
+
+## 23.5 Σ型とPropの違い
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 依存対・部分型・存在命題の役割を整理します。
+
+**具体的なイメージ：** 長さ付きデータ、条件付き数、存在の証明を比較します。
+
+**初読の理解範囲：** TypeとPropで何を取り出せるかを区別します。
+:::
+
+| 表現 | 第一成分 | 第二成分 | 全体 |
+|---|---|---|---|
+| Sigma B | 値a | 型B(a)のデータ | データ型 |
+| Subtype P | 値a | P(a)の証明 | データ型 |
+| Exists P | 存在証明中の証人 | P(a)の証明 | Prop |
+
+Leanの通常のSigmaは第二成分もTypeの型族を使うため、命題を条件にしたデータにはSubtypeを使います。より一般的な依存対PSigmaもありますが、本書では当面この三種類を区別します。
+
+Existsの証明は論理的な存在を示すものです。証明無関係性により同じ存在命題の証明は定義的に等しいので、証人を区別して一般のデータを返す操作は許されません。
+
+この図では、本章の中心となる操作の関係を確認します。
+
+![第一成分 a : A → 第二成分 b : B(a) → Σ型の組 (a,b) → 依存した射影（自作模式図）](../figures/fig23.svg){#fig-ch23}
+
+矢印は説明上の流れを表します。厳密な推論・型判断の成立条件は本文で確認してください。
+
+## 23.6 消去制限
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 存在証明をデータに変換しようとすると起こる制限を調べます。
+
+**具体的なイメージ：** 存在命題から自然数を返そうとします。
+
+**初読の理解範囲：** なぜ型検査で拒否されるかを理解します。
+:::
+
+Existsの証明を使って別の命題を証明することはできます。例えば存在するkが条件を満たすと仮定して、結論の存在命題を作ります。
+
+```lean
+theorem moveExists (h : ∃ k : Nat, k + k = 8) :
+    ∃ n : Nat, n + n = 8 := by
+  cases h with
+  | intro k hk => exact ⟨k, hk⟩
+```
+
+ところが次は意図的な失敗例です。成功例と別のファイルで検査します。
+
+```lean-fail
+def recoverWitness (h : ∃ n : Nat, n + n = 8) : Nat :=
+  match h with
+  | ⟨n, _⟩ => n
+```
+
+存在証明の消去規則は一般のNat型の結果を返すようには使えません。証明をデータとして自由に観察できると証明無関係性と整合しなくなるためです。なお全てのPropに同じ消去制限がかかるという主張ではありません。Falseや等号などには特別な規則があります。
+
+## 23.7 選択公理の意味
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 存在命題から値を選ぶ古典的な原理を知ります。
+
+**具体的なイメージ：** 存在する半分をClassical.chooseで選びます。
+
+**初読の理解範囲：** 非計算的な選択と構成的なデータ取得を区別します。
+:::
+
+LeanのClassical.chooseは存在命題の証明から証人を選ぶ古典的な操作です。選択した値が条件を満たすことはClassical.choose_specで表せます。
+
+```lean
+noncomputable def chooseHalf (h : ∃ n : Nat, n + n = 8) : Nat :=
+  Classical.choose h
+
+theorem chooseHalfSpec (h : ∃ n : Nat, n + n = 8) :
+    chooseHalf h + chooseHalf h = 8 :=
+  Classical.choose_spec h
+```
+
+noncomputableは実行可能なコードを一般には生成できない定義であることを明示します。選択公理に基づいて値を論理的に扱えても、その値を計算で得るアルゴリズムを提供してはいません。
+
+例えばこの問題の半分は手計算で4と分かりますが、任意の存在命題に対して同じ計算方法があるという意味ではありません。第20章の古典原理とここでの選択は、標準公理への依存を明示して検査します。
+
+::: {.callout-note title="コラム：証明を消すと何が残るか"}
+Leanの実行時には命題の証明は計算上不要な情報として扱われます。Subtypeの値の部分を使うプログラムは、その条件の証明を保持した論理上の安全性を得ながら計算できます。Existsの証明だけを持つ場合にはこのようなデータの取得は一般にできません。
+:::
+
+## 演習問題
+
+**問題1（基礎）**　smallNatの値と証明の成分は何ですか。
+
+**問題2（標準）**　長さnとNatVec nを一緒に保存する型は何ですか。
+
+**問題3（発展）**　Classical.chooseで存在証明から値を選べば常に実行可能なプログラムになりますか。
+
+## 解答・解説
+
+**問題1**　値3と3≤4の証明です。
+
+**問題2**　Sigma NatVecです。
+
+**問題3**　なりません。古典選択は非計算的で、noncomputableとして扱う場合があります。
+
+## まとめと次章
+
+存在の証明とデータを区別できました。次章では自然数やリストを構成子から生成する帰納型を学びます。
+
+## 参考資料
+
+Lean公式 [Tuples](https://lean-lang.org/doc/reference/latest/Basic-Types/Tuples/)、[Subtypes](https://lean-lang.org/doc/reference/latest/Basic-Types/Subtypes/)、[Quantifiers](https://lean-lang.org/doc/reference/latest/Basic-Propositions/Quantifiers/)、[Axioms and Computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/)（検索結果の概要を2026-12-10確認）。 本章の例・解説・模式図は独自に作成。原典の全文精査・メタ定理の完全な証明は未実施。コードは固定版LeanのCIで検査する。

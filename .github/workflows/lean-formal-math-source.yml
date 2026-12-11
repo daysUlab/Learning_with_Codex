@@ -1,0 +1,29 @@
+name: Lean形式数学 原稿・証明検査
+on:
+  push:
+    branches: [work-lean-formal-mathematics]
+    paths:
+      - 'logic_tower/07_lean_and_formal_mathematics/**'
+      - '.github/workflows/lean-formal-math-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: logic_tower/07_lean_and_formal_mathematics
+    steps:
+      - uses: actions/checkout@v4
+      - name: 原稿構造と数値検算
+        run: python3 scripts/check.py
+      - name: 固定版Leanを導入
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: 証明と意図的な失敗を検査
+        run: bash scripts/check_lean.sh
+      - name: 固定版Mathlibの証明と公理監査
+        run: bash scripts/check_mathlib.sh

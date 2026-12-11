@@ -1,0 +1,206 @@
+# 小さな定理証明器を作る
+
+**この章で学ぶ理由：** 第17・18章の型と証明の対応、第39章の検査の仕組みを使って、含意だけの小さな検査器をLeanで実装します。
+
+**初読の目標：** 具体例の計算と意味を先に理解し、専門用語やコードは必要に応じて読み返します。大学数学やプログラミングの既習を前提にしません。
+
+## 47.1 簡単な命題の構文木
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 命題を記号の木として表します。
+
+**具体的なイメージ：** P→(Q→P)を木に分解します。
+
+**初読の理解範囲：** 原子命題と含意の二種類を区別します。
+:::
+
+第38章の演算の木と同様に、含意を持つ命題を木で表します。PとQを原子命題（これ以上分解しない記号）と呼び、番号0と1で区別します。P→(Q→P)は外側の含意の左にP、右にQ→Pがある木です。
+
+```lean
+inductive TinyTy where
+  | atom (n : Nat)
+  | arr (a b : TinyTy)
+  deriving DecidableEq, Repr
+```
+
+TinyTyは教育用の命題・型の構文を表すデータ型です。atomは番号を持つ葉、arrは二つの型を持つ枝です。deriving DecidableEqは構文としての等しさを判定する仕組みを生成します。この型自体がLeanのPropであるわけではありません。
+
+## 47.2 型付き項のデータ型
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 証明の操作を構文として表します。
+
+**具体的なイメージ：** 変数、ラムダ抽象、関数適用を考えます。
+
+**初読の理解範囲：** 証明候補の木を読めるようにします。
+:::
+
+```lean
+inductive TinyTm where
+  | var (i : Nat)
+  | lam (a : TinyTy) (body : TinyTm)
+  | app (f x : TinyTm)
+  deriving Repr
+```
+
+varは文脈内の変数を番号で参照します。lamは引数の型aと本体を持ち、appは関数と引数を持ちます。第39章のde Bruijn添字を使い、最も近い仮定を0、その外を1とします。ここではまだ構文を作っただけなので、型の合わない候補も作れてしまいます。検査器でそれを判別します。
+
+## 47.3 文脈
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 仮定の型を順番に記録します。
+
+**具体的なイメージ：** Pを仮定してからQを仮定します。
+
+**初読の理解範囲：** 新しい仮定をリストの先頭に置きます。
+:::
+
+Pの仮定があり、さらにQを仮定したら文脈は[Q,P]です。番号0はQ、番号1はPに対応します。変数1を参照すればPの証明候補を取り出せます。
+
+LeanのListの添字取得は、範囲外の場合も扱えるOption型を返す方法があります。Optionはsomeで値を持つ場合とnoneで値がない場合を区別します。文脈の外の番号を参照した場合にはnoneを返すことにします。
+
+## 47.4 含意の型検査器
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 三つの構文に対応した検査規則を実装します。
+
+**具体的なイメージ：** f:P→Qとp:Pの適用を検査します。
+
+**初読の理解範囲：** 型が合わなければnoneを返す規則を追います。
+:::
+
+```lean
+def tinyInfer (ctx : List TinyTy) : TinyTm → Option TinyTy
+  | .var i => ctx[i]?
+  | .lam a body =>
+    match tinyInfer (a :: ctx) body with
+    | some b => some (.arr a b)
+    | none => none
+  | .app f x =>
+    match tinyInfer ctx f, tinyInfer ctx x with
+    | some (.arr a b), some c =>
+      if a = c then some b else none
+    | _, _ => none
+```
+
+::はリストの先頭に要素を追加する記法です。変数なら文脈から型を取り出します。ラムダ抽象なら仮定を増やして本体を調べ、含意の型を作ります。適用なら関数側がa→bで、引数側がaのときだけbを返します。三つの規則は第17章の単純型付きラムダ計算に対応します。
+
+![含意の型検査の規則（自作模式図）](../figures/fig47.svg){#fig-ch47}
+
+## 47.5 証明項検査
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 閉じた証明候補を目標の型と照合します。
+
+**具体的なイメージ：** P→Pの証明をλx.xで作ります。
+
+**初読の理解範囲：** 推論した型が目標と一致するか調べます。
+:::
+
+```lean
+def tinyP : TinyTy := .atom 0
+def tinyQ : TinyTy := .atom 1
+def tinyCheck (t : TinyTm) (goal : TinyTy) : Bool :=
+  match tinyInfer [] t with
+  | some a => decide (a = goal)
+  | none => false
+
+def tinyIdentity : TinyTm := .lam tinyP (.var 0)
+theorem tinyIdentityAccepted :
+    tinyCheck tinyIdentity (.arr tinyP tinyP) = true := by
+  decide
+
+def tinyKeepFirst : TinyTm := .lam tinyP (.lam tinyQ (.var 1))
+theorem tinyKeepFirstAccepted :
+    tinyCheck tinyKeepFirst (.arr tinyP (.arr tinyQ tinyP)) = true := by
+  decide
+```
+
+[]は仮定がない文脈です。tinyIdentityを検査すると本体の変数0の型はPとなり、全体の型はP→Pになります。二つ目はPを受け取ってQを受け取った後、最初のPを返す証明です。
+
+## 47.6 失敗例
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 型の合わない証明候補を実際に拒否します。
+
+**具体的なイメージ：** Pの証明を関数として適用する誤りを考えます。
+
+**初読の理解範囲：** 失敗をfalseとして検査します。
+:::
+
+```lean
+theorem tinyWrongTarget :
+    tinyCheck tinyIdentity (.arr tinyP tinyQ) = false := by
+  decide
+
+def tinyBadApp : TinyTm := .lam tinyP (.app (.var 0) (.var 0))
+theorem tinyBadAppRejected :
+    tinyCheck tinyBadApp (.arr tinyP tinyP) = false := by
+  decide
+theorem tinyFreeVarRejected :
+    tinyCheck (.var 0) tinyP = false := by
+  decide
+```
+
+最初は目標がP→Qなのに証明候補の型はP→Pです。二つ目はP型の変数を関数として使うため失敗し、三つ目は文脈にない仮定を利用しようとして失敗します。検査器の返り値falseをLeanで確認しています。これらは有限のテスト例であり、検査器全体の健全性証明の代わりにはなりません。
+
+## 47.7 Leanとの照合
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 同じ含意の証明を本物のLeanで記述します。
+
+**具体的なイメージ：** P→(Q→P)を比較します。
+
+**初読の理解範囲：** 教材のデータ型と実際のPropの違いを理解します。
+:::
+
+```lean
+theorem tinyComparison (P Q : Prop) : P → Q → P :=
+  fun p _ => p
+```
+
+TinyTmでは変数番号を使い、Leanでは名前でpを指定しました。構造はどちらも二つの引数を受け取って最初の引数を返します。tinyCheckのテストは教育用の型規則を確認するものであり、本物のLeanのカーネルの置き換えではありません。
+
+健全性を一般に証明したいなら、帰納的な型判断の関係を別途定義し、tinyInferがsome aを返すとき型判断が導出できるという定理を示す必要があります。この一般証明は発展課題です。
+
+## 47.8 実装の限界
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 小さな検査器で扱わないものを整理します。
+
+**具体的なイメージ：** 第22章の依存関数型や第26章の宇宙を考えます。
+
+**初読の理解範囲：** 検査と探索の違い、教材の対象範囲を説明します。
+:::
+
+この検査器は原子型と含意だけを扱い、ラムダの引数の型は明示します。依存型、宇宙、帰納型、定義的等しさ、マクロ、型クラスなどは実装していません。型の比較は構文上の等しさです。
+
+また、証明候補を入力して検査するのであって、任意の目標の証明を自動で探すわけではありません。小さな検査器を通じて、型の形成と証明の確認がどのように関係するかを体験できました。次章では実際に自分で小さな研究課題を設定します。
+
+::: {.callout-note title="コラム：小さな検証器の信頼性"}
+短いコードなら各規則を人間が追いやすくなります。ただしコードの短さだけで正しいことは保証されません。仕様を独立に定義し、健全性・完全性などを証明することで、何を保証する検査器かをより明確にできます。
+:::
+
+## 演習問題
+
+**問題1（基礎）**　文脈[Q,P]で番号1の変数の型を答えなさい。
+
+**問題2（標準）**　λx:P.xの型を規則に従って答えなさい。
+
+**問題3（発展）**　tinyCheckの有限のテストがすべて成功しても一般的な健全性が証明されたとはいえない理由は何ですか。
+
+## 解答・解説
+
+**問題1**　Pです。
+
+**問題2**　P→Pです。
+
+**問題3**　任意の項と文脈について検査の結果と独立の型判断の関係を示す必要があるためです。
+
+## まとめと次章
+
+含意だけの検査器を実装しました。次章では形式証明を用いる自由研究に取り組みます。
+
+## 参考資料
+
+Lean公式 [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/)。型検査器は本書独自の教育用実装。任意の項に対する健全性・完全性の証明は未実施。

@@ -1,0 +1,105 @@
+project:
+  type: book
+  output-dir: _book
+book:
+  title: "数学はコンピュータで証明できるのか"
+  subtitle: "高校数学から数理論理学・型理論・Lean・AIによる数学研究へ"
+  author: "Learning with Codex"
+  output-file: lean-formal-mathematics
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部 証明とは何だろう"
+      chapters:
+        - chapters/01_computer_and_proof.qmd
+        - chapters/02_methods_of_proof.qmd
+        - chapters/03_axioms_and_numbers.qmd
+        - chapters/04_foundations_crisis.qmd
+        - chapters/05_history_of_provers.qmd
+    - part: "第II部 推論を数学として扱う"
+      chapters:
+        - chapters/06_propositional_logic.qmd
+        - chapters/07_predicate_logic.qmd
+        - chapters/08_natural_deduction.qmd
+        - chapters/09_context_and_scope.qmd
+        - chapters/10_truth_and_limits.qmd
+    - part: "第III部 関数だけで計算する世界"
+      chapters:
+        - chapters/11_algorithms_and_computation.qmd
+        - chapters/12_functions_as_values.qmd
+        - chapters/13_lambda_reduction.qmd
+        - chapters/14_church_encodings.qmd
+        - chapters/15_computability_limits.qmd
+    - part: "第IV部 証明とプログラムが一つになる"
+      chapters:
+        - chapters/16_types_and_terms.qmd
+        - chapters/17_typed_lambda_calculus.qmd
+        - chapters/18_curry_howard.qmd
+        - chapters/19_logic_as_data.qmd
+        - chapters/20_constructive_and_classical.qmd
+    - part: "第V部 数学そのものを型から作る"
+      chapters:
+        - chapters/21_dependent_type_families.qmd
+        - chapters/22_dependent_functions.qmd
+        - chapters/23_dependent_pairs.qmd
+        - chapters/24_inductive_types.qmd
+        - chapters/25_equality.qmd
+        - chapters/26_universes_and_foundations.qmd
+    - part: "第VI部 Leanで数学を証明する"
+      chapters:
+        - chapters/27_lean_environment.qmd
+        - chapters/28_basic_tactics.qmd
+        - chapters/29_rewriting.qmd
+        - chapters/30_induction_practice.qmd
+        - chapters/31_automated_tactics.qmd
+        - chapters/32_mathlib_reuse.qmd
+    - part: "第VII部 高校数学から大学数学へ"
+      chapters:
+        - chapters/33_integer_number_theory.qmd
+        - chapters/34_sets_and_maps.qmd
+        - chapters/35_algebraic_structures.qmd
+        - chapters/36_limits_and_continuity.qmd
+        - chapters/37_probability_and_physics.qmd
+    - part: "第VIII部 Leanの内部をのぞいてみる"
+      chapters:
+        - chapters/38_elaboration.qmd
+        - chapters/39_kernel.qmd
+        - chapters/40_proof_search.qmd
+        - chapters/41_formal_verification.qmd
+    - part: "第IX部 AIが数学を研究する時代"
+      chapters:
+        - chapters/42_ai_mathematical_reasoning.qmd
+        - chapters/43_ai_lean_workflow.qmd
+        - chapters/44_history_of_math_ai.qmd
+        - chapters/45_research_frontier_2026.qmd
+        - chapters/46_future_of_mathematicians.qmd
+    - part: "第X部 自分で数学を研究してみる"
+      chapters:
+        - chapters/47_tiny_proof_checker.qmd
+        - chapters/48_research_with_ai.qmd
+
+    - appendix.qmd
+    - glossary.qmd
+    - formula_index.qmd
+    - references.qmd
+lang: ja
+number-depth: 1
+filters:
+  - scripts/pdf_table_widths.lua
+format:
+  html:
+    toc: true
+    css: styles.css
+    code-overflow: wrap
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrbook
+    classoption: [openany]
+    papersize: a4
+    fontsize: 11pt
+    geometry: margin=23mm,includefoot,footskip=10mm
+    monofont: "DejaVu Sans Mono"
+    mainfont: "Noto Serif CJK JP"
+    sansfont: "Noto Sans CJK JP"
+    include-in-header: japanese.tex
+    keep-tex: true

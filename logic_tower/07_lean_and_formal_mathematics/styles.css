@@ -1,0 +1,33 @@
+/* Narrow screens: keep every formula readable in its own scroll container.
+   Do not hide horizontal overflow at the document/body level. */
+main.content { overflow-wrap: anywhere; min-width: 0; }
+main.content pre { max-width: 100%; overflow-x: auto; }
+main.content .math.inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding-block: 0.12em;
+}
+main.content .math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 0.3em;
+}
+main.content mjx-container[jax="CHTML"] {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding-block: 0.12em;
+}
+main.content mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-block: 0.8em;
+}
+main.content img { max-width: 100%; height: auto; }

@@ -1,0 +1,64 @@
+# 用語集 {.unnumbered}
+
+初出・主要解説章に戻って具体例を確認できます。この表は定義の全文を代替するものではありません。
+
+| 用語 | 短い説明 | 章 |
+|---|---|---|
+| 命題 | 真偽を問える文 | [第6章](chapters/06_propositional_logic.qmd) |
+| 述語 | 対象を受け取ると命題になる表現 | [第7章](chapters/07_predicate_logic.qmd) |
+| 全称量化子 | 任意の対象に成立するという記号 | [第7章](chapters/07_predicate_logic.qmd) |
+| 存在量化子 | 条件を満たす対象があるという記号 | [第7章](chapters/07_predicate_logic.qmd) |
+| 公理 | 体系の出発点として採用する命題・規則 | [第3章](chapters/03_axioms_and_numbers.qmd) |
+| 自然演繹 | 導入・除去規則を用いる証明体系 | [第8章](chapters/08_natural_deduction.qmd) |
+| 文脈 | 仮定や型の情報を記録したもの | [第9章](chapters/09_context_and_scope.qmd) |
+| 健全性 | 導出可能な式が意味論で妥当である性質 | [第10章](chapters/10_truth_and_limits.qmd) |
+| 完全性 | 意味論で妥当な式を導出できる性質（対象体系を明示） | [第10章](chapters/10_truth_and_limits.qmd) |
+| 無矛盾性 | 矛盾を導けない性質 | [第10章](chapters/10_truth_and_limits.qmd) |
+| 決定可能性 | 正否を必ず停止して判定する手続きが存在する性質 | [第10章](chapters/10_truth_and_limits.qmd) |
+| アルゴリズム | 結果を得るための明確な操作手順 | [第11章](chapters/11_algorithms_and_computation.qmd) |
+| ラムダ抽象 | 変数を束縛して関数を作る操作 | [第12章](chapters/12_functions_as_values.qmd) |
+| カリー化 | 複数引数の関数を順番に引数を取る関数へ変えること | [第12章](chapters/12_functions_as_values.qmd) |
+| 自由変数 | 該当する束縛の外にある変数 | [第13章](chapters/13_lambda_reduction.qmd) |
+| β簡約 | ラムダ抽象への適用を代入で計算すること | [第13章](chapters/13_lambda_reduction.qmd) |
+| 正規形 | 指定した簡約規則でこれ以上簡約できない形 | [第13章](chapters/13_lambda_reduction.qmd) |
+| チャーチ数 | 関数を繰り返し適用する回数で数を表す方法 | [第14章](chapters/14_church_encodings.qmd) |
+| 停止性問題 | 任意のプログラムと入力の停止を判定する問題 | [第15章](chapters/15_computability_limits.qmd) |
+| 型・項 | 値や式を分類する型とその要素である項 | [第16章](chapters/16_types_and_terms.qmd) |
+| 型判断 | 項がある型を持つことを示す判断 | [第16章](chapters/16_types_and_terms.qmd) |
+| 単純型付きラムダ計算 | 原子型と関数型などの型規則を備えたラムダ計算 | [第17章](chapters/17_typed_lambda_calculus.qmd) |
+| カリー＝ハワード対応 | 命題と型、証明と項の対応 | [第18章](chapters/18_curry_howard.qmd) |
+| 積型 | 二つの型の値を組にする型 | [第19章](chapters/19_logic_as_data.qmd) |
+| 直和型 | どちらかの型の値を選ぶ型 | [第19章](chapters/19_logic_as_data.qmd) |
+| 排中律 | PまたはPでないことが成り立つという古典論理の原理 | [第20章](chapters/20_constructive_and_classical.qmd) |
+| 依存型 | 値に依存する型 | [第21章](chapters/21_dependent_type_families.qmd) |
+| Π型 | 入力に応じて結果の型が変わる依存関数型 | [第22章](chapters/22_dependent_functions.qmd) |
+| Σ型 | 値とそれに依存した型の項の組 | [第23章](chapters/23_dependent_pairs.qmd) |
+| Subtype | 条件を満たす値と証明を持つ型 | [第23章](chapters/23_dependent_pairs.qmd) |
+| 帰納型 | 構成子により生成される型 | [第24章](chapters/24_inductive_types.qmd) |
+| 再帰原理 | 構成子に沿って値・証明を作るための原理 | [第24章](chapters/24_inductive_types.qmd) |
+| 定義的等しさ | 型検査で計算などにより同一と扱われる関係 | [第25章](chapters/25_equality.qmd) |
+| 命題的等しさ | 等号の命題として証明する関係 | [第25章](chapters/25_equality.qmd) |
+| 宇宙 | 型を分類する階層 | [第26章](chapters/26_universes_and_foundations.qmd) |
+| 証明無関係性 | Leanで同一命題の証明を定義的に等しいと扱う規則 | [第26章](chapters/26_universes_and_foundations.qmd) |
+| 商型 | 関係に従って対象を同一視する型 | [第26章](chapters/26_universes_and_foundations.qmd) |
+| InfoView | 証明状態などを表示する編集環境の機能 | [第27章](chapters/27_lean_environment.qmd) |
+| タクティク | 証明項を組み立てるための操作 | [第28章](chapters/28_basic_tactics.qmd) |
+| Mathlib | Leanの数学ライブラリ | [第32章](chapters/32_mathlib_reuse.qmd) |
+| 型クラス | 演算や法則などをまとめて推論・再利用する構造 | [第32章](chapters/32_mathlib_reuse.qmd) |
+| 素数 | 2以上で正の約数が1と自分自身だけの自然数 | [第33章](chapters/33_integer_number_theory.qmd) |
+| 全単射 | 単射かつ全射である写像 | [第34章](chapters/34_sets_and_maps.qmd) |
+| 群 | 結合律・単位元・逆元を備える演算構造 | [第35章](chapters/35_algebraic_structures.qmd) |
+| 環 | 加法と乗法が分配法則などで関係する構造 | [第35章](chapters/35_algebraic_structures.qmd) |
+| 体 | 0以外の乗法逆元を備える可換環（0と1が異なる） | [第35章](chapters/35_algebraic_structures.qmd) |
+| 極限 | 任意の許容誤差に応じて近づくことを定義した値 | [第36章](chapters/36_limits_and_continuity.qmd) |
+| 条件付き確率 | ある事象の成立を条件とした確率 | [第37章](chapters/37_probability_and_physics.qmd) |
+| 構文木 | 式の構造を木で表したもの | [第38章](chapters/38_elaboration.qmd) |
+| エラボレーター | 構文から型や暗黙引数を解決して内部の項を作る処理 | [第38章](chapters/38_elaboration.qmd) |
+| カーネル | 論理の規則に従い宣言を検査する中核 | [第39章](chapters/39_kernel.qmd) |
+| 信頼基盤 | 保証のために正しいと仮定する必要がある要素 | [第39章](chapters/39_kernel.qmd) |
+| 単一化 | 未知の項などを補って式の形を一致させる操作 | [第40章](chapters/40_proof_search.qmd) |
+| 形式検証 | 仕様を形式化し、対象が満たすことを論理的に確認する方法 | [第41章](chapters/41_formal_verification.qmd) |
+| 強化学習 | 報酬を利用して行動選択を改善する学習 | [第42章](chapters/42_ai_mathematical_reasoning.qmd) |
+| ベンチマーク | 能力を一定の課題・条件で評価する仕組み | [第44章](chapters/44_history_of_math_ai.qmd) |
+| 形式化 | 数学的な内容を形式言語で表現すること | [第43章](chapters/43_ai_lean_workflow.qmd) |
+| 反例 | 一般的な主張を否定する具体的な例 | [第2章](chapters/02_methods_of_proof.qmd) |

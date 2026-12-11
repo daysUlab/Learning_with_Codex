@@ -1,0 +1,232 @@
+# 数字も真理値も関数から作る
+
+**この章で学ぶ理由：** 第13章の純粋なラムダ計算には数字も加算も含まれていないため、反復や選択という操作でそれらを表現します。
+
+## 14.1 繰り返しとしての自然数
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 第12章の二回適用を自然数一般に広げます。
+
+**具体的なイメージ：** f(x)=x+1を0回、1回、2回適用します。
+
+**初読の理解範囲：** 数を反復の操作として理解します。
+:::
+
+第12章でT(f)(x)=f(f(x))を考えました。もしfを0回適用するならxをそのまま返し、1回ならf(x)、3回ならf(f(f(x)))です。反復回数を関数として表せば、自然数を記号0,1,2ではなく操作で区別できます。
+
+自然数nの表現を $C_n=\lambda f.\lambda x.f^n(x)$ と書きます。ここで $f^n$ はn乗ではなくn回の合成です。nは説明のため外側で使っている普通の自然数で、実際の項の内部ではfを繰り返す形になります。
+
+## 14.2 チャーチ数0・1・2
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 反復の規則をラムダ項に書きます。
+
+**具体的なイメージ：** 0回はλf.λx.x、2回はλf.λx.f(fx)です。
+
+**初読の理解範囲：** 表現と普通の数を区別します。
+:::
+
+チャーチ数は次のようになります。
+
+$$C_0=\lambda f.\lambda x.x,$$
+$$C_1=\lambda f.\lambda x.fx,$$
+$$C_2=\lambda f.\lambda x.f(fx).$$
+
+fを1増やす関数、xを0として外部から渡すと、反復回数を普通の自然数として読み出せます。Leanでは最初に自然数への関数に限定した型でこの操作を実験します。
+
+```lean
+def ChurchNat := (Nat → Nat) → Nat → Nat
+def cZero : ChurchNat := fun _ x => x
+def cOne : ChurchNat := fun f x => f x
+def cTwo : ChurchNat := fun f x => f (f x)
+def decodeChurch (c : ChurchNat) : Nat := c (fun n => n + 1) 0
+
+theorem churchTwoDecoded : decodeChurch cTwo = 2 := by
+  rfl
+```
+
+ChurchNatはNatに限定した教材用の表現で、型なしラムダ計算全体をLeanで実装したものではありません。また、この型の任意の関数が正しいチャーチ数だとは限りません。
+
+## 14.3 後者
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 一つ多く反復する操作を定義します。
+
+**具体的なイメージ：** 2回適用の外側にもう一回fを適用します。
+
+**初読の理解範囲：** 後者がnからn+1を作る理由を追います。
+:::
+
+後者Sを次の閉じたラムダ項で定めます。
+
+$$S=\lambda n.\lambda f.\lambda x.f(nfx).$$
+
+nにC2を渡すと、$\lambda f.\lambda x.f(f(fx))$ へ簡約され、C3になります。内側の反復結果にfを一回追加しているからです。
+
+```lean
+def cSucc (n : ChurchNat) : ChurchNat :=
+  fun f x => f (n f x)
+def cThree : ChurchNat := cSucc cTwo
+
+theorem churchSuccDecoded : decodeChurch cThree = 3 := by
+  rfl
+```
+
+通常の自然数の後者とは内部の表現が異なりますが、読み出した値は一つ増えています。
+
+## 14.4 加算
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 二つの反復を続けて実行することで加算を表現します。
+
+**具体的なイメージ：** 2回と3回を合わせて5回にします。
+
+**初読の理解範囲：** ラムダ項の簡約を途中まで追います。
+:::
+
+m回とn回を連続して適用すれば合計m+n回になります。加算を
+
+$$A=\lambda m.\lambda n.\lambda f.\lambda x.mf(nfx)$$
+
+とします。C2とC3を渡したとき、
+
+$$AC_2C_3\to_\beta^*\lambda f.\lambda x.C_2f(C_3fx)$$
+$$\to_\beta^*\lambda f.\lambda x.f(f(f(f(fx))))=C_5.$$
+
+星付き矢印は0回以上のβ簡約を表します。最後に現れる五つのfが計算結果です。
+
+```lean
+def cAdd (m n : ChurchNat) : ChurchNat :=
+  fun f x => m f (n f x)
+
+theorem churchAddDecoded : decodeChurch (cAdd cTwo cThree) = 5 := by
+  rfl
+```
+
+ここで証明したLean定理は特定の2+3です。一般のチャーチ数の加算が正しい理由は反復の合成にあり、任意の反復回数について帰納法で示せます。
+
+## 14.5 乗算
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 反復そのものを何度も反復します。
+
+**具体的なイメージ：** 3回適用する関数を2回使います。
+
+**初読の理解範囲：** 反復の合成と乗算の対応を理解します。
+:::
+
+乗算は
+
+$$B=\lambda m.\lambda n.\lambda f.\lambda x.m(nf)x$$
+
+と定義できます。nfはfをn回適用する関数です。それをm回適用すると、合計mn回になります。2×3ならfを三回適用する操作を二回実行して六回になります。
+
+```lean
+def cMul (m n : ChurchNat) : ChurchNat :=
+  fun f x => m (n f) x
+
+theorem churchMulDecoded : decodeChurch (cMul cTwo cThree) = 6 := by
+  rfl
+```
+
+チャーチ数で加算や乗算が表現できるのは、反復と合成の構造が整数の演算に対応するためです。ただし巨大な数の効率的な格納方式として優れているという意味ではありません。
+
+この図では、本章の中心となる操作のつながりを確認します。
+
+![C2：2回の適用 → C3：3回の適用 → 反復を合成 → C5：5回の適用（自作模式図）](../figures/fig14.svg){#fig-ch14}
+
+矢印は説明上の流れを表します。厳密な簡約・推論の成立条件は本文で確認してください。
+
+## 14.6 真理値
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 真と偽を二つの値から選ぶ操作として表します。
+
+**具体的なイメージ：** Trueは第一引数、Falseは第二引数を返します。
+
+**初読の理解範囲：** 真理値の符号化と命題を区別します。
+:::
+
+純粋ラムダ計算で真・偽を
+
+$$T=\lambda a.\lambda b.a,\qquad F=\lambda a.\lambda b.b$$
+
+と定めます。Tに二つの項を渡せば第一の項、Fなら第二の項を返します。否定は $\lambda p.pFT$ と書けます。Tを渡すとF、Fを渡すとTになります。論理積は $\lambda p.\lambda q.pqF$ で、pがTならq、FならFです。
+
+ここでのT,Fは選択を行う関数として符号化されたデータです。第6章のLeanのPropに属する命題や、その証明とは異なります。
+
+## 14.7 条件分岐
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** 真理値の符号化を利用して処理を選びます。
+
+**具体的なイメージ：** Tにa,bを渡してaを選びます。
+
+**初読の理解範囲：** 条件分岐の仕組みを説明します。
+:::
+
+条件pがTならM、FならNを選ぶ操作は $pMN$ と書けます。明示的なif関数は $\lambda p.\lambda a.\lambda b.pab$ です。例えば
+
+$$TMN\to_\beta^* M,\qquad FMN\to_\beta^* N.$$
+
+Leanの自然数に限定して実験しましょう。
+
+```lean
+def cTrueNat (a _ : Nat) : Nat := a
+def cFalseNat (_ b : Nat) : Nat := b
+
+theorem churchSelectTrue : cTrueNat 7 9 = 7 := by
+  rfl
+
+theorem churchSelectFalse : cFalseNat 7 9 = 9 := by
+  rfl
+```
+
+型なしラムダ計算の選択では項の簡約順序によって使わない分岐の評価を避けられます。値呼びで両方の引数を先に評価する場合には別の工夫が必要です。上のLean例は停止する自然数の値だけを扱っています。
+
+## 14.8 LeanのNatとの違い
+
+::: {.callout-tip title="高校数学からの橋渡し"}
+**既習との違い：** チャーチ数と普通の自然数型を比較します。
+
+**具体的なイメージ：** C2は関数、Leanの2はNatの項です。
+
+**初読の理解範囲：** 符号化を一つの表現方法として位置付けます。
+:::
+
+LeanのNatは0と後者から構成される帰納型として定められます。第3章の後者の発想と直接つながり、第24章で厳密に扱います。チャーチ数C2はこれとは違い、関数を二回適用する操作です。
+
+| 表現 | 2の意味 | 計算の仕組み |
+|---|---|---|
+| チャーチ数 | λf.λx.f(fx) | 関数の簡約 |
+| Nat | 0の後者の後者 | 帰納型と再帰 |
+
+数を表す方法は一つではありません。重要なのは、表現間の対応と演算が正しく保存される条件を示すことです。次章では、この小さな言語でも計算に限界があることを調べます。
+
+::: {.callout-note title="コラム：関数だけで数を作れるか"}
+チャーチ数は自然数を関数の反復として表す代表的な符号化です。他にもScott数など異なる表現があり、操作の効率や取り出しやすさが変わります。数の概念と数の表現を区別する好例です。
+:::
+
+## 演習問題
+
+**問題1（基礎）**　C3をラムダ項で書きなさい。
+
+**問題2（標準）**　cMul cThree cTwoを読み出すといくつですか。
+
+**問題3（発展）**　否定N=λp.pFTをTとFに適用して簡約しなさい。
+
+## 解答・解説
+
+**問題1**　λf.λx.f(f(fx))。
+
+**問題2**　3回の反復の各回で2回適用するため6です。
+
+**問題3**　NT→TFT→F、NF→FFT→T（各矢印は複数段の簡約を含む）。
+
+## まとめと次章
+
+数字と選択を関数として表せました。次章では自己適用と停止しない計算を扱います。
+
+## 参考資料
+
+本章の例・解説・模式図は独自に作成。参考・発展学習資料の候補：[Lambda Calculus (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/lambda-calculus/)、[Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/)、[Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/)、[Logic and Proof](https://leanprover.github.io/logic_and_proof/)。 全文の精査とメタ定理の完全な証明は今回未実施。
