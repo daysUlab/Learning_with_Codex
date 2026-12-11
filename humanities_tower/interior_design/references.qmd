@@ -1,0 +1,14 @@
+# 参考資料 {.unnumbered}
+
+確認日：2026年12月11日。住宅・家具事業者の公開事例は実践上の参考であり、一般的な実証研究や法的基準とは区別する。
+
+- 住宅類型：UR都市機構「標準住戸プラン一覧」面積表（27ページ、図面画像未取得）、野村不動産「家具レイアウト集」、a.flatの2LDK・3LDKのレイアウト事例。URL・参照範囲の詳細は[調査記録](references/case_candidates.md)。
+- R1：Re:CENO「[ダイニングとキッチンのレイアウト方法](https://www.receno.com/pen/dinings/u85/2026-04-16.php)」（2026-04-16、通路幅の実務目安）。同社「[暮らしにあったダイニングの選び方](https://www.receno.com/feature/dining/)」も参照。
+- R2：Re:CENO「[ソファーの色の選び方](https://www.receno.com/pen/sofas/u62/2024-11-05.php)」（2024-11-05、70:25:5の配色目安）。
+- M1：無印良品「[暮らしはじめだけではなく、いつまでも寄り添う空間](https://www.muji.com/jp/interior-advisor/case/case62.html)」（L字型LDKの視線と家具配置）。
+- M2：無印良品「[生活動線を考えた収納アイデア](https://www.muji.com/jp/interior-advisor/case/case17.html)」（収納相談事例）。
+- M3：無印良品「[カウンター下収納のアイデアとコツ](https://www.muji.com/jp/ja/store/articles/staff-blog/newlife/1693775)」（子どもの出し入れの動作）。
+- S1：消費者庁「[家具やテレビの転倒に気を付けましょう](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_010/)」（2017年、注意喚起ページ）。「[家具類の転倒防止対策](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210311/)」（2021-03-11）。
+- P1：von Castell, Hecht & Oberfeld (2014), [The Effect of Furnishing on Perceived Spatial Dimensions and Spaciousness of Interior Space](https://doi.org/10.1371/journal.pone.0113267), PLOS ONE. 実験条件による結果の差を重視する。今回は公開検索結果・要旨等の範囲を参照し、全文精査は次回のレビュー課題とする。
+
+教材の図はすべて自作。数値は特記のない限り仮想モデルであり、実測・実験による改善率ではない。

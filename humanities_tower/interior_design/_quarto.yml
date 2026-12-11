@@ -1,0 +1,24 @@
+project:
+  type: book
+book:
+  title: "住空間設計の科学"
+  subtitle: "間取り・家具配置・生活動線・収納・美観を実例で学ぶ"
+  date: "2026-12-11"
+  chapters:
+    - index.qmd
+    - chapters/01-observation.qmd
+    - chapters/02-circulation.qmd
+    - chapters/03-zoning.qmd
+    - chapters/04-storage.qmd
+    - chapters/05-aesthetics.qmd
+    - references.qmd
+lang: ja
+format:
+  html:
+    theme: cosmo
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: ltjsbook
+    output-file: interior-design.pdf
+    toc: true
