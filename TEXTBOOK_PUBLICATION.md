@@ -213,3 +213,9 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 公開キー `lean_formal`、入力 `logic_tower/07_lean_and_formal_mathematics/`、個別 `lean-formal-mathematics-book.yml`、artifact `lean-formal-mathematics-book`、共通job `lean_formal / build`。
 - 公開先 `/lean-formal-mathematics/` と `/lean-formal-mathematics/lean-formal-mathematics.pdf`、カタログ `textbook_portal/catalog/10-lean-formal.json`。既存9冊のキー・パス・入力ハッシュを維持する。
 - 本体PR #184の最新headの公開候補CI、生成物の実物確認を終え、merge commitで本体をmainに統合した後にのみ登録PRをマージする。登録のCI成功を本体の品質検査に代用しない。個別workflowは本体と同一内容とする。本体統合後、共通軽量検査登録の反映と暫定専用source workflowの整理を確認する。
+
+## 第11冊：住空間設計の科学（登録準備）
+
+- 公開キー `interior`、入力 `humanities_tower/interior_design/`、個別 `interior-design-book.yml`、artifact `interior-design-book`、共通job `interior / build`。
+- 公開先 `/interior-design/` と `/interior-design/interior-design.pdf`、カタログ `textbook_portal/catalog/11-interior-design.json`。既存10冊のキー・パス・入力ハッシュを維持する。
+- 本体PR #187の最新headの公開候補CI・生成物・匿名化メタデータを確認し、merge commitで本体をmainに統合した後にのみ本登録PRをマージする。個別workflowは本体と完全一致させる。初版では既存のテーマ専用軽量source jobを維持し、共通レジストリへの移行は別途検討する。
