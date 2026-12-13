@@ -1,0 +1,21 @@
+{
+  "id": "interior-design",
+  "group": "interior",
+  "category": "人文学・生活文化",
+  "series": "暮らしの科学",
+  "title": "住空間設計の科学",
+  "subtitle": "間取り・家具配置・生活動線・収納・美観を実例で学ぶ",
+  "description": "標準ケースA〜Gの局所モデルとBefore／Afterで、観察、人間工学、ゾーニング、収納、配色を学ぶ全5章の基礎編。演習と解答を収録。",
+  "level": "前提知識なし・成人向け",
+  "status": "v0.1 基礎編",
+  "topics": [
+    "間取り・生活動線",
+    "家具配置",
+    "整理収納",
+    "配色・美観"
+  ],
+  "html": "interior-design/",
+  "pdf": "interior-design/interior-design.pdf",
+  "motif": "住・動・美",
+  "color": "teal"
+}

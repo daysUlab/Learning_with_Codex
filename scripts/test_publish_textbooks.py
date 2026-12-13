@@ -98,7 +98,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('href="qft/"',page)
             self.assertIn("旧版保持中",page)
             site = base/"site"
-            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation", "lean-formal-mathematics"):
+            for sub in ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation", "lean-formal-mathematics", "interior-design"):
                 entry = (site/sub/"index.html").read_text(encoding="utf-8")
                 chapter = (site/sub/"chapters/01.html").read_text(encoding="utf-8")
                 self.assertIn('data-textbook-portal="back" href="../index.html"', entry)
@@ -339,6 +339,33 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site=self.fixture(Path(tmp),"qft")
             (site/"lean-formal-mathematics").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
+
+    def test_interior_registration(self):
+        book="interior"
+        self.assertEqual(p.BOOKS[book], ("humanities_tower/interior_design",
+            "interior-design-book.yml", (("interior-design-book", "interior-design", "interior-design.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book],"interior / build")
+        self.assertIn("interior-design",p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="pull_request",
+                 head_branch="work-interior-design",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/interior-design-book.yml",head_sha=sha,
+                 pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-interior-design"}}])
+        job={"name":"build","conclusion":"success","steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        artifacts={"artifacts":[{"name":"interior-design-book","expired":False}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"api",return_value={"jobs":[dict(job,steps=[])]}):
+                self.assertIsNone(p.candidate_artifact(run,book,sha,"key"))
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"interior-design").mkdir()
             with self.assertRaises(ValueError):
                 p.validate_site("qft",site)
 
