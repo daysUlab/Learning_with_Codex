@@ -4,6 +4,15 @@
 
 [全24章の速読版](QUICK_READ.md) ／ [教材設計](DESIGN.md) ／ [進捗](PROGRESS.md) ／ [レビュー](REVIEW.md) ／ [参考文献](references.qmd)
 
+## まとめて読む（閲覧用Markdown）
+
+- [第1〜6章](READ_01-06.md)
+- [第7〜12章](READ_07-12.md)
+- [第13〜18章](READ_13-18.md)
+- [第19〜24章](READ_19-24.md)
+
+章別qmdを正本とし、原稿更新時に閲覧版を再生成する。HTML/PDF生成・公開登録は保留。
+
 ## 第I部 製造業の全体像
 
 - [1. 製造業の価値の流れ](chapters/01_value_chain.qmd)
