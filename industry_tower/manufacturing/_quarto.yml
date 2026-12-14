@@ -10,6 +10,29 @@ book:
   chapters:
     - index.qmd
     - chapters/01_value_chain.qmd
+    - chapters/02_production_types.qmd
+    - chapters/03_order_strategies.qmd
+    - chapters/04_qcd_economics.qmd
+    - chapters/05_product_development.qmd
+    - chapters/06_cad_plm.qmd
+    - chapters/07_bom_bop.qmd
+    - chapters/08_process_engineering.qmd
+    - chapters/09_engineering_change.qmd
+    - chapters/10_demand_planning.qmd
+    - chapters/11_mrp.qmd
+    - chapters/12_procurement.qmd
+    - chapters/13_capacity_scheduling.qmd
+    - chapters/14_inventory_logistics.qmd
+    - chapters/15_mes_execution.qmd
+    - chapters/16_quality.qmd
+    - chapters/17_maintenance_ot.qmd
+    - chapters/18_traceability_service.qmd
+    - chapters/19_system_landscape.qmd
+    - chapters/20_master_transactions.qmd
+    - chapters/21_bom_structure.qmd
+    - chapters/22_digital_thread.qmd
+    - chapters/23_integrated_case.qmd
+    - chapters/24_continuous_improvement.qmd
     - references.qmd
 format:
   html:

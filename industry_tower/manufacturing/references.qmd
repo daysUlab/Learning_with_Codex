@@ -7,3 +7,12 @@
 - ASCM [SCOR Digital Standard](https://scor.ascm.org/)。公開検索結果のプロセス分類を確認。各詳細定義はSCM編で再調査する。
 - ISA [ISA-95 Series of Standards](https://www.isa.org/standards/isa-95-series-of-standards)。公開一覧を確認。規格全文は未確認。IEC 62264との対応および対象版をIT編で確認する。
 - NIST [Digital Thread for Manufacturing](https://www.nist.gov/programs-projects/digital-thread-manufacturing)（2022-04-19作成、2025-07-08更新）。公開ページの概要・説明・技術的課題を確認。相互運用性と製品情報の伝達・還流に関する参照先。
+
+## 追加確認（2026-12-14）
+
+- 第10章：ASCM [SCOR公開概要](https://scor.ascm.org/)。検索結果でOrchestrateと6つの下位プロセスを確認。詳細全文取得は未完了。
+- 第19章：ISA [ANSI/ISA-95.00.01-2025](https://www.isa.org/standard/isa-95-00-01)。公開検索結果の規格名・目的を確認。規格全文は未確認。
+- 第16章：NIST/SEMATECH [工程能力](https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm)、[管理図](https://itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)。公開検索結果で定義・前提を確認。ISO [品質マネジメント](https://www.iso.org/quality-management)の公開概要も参照。
+- 第14章：Lean Enterprise Institute [Pull Production](https://www.lean.org/lexicon-terms/pull-production/)。公開検索結果でプル生産の説明を確認。
+- 第21〜22章：NIST Digital Thread for Manufacturingの公開本文（Description/Technical Approach）を再確認。
+- 他の一般的な業務概念は入門的な整理と架空例。全用語の個別出典照合、規格全文の確認は未実施。
