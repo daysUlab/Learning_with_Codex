@@ -8,4 +8,4 @@
 - [第1章](chapters/01_value_chain.qmd)
 - [参考文献](references.qmd)
 
-原稿はQuarto。公開・HTML/PDF生成は未実施。共通基盤への登録は別PRで行う。
+原稿はGitHub上で章ごとに直接読める学習ノート。各章を S（必須）・A（重要）・B（発展）に分け、Sだけを先に全章通読できるようにする。HTML/PDF生成や公開登録は当面行わない。
