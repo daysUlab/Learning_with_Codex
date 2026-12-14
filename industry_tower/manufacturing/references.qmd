@@ -1,0 +1,9 @@
+# 参考文献 {.unnumbered}
+
+確認日：2026-12-14。下記は公開情報である。章の初稿では原文の転載を行わず、独自の説明と架空の例を用いる。
+
+- 経済産業省「2020年版ものづくり白書」第1部第1章第3節。[公開ページ](https://www.meti.go.jp/report/whitepaper/mono/2020/honbun_html/honbun/101031_2.html)。検索結果でE-BOM/M-BOM/BOP連携の説明を確認、ページ本文の再取得に失敗。詳細な引用・図版利用前に再確認する。
+- 経済産業省・NEDO「スマートマニュファクチャリング構築ガイドライン」（2024-06-28）。[公表ページ](https://www.meti.go.jp/press/2024/06/20240628004/20240628004.html)。検索結果の公表概要を確認、本文再取得は未成功。
+- ASCM [SCOR Digital Standard](https://scor.ascm.org/)。公開検索結果のプロセス分類を確認。各詳細定義はSCM編で再調査する。
+- ISA [ISA-95 Series of Standards](https://www.isa.org/standards/isa-95-series-of-standards)。公開一覧を確認。規格全文は未確認。IEC 62264との対応および対象版をIT編で確認する。
+- NIST [Digital Thread for Manufacturing](https://www.nist.gov/programs-projects/digital-thread-manufacturing)（2022-04-19作成、2025-07-08更新）。公開ページの概要・説明・技術的課題を確認。相互運用性と製品情報の伝達・還流に関する参照先。

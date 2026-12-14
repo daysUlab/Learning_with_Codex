@@ -1,0 +1,25 @@
+project:
+  type: book
+  output-dir: _book
+lang: ja
+book:
+  title: "製造業の業務・システム・データ"
+  subtitle: "ECM・SCMから製造データの設計まで"
+  author: "Learning with Codex"
+  output-file: manufacturing
+  chapters:
+    - index.qmd
+    - chapters/01_value_chain.qmd
+    - references.qmd
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm
+    CJKmainfont: "Noto Serif CJK JP"
+    toc: true
