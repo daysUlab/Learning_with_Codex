@@ -4,7 +4,7 @@ project:
 lang: ja
 book:
   title: "製造業の業務・システム・データ"
-  subtitle: "ECM・SCMから製造データの設計まで"
+  subtitle: "ECM・SCMから経営・製造・情報管理まで"
   author: "Learning with Codex"
   output-file: manufacturing
   chapters:
