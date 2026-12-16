@@ -342,5 +342,31 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.validate_site("qft",site)
 
+    def test_manufacturing_registration(self):
+        book="manufacturing"
+        self.assertEqual(p.BOOKS[book], ("industry_tower/manufacturing",
+            "manufacturing-book.yml", (("manufacturing-book", "manufacturing", "manufacturing.pdf"),)))
+        self.assertEqual(p.JOB_NAMES[book], "manufacturing / build")
+        self.assertIn("manufacturing", p.RESERVED)
+        sha="a"*40
+        repo="daysUlab/Learning_with_Codex"
+        run=dict(id=7,status="completed",conclusion="success",event="pull_request",
+                 head_branch="work-manufacturing",head_repository={"full_name":repo},
+                 repository={"full_name":repo},path=".github/workflows/manufacturing-book.yml",
+                 head_sha=sha,pull_requests=[{"base":{"ref":"main"},"head":{"ref":"work-manufacturing"}}])
+        job={"name":"build","conclusion":"success",
+             "steps":[{"name":p.CANDIDATE_STEP,"conclusion":"success"}]}
+        artifacts={"artifacts":[{"name":"manufacturing-book","expired":False}]}
+        with patch.dict(p.os.environ,{"GITHUB_REPOSITORY":repo}), patch.object(p,"ancestor",return_value=True), patch.object(p,"fingerprint",return_value="key"):
+            with patch.object(p,"api",side_effect=[{"jobs":[job]},artifacts]):
+                self.assertEqual(p.candidate_artifact(run,book,sha,"key")["origin"],"candidate")
+            with patch.object(p,"ancestor",return_value=False):
+                self.assertFalse(p.trusted_candidate(run,book,sha))
+        with tempfile.TemporaryDirectory() as tmp:
+            site=self.fixture(Path(tmp),"qft")
+            (site/"manufacturing").mkdir()
+            with self.assertRaises(ValueError):
+                p.validate_site("qft",site)
+
 if __name__=="__main__":
     unittest.main()
