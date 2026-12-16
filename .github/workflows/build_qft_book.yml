@@ -26,7 +26,9 @@ on:
       - '.github/workflows/cultural-literacy-book.yml'
       - '.github/workflows/conversation-book.yml'
       - 'logic_tower/07_lean_and_formal_mathematics/**'
+      - 'industry_tower/manufacturing/**'
       - '.github/workflows/lean-formal-mathematics-book.yml'
+      - '.github/workflows/manufacturing-book.yml'
   pull_request:
     paths:
       - '.github/workflows/astrophysics-book.yml'
@@ -39,6 +41,7 @@ on:
       - '.github/workflows/cultural-literacy-book.yml'
       - '.github/workflows/conversation-book.yml'
       - '.github/workflows/lean-formal-mathematics-book.yml'
+      - '.github/workflows/manufacturing-book.yml'
       - '.github/workflows/textbook-source-check.yml'
       - 'scripts/check_textbook_sources.py'
       - '.github/workflows/build_qft_book.yml'
@@ -72,6 +75,7 @@ jobs:
       culture: ${{ steps.plan.outputs.culture }}
       conversation: ${{ steps.plan.outputs.conversation }}
       lean_formal: ${{ steps.plan.outputs.lean_formal }}
+      manufacturing: ${{ steps.plan.outputs.manufacturing }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -132,8 +136,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.lean_formal == 'build'
     uses: ./.github/workflows/lean-formal-mathematics-book.yml
+  manufacturing:
+    needs: plan
+    if: needs.plan.outputs.manufacturing == 'build'
+    uses: ./.github/workflows/manufacturing-book.yml
   assemble:
-    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision, database, culture, conversation, lean_formal]
+    needs: [plan, build, logic, cosmic, cosmic_physics, neutrino, decision, database, culture, conversation, lean_formal, manufacturing]
     if: always() && !cancelled() && needs.plan.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
@@ -149,7 +157,7 @@ jobs:
         with:
           name: publication-plan
       - id: assemble
-        name: 十冊の生成物を検証して統合（失敗した系統は旧版）
+        name: 十一冊の生成物を検証して統合（失敗した系統は旧版）
         env:
           GH_TOKEN: ${{ github.token }}
           QFT_RESULT: ${{ needs.build.result }}
@@ -162,6 +170,7 @@ jobs:
           CULTURE_RESULT: ${{ needs.culture.result }}
           CONVERSATION_RESULT: ${{ needs.conversation.result }}
           LEAN_FORMAL_RESULT: ${{ needs.lean_formal.result }}
+          MANUFACTURING_RESULT: ${{ needs.manufacturing.result }}
         run: python3 scripts/publish_textbooks.py assemble
       - name: 教科書ポータルの生成とリンク検査
         run: python3 scripts/render_textbook_portal.py site
@@ -186,7 +195,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: 十冊の公開と版を確認
+      - name: 十一冊の公開と版を確認
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -200,7 +209,7 @@ jobs:
           test "$version" = "$GITHUB_SHA"
           curl -fsSL --retry 3 --max-time 60 "$base/" -o portal.html
           grep -q "教科書ライブラリ" portal.html
-          for path in /textbook-versions.json / /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf /database-theory/ /database-theory/database-theory.pdf /culture/ /culture/cultural-literacy.pdf /conversation/ /conversation/conversation-and-small-talk.pdf /lean-formal-mathematics/ /lean-formal-mathematics/lean-formal-mathematics.pdf; do
+          for path in /textbook-versions.json / /manufacturing/ /manufacturing/manufacturing.pdf /qft/ /qft/qft.pdf /qft.pdf /logic/ /logic/logic.pdf /cosmic/ /cosmic/cosmic-romance.pdf /cosmic-physics/ /cosmic-physics/cosmic-physics.pdf /neutrino/ /neutrino/neutrino-matter.pdf /decision/ /decision/everyday-decision.pdf /database-theory/ /database-theory/database-theory.pdf /culture/ /culture/cultural-literacy.pdf /conversation/ /conversation/conversation-and-small-talk.pdf /lean-formal-mathematics/ /lean-formal-mathematics/lean-formal-mathematics.pdf; do
             curl -fsSL --retry 3 --max-time 60 "$base$path" -o /dev/null
           done
   report:

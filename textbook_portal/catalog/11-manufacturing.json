@@ -1,0 +1,21 @@
+{
+  "id": "manufacturing",
+  "group": "manufacturing",
+  "category": "産業・業務知識",
+  "series": "製造業の業務・システム・データ",
+  "title": "製造業の業務・システム・データ",
+  "subtitle": "製造業の価値の流れ、業務、システム、データを24章で学ぶ",
+  "description": "製造業の産業構造、ECM・SCM、製造技術、品質・原価・納期、ERP・PLM・MESなどの情報システムとデータ連携を、架空の電動工具を例に学ぶ全24章。",
+  "level": "前提知識なし・一般読者向け",
+  "status": "初稿",
+  "topics": [
+    "ECM・SCM",
+    "BOM・工程",
+    "ERP・PLM・MES",
+    "品質・原価・納期"
+  ],
+  "html": "manufacturing/",
+  "pdf": "manufacturing/manufacturing.pdf",
+  "motif": "設・作・流",
+  "color": "blue"
+}
