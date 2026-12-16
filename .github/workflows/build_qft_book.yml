@@ -41,6 +41,7 @@ on:
       - '.github/workflows/cultural-literacy-book.yml'
       - '.github/workflows/conversation-book.yml'
       - '.github/workflows/lean-formal-mathematics-book.yml'
+      - '.github/workflows/manufacturing-book.yml'
       - '.github/workflows/textbook-source-check.yml'
       - 'scripts/check_textbook_sources.py'
       - '.github/workflows/build_qft_book.yml'
