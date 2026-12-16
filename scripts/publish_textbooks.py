@@ -32,6 +32,8 @@ BOOKS = {
                      (("conversation-book", "conversation", "conversation-and-small-talk.pdf"),)),
     "lean_formal": ("logic_tower/07_lean_and_formal_mathematics", "lean-formal-mathematics-book.yml",
                     (("lean-formal-mathematics-book", "lean-formal-mathematics", "lean-formal-mathematics.pdf"),)),
+    "manufacturing": ("industry_tower/manufacturing", "manufacturing-book.yml",
+                    (("manufacturing-book", "manufacturing", "manufacturing.pdf"),)),
 }
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
@@ -116,7 +118,7 @@ def choose(key, candidate, force=False):
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
              "cosmic":"cosmic / render", "cosmic_physics":"cosmic_physics / render", "neutrino":"neutrino / build",
-             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build", "lean_formal":"lean_formal / build"}
+             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build", "lean_formal":"lean_formal / build", "manufacturing":"manufacturing / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")
