@@ -7,42 +7,57 @@ book:
   subtitle: "ECM・SCMから経営・製造・情報管理まで"
   author: "Learning with Codex"
   output-file: manufacturing
+  downloads: [pdf]
   chapters:
     - index.qmd
-    - chapters/01_value_chain.qmd
-    - chapters/02_production_types.qmd
-    - chapters/03_order_strategies.qmd
-    - chapters/04_qcd_economics.qmd
-    - chapters/05_product_development.qmd
-    - chapters/06_cad_plm.qmd
-    - chapters/07_bom_bop.qmd
-    - chapters/08_process_engineering.qmd
-    - chapters/09_engineering_change.qmd
-    - chapters/10_demand_planning.qmd
-    - chapters/11_mrp.qmd
-    - chapters/12_procurement.qmd
-    - chapters/13_capacity_scheduling.qmd
-    - chapters/14_inventory_logistics.qmd
-    - chapters/15_mes_execution.qmd
-    - chapters/16_quality.qmd
-    - chapters/17_maintenance_ot.qmd
-    - chapters/18_traceability_service.qmd
-    - chapters/19_system_landscape.qmd
-    - chapters/20_master_transactions.qmd
-    - chapters/21_bom_structure.qmd
-    - chapters/22_digital_thread.qmd
-    - chapters/23_integrated_case.qmd
-    - chapters/24_continuous_improvement.qmd
+    - quick_read.qmd
+    - part: "第I部 製造業の全体像"
+      chapters:
+        - chapters/01_value_chain.qmd
+        - chapters/02_production_types.qmd
+        - chapters/03_order_strategies.qmd
+        - chapters/04_qcd_economics.qmd
+    - part: "第II部 ECM・設計開発"
+      chapters:
+        - chapters/05_product_development.qmd
+        - chapters/06_cad_plm.qmd
+        - chapters/07_bom_bop.qmd
+        - chapters/08_process_engineering.qmd
+        - chapters/09_engineering_change.qmd
+    - part: "第III部 SCM・生産管理"
+      chapters:
+        - chapters/10_demand_planning.qmd
+        - chapters/11_mrp.qmd
+        - chapters/12_procurement.qmd
+        - chapters/13_capacity_scheduling.qmd
+        - chapters/14_inventory_logistics.qmd
+    - part: "第IV部 製造現場・品質"
+      chapters:
+        - chapters/15_mes_execution.qmd
+        - chapters/16_quality.qmd
+        - chapters/17_maintenance_ot.qmd
+        - chapters/18_traceability_service.qmd
+    - part: "第V部 情報管理"
+      chapters:
+        - chapters/19_system_landscape.qmd
+        - chapters/20_master_transactions.qmd
+        - chapters/21_bom_structure.qmd
+        - chapters/22_digital_thread.qmd
+    - part: "第VI部 統合事例・改善"
+      chapters:
+        - chapters/23_integrated_case.qmd
+        - chapters/24_continuous_improvement.qmd
     - references.qmd
 format:
   html:
     toc: true
     theme: cosmo
+    css: styles.css
   pdf:
     pdf-engine: lualatex
     documentclass: scrreprt
     papersize: a5
     fontsize: 11pt
-    geometry: margin=17mm
-    CJKmainfont: "Noto Serif CJK JP"
+    geometry: margin=17mm,includefoot,footskip=8mm
     toc: true
+    include-in-header: japanese.tex

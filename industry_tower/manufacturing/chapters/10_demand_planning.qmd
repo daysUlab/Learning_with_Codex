@@ -16,4 +16,4 @@ ASCMのSCOR Digital Standardは上位にOrchestrate、次の階層にPlan、Orde
 
 ## 要点
 
-まずSの概念を自分の言葉で説明し、Aの具体例との関係を確かめる。数値・製品例は説明用の架空例。
+需要予測と受注を区別し、S&OPで販売と供給の計画を調整する。

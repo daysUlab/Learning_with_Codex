@@ -1,0 +1,64 @@
+# 全24章の必須知識：速読版 {.unnumbered}
+
+各章のSランクの要点。重要度は教材独自の学習順。
+
+## 第I部 製造業の全体像
+
+**[1. 製造業の価値の流れ](chapters/01_value_chain.qmd)** — ECMは製品と製造方法を定義し、SCMは供給網を管理する。BOMと工程情報が接点。
+
+**[2. 業種と生産方式の違い](chapters/02_production_types.qmd)** — 組立型とプロセス型では管理対象が異なる。生産方式には個別・ロット・連続などがある。
+
+**[3. 見込生産と受注生産](chapters/03_order_strategies.qmd)** — MTSは完成品を見込、ATOは注文後組立、MTOは注文後生産、ETOは注文後設計。
+
+**[4. QCDと製造業の収益](chapters/04_qcd_economics.qmd)** — 品質・コスト・納期を管理する。売上原価、固定費、変動費、在庫と利益の関係を理解する。
+
+## 第II部 ECM・設計開発
+
+**[5. 商品企画と製品開発](chapters/05_product_development.qmd)** — 顧客要求を測定できる仕様に変え、試作・評価・量産準備を進める。
+
+**[6. CAD・CAE・CAMとPLM](chapters/06_cad_plm.qmd)** — CADは形状、CAEは解析、CAMは加工準備、PDM/PLMは製品情報と変更を扱う。
+
+**[7. BOM・E-BOM・M-BOM・BOP](chapters/07_bom_bop.qmd)** — E-BOMは設計構成、M-BOMは製造構成、BOPは工程。数量は階層をたどって計算する。
+
+**[8. 生産技術・工程設計](chapters/08_process_engineering.qmd)** — 生産技術は設計を安全かつ安定して作れる工程、設備、作業手順に変える。
+
+**[9. 設計変更と構成管理](chapters/09_engineering_change.qmd)** — 設計変更は旧在庫、発注、工程、検査、出荷済み品にも影響。版と適用条件を区別する。
+
+## 第III部 SCM・生産管理
+
+**[10. 需要予測とS&OP](chapters/10_demand_planning.qmd)** — 需要予測と受注を区別し、S&OPで販売と供給の計画を調整する。
+
+**[11. MPS・MRPと資材所要量](chapters/11_mrp.qmd)** — MPSは時期別生産予定。MRPはBOM、在庫、入荷予定、リードタイムから資材手配を計算する。
+
+**[12. 調達・購買・仕入先管理](chapters/12_procurement.qmd)** — 調達は供給の確保、購買は取引。価格だけでなく品質、納期、継続性を評価する。
+
+**[13. 生産能力とスケジューリング](chapters/13_capacity_scheduling.qmd)** — 設備・人員の能力を確認し、ボトルネックを考慮して実行可能な日程を組む。
+
+**[14. 生産管理・在庫・物流](chapters/14_inventory_logistics.qmd)** — 原材料、仕掛品、完成品の在庫を区別し、欠品と過剰在庫の両方を管理する。
+
+## 第IV部 製造現場・品質
+
+**[15. 製造指図とMES・製造実績](chapters/15_mes_execution.qmd)** — 計画、製造指図、実績は別物。MESは現場の実行と記録を支援する。
+
+**[16. 品質管理・品質保証と改善](chapters/16_quality.qmd)** — 品質管理は測定と改善、品質保証は要求を満たす信頼を得る仕組み。検査だけでは品質は作れない。
+
+**[17. 設備保全・OEE・工場の制御](chapters/17_maintenance_ot.qmd)** — 設備保全は設備を安全に維持する。OEEは時間・性能・品質の損失を把握する指標。
+
+**[18. トレーサビリティと保守](chapters/18_traceability_service.qmd)** — ロットや個体の履歴を追跡し、不良の影響範囲や修理履歴を把握する。
+
+## 第V部 情報管理
+
+**[19. 製造業の情報システム全体像](chapters/19_system_landscape.qmd)** — PLMは製品定義、ERPは経営・取引、MESは現場実行などを担う。機能は重複する。
+
+**[20. マスタ・取引・実績の違い](chapters/20_master_transactions.qmd)** — マスタは基準、取引は業務処理、イベントは出来事。版・単位・工場・日時も重要。
+
+**[21. BOMの構造と履歴](chapters/21_bom_structure.qmd)** — 親子関係と数量を保持すれば表からBOM階層をたどれる。情報を捨てることが問題。
+
+**[22. デジタルスレッドと部門間の情報連携](chapters/22_digital_thread.qmd)** — 設計から保守まで情報を関係づける。単一システムに集めることと同義ではない。
+
+## 第VI部 統合事例・改善
+
+**[23. 統合事例：設計変更・欠品・品質不良](chapters/23_integrated_case.qmd)** — 設計変更・欠品・品質不良は部門横断で解決する。旧品の使用可否や影響範囲を確認する。
+
+**[24. 経営課題・KPI・継続的改善](chapters/24_continuous_improvement.qmd)** — KPIの定義と条件を揃え、局所最適ではなく全体の成果を評価して改善する。
+
