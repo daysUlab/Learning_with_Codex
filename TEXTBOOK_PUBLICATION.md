@@ -213,3 +213,10 @@ gh workflow run build_qft_book.yml --ref main -f force_rebuild=true
 - 公開キー `lean_formal`、入力 `logic_tower/07_lean_and_formal_mathematics/`、個別 `lean-formal-mathematics-book.yml`、artifact `lean-formal-mathematics-book`、共通job `lean_formal / build`。
 - 公開先 `/lean-formal-mathematics/` と `/lean-formal-mathematics/lean-formal-mathematics.pdf`、カタログ `textbook_portal/catalog/10-lean-formal.json`。既存9冊のキー・パス・入力ハッシュを維持する。
 - 本体PR #184の最新headの公開候補CI、生成物の実物確認を終え、merge commitで本体をmainに統合した後にのみ登録PRをマージする。登録のCI成功を本体の品質検査に代用しない。個別workflowは本体と同一内容とする。本体統合後、共通軽量検査登録の反映と暫定専用source workflowの整理を確認する。
+
+
+## 第11冊：製造業の業務・システム・データの登録
+
+- 公開キー `manufacturing`、入力 `industry_tower/manufacturing/`、個別 `manufacturing-book.yml`、artifact `manufacturing-book`、共通job `manufacturing / build`。
+- 公開先 `/manufacturing/` と `/manufacturing/manufacturing.pdf`、カタログ `textbook_portal/catalog/11-manufacturing.json`。既存10冊のキー・パス・入力ハッシュを変更しない。
+- 本体PR #189の最新候補CI・生成物検査を確認し、merge commitで本体をmainへ統合した後にのみ本登録PRをマージする。登録のCI成功を本体の品質検査に代用しない。個別workflowは本体側の `manufacturing-book.yml` と同一内容を維持する。
