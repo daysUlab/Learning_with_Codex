@@ -1,0 +1,58 @@
+project:
+  type: book
+  output-dir: _book
+lang: ja
+book:
+  title: "ZFCから学ぶ数論的テンソル幾何学"
+  subtitle: "集合論と高校数学から、配置テンソル・積公式・形式検証の現在地まで"
+  author: "Learning with Codex"
+  output-file: arithmetic-tensor-geometry
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部：ZFC集合論と数の体系"
+      chapters:
+        - chapters/01_zfc_foundations.qmd
+        - chapters/02_numbers_and_product_formula.qmd
+        - chapters/03_completions_and_ac.qmd
+    - part: "第II部：テンソル空間と計算のコスト"
+      chapters:
+        - chapters/04_vector_spaces_and_rank.qmd
+        - chapters/05_tensor_products.qmd
+        - chapters/06_restriction_semiring.qmd
+    - part: "第III部：シュトラッセンの漸近スペクトル"
+      chapters:
+        - chapters/07_matrix_multiplication.qmd
+        - chapters/08_asymptotic_spectrum.qmd
+    - part: "第IV部：配置テンソルと幾何学的公理"
+      chapters:
+        - chapters/09_placed_tensors.qmd
+        - chapters/10_geometric_axioms.qmd
+        - chapters/11_sum_law_and_preflats.qmd
+    - part: "第V部：数論的テンソル幾何学（検証中の核心）"
+      chapters:
+        - chapters/12_two_error_preorder.qmd
+        - chapters/13_arithmetic_monotonicity.qmd
+        - chapters/14_ultralimits_and_spectral_geometry.qmd
+    - part: "第VI部：応用見取り図と形式検証"
+      chapters:
+        - chapters/15_number_theory_claims.qmd
+        - chapters/16_lean4_and_specification_gap.qmd
+    - part: "付録"
+      chapters:
+        - chapters/90_appendix_python_checks.qmd
+        - chapters/91_appendix_dependency_map.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
