@@ -1,0 +1,35 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render:
+    - python3 scripts/generate_figure.py
+lang: ja
+book:
+  title: "ZFCから学ぶ数論的テンソル幾何学"
+  subtitle: "集合論と高校数学から、配置テンソル・積公式・形式検証の現在地まで"
+  author: "Learning with Codex"
+  output-file: arithmetic-tensor-geometry
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "第I部：ZFC集合論と数の体系"
+      chapters:
+        - chapters/01_zfc_foundations.qmd
+        - chapters/02_numbers_and_product_formula.qmd
+        - chapters/03_completions_and_ac.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: responsive.css
+    html-math-method: mathjax
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrreprt
+    papersize: a5
+    fontsize: 11pt
+    geometry: margin=17mm,includefoot,footskip=8mm
+    toc: true
+    include-in-header: japanese.tex
