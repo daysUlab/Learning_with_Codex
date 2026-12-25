@@ -34,12 +34,14 @@ BOOKS = {
                     (("lean-formal-mathematics-book", "lean-formal-mathematics", "lean-formal-mathematics.pdf"),)),
     "manufacturing": ("industry_tower/manufacturing", "manufacturing-book.yml",
                     (("manufacturing-book", "manufacturing", "manufacturing.pdf"),)),
+    "atg": ("math_tower/81_arithmetic_tensor_geometry", "atg-book.yml",
+            (("atg-book", "atg", "arithmetic-tensor-geometry.pdf"),)),
 }
 # 切替前に全5冊の公開・版確認まで成功したrun。期限切れなら通常ビルドへ。
 SEED_RUN = "46251738352"
 SEED_SHA = "15340d3a2f074d1b345616120ae27360fb60a800"
 RESERVED = ("qft", "logic", "cosmic", "cosmic-physics", "neutrino", "decision", "database-theory", "culture", "conversation", "lean-formal-mathematics",
-            "manufacturing", "textbook-version.txt", "textbook-versions.json")
+            "manufacturing", "atg", "textbook-version.txt", "textbook-versions.json")
 
 SCHEMA = 2
 MANAGEMENT_FILES = {'README.md', 'SPEC.md', 'PROGRESS.md', 'REVIEW.md', 'DESIGN.md', 'PLAN.md', 'PUBLICATION.md'}
@@ -118,7 +120,7 @@ def choose(key, candidate, force=False):
 RECOVERY_RUN = "46254819143"
 JOB_NAMES = {"qft":"build / build", "logic":"logic / build",
              "cosmic":"cosmic / render", "cosmic_physics":"cosmic_physics / render", "neutrino":"neutrino / build",
-             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build", "lean_formal":"lean_formal / build", "manufacturing":"manufacturing / build"}
+             "decision":"decision / build", "database":"database / build", "culture":"culture / build", "conversation":"conversation / build", "lean_formal":"lean_formal / build", "manufacturing":"manufacturing / build", "atg":"atg / build"}
 
 def trusted_run(run, sha):
     source=run.get("head_sha","")

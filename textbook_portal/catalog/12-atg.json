@@ -1,0 +1,21 @@
+{
+  "id": "atg",
+  "group": "atg",
+  "category": "数学",
+  "series": "ZFCから学ぶ数論的テンソル幾何学",
+  "title": "ZFCから学ぶ数論的テンソル幾何学",
+  "subtitle": "集合論と高校数学から、配置テンソル・積公式・形式検証の現在地まで",
+  "description": "高校数学の10題材とZFC集合論の公理から出発し、数体系・p進絶対値と積公式・完備化と選択公理を経て、数論的テンソル幾何学の骨格と現在地を辿る教科書。",
+  "level": "高校数学〜大学初年次",
+  "status": "初稿（第I部）",
+  "topics": [
+    "ZFC集合論",
+    "p進絶対値・積公式",
+    "配置テンソル",
+    "選択公理・超フィルター"
+  ],
+  "html": "atg/",
+  "pdf": "atg/arithmetic-tensor-geometry.pdf",
+  "motif": "集・積・幾",
+  "color": "blue"
+}
