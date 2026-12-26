@@ -25,6 +25,7 @@ book:
     - part: "第III部：配置テンソルと幾何学的公理"
       chapters:
         - chapters/07_configuration_tensors.qmd
+        - chapters/08_geometric_axioms_and_flatness.qmd
 format:
   html:
     theme:
