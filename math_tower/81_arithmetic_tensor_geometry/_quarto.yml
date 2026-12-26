@@ -26,6 +26,7 @@ book:
       chapters:
         - chapters/07_configuration_tensors.qmd
         - chapters/08_geometric_axioms_and_flatness.qmd
+        - chapters/09_formal_verification_and_spec_gaps.qmd
 format:
   html:
     theme:
