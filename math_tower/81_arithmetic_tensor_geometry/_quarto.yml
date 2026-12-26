@@ -20,6 +20,7 @@ book:
     - part: "第II部：線形代数・テンソル積と行列積の複雑さ"
       chapters:
         - chapters/04_vector_spaces_and_tensors.qmd
+        - chapters/05_matrix_multiplication_tensor.qmd
 format:
   html:
     theme:
