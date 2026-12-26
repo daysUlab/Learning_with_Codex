@@ -11,7 +11,17 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def check_required_files() -> None:
-    required = ["_quarto.yml", "DESIGN.md", "index.qmd"]
+    required = [
+        "_quarto.yml",
+        "DESIGN.md",
+        "index.qmd",
+        "chapters/01_zfc_foundations.qmd",
+        "chapters/02_numbers_and_product_formula.qmd",
+        "chapters/03_completions_and_ac.qmd",
+        "chapters/04_vector_spaces_and_tensors.qmd",
+        "chapters/05_matrix_multiplication_tensor.qmd",
+        "chapters/06_restriction_and_asymptotic_spectrum.qmd",
+    ]
     for rel in required:
         path = ROOT / rel
         assert path.exists(), f"Missing required file: {rel}"
@@ -44,6 +54,38 @@ def check_matrix_multiplication_tensor_identity() -> None:
                             assert edge_tensor == mm_tensor
 
 
+def check_strassen_2x2() -> None:
+    # 第5章: シュトラッセンの7積による 2x2 行列積の厳密一致を検算
+    cases = [
+        (((1, 2), (3, 4)), ((5, 6), (7, 8))),
+        (((-3, 7), (2, -5)), ((4, -1), (-6, 9))),
+        (
+            ((Fraction(1, 2), Fraction(-3, 5)), (Fraction(7, 3), Fraction(2, 11))),
+            ((Fraction(-5, 7), Fraction(4, 9)), (Fraction(11, 2), Fraction(-1, 3))),
+        ),
+    ]
+    for ((a11, a12), (a21, a22)), ((b11, b12), (b21, b22)) in cases:
+        m1 = (a11 + a22) * (b11 + b22)
+        m2 = (a21 + a22) * b11
+        m3 = a11 * (b12 - b22)
+        m4 = a22 * (b21 - b11)
+        m5 = (a11 + a12) * b22
+        m6 = (a21 - a11) * (b11 + b12)
+        m7 = (a12 - a22) * (b21 + b22)
+
+        c11 = m1 + m4 - m5 + m7
+        c12 = m3 + m5
+        c21 = m2 + m4
+        c22 = m1 - m2 + m3 + m6
+
+        assert c11 == a11 * b11 + a12 * b21
+        assert c12 == a11 * b12 + a12 * b22
+        assert c21 == a21 * b11 + a22 * b21
+        assert c22 == a21 * b12 + a22 * b22
+
+    assert math.log2(7) < 2.81
+
+
 def p_adic_abs(x: Fraction, p: int) -> Fraction:
     assert x != 0
     num, den = abs(x.numerator), abs(x.denominator)
@@ -68,6 +110,7 @@ def main() -> None:
     check_required_files()
     check_triangle_costs()
     check_matrix_multiplication_tensor_identity()
+    check_strassen_2x2()
     check_product_formula()
     print("All lightweight checks passed for 81_arithmetic_tensor_geometry.")
 

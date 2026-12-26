@@ -17,6 +17,11 @@ book:
         - chapters/01_zfc_foundations.qmd
         - chapters/02_numbers_and_product_formula.qmd
         - chapters/03_completions_and_ac.qmd
+    - part: "第II部：線形代数・テンソル積と行列積の複雑さ"
+      chapters:
+        - chapters/04_vector_spaces_and_tensors.qmd
+        - chapters/05_matrix_multiplication_tensor.qmd
+        - chapters/06_restriction_and_asymptotic_spectrum.qmd
 format:
   html:
     theme:

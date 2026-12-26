@@ -1,0 +1,157 @@
+# 制限・退化とシュトラッセンの漸近スペクトル {#sec-restriction-and-asymptotic-spectrum}
+
+## ランクという「1つの数値」を超えて
+
+第5章では、行列の掛け算の計算複雑さをテンソルランク $R(\langle m, n, p \rangle)$ と境界ランク $\underline{R}(\langle m, n, p \rangle)$ によって捉えました。しかし、テンソルランクは直和に対して必ずしも加法的ではなく（シトフによる反例が存在します）、またテンソル積に対しても乗法的ではありません。そのため、$R(T)$ という単一の数値だけを見ていても、巨大なテンソル積 $T^{\otimes N}$ の振る舞い（漸近的な計算量）を見通すことは困難です。
+
+1988年、シュトラッセンは発想を根本から転換しました。テンソルに最初から数値を割り当てるのではなく、まず **テンソル同士のあいだに「どちらがどちらを計算できるか」という前順序（制限）** を入れ、その前順序と整合するすべての「測り方（スペクトル点）」の全体から漸近的な複雑さを完全に決定する理論——**漸近スペクトル理論**（theory of asymptotic spectra）——を構築したのです。
+
+この章は第II部の締めくくりであり、第III部で学ぶ「配置テンソル」と「数論的テンソル幾何学の公理系」へ直接つながる土台となります。
+
+---
+
+## テンソルの制限と可換半環
+
+### 定義（制限）
+
+体 $K$ 上の2つの3階テンソル $S \in U_1 \otimes U_2 \otimes U_3$ と $T \in V_1 \otimes V_2 \otimes V_3$ を考えます。線形写像の組
+
+$$
+\alpha : V_1 \to U_1, \quad \beta : V_2 \to U_2, \quad \gamma : V_3 \to U_3
+$$
+
+が存在して、
+
+$$
+(\alpha \otimes \beta \otimes \gamma)(T) = S
+$$
+
+を満たすとき、$S$ は $T$ の **制限**（restriction）であるといい、$S \le T$ と書きます。
+
+双線形写像の言葉でいえば、$S \le T$ とは「入力に線形前処理（$\alpha, \beta$）を施して $T$ を1回計算し、出力に線形後処理（$\gamma$）を施せば $S$ が計算できる」ことを意味します。
+
+### ランクと部分ランクの順序による特徴づけ
+
+$r$ 次単位テンソル $\langle r \rangle := \sum_{i=1}^r e_i \otimes e_i \otimes e_i \in K^r \otimes K^r \otimes K^r$ を用いると、テンソルランク $R(T)$ は制限だけで次のように書き換えられます。
+
+**命題 6.1（ランクの制限による特徴づけ）**
+任意の3階テンソル $T$ に対して、
+
+$$
+R(T) = \min \bigl\{ r \in \mathbb{Z}_{\ge 0} \;\big|\; T \le \langle r \rangle \bigr\}.
+$$
+
+また、不等号の向きを逆にした量
+
+$$
+Q(T) := \max \bigl\{ r \in \mathbb{Z}_{\ge 0} \;\big|\; \langle r \rangle \le T \bigr\}
+$$
+
+を $T$ の **部分ランク**（subrank）といいます。直観的には、$R(T)$ は「$T$ を実装するのに必要な最小の独立スカラー乗算の個数」、$Q(T)$ は「$T$ の中から線形変換だけで取り出せる最大の独立スカラー乗算の個数」です。
+
+### 直和とテンソル積が作る可換半環
+
+2つのテンソル $S, T$ に対し、直和 $S \oplus T$ とテンソル積（クロネッカー積）$S \otimes T$ を考えることができます。同型なテンソルを同一視すると、3階テンソル全体 $\mathcal{T}_K$ は以下の性質を満たす **前順序付き可換半環**（preordered commutative semiring）をなします。
+
+1. $(\mathcal{T}_K, \oplus, 0)$ と $(\mathcal{T}_K, \otimes, \langle 1 \rangle)$ は可換モノイドであり、分配法則 $(S \oplus T) \otimes U \cong (S \otimes U) \oplus (T \otimes U)$ が成り立つ。
+2. 自然数 $n \in \mathbb{Z}_{\ge 0}$ は単位テンソル $\langle n \rangle$ として埋め込まれ、$\langle m \rangle \oplus \langle n \rangle \cong \langle m + n \rangle$、$\langle m \rangle \otimes \langle n \rangle \cong \langle mn \rangle$ を満たす。
+3. 制限 $\le$ は反射律・推移律を満たし、直和とテンソル積と整合する（$S \le S',\; T \le T' \implies S \oplus T \le S' \oplus T',\; S \otimes T \le S' \otimes T'$）。
+
+---
+
+## 漸近制限・漸近ランク・漸近部分ランク
+
+行列積指数 $\omega$ のように、巨大なテンソル積 $T^{\otimes N}$ の振る舞いを捉えるため、制限を「漸近化」します。
+
+### 定義（漸近制限）
+
+2つのテンソル $S, T \in \mathcal{T}_K$ に対し、非負整数列 $f(N)$ が存在して $\lim_{N \to \infty} f(N)^{1/N} = 1$（すなわち劣指数関数的成長）を満たし、すべての十分大きい $N$ について
+
+$$
+S^{\otimes N} \le \langle f(N) \rangle \otimes T^{\otimes N}
+$$
+
+が成り立つとき、$S \lesssim T$ と書き、$S$ は $T$ に **漸近制限**（asymptotic restriction）されるといいます。
+
+### 定義（漸近ランクと漸近部分ランク）
+
+任意のテンソル $T \in \mathcal{T}_K$ に対して、
+
+$$
+\underset{\sim}{R}(T) := \lim_{N \to \infty} R(T^{\otimes N})^{1/N}, \qquad
+\underset{\sim}{Q}(T) := \lim_{N \to \infty} Q(T^{\otimes N})^{1/N}
+$$
+
+をそれぞれ $T$ の **漸近ランク**（asymptotic rank）および **漸近部分ランク**（asymptotic subrank）といいます。
+
+第5章の行列積指数 $\omega$ は、漸近ランクを用いると次の簡潔な等式で書けます。
+
+$$
+\underset{\sim}{R}(\langle 2, 2, 2 \rangle) = 2^{\omega}.
+$$
+
+また、第5章のビニーの定理（定理 5.4）は、退化（境界ランク）による順序 $S \trianglelefteq T$ が漸近制限 $S \lesssim T$ を導くこと（すなわち「退化は漸近的には制限に吸収される」こと）の系として理解できます。
+
+---
+
+## シュトラッセンの漸近スペクトル定理
+
+### 定義（漸近スペクトル）
+
+前順序付き可換半環 $(S, +, \cdot, \le)$（ただし $0, 1$ を持ち、自然数の埋め込みと整合し、Strassen のアルキメデス的条件を満たすもの）に対し、写像 $\phi : S \to \mathbb{R}_{\ge 0}$ が以下の4条件を満たすとき、$\phi$ を **スペクトル点**（spectral point / 単調半環準同型）といいます。
+
+1. $\phi(a + b) = \phi(a) + \phi(b)$（加法性）
+2. $\phi(a \cdot b) = \phi(a) \cdot \phi(b)$（乗法性）
+3. $\phi(1) = 1$（正規化）
+4. $a \le b \implies \phi(a) \le \phi(b)$（単調性）
+
+スペクトル点全体の集合を $\Delta(S, \le)$ と書き、$(S, \le)$ の **漸近スペクトル**（asymptotic spectrum）と呼びます。$\Delta(S, \le)$ には各点収束位相を入れることで、コンパクト・ハウスドルフ空間になります。
+
+### 定理 6.2（シュトラッセンの双対性定理、1988）
+
+Strassen の条件を満たす任意の前順序付き可換半環 $(S, \le)$ と任意の元 $a, b \in S$ に対して、以下は同値である。
+
+$$
+a \lesssim b \iff \text{すべての } \phi \in \Delta(S, \le) \text{ に対して } \phi(a) \le \phi(b).
+$$
+
+::: {.callout-note}
+## 証明に潜む選択公理（ツォルンの補題）
+定理 6.2 の証明は、実代数幾何学におけるカディソン–デュボワ（Kadison–Dubois）の表現定理や、ハーン–バナッハ型の分離定理（あるいは極大イデアルの存在）に帰着されます。その核心では、第3章で学んだ **選択公理（ツォルンの補題 / 超フィルター補題）** が本質的に使われています。
+:::
+
+### 漸近ランクと漸近部分ランクのスペクトル表示
+
+定理 6.2 を $a = T,\; b = \langle r \rangle$（およびその逆）に適用すると、ただちに次の驚くべき公式が得られます。
+
+**系 6.3（漸近ランクと漸近部分ランクの双対表示）**
+任意の3階テンソル $T \in \mathcal{T}_K$ に対して、
+
+$$
+\underset{\sim}{R}(T) = \max_{\phi \in \Delta(\mathcal{T}_K)} \phi(T), \qquad
+\underset{\sim}{Q}(T) = \min_{\phi \in \Delta(\mathcal{T}_K)} \phi(T).
+$$
+
+特に、行列積指数 $\omega$ については
+
+$$
+2^\omega = \max_{\phi \in \Delta(\mathcal{T}_K)} \phi(\langle 2, 2, 2 \rangle)
+$$
+
+が成り立ちます。つまり、**「$\omega = 2$ であるか？」という問いは、「すべてのスペクトル点 $\phi \in \Delta(\mathcal{T}_K)$ に対して $\phi(\langle 2, 2, 2 \rangle) = 4$ が成り立つか？」という、コンパクト空間上の関数の最大値問題** に完全に書き換えられたのです。
+
+---
+
+## 第III部への橋渡し
+
+第II部で確立したシュトラッセンの漸近スペクトル理論は、「テンソルの計算複雑さ」を「半環のスペクトル空間上の関数」として幾何学化しました。
+
+次の第III部では、この枠組みを数論の対象へと持ち上げる第一歩として、**配置テンソル**（configuration tensor）と **4つの幾何学的公理** を導入し、第I部の「数と積公式」がテンソルの幾何学とどのように交差するのかを具体的に見ていきます。
+
+---
+
+## 演習問題
+
+1. **制限の推移性**：$R \le S$ かつ $S \le T$ ならば $R \le T$ であることを、線形写像の合成を用いて証明せよ。
+2. **スペクトル点による下界**：$\phi \in \Delta(\mathcal{T}_K)$ がスペクトル点であるとき、任意のテンソル $T$ について $\phi(T) \le R(T)$ が成り立つことを、命題 6.1 とスペクトル点の4条件のみから示せ。
+3. **行列積指数と漸近ランク**：$\underset{\sim}{R}(\langle 2, 2, 2 \rangle) = 2^\omega$ が成り立つことを、命題 5.3（$\langle 2, 2, 2 \rangle^{\otimes N} \cong \langle 2^N, 2^N, 2^N \rangle$）と $\omega$ の定義から導け。
