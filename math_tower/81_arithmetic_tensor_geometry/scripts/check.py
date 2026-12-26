@@ -21,6 +21,9 @@ def check_required_files() -> None:
         "chapters/04_vector_spaces_and_tensors.qmd",
         "chapters/05_matrix_multiplication_tensor.qmd",
         "chapters/06_restriction_and_asymptotic_spectrum.qmd",
+        "chapters/07_configuration_tensors.qmd",
+        "chapters/08_geometric_axioms_and_flatness.qmd",
+        "chapters/09_formal_verification_and_spec_gaps.qmd",
     ]
     for rel in required:
         path = ROOT / rel
@@ -86,6 +89,18 @@ def check_strassen_2x2() -> None:
     assert math.log2(7) < 2.81
 
 
+def check_quantum_functional_weights() -> None:
+    # 第8章: 確率重み θ = (θ1, θ2, θ3) に対する辺指数和 = 2 を検算
+    weights = [
+        (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3)),
+        (Fraction(1, 2), Fraction(1, 2), Fraction(0, 1)),
+        (Fraction(1, 6), Fraction(1, 3), Fraction(1, 2)),
+    ]
+    for t1, t2, t3 in weights:
+        assert t1 + t2 + t3 == Fraction(1, 1)
+        assert (t1 + t2) + (t2 + t3) + (t3 + t1) == Fraction(2, 1)
+
+
 def p_adic_abs(x: Fraction, p: int) -> Fraction:
     assert x != 0
     num, den = abs(x.numerator), abs(x.denominator)
@@ -111,6 +126,7 @@ def main() -> None:
     check_triangle_costs()
     check_matrix_multiplication_tensor_identity()
     check_strassen_2x2()
+    check_quantum_functional_weights()
     check_product_formula()
     print("All lightweight checks passed for 81_arithmetic_tensor_geometry.")
 

@@ -22,6 +22,11 @@ book:
         - chapters/04_vector_spaces_and_tensors.qmd
         - chapters/05_matrix_multiplication_tensor.qmd
         - chapters/06_restriction_and_asymptotic_spectrum.qmd
+    - part: "第III部：配置テンソルと幾何学的公理"
+      chapters:
+        - chapters/07_configuration_tensors.qmd
+        - chapters/08_geometric_axioms_and_flatness.qmd
+        - chapters/09_formal_verification_and_spec_gaps.qmd
 format:
   html:
     theme:
