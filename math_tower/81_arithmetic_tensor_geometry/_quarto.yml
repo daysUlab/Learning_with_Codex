@@ -27,6 +27,11 @@ book:
         - chapters/07_configuration_tensors.qmd
         - chapters/08_geometric_axioms_and_flatness.qmd
         - chapters/09_formal_verification_and_spec_gaps.qmd
+    - part: "第IV部：検証中・仮説領域と反例分析"
+      chapters:
+        - chapters/10_two_error_poset_and_monotonicity.qmd
+        - chapters/11_liouville_bounds_and_crofton_counterexamples.qmd
+        - chapters/12_number_theory_claims_and_open_map.qmd
 format:
   html:
     theme:

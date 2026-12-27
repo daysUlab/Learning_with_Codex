@@ -24,6 +24,9 @@ def check_required_files() -> None:
         "chapters/07_configuration_tensors.qmd",
         "chapters/08_geometric_axioms_and_flatness.qmd",
         "chapters/09_formal_verification_and_spec_gaps.qmd",
+        "chapters/10_two_error_poset_and_monotonicity.qmd",
+        "chapters/11_liouville_bounds_and_crofton_counterexamples.qmd",
+        "chapters/12_number_theory_claims_and_open_map.qmd",
     ]
     for rel in required:
         path = ROOT / rel
@@ -101,6 +104,31 @@ def check_quantum_functional_weights() -> None:
         assert (t1 + t2) + (t2 + t3) + (t3 + t1) == Fraction(2, 1)
 
 
+def rational_height(x: Fraction) -> int:
+    return max(abs(x.numerator), x.denominator)
+
+
+def check_height_and_diophantine_examples() -> None:
+    # 第10章: 高さ関数の乗法的不等式 H(xy) <= H(x)H(y)
+    x1, y1 = Fraction(2, 3), Fraction(5, 7)
+    assert rational_height(x1 * y1) == rational_height(x1) * rational_height(y1)
+    x2, y2 = Fraction(2, 3), Fraction(3, 4)
+    assert rational_height(x2 * y2) < rational_height(x2) * rational_height(y2)
+
+    # 第11章: sqrt(2) の連分数近似とペル方程式 |p^2 - 2q^2| = 1
+    convergents = [(3, 2), (7, 5), (17, 12), (41, 29)]
+    for p, q in convergents:
+        assert abs(p * p - 2 * q * q) == 1
+        err = abs(math.sqrt(2.0) - p / q)
+        assert err > 1.0 / (3.0 * q * q)
+
+    # 第12章: abcトリプルの品質 q(a, b, c) > 1 の検算
+    q_1_8_9 = math.log(9) / math.log(6)
+    q_5_27_32 = math.log(32) / math.log(30)
+    assert q_1_8_9 > 1.22
+    assert q_5_27_32 > 1.01
+
+
 def p_adic_abs(x: Fraction, p: int) -> Fraction:
     assert x != 0
     num, den = abs(x.numerator), abs(x.denominator)
@@ -127,6 +155,7 @@ def main() -> None:
     check_matrix_multiplication_tensor_identity()
     check_strassen_2x2()
     check_quantum_functional_weights()
+    check_height_and_diophantine_examples()
     check_product_formula()
     print("All lightweight checks passed for 81_arithmetic_tensor_geometry.")
 
