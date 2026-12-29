@@ -590,3 +590,145 @@ for y,lab in [(2.8,"Standard sizes"),(1.1,"Nonstandard model")]:
 ax.scatter(9,1.1,s=100,color="#b91c1c",zorder=3);ax.text(9,.75,"H",ha="center")
 ax.text(9,1.55,"counterexample",ha="center",fontsize=9)
 fig.savefig(out/"supp1_nonstandard.png",dpi=220);plt.close(fig)
+
+# 第VI部（第19〜22章）：巨大基数・決定性・定常タワー・標準モデル N
+# 1. 第19章：可測基数の初等埋め込み j: V -> M と臨界点 kappa
+fig,ax=plt.subplots(figsize=(5.5,3.2),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,6));ax.axis("off")
+ax.add_patch(Polygon([(2.5,.4),(0.6,5.5),(4.4,5.5)],fc="#e0eaf7",ec="#2166ac",lw=1.5))
+ax.add_patch(Polygon([(7.5,.4),(5.8,5.5),(9.2,5.5)],fc="#e2f2ed",ec="#16857c",lw=1.5))
+ax.text(2.5,5.75,"Universe V",ha="center",fontsize=11,color="#2166ac",weight="bold")
+ax.text(7.5,5.75,"Inner model M",ha="center",fontsize=11,color="#16857c",weight="bold")
+ax.plot([2.5,2.5],[.4,5.5],color="#2166ac",lw=1.2)
+ax.plot([7.5,7.5],[.4,5.5],color="#16857c",lw=1.2)
+for y,lab in [(1.4,r"$\alpha < \kappa$"),(2.7,r"$\kappa$")]:
+    ax.scatter(2.5,y,s=45,color="#2166ac",zorder=4)
+    ax.text(2.25,y,lab,ha="right",va="center",fontsize=10)
+ax.scatter(7.5,1.4,s=45,color="#16857c",zorder=4)
+ax.text(7.75,1.4,r"$j(\alpha)=\alpha$",ha="left",va="center",fontsize=10)
+ax.scatter(7.5,2.7,s=35,color="#64748b",zorder=4)
+ax.text(7.75,2.7,r"$\kappa$",ha="left",va="center",fontsize=9,color="#475569")
+ax.scatter(7.5,3.5,s=40,color="#d97706",zorder=4)
+ax.text(7.75,3.5,r"$\pi([\mathrm{id}]_U)$",ha="left",va="center",fontsize=9,color="#b45309")
+ax.scatter(7.5,4.45,s=55,color="#b91c1c",zorder=4)
+ax.text(7.75,4.45,r"$j(\kappa) > \kappa$",ha="left",va="center",fontsize=10,color="#b91c1c",weight="bold")
+ax.annotate("",xy=(7.3,1.4),xytext=(2.7,1.4),arrowprops=dict(arrowstyle="->",color="#64748b",lw=1.5))
+ax.text(5.0,1.62,"fixed",ha="center",fontsize=9,color="#475569")
+ax.annotate("",xy=(7.3,4.4),xytext=(2.7,2.75),arrowprops=dict(arrowstyle="->",color="#b91c1c",lw=2))
+ax.text(5.0,4.1,r"$j$ (critical point $\kappa$)",ha="center",fontsize=9.5,color="#b91c1c")
+fig.savefig(out/"part6_measurable_embedding.png",dpi=220);plt.close(fig)
+
+# 2. 第19章：巨大基数の階段と内部モデルの限界
+fig,ax=plt.subplots(figsize=(5.5,3.3),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.5));ax.axis("off")
+levels=[(1.2,"Measurable cardinal","#e0eaf7","#2166ac"),(2.3,"Woodin cardinal","#e0eaf7","#2166ac"),(3.4,"Supercompact cardinal","#e2f2ed","#16857c"),(4.5,"Extendible cardinal","#e2f2ed","#16857c")]
+for y,lab,fc,ec in levels:
+    ax.text(3.2,y,lab,ha="center",va="center",fontsize=10,bbox=dict(boxstyle="round,pad=.38",fc=fc,ec=ec,lw=1.3))
+for y1,y2 in [(1.52,1.98),(2.62,3.08),(3.72,4.18)]:
+    ax.annotate("",xy=(3.2,y2),xytext=(3.2,y1),arrowprops=dict(arrowstyle="->",color="#64748b",lw=1.5))
+ax.plot([5.8,9.5],[.85,.85],color="#b91c1c",ls="--",lw=1.5)
+ax.text(7.65,.72,"L stops below Measurable (Scott)",ha="center",va="top",fontsize=8.5,color="#b91c1c")
+ax.plot([5.8,9.5],[3.05,3.05],color="#b45309",ls="--",lw=1.5)
+ax.text(7.65,2.92,"Ultimate-L stops below Supercompact\n(Ch. 22, Poveda)",ha="center",va="top",fontsize=8.3,color="#b45309")
+ax.text(3.2,5.2,"Stronger embeddings",ha="center",fontsize=9.5,color="#334155")
+fig.savefig(out/"part6_large_cardinals_ladder.png",dpi=220);plt.close(fig)
+
+# 3. 第20章：無限二人ゲームのゲーム木と必勝戦略
+fig,ax=plt.subplots(figsize=(5.5,3.2),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.2));ax.axis("off")
+ax.text(1.1,4.4,"I chooses a0",ha="center",fontsize=9,color="#2166ac")
+ax.text(1.1,3.0,"II chooses a1",ha="center",fontsize=9,color="#16857c")
+ax.text(1.1,1.6,"I chooses a2",ha="center",fontsize=9,color="#2166ac")
+root_pt=(5.5,4.7)
+l1=[(3.3,3.5),(5.5,3.5),(7.7,3.5)]
+l2=[(2.6,2.2),(4.0,2.2),(4.9,2.2),(6.1,2.2),(7.1,2.2),(8.4,2.2)]
+l3=[(4.6,0.9),(5.3,0.9),(6.0,0.9),(6.6,0.9)]
+for p in l1:
+    ax.plot([root_pt[0],p[0]],[root_pt[1],p[1]],color="#94a3b8",lw=1.3)
+for idx,p in enumerate(l1):
+    for q in l2[2*idx:2*idx+2]:
+        ax.plot([p[0],q[0]],[p[1],q[1]],color="#94a3b8",lw=1.3)
+for q,r in [(l2[2],l3[0]),(l2[2],l3[1]),(l2[3],l3[2]),(l2[3],l3[3])]:
+    ax.plot([q[0],r[0]],[q[1],r[1]],color="#94a3b8",lw=1.3)
+# Winning strategy path highlight
+ax.annotate("",xy=l1[1],xytext=root_pt,arrowprops=dict(arrowstyle="->",color="#2166ac",lw=2.3))
+ax.annotate("",xy=l2[2],xytext=l1[1],arrowprops=dict(arrowstyle="->",color="#16857c",lw=2.0))
+ax.annotate("",xy=l2[3],xytext=l1[1],arrowprops=dict(arrowstyle="->",color="#16857c",lw=2.0))
+ax.annotate("",xy=l3[1],xytext=l2[2],arrowprops=dict(arrowstyle="->",color="#2166ac",lw=2.3))
+ax.annotate("",xy=l3[2],xytext=l2[3],arrowprops=dict(arrowstyle="->",color="#2166ac",lw=2.3))
+for pt in [root_pt]+l1+l2+l3:
+    ax.scatter(pt[0],pt[1],s=35,color="#334155",zorder=4)
+ax.text(5.5,.3,r"Infinite play $x = (a_0, a_1, a_2, \dots) \in A \Rightarrow$ Player I wins",ha="center",fontsize=9.5,bbox=dict(boxstyle="round,pad=.3",fc="#e0eaf7",ec="#2166ac"))
+fig.savefig(out/"part6_infinite_game.png",dpi=220);plt.close(fig)
+
+# 4. 第20章：L \subseteq L(R) \subseteq V とジェネリック絶対性
+fig,ax=plt.subplots(figsize=(5.5,3.2),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.5));ax.axis("off")
+ax.add_patch(Polygon([(2.6,.4),(0.5,5.0),(4.7,5.0)],fc="#e0eaf7",ec="#2166ac",lw=1.4))
+ax.add_patch(Polygon([(2.6,.4),(1.35,4.8),(3.85,4.8)],fc="#e2f2ed",ec="#16857c",lw=1.4))
+ax.add_patch(Polygon([(2.6,.4),(1.95,3.1),(3.25,3.1)],fc="#fef3c7",ec="#b45309",lw=1.2))
+ax.text(2.6,5.22,"V (ZFC + Woodin cardinals)",ha="center",fontsize=9.5,color="#2166ac",weight="bold")
+ax.text(2.6,4.05,r"$L(\mathbb{R})$"+"\n(AD)",ha="center",fontsize=9.5,color="#16857c",weight="bold")
+ax.text(2.6,2.1,"L",ha="center",fontsize=10,color="#b45309",weight="bold")
+ax.add_patch(Polygon([(7.6,.4),(5.3,5.0),(9.9,5.0)],fc="#eef2f7",ec="#64748b",lw=1.4))
+ax.add_patch(Polygon([(7.6,.4),(6.35,4.8),(8.85,4.8)],fc="#e2f2ed",ec="#16857c",lw=1.4))
+ax.text(7.6,5.22,"Forcing extension V[G]",ha="center",fontsize=9.5,color="#334155",weight="bold")
+ax.text(7.6,3.8,r"$L(\mathbb{R})^{V[G]}$"+"\nSame theory",ha="center",fontsize=9.5,color="#16857c",weight="bold")
+ax.annotate("",xy=(5.7,2.8),xytext=(4.3,2.8),arrowprops=dict(arrowstyle="->",color="#16857c",lw=2))
+ax.text(5.0,3.25,"Generic\nabsoluteness",ha="center",fontsize=8.5,color="#16857c")
+fig.savefig(out/"part6_l_of_r_absoluteness.png",dpi=220);plt.close(fig)
+
+# 5. 第21章：通常の超冪 vs ジェネリック超冪
+fig,ax=plt.subplots(figsize=(5.6,3.0),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.2));ax.axis("off")
+ax.add_patch(Rectangle((.4,.6),4.1,3.9,fc="#e0eaf7",ec="#2166ac",lw=1.4))
+ax.add_patch(Rectangle((2.2,1.1),2.0,2.6,fc="#e2f2ed",ec="#16857c",lw=1.4))
+ax.text(2.45,4.78,"Ch. 19: Ultrapower in V",ha="center",fontsize=9.5,weight="bold",color="#2166ac")
+ax.text(1.2,3.9,"V",ha="center",fontsize=11,color="#2166ac",weight="bold")
+ax.text(3.2,2.4,"M",ha="center",fontsize=11,color="#16857c",weight="bold")
+ax.annotate("",xy=(2.15,2.4),xytext=(1.1,2.4),arrowprops=dict(arrowstyle="->",color="#2166ac",lw=1.8))
+ax.text(1.62,2.7,"j",ha="center",fontsize=10,color="#2166ac")
+ax.add_patch(Rectangle((5.4,.6),4.2,3.9,fc="#eef2f7",ec="#64748b",lw=1.4,ls="--"))
+ax.add_patch(Rectangle((5.7,1.1),1.5,2.6,fc="#e0eaf7",ec="#2166ac",lw=1.4))
+ax.add_patch(Rectangle((7.7,1.1),1.6,2.6,fc="#e2f2ed",ec="#16857c",lw=1.4))
+ax.text(7.5,4.78,"Ch. 21: Generic ultrapower in V[G]",ha="center",fontsize=9.5,weight="bold",color="#334155")
+ax.text(7.5,4.15,"V[G] (forcing extension)",ha="center",fontsize=8.5,color="#475569")
+ax.text(6.45,2.4,"V",ha="center",fontsize=11,color="#2166ac",weight="bold")
+ax.text(8.5,2.4,"M",ha="center",fontsize=11,color="#16857c",weight="bold")
+ax.annotate("",xy=(7.65,2.4),xytext=(7.25,2.4),arrowprops=dict(arrowstyle="->",color="#b45309",lw=1.8))
+ax.text(7.45,2.75,"j",ha="center",fontsize=10,color="#b45309")
+fig.savefig(out/"part6_generic_ultrapower.png",dpi=220);plt.close(fig)
+
+# 6. 第21章：HOD 二分法定理
+fig,ax=plt.subplots(figsize=(5.6,3.0),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.2));ax.axis("off")
+ax.text(5.0,4.85,"HOD Dichotomy (with an extendible cardinal)",ha="center",fontsize=10,weight="bold",color="#334155")
+# Close case
+ax.add_patch(Rectangle((.5,.8),4.1,3.4,fc="#e2f2ed",ec="#16857c",lw=1.4))
+ax.text(2.55,3.75,"Case 1: HOD is close to V",ha="center",fontsize=9.2,color="#16857c",weight="bold")
+ax.text(2.55,2.55,"HOD hypothesis holds\n(singular cardinals match)",ha="center",fontsize=8.8,color="#334155")
+ax.text(2.55,1.35,"Expected by Ultimate-L / UA",ha="center",fontsize=8.3,color="#16857c")
+# Far case
+ax.add_patch(Rectangle((5.4,.8),4.1,3.4,fc="#fbe5df",ec="#b91c1c",lw=1.4))
+ax.text(7.45,3.75,"Case 2: HOD is far from V",ha="center",fontsize=9.2,color="#b91c1c",weight="bold")
+ax.text(7.45,2.55,"Regular cardinals become\n" + r"$\omega$-strongly measurable in HOD",ha="center",fontsize=8.5,color="#334155")
+ax.text(7.45,1.35,"Realized in Ch. 22 (Goldberg et al.)",ha="center",fontsize=8.2,color="#b91c1c")
+fig.savefig(out/"part6_hod_dichotomy.png",dpi=220);plt.close(fig)
+
+# 7. 第22章：2026年12月の視点転換
+fig,ax=plt.subplots(figsize=(5.6,3.2),layout="constrained")
+ax.set(xlim=(0,10),ylim=(0,5.4));ax.axis("off")
+# Before
+ax.add_patch(Rectangle((.4,.6),4.0,4.1,fc="#eef2f7",ec="#64748b",lw=1.3))
+ax.text(2.4,4.95,"Before Dec 2026",ha="center",fontsize=10,weight="bold",color="#475569")
+ax.text(2.4,3.75,"Backbone: Ultimate-L\n(AC + all large cardinals)",ha="center",fontsize=8.8,bbox=dict(boxstyle="round,pad=.32",fc="#e0eaf7",ec="#2166ac"))
+ax.text(2.4,1.8,"Local AD only in L(R)",ha="center",fontsize=8.8,bbox=dict(boxstyle="round,pad=.32",fc="#e2f2ed",ec="#16857c"))
+# Arrow
+ax.annotate("",xy=(5.45,2.65),xytext=(4.55,2.65),arrowprops=dict(arrowstyle="->",color="#b91c1c",lw=2.2))
+ax.text(5.0,3.15,"Dec 2026",ha="center",fontsize=8.5,color="#b91c1c",weight="bold")
+# After
+ax.add_patch(Rectangle((5.6,.6),4.0,4.1,fc="#fef3c7",ec="#b45309",lw=1.4))
+ax.text(7.6,4.95,"After Dec 2026 (preprints)",ha="center",fontsize=9.5,weight="bold",color="#b45309")
+ax.text(7.6,3.75,"Ultimate-L fails\n(below supercompact)",ha="center",fontsize=8.6,bbox=dict(boxstyle="round,pad=.3",fc="#fbe5df",ec="#b91c1c"))
+ax.text(7.6,1.8,"Canonical model N\n" + r"($\mathrm{ZF}+\mathrm{AD}_{\mathbb{R}}$, HOD conj. refuted)",ha="center",fontsize=8.5,bbox=dict(boxstyle="round,pad=.32",fc="#e2f2ed",ec="#16857c"))
+fig.savefig(out/"part6_paradigm_shift_n.png",dpi=220);plt.close(fig)
