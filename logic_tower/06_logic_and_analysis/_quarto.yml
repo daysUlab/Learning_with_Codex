@@ -41,7 +41,14 @@ book:
         - chapters/16_cohen_forcing.qmd
         - chapters/17_generic_extensions.qmd
         - chapters/18_independence_and_connections.qmd
+    - part: "第VI部　巨大基数・決定性・そして新しい宇宙へ"
+      chapters:
+        - chapters/19_large_cardinals.qmd
+        - chapters/20_determinacy.qmd
+        - chapters/21_stationary_tower_and_hod.qmd
+        - chapters/22_canonical_model_n.qmd
     - supplements/01_physics_unprovability.qmd
+    - supplements/02_ai_and_new_universes.qmd
     - glossary.qmd
     - references.qmd
 format:

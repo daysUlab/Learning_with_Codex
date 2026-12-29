@@ -50,3 +50,14 @@
 ## 補章1の参考資料
 
 - Naoto Shiraishi, [Frustration-freeness is decidable but unprovable](https://arxiv.org/abs/2611.07337v1), arXiv:2611.07337v1, 2026-11-05：本文の定理1、系2、定理3、定理4と補足資料を2026-11-28に[ミラーPDF](https://arxiv.cnoctave.top/pdf/2611.07337)の抽出テキストで確認。公式PDFとページ画像は取得できなかった。査読状況・引用先のタイル構成の独立検証は未確認。
+
+## 第19〜22章および補章2の参考資料
+
+2026-12-29確認。第19〜21章の巨大基数・決定性公理・定常タワー・内部モデル理論の概説は標準的な集合論の成果に基づき、細部の証明は引用として扱っています。第22章および補章2で扱う2026年12月末のプレプリントは査読前の速報解説であり、今後のコミュニティ検証により細部や仮定の強さが更新される可能性があります。
+
+- Stanford Encyclopedia of Philosophy, [Large Cardinals and Determinacy](https://plato.stanford.edu/entries/large-cardinals-determinacy/)：可測基数、Scott の定理、決定性公理（AD）、$L(\mathbb{R})$、定常タワー強制法、内部モデル理論の概説。
+- Gabriel Goldberg, *The Ultrapower Axiom*, De Gruyter, 2022：超冪公理（UA）と内部モデル理論・HOD 仮説との関係の背景資料。
+- Alejandro Poveda, [The failure of the Ultimate-L conjecture](https://arxiv.org/abs/2612.36019), arXiv:2612.36019, 2026-12-21：Tower Sealing と $V = \text{Ultimate-L}$ および超コンパクト基数の非両立性（未査読プレプリント）。
+- Gabriel Goldberg (Berkeley Inner Model Theory Group), *A canonical model of set theory* (`CanonicalModel.pdf`, UC Berkeley 著者ページ公開), 2026-12-26–27：超コンパクト基数の真クラスのもとで定常タワー超冪に不変な順序数集合から標準モデル $N$ を構成し、拡張可能基数の真クラスのもとで HOD 仮説を否定・HOD 予想を反証（未査読プレプリント）。
+- Gabriel Goldberg (Berkeley Inner Model Theory Group), *Determinacy beyond the continuum* (`DetCon.pdf`, UC Berkeley 著者ページ公開), 2026-12-26–27：標準モデル $N$ における $\mathrm{AD}_{\mathbb{R}}$ や Taranovsky の公理など、連続体を超える高階決定性（未査読プレプリント）。
+- Gabriel Goldberg, *Statement on AI* (`AI_statement.pdf`, UC Berkeley 著者ページ公開), 2026-12-26–27：GPT-6.3 Astra との協働経緯、および AI 時代の数学コミュニティによる検証・開拓への呼びかけ。

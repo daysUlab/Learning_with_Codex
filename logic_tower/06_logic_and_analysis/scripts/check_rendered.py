@@ -7,7 +7,7 @@ from html import unescape
 root=Path(__file__).resolve().parents[1]
 book=root/"_book"
 chapters=re.findall(r"^\s*- (chapters/\S+\.qmd)\s*$",(root/"_quarto.yml").read_text(),re.M)
-pages=[book/"index.html",*(book/Path(p).with_suffix(".html") for p in chapters),book/"supplements/01_physics_unprovability.html",book/"glossary.html",book/"references.html"]
+pages=[book/"index.html",*(book/Path(p).with_suffix(".html") for p in chapters),book/"supplements/01_physics_unprovability.html",book/"supplements/02_ai_and_new_universes.html",book/"glossary.html",book/"references.html"]
 class Doc(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -19,7 +19,7 @@ class Doc(HTMLParser):
         if tag=="a" and a.get("href"):
             self.urls.append(("link",a["href"]))
 parts=re.findall(r'^\s*- part: "([^"]+)"\s*$',(root/"_quarto.yml").read_text(),re.M)
-assert len(parts)==5
+assert len(parts)==6
 errors=[]
 for page in pages:
     assert page.is_file() and page.stat().st_size>0, page

@@ -22,8 +22,14 @@
 | 16 | [有限の条件から新しい実数を作る](chapters/16_cohen_forcing.qmd) | 一次レビューCI成功・main統合済み |
 | 17 | [モデルを保ったまま世界を拡張する](chapters/17_generic_extensions.qmd) | 一次レビューCI成功・main統合済み |
 | 18 | [独立性と二つのモデル構成を結ぶ](chapters/18_independence_and_connections.qmd) | 一次レビューCI成功・main統合済み |
+| 19 | [超積で宇宙を丸ごと写す — 巨大基数と $L$ の限界](chapters/19_large_cardinals.qmd) | 初稿・一次レビュー反映済み（CI確認中） |
+| 20 | [選択公理の向こう側 — 無限ゲームと決定性公理（AD）](chapters/20_determinacy.qmd) | 初稿・一次レビュー反映済み（CI確認中） |
+| 21 | [超積と強制法の合体 — 定常タワーと内部モデル理論](chapters/21_stationary_tower_and_hod.qmd) | 初稿・一次レビュー反映済み（CI確認中） |
+| 22 | [2026年12月の激震 — Ultimate-L の崩壊と決定性の宇宙 $N$](chapters/22_canonical_model_n.qmd) | 初稿・一次レビュー反映済み（CI確認中） |
+| 補章1 | [物理学に現れる証明の限界](supplements/01_physics_unprovability.qmd) | 一次レビューCI成功・main統合済み |
+| 補章2 | [AI と共に新しい宇宙を探索する](supplements/02_ai_and_new_universes.qmd) | 初稿・一次レビュー反映済み（CI確認中） |
 
-次の作業：節別橋渡しのCI・main統合・公開確認、全体横断点検・索引整備・表示診断。
+次の作業：第VI部（第19〜22章）・補章2の Quarto ビルド（HTML/PDF）と表示確認、ユーザー承認後の main 統合。
 
 2026-11-28：第1章CI 46095306289成功、PR #117統合（d14720a）。第2章初稿・演習9問・図3点・有限ブール代数とDNFの検査追加。最新CI未確認。
 
@@ -76,3 +82,5 @@
 2026-11-28：表示診断を追加。公開HTML/PDFの直接取得はこの実行環境では不可。CIで全PDFページの境界・文字化け候補・TeX警告、代表ページ画像、全HTMLページの390/820/1280px診断とスクリーンショットを保存する。実行結果・目視は未確認。
 
 2026-11-28：PR #131 CI成功・main統合（3631b01）。337ページ、22 HTML、315補足、66画面幅診断。旧診断成果物を取得してPDF画像・境界記録を照合。336ページのノンブル境界警告と補章1 p.324の表の実欠けを区別。第5章390pxの横はみ出し対策として写像例を縦の具体例へ変更し、狭幅表のCSSを調整。補章の表を箇条書きに変更、PDF footskipを8mmに調整。新CI・再表示確認待ち。
+
+2026-12-29：第VI部（第19〜22章：巨大基数、決定性公理、定常タワー強制法・Ultimate-L/HOD予想、2026年12月の新展開と標準モデル $N$）および補章2（AI と共に新しい宇宙を探索する）を `_quarto.yml` に登録し、`index.qmd`・`references.qmd`・`glossary.qmd`・検査スクリプト（`check.py`, `check_rendered.py`）を更新。`TEXTBOOK_WRITING_GUIDE.md` に基づく一次レビューおよび専門サブエージェント2体（現代集合論・読者視点）のレビュー指摘（数学的厳密化、表記統一、第18章接続、証明スケッチ・具体例加筆、図7枚追加）を一括反映し、`REVIEW.md` に記録。
