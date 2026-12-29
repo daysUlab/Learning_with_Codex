@@ -71,6 +71,22 @@
 | Hilbertの基底定理 | 有限変数多項式環のイデアルが有限生成となる定理。 | [補章1](supplements/01_physics_unprovability.qmd) |
 | 停止問題・Wangタイル | 計算機の非停止を格子の合法配置へ翻訳する道具。 | [補章1](supplements/01_physics_unprovability.qmd) |
 
+## 巨大基数・決定性・新しい宇宙（第VI部・補章2）
+
+| 用語 | 意味の手がかり | 参照 |
+|---|---|---|
+| $\kappa$-完備超フィルター | $\kappa$ 未満個の共通部分で閉じる超フィルター。 | [第19章](chapters/19_large_cardinals.qmd) |
+| 可測基数・臨界点 | $\kappa$-完備自由超フィルターを持つ非可算基数と、初等埋め込みで初めて動く順序数。 | [第19章](chapters/19_large_cardinals.qmd) |
+| 初等埋め込み・スコットの定理 | 宇宙 $V$ から内部モデル $M$ への論理を保つ写像と、可測基数から $V \neq L$ を導く定理。 | [第19章](chapters/19_large_cardinals.qmd) |
+| Woodin基数・超コンパクト基数・拡張可能基数 | より強い初等埋め込みによって定義される巨大基数の階層。 | [第19章](chapters/19_large_cardinals.qmd)、[第21章](chapters/21_stationary_tower_and_hod.qmd)、[第22章](chapters/22_canonical_model_n.qmd) |
+| 無限二人ゲーム・決定性公理（AD） | 交互に自然数を選ぶゲームと、すべての勝敗集合に必勝戦略が存在するという公理。 | [第20章](chapters/20_determinacy.qmd) |
+| $L(\mathbb{R})$・ジェネリック絶対性 | 実数全体から構成する内部モデルと、強制法でその理論が変わらない性質。 | [第20章](chapters/20_determinacy.qmd) |
+| クラブフィルター・定常集合 | 閉非有界集合の族と、すべての閉非有界集合と交わる部分集合。 | [第20章](chapters/20_determinacy.qmd)、[第21章](chapters/21_stationary_tower_and_hod.qmd) |
+| ジェネリック超べき・定常タワー強制法 | 強制拡大 $V[G]$ 内のジェネリック超フィルターで宇宙 $V$ の超べきを作る方法。 | [第21章](chapters/21_stationary_tower_and_hod.qmd) |
+| Ultimate-L 予想・HOD 予想・超べき公理（UA） | 巨大基数を収容する $L$ 型モデルと、HOD が $V$ に近いという予想群。 | [第21章](chapters/21_stationary_tower_and_hod.qmd)、[第22章](chapters/22_canonical_model_n.qmd) |
+| Tower Sealing・標準モデル $N$ | 定常タワーの振る舞いを固定する現象と、ジェネリック不変集合から成る $\mathrm{AD}_{\mathbb{R}}$ モデル。 | [第22章](chapters/22_canonical_model_n.qmd) |
+| AI 協働研究・コミュニティ検証 | 人間と AI が協働して新しい定義・証明を探索し、人間コミュニティで厳密に検証する姿勢。 | [補章2](supplements/02_ai_and_new_universes.qmd) |
+
 ## 記号の索引
 
 | 記号 | 意味 | 参照 |
@@ -88,4 +104,8 @@
 | $p\Vdash\varphi$ | 条件 p が文を強制する | [第17章](chapters/17_generic_extensions.qmd) |
 | $M[G]$ | ジェネリック拡大 | [第17章](chapters/17_generic_extensions.qmd)、[第18章](chapters/18_independence_and_connections.qmd) |
 | $\operatorname{Con}(T)$ | 理論の無矛盾性 | [第6章](chapters/06_set_theories.qmd)、[第18章](chapters/18_independence_and_connections.qmd) |
-| $H_L,\ L(d)$ | 補章の全Hamiltonianと有限検査サイズ | [補章1](supplements/01_physics_unprovability.qmd) |
+| $j : V \to M$ | 宇宙 $V$ から内部モデル $M$ への初等埋め込み | [第19章](chapters/19_large_cardinals.qmd)、[第21章](chapters/21_stationary_tower_and_hod.qmd) |
+| $\mathrm{AD},\ \mathrm{AD}_{\mathbb{R}}$ | 自然数・実数ゲームの決定性公理 | [第20章](chapters/20_determinacy.qmd)、[第22章](chapters/22_canonical_model_n.qmd) |
+| $L(\mathbb{R}),\ \mathrm{HOD},\ N$ | 実数構成可能宇宙、遺伝的順序数定義可能集合、決定性の標準モデル | [第20章](chapters/20_determinacy.qmd)、[第21章](chapters/21_stationary_tower_and_hod.qmd)、[第22章](chapters/22_canonical_model_n.qmd) |
+| $\mathbb{P}_{<\delta}$ | Woodin 基数 $\delta$ に付随する定常タワー強制法 | [第21章](chapters/21_stationary_tower_and_hod.qmd) |
+| $H_L,\ L(d)$ | 補章1の全Hamiltonianと有限検査サイズ | [補章1](supplements/01_physics_unprovability.qmd) |

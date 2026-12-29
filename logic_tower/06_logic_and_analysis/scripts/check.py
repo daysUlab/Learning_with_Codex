@@ -478,14 +478,14 @@ for a,b in product(range(3),repeat=2):
         p={(a,0):0,(b,0):1}
         assert p[(a,0)]!=p[(b,0)]
 print("chapter 18: finite delta-system and multiple-real condition samples OK")
-# 五部構成の章数・順番を維持
+# 六部構成の章数・順番を維持
 config=(root/"_quarto.yml").read_text()
 parts=re.findall(r'^\s*- part: "([^"]+)"\s*$',config,re.M)
-assert len(parts)==5 and len(paths)==18
-for i,expected in enumerate([4,4,4,3,3]):
-    block=config.split('    - part: ')[i+1].split('    - references.qmd')[0]
+assert len(parts)==6 and len(paths)==22
+for i,expected in enumerate([4,4,4,3,3,4]):
+    block=config.split('    - part: ')[i+1].split('    - supplements/')[0]
     assert len(re.findall(r'^\s*- chapters/',block,re.M))==expected
-print("logic: five parts and all 18 chapters registered")
+print("logic: six parts and all 22 chapters registered")
 
 # 補章1：有限の具体例のみの検算（原論文の一般定理を機械検証するものではない）
 for n in (3,4):
@@ -507,10 +507,18 @@ assert len(re.findall(r"^\d+\. ",s.split("## 演習")[1].split("## 解答")[0],r
 assert len(re.findall(r"^\d+\. ",s.split("## 解答")[1],re.M))==15
 print("supplement 1: finite spin/grid examples and structure OK")
 
-# 全18章と補章1の節・小節直後の橋渡し（本文と章末の学習案内を含む）
+# 補章2：構成・数式区切りの確認
+supp2=root/"supplements/02_ai_and_new_universes.qmd"
+assert "supplements/02_ai_and_new_universes.qmd" in config
+s2=supp2.read_text()
+assert len(re.findall(r"^\$\$\s*$",s2,re.M))%2==0
+assert not re.search(r"^\s*\$\s*$",s2,re.M)
+print("supplement 2: structure OK")
+
+# 全22章と補章1・2の節・小節直後の橋渡し（本文と章末の学習案内を含む）
 bridge_title='::: {.callout-tip title="高校数学からの橋渡し"}'
 bridge_total=0
-for path in [*paths,"supplements/01_physics_unprovability.qmd"]:
+for path in [*paths,"supplements/01_physics_unprovability.qmd","supplements/02_ai_and_new_universes.qmd"]:
     source=(root/path).read_text()
     headings=list(re.finditer(r"^#{2,3} .+$",source,re.M))
     assert headings,path
@@ -523,11 +531,12 @@ for path in [*paths,"supplements/01_physics_unprovability.qmd"]:
     bridge_total+=len(headings)
 print(f"logic: {bridge_total} section/subsection bridge callouts verified")
 
-# 用語・記号索引：参照先の存在と全18章・補章の網羅を確認
+# 用語・記号索引：参照先の存在と全22章・補章1・2の網羅を確認
 glossary=(root/"glossary.qmd").read_text()
 targets=set(re.findall(r"\]\(((?:chapters|supplements)/[^)]+\.qmd)\)",glossary))
 assert set(paths).issubset(targets),set(paths)-targets
 assert "supplements/01_physics_unprovability.qmd" in targets
+assert "supplements/02_ai_and_new_universes.qmd" in targets
 for target in targets:
     assert (root/target).is_file(),target
 assert "glossary.qmd" in config
